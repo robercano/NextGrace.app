@@ -6,7 +6,7 @@ Continuity document: what exists, why it is the way it is, and what is left. Rea
 
 ## What it is
 
-A reader for Elden Ring PC saves (`ER0000.sl2`) to prepare the next session from a phone: a character sheet in the style of the game's menus, inventory with icons, smithing planner, progress (graces, bosses, unique items), a map with what is pending, an optional Steam account to sync marks, and an "advisor" that writes a report with Claude. Private for now (Cloudflare Access); goal: public, with a community-editable map.
+A reader for Elden Ring PC saves (`ER0000.sl2`) to prepare the next session from a phone: a character sheet in the style of the game's menus, inventory with icons, smithing planner, progress (graces, bosses, unique items), a map with what is pending, an optional Steam account to sync marks, and an "advisor" that writes a report with Claude. Public since Nov 2026 (Cloudflare Access removed); the advisor is still a closed beta (`ADVISOR_MODE = "closed"`). Goal: a community-editable map.
 
 Owner: Rob (moderator). Developed against two of his characters: a high-level Astrologer with almost everything done and a mid-game Prophet. Interface language: Spanish or English (ES/EN toggle in the header; `?lang=en`, stored in `localStorage` `tl.lang`); item names always in English (the wiki's).
 
@@ -34,7 +34,7 @@ Owner: Rob (moderator). Developed against two of his characters: a high-level As
 - Moderation: proposals stay pending until a moderator approves; moderators publish directly (with a checkbox to send as pending, for testing).
 - Advisor: not an MCP that queries Claude, but a report the Worker generates with the API and caches in D1 (1 h between reports, 5/day; moderators unlimited). Default model `claude-opus-5-5` (`ADVICE_MODEL`; lab of 2 Nov: Opus finishes in 2.5–4.3k output tokens with clearly better reports, Sonnet 5.5 burns 8k+ thinking and often returns nothing). `ADVICE_MOCK=1` locally returns the context without spending.
 - Advisor, when it runs: automatically after uploading a save whose summary changed (the browser starts it after saving the summary, only for the character on screen; switching character meanwhile queues it). Cache key = hash of summary + language + `PROMPT_VERSION` (bump it when the prompt or the context changes and the next save regenerates by itself). With the same save the button becomes "Another opinion" (asks for confirmation and sends `force: true`). One job per character at a time (`advice_jobs`; another tab sees "generating…" and polls every 5 s).
-- Advisor access, mode: `ADVISOR_MODE` in `wrangler.toml`. **`closed`** (current, closed beta): only accounts a moderator approves; the gate screen asks for access (e-mail + note) and the Steam library check is shown to the moderator as a hint (`users.owns`). `owners`: every account that owns Elden Ring on Steam is enabled automatically, manual activation for the rest. The rest of the site is open to everyone once Cloudflare Access is removed.
+- Advisor access, mode: `ADVISOR_MODE` in `wrangler.toml`. **`closed`** (current, closed beta): only accounts a moderator approves; the gate screen asks for access (e-mail + note) and the Steam library check is shown to the moderator as a hint (`users.owns`). `owners`: every account that owns Elden Ring on Steam is enabled automatically, manual activation for the rest. The rest of the site is open to everyone (Cloudflare Access removed, Nov 2026).
 - Advisor access (2 Nov 2026): a Steam login is free, so the right to spend the Claude key is tied to **owning Elden Ring on Steam** (Steam Web API at login) with **manual activation** as the fallback (private game list / false negative: e-mail + note, moderator queue, mail to the admin). Plus caps: global 60/day, 5/day per user, 1 h per character, `max_tokens` 8000, sanitized summaries; outside the code, an Anthropic monthly spend limit and a Cloudflare rate-limiting rule. The advisor never works without a Steam login (Elden Ring on PC is Steam-only, so nobody is excluded).
 - Icons: today from the wiki (13 without a page). For the public site they are replaced by icons extracted from Rob's copy of the game (see "Public beta").
 
@@ -80,11 +80,11 @@ Inventory of what the repo contains and what Rob decided about each item. Not le
 7. [x] Account and data deletion (`DELETE /api/me`: users, sessions, characters + history, marks, advice, advice_log; approved markers re-attributed to the placeholder user `deleted`, pending ones removed) from the account sheet.
 8. [x] "Powered by Steam": not required (OpenID + public profile only); Valve trademark cited on the credits page.
 9. [x] Own icons: extracted with `extract_icons_game.py` from Rob's game files (6,838 icons) → private repo `nextgrace-assets` (workflow `sync-r2`) → R2 bucket `nextgrace-assets` → served by the Worker (`functions/_icons.js`, edge cache in front; `api/admin/icons.js` for one-off uploads).
-10. [x] Art purged from the whole history (`git filter-repo`, 2026-11-03: `icons/*.webp`, `icons/map/`, stray screenshots), icon workflows removed, `.gitignore` + `guard` workflow against images in `icons/`. Still to do: remove Cloudflare Access to open the site.
+10. [x] Art purged from the whole history (`git filter-repo`, 2026-11-03: `icons/*.webp`, `icons/map/`, stray screenshots), icon workflows removed, `.gitignore` + `guard` workflow against images in `icons/`. Cloudflare Access removed (Nov 2026): the site is public.
 11. [x] All Markdown in English (`README.md`, `ROADMAP.md`, `docs/ARCHITECTURE.md`, `tools/EXTRACT.md`, `icons/README.md`; Spanish summary in `README.es.md`).
 12. [x] Code structure pass for maintainers: `src/rules.js` (pure game rules, sources noted), `src/icons.js`, section index in `app.js`, file headers, `docs/ARCHITECTURE.md` with recipes.
 
-Rob still has to: set the Anthropic spend limit and the Cloudflare rate-limiting rule on `/api/advice*`, turn on Hotlink Protection, and remove Cloudflare Access when opening. Secrets, contact address, icons: done.
+Site open (Cloudflare Access removed, Nov 2026). Before opening the advisor (`ADVISOR_MODE = "owners"`), Rob still has to: set the Anthropic spend limit and the Cloudflare rate-limiting rule on `/api/advice*`, and turn on Hotlink Protection (if not done yet). Secrets, contact address, icons: done.
 
 ## Game data extraction plan (decided 2026-11-10)
 
