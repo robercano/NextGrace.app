@@ -79,8 +79,8 @@ def main():
             data["fields"][name] = sorted({k for e in d.values() for k in e.keys()})
     os.makedirs(OUT, exist_ok=True)
     # ar.json: only the fields the calculator reads, no names (the site has them), so the browser downloads as little as possible
-    AR_W = re.compile(r"^(attackBase(Physics|Magic|Fire|Thunder|Dark)|correct(Strength|Agility|Magic|Faith|Luck)$|correctType_|proper(Strength|Agility|Magic|Faith|Luck)|reinforceTypeId|attackElementCorrectId|wepType|gemMountType)")
-    AR_R = re.compile(r"^((physics|magic|fire|thunder|dark)AtkRate|correct(Strength|Agility|Magic|Faith|Luck)Rate|maxReinforceLevel)")
+    AR_W = re.compile(r"^(attackBase(Physics|Magic|Fire|Thunder|Dark)|correct(Strength|Agility|Magic|Faith|Luck)$|correctType_|proper(Strength|Agility|Magic|Faith|Luck)|reinforceTypeId|attackElementCorrectId|wepType|gemMountType|reinforcePrice)")
+    AR_R = re.compile(r"^((physics|magic|fire|thunder|dark)AtkRate|correct(Strength|Agility|Magic|Faith|Luck)Rate|maxReinforceLevel|reinforcePriceRate)")
     def table(d, pat=None):  # columnar: {"fields": [...], "rows": {id: [values]}} — a quarter of the size of one object per row
         fields = sorted({f for e in d.values() for f in e if (pat is None or pat.search(f)) and f != "Name"})
         return {"fields": fields, "rows": {k: [e.get(f, 0) for f in fields] for k, e in d.items()}}

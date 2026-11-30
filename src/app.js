@@ -356,6 +356,8 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS){ // PICKUPS: gamedata/picku
     const to = Math.min(w.maxLevel, Math.max(w.level + 1, +toEl.value || w.maxLevel));
     const need = costRange(w.level, to, w.maxLevel <= 10), have = stoneCounts(c);
     const lines = Object.entries(need).map(([n, q]) => { const h = have[n] || 0; return `<div class="${h >= q ? "yes" : "no"}"><span>${esc(n)}</span><span>${h} / ${q}</span></div>`; });
+    const runes = w.level < w.maxLevel && self.AR && AR.ready ? AR.upgradeRunes(w.id, w.level, to) : null; // runes the smith asks for (game params)
+    if (runes) lines.push(`<div class="${c.runes >= runes ? "yes" : "no"}"><span>${T("Runas")}</span><span>${c.runes.toLocaleString(I18N.locale())} / ${runes.toLocaleString(I18N.locale())}</span></div>`);
     const ok = Object.entries(need).every(([n, q]) => (have[n] || 0) >= q);
     $("#need").innerHTML = (w.level >= w.maxLevel ? `<div class="yes"><span>${T("Ya está al máximo.")}</span><span></span></div>` : `<div class="muted small"><span>${T("De +{0} a +{1}", w.level, to)}${w.stored ? T(" (está en el cofre)") : ""}</span><span>${ok ? T("✓ tienes todo") : T("faltan piedras")}</span></div>` + lines.join(""));
     $("#ar").innerHTML = arBlock(c, w, to);

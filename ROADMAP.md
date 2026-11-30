@@ -115,8 +115,10 @@ from R2 under `/gamedata/`, like the icons):
    shows "Poder de ataque" now / at the target level, one- and two-handed, with the scaling letters, as soon as `ar.json` is in
    the bucket. Done 25 Nov 2025 from `regulation.bin` (`tools/game/params_from_regulation.py`, no Smithbox needed). Next: status build-up (bleed/poison from `SpEffectParam`), replace `data/reqs.json`
    (wiki) with the params, armor/talisman/spell numbers in the sheet, AR in the advisor context.
-4. [ ] **Smithing costs** (`EquipMtrlSetParam` + `ReinforceParamWeapon.reinforcePriceRate`, already in `equip.json`): exact
-   stones and runes per level and weapon type instead of the hand-written table in `src/rules.js`.
+4. [x] **Smithing costs** (30 Nov 2026): the stones in `src/rules.js` already match `EquipMtrlSetParam` exactly (every upgradable
+   weapon uses set 0 = normal or 2200 = somber, checked level by level). New: the upgrade cost in runes in the planner,
+   `AR.upgradeRunes` = Σ `reinforcePrice` × `reinforcePriceRate` of each level reached, checked in game (Black Knife +0→+1 =
+   160, Lordsworn's Straight Sword +1→+2 = 300); `ar.json` now carries both fields (`equip_from_params.py`).
 5. [ ] **Shops and bell bearings** (`ShopLineupParam`): where each item is bought and what each bearing unlocks.
 6. [ ] **Crafting** (`EquipMtrlSetParam` + cookbooks): what the character can craft with what it carries.
 7. [ ] **Game text** (`.fmg`): official Spanish names (full Spanish UI, English kept as alias for the wiki) and item

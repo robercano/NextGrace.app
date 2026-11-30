@@ -7,6 +7,8 @@
  *       weaponId: the save's item id (base + 100·infusion + level) or the param row; level: upgrade level to evaluate
  *       stats: { strength, dexterity, intelligence, faith, arcane } (effective values, soft caps included)
  *   AR.letter(pct)                               → "S" | "A" | "B" | "C" | "D" | "E" | "-"
+ *   AR.upgradeRunes(weaponId, from, to)          → null | runes to go from +from to +to: Σ reinforcePrice × reinforcePriceRate of
+ *       every level reached (checked in game, 30 Nov 2026: Black Knife +0→+1 = 160 × 1, Lordsworn's Straight Sword +1→+2 = 250 × 1.2)
  *
  * The formula is the community one (per damage type: base × reinforce rate, plus for every stat the element lets scale:
  * base × scaling × curve(stat); a stat under the requirement contributes −40 % of the base instead; two-handing uses
@@ -63,6 +65,14 @@
     return { total: types.reduce((a, t) => a + t.total, 0), types, scaling: letters, unmet, level: lv, maxLevel: +rf.maxReinforceLevel || null };
   }
 
+  function upgradeRunes(weaponId, from, to) {
+    const d = D.data; if (!d || !d.weapons) return null;
+    const w = d.weapons[weaponId - (weaponId % 100)]; if (!w || w.reinforcePrice === undefined) return null; // older ar.json without prices
+    let total = 0;
+    for (let l = (from | 0) + 1; l <= (to | 0); l++) { const rf = d.reinforce[(+w.reinforceTypeId || 0) + l]; if (!rf || rf.reinforcePriceRate === undefined) return null; total += Math.floor(+w.reinforcePrice * +rf.reinforcePriceRate); }
+    return total;
+  }
+
   function load() {
     if (D.p) return D.p;
     return (D.p = fetch("gamedata/ar.json").then(r => r.ok ? r.json() : null).then(j => {
@@ -75,5 +85,5 @@
     }).catch(() => false));
   }
 
-  root.AR = { load, compute, letter, curve, TYPES, STATS, get ready() { return D.ready; }, get data() { return D.data; } };
+  root.AR = { load, compute, letter, curve, upgradeRunes, TYPES, STATS, get ready() { return D.ready; }, get data() { return D.data; } };
 })(typeof self !== "undefined" ? self : this);
