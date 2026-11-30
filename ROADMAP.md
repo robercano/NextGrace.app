@@ -118,7 +118,7 @@ from R2 under `/gamedata/`, like the icons):
 4. [x] **Smithing costs** (30 Nov 2026): the stones in `src/rules.js` already match `EquipMtrlSetParam` exactly (every upgradable
    weapon uses set 0 = normal or 2200 = somber, checked level by level). New: the upgrade cost in runes in the planner,
    `AR.upgradeRunes` = Σ `reinforcePrice` × `reinforcePriceRate` of each level reached, checked in game (Black Knife +0→+1 =
-   160, Lordsworn's Straight Sword +1→+2 = 300); `ar.json` now carries both fields (`equip_from_params.py`).
+   160, Black Knife +2→+3 = 320 with a Somber Smithing Stone [3], Lordsworn's Straight Sword +1→+2 = 300); `ar.json` now carries both fields (`equip_from_params.py`).
 5. [ ] **Shops and bell bearings** (`ShopLineupParam`): where each item is bought and what each bearing unlocks.
 6. [ ] **Crafting** (`EquipMtrlSetParam` + cookbooks): what the character can craft with what it carries.
 7. [ ] **Game text** (`.fmg`): official Spanish names (full Spanish UI, English kept as alias for the wiki) and item
