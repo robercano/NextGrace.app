@@ -1,0 +1,28 @@
+{
+ "Gravesite Plain": {
+  "x": 4170.5,
+  "y": 3155.9,
+  "layer": "Layer_SOTE"
+ },
+ "Church of the Bud": {
+  "x": 3515,
+  "y": 4521.2,
+  "layer": "Layer_SOTE"
+ },
+ "Castle Watering Hole": {
+  "x": 4907,
+  "y": 4805,
+  "layer": "Layer_SOTE"
+ },
+ "Behind the Fort of Reprimand": {
+  "x": 4939.3,
+  "y": 3772.5,
+  "layer": "Layer_SOTE"
+ },
+ "Main Gate Cross": {
+  "x": 3720.5,
+  "y": 3734.6,
+  "layer": "Layer_SOTE"
+ },
+ "_comment": "Hand anchors for map frames the wiki map does not pin: grace name → {x, y, layer} in map units. DLC (Layer_SOTE): placed by Rob on the site map, 30 Nov 2026, matching the in-game map."
+}
