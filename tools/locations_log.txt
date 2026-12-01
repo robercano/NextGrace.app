@@ -11,8 +11,8 @@
   500/2886
   550/2886
   600/2886
-  429: espero 60s
   650/2886
+  429: espero 60s
   700/2886
   750/2886
   800/2886
@@ -25,14 +25,15 @@
   1150/2886
   1200/2886
   429: espero 60s
+  429: espero 0s
   1250/2886
   1300/2886
   1350/2886
   1400/2886
   1450/2886
-  429: espero 60s
   1500/2886
   1550/2886
+  429: espero 60s
   1600/2886
   1650/2886
   1700/2886
@@ -42,10 +43,9 @@
   1900/2886
   1950/2886
   2000/2886
-  429: espero 60s
-  429: espero 0s
   2050/2886
   2100/2886
+  429: espero 60s
   2150/2886
   2200/2886
   2250/2886
@@ -57,13 +57,13 @@
   2550/2886
   2600/2886
   2650/2886
-  429: espero 60s
   2700/2886
   2750/2886
   2800/2886
+  429: espero 60s
   2850/2886
   2886/2886
-  variantes para 338 sin página: 287 títulos
+  variantes para 337 sin página: 287 títulos
   50/287
   100/287
   150/287
@@ -71,13 +71,13 @@
   250/287
   287/287
 
-resultado: {'igual': 2504, 'nuevo': 95, 'sin página': 189, 'página sin texto de ubicación': 98}; conservados de ejecuciones anteriores: 0; origen del texto: {'section': 2516, 'param': 83}
-con texto: 2599/2886; sin texto: 287 → data/locations.json
-sin texto por tipo: {'goods': 269, 'weapon': 2, 'armor': 11, 'talisman': 1, 'ammo': 4}
+resultado: {'igual': 2518, 'actualizado': 81, 'sin página': 188, 'página sin texto de ubicación': 85, 'nuevo': 14}; conservados de ejecuciones anteriores: 0; origen del texto: {'section': 2532, 'param': 81}
+con texto: 2613/2886; sin texto: 273 → data/locations.json
+sin texto por tipo: {'goods': 256, 'weapon': 2, 'armor': 11, 'talisman': 1, 'ammo': 3}
 
-encabezados más frecuentes (para ajustar LOC_SECTION): [('acquisition', 1565), ('description', 1553), ('see also', 846), ('notes', 717), ('[[file:er main menu icon messages.png|40px|notes]] notes', 537), ('[[file: er custom icon description.png|40px|link=item description]] description', 534), ('[[file:er custom icon acquisition.png|40px|link=acquisition]] acquisition', 528), ('trivia', 392), ('[[file:er custom icon description.png|50px|description]] description', 306), ('[[file:er custom icon acquisition.png|50px|acquisition]] acquisition', 297), ('effect', 282), ('[[file:er custom icon effect.png|50px|effect]] effect', 259), ('[[file:er main menu icon messages.png|50px|notes]] notes', 244), ('[[file: er custom icon game version.png|40px|link=patch notes]] patch notes', 190), ('gallery', 146), ('effects', 146), ('[[file:er main menu icon blacksmith.png|40px|link=upgrading]] upgrading', 137), ('[[file:er main menu icon item crafting.png|50px|crafting]] crafting', 135), ('strategies', 134), ('[[file:er custom icon acquisition.png|40px|acquisition]] acquisition', 120), ('[[file:er custom icon description.png|40px|description]] description', 119), ('required for', 78), ('[[file:er custom icon effect.png|40px|effect]] effect', 68), ('boosting', 52), ('animation', 50), ('[[file:er main menu icon blacksmith.png|40px|link=upgrading]] upgrade information', 40), ('upgrading', 36), ('references', 35), ('[[file:er custom icon effect.png|50px|effect]] effects', 34), ('use', 29), ('[[file:er custom icon description.png|40px]]description', 24), ('[[file:er custom icon acquisition.png|40px]]acquisition', 24), ('[[file:er main menu icon item crafting.png|40px|crafting]] crafting', 20), ('[[file:er custom icon effect.png|40px|effect]] effects', 19), ('overview', 16), ('sites of grace', 14), ('[[file:er main menu icon messages.png|40px]]notes', 13), ('landmarks', 13), ('[[file: er main menu icon skill instruction.png|40px|link=ashes of war]] ashes of war', 12), ('required items', 12)]
+encabezados más frecuentes (para ajustar LOC_SECTION): [('acquisition', 1539), ('description', 1525), ('see also', 853), ('notes', 692), ('[[file:er main menu icon messages.png|40px|notes]] notes', 552), ('[[file:er custom icon acquisition.png|40px|acquisition]] acquisition', 443), ('trivia', 392), ('[[file:er custom icon description.png|50px|description]] description', 324), ('[[file:er custom icon acquisition.png|50px|acquisition]] acquisition', 322), ('[[file: er custom icon description.png|40px|item description]] description', 317), ('[[file:er custom icon effect.png|50px|effect]] effect', 284), ('[[file:er main menu icon messages.png|50px|notes]] notes', 273), ('effect', 272), ('[[file: er custom icon description.png|40px|link=item description]] description', 217), ('[[file: er custom icon game version.png|40px|link=patch notes]] patch notes', 216), ('[[file:er custom icon acquisition.png|40px|link=acquisition]] acquisition', 211), ('gallery', 146), ('strategies', 135), ('[[file:er main menu icon item crafting.png|50px|crafting]] crafting', 133), ('effects', 132), ('[[file:er custom icon description.png|40px|description]] description', 125), ('required for', 78), ('[[file:er main menu icon blacksmith.png|40px|link=upgrading]] upgrading', 73), ('[[file:er custom icon effect.png|40px|effect]] effect', 72), ('[[file:er main menu icon blacksmith.png|40px|upgrading]] upgrading', 64), ('boosting', 52), ('animation', 50), ('upgrading', 36), ('references', 35), ('frame data', 34), ('[[file:er custom icon effect.png|50px|effect]] effects', 32), ('use', 29), ('[[file:er main menu icon blacksmith.png|40px|upgrading]] upgrade information', 23), ('[[file:er custom icon description.png|40px]]description', 22), ('[[file:er custom icon acquisition.png|40px]]acquisition', 22), ('[[file:er main menu icon item crafting.png|40px|crafting]] crafting', 22), ('[[file:er custom icon effect.png|40px|effect]] effects', 21), ('[[file:er main menu icon blacksmith.png|40px|link=upgrading]] upgrade information', 16), ('overview', 16), ('sites of grace', 14)]
 
-SIN PÁGINA (189):
+SIN PÁGINA (188):
 Carian Knight's Bloody Shield
 Ragged Hat (Altered)
 Ragged Armor (Altered)
@@ -218,7 +218,6 @@ Shadow Realm Rune [4]
 Shadow Realm Rune [5]
 Shadow Realm Rune [6]
 Shadow Realm Rune [7]
-Impenetrable Thorns
 Map: Southern Shore
 Map: Abyss
 Mushroom-Seller's Bell Bearing [1]
@@ -268,10 +267,9 @@ Tree Sentinel Spectral Steed Attire
 Silver of Caria Spectral Steed Attire
 Funereal Night Spectral Steed Attire
 
-PÁGINA SIN TEXTO DE UBICACIÓN (98):
+PÁGINA SIN TEXTO DE UBICACIÓN (85):
 Fire Arrow (Fire Arrow)
 St. Trina's Arrow (St. Trina's Arrow)
-Shattershard Arrow (Fletched) (Shattershard Arrow (Fletched))
 Sleepbone Arrow (Sleepbone Arrow)
 Beast Claw (Beast Claw (disambiguation))
 Nox Greaves (Nox Greaves)
@@ -300,17 +298,6 @@ Map: Mohgwyn Palace (Mohgwyn Palace)
 Map: Deeproot Depths (Deeproot Depths)
 Map: Consecrated Snowfield (Consecrated Snowfield)
 Dragon Cult Prayerbook (Dragon Cult Prayerbook)
-Pidia's Bell Bearing (Pidia's Bell Bearing)
-Seluvis's Bell Bearing (Seluvis's Bell Bearing)
-Sellen's Bell Bearing (Sellen's Bell Bearing)
-D's Bell Bearing (D's Bell Bearing)
-Miriel's Bell Bearing (Miriel's Bell Bearing)
-Gostoc's Bell Bearing (Gostoc's Bell Bearing)
-Thops's Bell Bearing (Thops's Bell Bearing)
-Iji's Bell Bearing (Iji's Bell Bearing)
-Rogier's Bell Bearing (Rogier's Bell Bearing)
-Corhyn's Bell Bearing (Corhyn's Bell Bearing)
-Gowry's Bell Bearing (Gowry's Bell Bearing)
 Smithing-Stone Miner's Bell Bearing [2] (Smithing-Stone Miner's Bell Bearing)
 Smithing-Stone Miner's Bell Bearing [3] (Smithing-Stone Miner's Bell Bearing)
 Smithing-Stone Miner's Bell Bearing [4] (Smithing-Stone Miner's Bell Bearing)
@@ -354,7 +341,6 @@ Drawstring Eternal Sleep Grease (Drawstring Eternal Sleep Grease)
 Minor Erdtree (Minor Erdtree)
 Land of Shadow (Realm of Shadow)
 Storehouse Cross Message (Storehouse Cross Message)
-Torn Diary Page (Torn Diary Page)
 Prayer Room Key (Prayer Room Key)
 Map: Gravesite Plain (Gravesite Plain)
 Map: Scadu Altus (Scadu Altus)
@@ -367,6 +353,6 @@ Black Knight Captain Huw (Black Knight Captain Huw)
 Horned Warrior Ashes (Horned Warrior Ashes)
 Ancient Dragon Florissax (Ancient Dragon Florissax)
 Jolán and Anna (Jolán and Anna)
-objetos: 4184; con texto manual 0, de la wiki 3765, sin texto 419; cambian 4072
-289 lugares; objetos con texto de ubicación 3765, con lugar 2254, con lugar concreto (no solo región) 1868
+objetos: 4184; con texto manual 0, de la wiki 3779, borrador IA 5, sin texto 400; cambian 99
+289 lugares; objetos con texto de ubicación 3784, con lugar 2265, con lugar concreto (no solo región) 1883
 data/items.json y data/places.json regenerados
