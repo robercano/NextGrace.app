@@ -28,8 +28,9 @@
         equipped: { rh: (eq.rh || []).map(n), lh: (eq.lh || []).map(n), head: n(eq.head), chest: n(eq.chest), arms: n(eq.arms), legs: n(eq.legs), talismans: (eq.talismans || []).map(n), greatRune: n(eq.greatRune) },
         progress: c.progress || null, itemCount: (c.all || []).length, haveKeys: (c.all || []).map(i => i.id).slice(0, 3000),
         // for the advisor: what matters for build/route advice, by name (ids are resolved client-side already)
-        weapons: (c.all || []).filter(i => i.kind === "weapon" && i.maxLevel > 0 && i.cat !== "arrows_and_bolts").map(i => { const u = root.TL_USE ? root.TL_USE(c, i) : null; return { n: i.name.replace(/\s*\+\d+$/, ""), inf: i.infusion && i.infusion !== "Standard" ? i.infusion : undefined, lvl: i.level, max: i.maxLevel, cat: i.sub || i.cat, stored: i.stored || undefined,
-          req: u ? u.req : undefined, sc: u && u.scale ? u.scale : undefined, use: u ? (u.boosted ? "boost" : u.ok ? "ok" : u.twoHand ? "2h" : "no") : undefined, via: u && u.boosted ? u.via.join(" + ") : undefined, miss: u && !u.ok && !u.twoHand ? u.missing.map(m => m.k + "+" + (m.need - m.have)).join(" ") : undefined }; }),
+        weapons: (c.all || []).filter(i => i.kind === "weapon" && i.maxLevel > 0 && i.cat !== "arrows_and_bolts").map(i => { const u = root.TL_USE ? root.TL_USE(c, i) : null, a = root.TL_AR ? root.TL_AR(c, i) : null; return { n: i.name.replace(/\s*\+\d+$/, ""), inf: i.infusion && i.infusion !== "Standard" ? i.infusion : undefined, lvl: i.level, max: i.maxLevel, cat: i.sub || i.cat, stored: i.stored || undefined,
+          ar: a ? a.ar : undefined, ar2: a ? a.ar2 : undefined, // AR now (game params, effective stats; ar2 two-handed if it differs); sc below: the game's letters for this affinity when ar.json is loaded, else the wiki's
+          req: u ? u.req : undefined, sc: a && Object.keys(a.sc).length ? a.sc : u && u.scale ? u.scale : undefined, use: u ? (u.boosted ? "boost" : u.ok ? "ok" : u.twoHand ? "2h" : "no") : undefined, via: u && u.boosted ? u.via.join(" + ") : undefined, miss: u && !u.ok && !u.twoHand ? u.missing.map(m => m.k + "+" + (m.need - m.have)).join(" ") : undefined }; }),
         talismans: (c.all || []).filter(i => i.kind === "talisman").map(i => i.name),
         // armor owned, by slot, with weight (the advisor and the MCP list them; the equipped set is in `equipped`)
         armor: (c.all || []).filter(i => ["head", "chest", "arms", "legs"].includes(i.cat)).map(i => ({ n: i.name, s: i.cat, w: root.TL_WEIGHT ? root.TL_WEIGHT(i) : undefined, stored: i.stored || undefined })),
@@ -45,7 +46,9 @@
     pushed() { return pushP.catch(() => null); },
     pushCharacters(chars) {
       if (!me) return Promise.resolve(null);
-      return pushP = api("/characters", { method: "PUT", body: { characters: chars.filter(c => !c.error).map(c => ({ char_key: Marks.charKey(c), name: c.name, level: c.level, class: c.className, playtime: c.playtimeSec, summary: Cloud.summarize(c) })) } });
+      // ar.json first (when published) so the summary carries the weapons' attack rating; a missing file just leaves it out
+      const arReady = root.AR && !root.AR.ready ? root.AR.load().catch(() => false) : Promise.resolve();
+      return pushP = arReady.then(() => api("/characters", { method: "PUT", body: { characters: chars.filter(c => !c.error).map(c => ({ char_key: Marks.charKey(c), name: c.name, level: c.level, class: c.className, playtime: c.playtimeSec, summary: Cloud.summarize(c) })) } }));
     },
     // Marks: push local → remote, then merge remote → local (union; remote wins only for new entries).
     async syncMarks(charKey) {

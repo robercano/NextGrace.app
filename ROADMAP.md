@@ -116,8 +116,11 @@ from R2 under `/gamedata/`, like the icons):
    the Smithbox CSVs → `gamedata/ar.json` (lean) + `gamedata/equip.json`; `src/ar.js` computes the AR (base × reinforce rate,
    scaling × CalcCorrectGraph curve per element, −40 % per unmet requirement, two-handed 1.5× STR) and the smithing planner
    shows "Poder de ataque" now / at the target level, one- and two-handed, with the scaling letters, as soon as `ar.json` is in
-   the bucket. Done 25 Nov 2025 from `regulation.bin` (`tools/game/params_from_regulation.py`, no Smithbox needed). Next: status build-up (bleed/poison from `SpEffectParam`), replace `data/reqs.json`
-   (wiki) with the params, armor/talisman/spell numbers in the sheet, AR in the advisor context.
+   the bucket. Done 25 Nov 2025 from `regulation.bin` (`tools/game/params_from_regulation.py`, no Smithbox needed). AR in the advisor context (2 Dec 2026, `PROMPT_VERSION` 6): the
+   browser computes each weapon's AR (one- and two-handed, effective stats) when it uploads the summary (`TL_AR`, it waits for
+   `ar.json`) and the summary's scaling letters are the game's for that affinity and level instead of the wiki's; the advisor
+   gets "AR N" per weapon and is told it excludes status build-up and skills. Next: status build-up (bleed/poison from
+   `SpEffectParam`), replace `data/reqs.json` (wiki) with the params for the requirements, armor/talisman/spell numbers.
 4. [x] **Smithing costs** (30 Nov 2026): the stones in `src/rules.js` already match `EquipMtrlSetParam` exactly (every upgradable
    weapon uses set 0 = normal or 2200 = somber, checked level by level). New: the upgrade cost in runes in the planner,
    `AR.upgradeRunes` = Σ `reinforcePrice` × `reinforcePriceRate` of each level reached, checked in game (Black Knife +0→+1 =
