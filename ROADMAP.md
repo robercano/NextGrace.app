@@ -151,7 +151,10 @@ from R2 under `/gamedata/`, like the icons):
 - [ ] Advisor, paid tier / bring-your-own-key: let a user paste their own Anthropic key (kept in their browser, calling Anthropic directly) to use the advisor free of charge for the site, and/or charge for the service using the site's key. Decided as the future model if the advisor is to be monetised; not now.
 - [ ] Advisor: if it bothers that it is cut when the site is closed right away, move to a D1 queue + Worker cron. Wiki tool (check scaling/requirements before recommending weapons); maybe "what to do today in 1 hour".
 - [ ] Confirm the Great Rune id table (values other than 0, 3 and 10).
-- [ ] Map: more coordinates (only 17 of 35 main bosses have a pin; via community markers); per-item icons on community markers; boss-type filter visible in the UI (today only through the hash).
+- [ ] Map: boss pins (2 Dec 2026: 32 of 35 main bosses, 145 of 173 in all; the DLC ones and the Ashen Capital at the grace of
+  their area via `data/overrides/boss_places.json`, "near X" when it is not the arena; several bosses at one spot fanned out;
+  route stops that name a boss are pinned too). Missing: Divine Beast Dancing Lion, Promised Consort Radahn, Midra (legacy
+  dungeons without calibration); per-item icons on community markers; boss-type filter visible in the UI (today only through the hash).
 - [ ] Missing icons (name aliases) until the game-extracted pack replaces them.
 - [ ] Account management: let a user withdraw an approved marker of their own.
 - [ ] Location gaps: 287 names without text after the wiki runs; Claude drafts exist for 275 of them in `data/locations_draft.json` but 263 are marked "(unsure)" and are vague or wrong (e.g. Dragon Cult Prayerbook "possibly Fort Faroth"), so only the 12 sure ones are published; review the rest by hand into `data/overrides/locations.json`. Names without text after that (mostly goods: golden runes, pots, altered armor, DLC stubs); fill through monthly runs and `data/overrides/locations.json`.

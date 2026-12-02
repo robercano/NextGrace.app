@@ -18,13 +18,17 @@ const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ
  * grace positions when extracted (gamedata/graces_pos.json in R2) and flags.json (graces, bosses: listed even without a pin). */
 export async function stopIndex(context) {
   const get = async p => { const r = await context.env.ASSETS.fetch(new Request(new URL(p, context.request.url))); return r.ok ? r.json() : null; };
-  const [F, P, G] = await Promise.all([get("/data/flags.json"), get("/data/places.json"), gameGraces(context.env)]);
+  const [F, P, G, BP] = await Promise.all([get("/data/flags.json"), get("/data/places.json"), gameGraces(context.env), get("/data/overrides/boss_places.json").catch(() => null)]);
   const idx = new Map();
   const layerName = l => (l || "").includes("GUGR") ? "underground" : (l || "").includes("SOTE") ? "DLC" : "overworld";
   const add = (n, kind, pinned, layer) => { const k = norm(n); if (!k) return; const cur = idx.get(k); if (!cur) idx.set(k, { name: n, kind, pinned, layer }); else if (pinned && !cur.pinned) { cur.pinned = true; cur.layer = layer; } };
   if (P) for (const p of P.places || []) add(p.name, p.group === "SiteofGrace" ? "grace" : "place", !p.region, p.region ? null : layerName(p.layer));
   if (G) for (const g of G.graces || []) add(g.name, "grace", true, layerName(g.layer));
-  if (F) { for (const g of F.graces || []) add(g.name, "grace", false, null); for (const b of F.bosses || []) add(b.name, "boss", false, null); }
+  if (F) {
+    for (const g of F.graces || []) add(g.name, "grace", false, null);
+    // a boss is pinned where the map draws it: its region/place, or the grace of its area (data/overrides/boss_places.json)
+    for (const b of F.bosses || []) { const at = BP && BP[b.name] && BP[b.name].at; const t = [b.region, b.name, at].map(n => n && idx.get(norm(n))).find(v => v && v.pinned); add(b.name, "boss", !!t, t ? t.layer : null); }
+  }
   return idx;
 }
 /** gamedata/graces_pos.json from the bucket (null until the owner extracts it). */

@@ -157,7 +157,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   const wl = (name, text) => `<a href="${WIKI}${encodeURIComponent(name.replace(/ /g, "_"))}" target="_blank" rel="noopener">${text || esc(name)}</a>`;
   const W = 9645, H = 9119;
 
-  const [DB, P, F, MAPMETA, GPOS, PK] = await Promise.all(["data/items.json", "data/places.json", "data/flags.json", "data/map.json", "gamedata/graces_pos.json", "gamedata/pickups_pos.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)));
+  const [DB, P, F, MAPMETA, GPOS, PK, BPL] = await Promise.all(["data/items.json", "data/places.json", "data/flags.json", "data/map.json", "gamedata/graces_pos.json", "gamedata/pickups_pos.json", "data/overrides/boss_places.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)));
   const PICKUPS = PK && PK.pickups ? PK.pickups : null; // exact item spots extracted from the game (private assets repo → R2); null until the owner extracts them
   // items that have a game-extracted spot: the place-based markers (wiki location text) cover only the rest (boss drops, shops,
   // treasures in maps without calibration), so nothing disappears from the map once pickups_pos.json is published
@@ -240,6 +240,9 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   const placeByName = new Map(P.places.map(p => [p.name.toLowerCase(), p]));
   const norm = s => s.toLowerCase().replace(/\s*\(.*\)\s*$/, "");
   const findPlace = name => placeByName.get(name.toLowerCase()) || placeByName.get(norm(name)) || null;
+  // bosses without a wiki pin (mostly the DLC): pinned at the grace of their area (data/overrides/boss_places.json)
+  const BOSS_AT = BPL || {};
+  const bossPlace = b => findPlace(b.region) || findPlace(b.name) || (BOSS_AT[b.name] && BOSS_AT[b.name].at ? findPlace(BOSS_AT[b.name].at) : null);
   const layerFromName = l => (l || "").includes("GUGR") ? "gugr" : (l || "").includes("SOTE") ? "sote" : "tlb";
   const layerOf = p => layerFromName(p.layer);
   const layerName = k => { const o = $("#layerSel").querySelector(`option[value="${k}"]`); return o ? o.textContent : k; };
@@ -260,7 +263,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     const seen = new Set(), known = new Set();
     const CK = CUR ? Marks.charKey(CUR) : null, manual = CK ? Marks.load(CK) : new Set();
     for (const g of F.graces) { const p = findPlace(g.name); if (!p) continue; known.add(p.name.toLowerCase()); if (gv.has(g.id)) seen.add(p.name.toLowerCase()); }
-    for (const b of F.bosses) { const p = findPlace(b.region); if (!p) continue; known.add(p.name.toLowerCase()); if (bd.has(b.id)) seen.add(p.name.toLowerCase()); }
+    for (const b of F.bosses) { const p = bossPlace(b); if (!p) continue; known.add(p.name.toLowerCase()); if (bd.has(b.id)) seen.add(p.name.toLowerCase()); }
     const match = s => !q || s.toLowerCase().includes(q);
 
     // graces: from flags DB, placed by wiki place of same name
@@ -268,10 +271,13 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     for (const g of F.graces) { const p = findPlace(g.name); if (!p || layerOf(p) !== layer) continue; graceNames.add(p.name.toLowerCase()); if (!match(g.name)) continue;
       const done = gv.has(g.id) || manual.has("grace:" + g.id); if (state !== "all" && (state === "done") !== done) continue;
       L.marker(at(p), { icon: pin("grace" + (done ? "" : " todo"), "grace") }).bindPopup(`<div class="popup"><h4>${wl(g.name)}</h4><div class="m">${T("Gracia")} · ${esc(g.region)} · ${done ? T("visitada") : T("pendiente")}</div></div>`).addTo(layers.grace); }
-    // bosses: placed by region/place name
+    // bosses: placed by region/place name, or at their area's grace (boss_places.json); several at one spot are fanned out
+    const bossAt = new Map();
     for (const b of F.bosses) { if (bossType === "main" && b.type !== "main") continue; if (bossType === "field" && b.type === "main") continue; if (bossType === "rem" && !b.rem) continue;
-      const p = findPlace(b.region) || findPlace(b.name); if (!p || layerOf(p) !== layer || !match(b.name)) continue; const done = bd.has(b.id) || manual.has("boss:" + b.id); if (state !== "all" && (state === "done") !== done) continue;
-      L.marker(at(p), { icon: pin("boss" + (done ? "" : " todo"), "boss") }).bindPopup(`<div class="popup"><h4>${wl(b.name)}</h4><div class="m">${T("Jefe")} · ${esc(b.region)} · ${done ? T("vencido") : T("pendiente")}${b.rem ? " · " + T("remembranza") : ""}</div></div>`).addTo(layers.boss); }
+      const p = bossPlace(b); if (!p || layerOf(p) !== layer || !match(b.name)) continue;
+      const k = p.x + "," + p.y, i = bossAt.get(k) || 0; bossAt.set(k, i + 1); // several bosses at one place: fan them out so none hides another
+      const pos = i ? [p.y + 14 * Math.sin(i * 2.1), p.x + 14 * Math.cos(i * 2.1)] : at(p), approx = BOSS_AT[b.name] && BOSS_AT[b.name].approx && !findPlace(b.region) && !findPlace(b.name); const done = bd.has(b.id) || manual.has("boss:" + b.id); if (state !== "all" && (state === "done") !== done) continue;
+      L.marker(pos, { icon: pin("boss" + (done ? "" : " todo"), "boss") }).bindPopup(`<div class="popup"><h4>${wl(b.name)}</h4><div class="m">${T("Jefe")} · ${esc(b.region)}${approx ? " · " + T("cerca de {0}", esc(p.name)) : ""} · ${done ? T("vencido") : T("pendiente")}${b.rem ? " · " + T("remembranza") : ""}</div></div>`).addTo(layers.boss); }
     // places
     for (const p of P.places) { if (p.region || layerOf(p) !== layer || graceNames.has(p.name.toLowerCase()) || !match(p.name)) continue; const pk = GROUP_KIND[p.group] || "place"; if (placeKinds && !placeKinds.has(pk)) continue;
       const k = p.name.toLowerCase(), man = manual.has("place:" + p.id), st = seen.has(k) || man ? "seen" : known.has(k) && CUR ? "todo" : "";
@@ -312,7 +318,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   // ---- Route: ordered stops from the account (advisor / user / agent), pinned by name and listed in a panel (functions/_routes.js)
   let ROUTE = null, routeMin = false; try { routeMin = localStorage.getItem("tl.routeMin") === "1"; } catch (e) {}
   // a stop is pinned only at a place with its own coordinates: a region label (lakes, deserts…) would be a false pin
-  const resolveStop = s => { const p = findPlace(s.name); return p && !p.region ? p : null; };
+  const bossByName = new Map(F.bosses.map(b => [b.name.toLowerCase(), b]));
+  const resolveStop = s => { let p = findPlace(s.name); if (!p || p.region) { const b = bossByName.get(String(s.name).toLowerCase()); p = b ? bossPlace(b) : p; } return p && !p.region ? p : null; }; // bosses: at their place
   function drawRoute() {
     routeLayer.clearLayers(); const box = $("#route");
     if (!ROUTE || !ROUTE.stops || !ROUTE.stops.length) { box.hidden = true; return; }
@@ -391,7 +398,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   (function focus() {
     const h = new URLSearchParams(location.hash.slice(1)); const name = h.get("focus"); if (!name) return;
     let p = findPlace(name), label = name, kind = T("Lugar");
-    if (!p) { const b = F.bosses.find(x => x.name.toLowerCase() === name.toLowerCase()); if (b) { p = findPlace(b.region) || findPlace(b.name); kind = T("Jefe"); label = b.name + (p ? " · " + p.name : ""); } }
+    if (!p) { const b = F.bosses.find(x => x.name.toLowerCase() === name.toLowerCase()); if (b) { p = bossPlace(b); kind = T("Jefe"); label = b.name + (p ? " · " + p.name : ""); } }
     if (!p) { const g = F.graces.find(x => x.name.toLowerCase() === name.toLowerCase()); if (g) { p = findPlace(g.name) || findPlace(g.region); kind = T("Gracia"); label = g.name; } }
     if (!p) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${esc(name)}</h4><div class="m">${T("No tengo coordenadas de este sitio todavía.")}</div></div>`).openOn(map); return; }
     const lay = layerOf(p); if ($("#layerSel").value !== lay) { $("#layerSel").value = lay; setBg(lay); render(); }
