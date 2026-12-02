@@ -1,6 +1,6 @@
 # Next Grace
 
-**https://nextgrace.app** (public; the advisor is a closed beta for now). Formerly "Tarnished Ledger".
+**https://nextgrace.app** (public; the advisor needs a one-off approval per account). Formerly "Tarnished Ledger".
 
 A reader for Elden Ring PC saves (`ER0000.sl2`) that runs entirely in the browser: character status, equipment, inventory, smithing planner, progress tracker, interactive map and an AI "advisor" for your next session. Built to be used from a phone between sessions.
 

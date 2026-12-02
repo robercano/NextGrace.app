@@ -26,7 +26,7 @@ export function ensureSchema(env) {
     for (const [c, t] of cols) { try { await env.DB.prepare(`ALTER TABLE users ADD COLUMN ${c} ${t}`).run(); } catch (e) { if (!/duplicate column/i.test(String(e && e.message))) { schemaReady = null; throw e; } } }
   })();
 }
-/** ADVISOR_MODE (wrangler.toml): "closed" = only accounts a moderator approved (closed beta); "owners" = also every account that owns the game on Steam. */
+/** ADVISOR_MODE (wrangler.toml): "closed" = only accounts a moderator approved (access on approval); "owners" = also every account that owns the game on Steam. */
 export const advisorMode = env => (env && env.ADVISOR_MODE) === "owners" ? "owners" : "closed";
 /** May this user spend the advisor (Claude) key? Admins, manually approved users and, in "owners" mode, owners of the game. */
 export const advisorEnabled = (u, env) => !!u && (u.role === "admin" || u.advisor === "manual" || (advisorMode(env) === "owners" && u.advisor === "owner"));
