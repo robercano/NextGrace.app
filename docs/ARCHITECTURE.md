@@ -98,9 +98,9 @@ Signing in with Steam is free, so a session alone must not be enough to spend th
 |---|---|---|
 | `items.json` | item ids, names, categories, weights (from SaveForge's tables) + `loc` (where to find, from the wiki) | `tools/extract_db.py` (one-off), `tools/apply_locations.py` |
 | `flags.json` | event-flag table (BST), graces, bosses, unique pickups, map regions | `tools/extract_flags.py` (one-off) |
-| `reqs.json` | weapon/spell requirements, scaling, weight, type, skill, FP | workflow `reqs` (`tools/fetch_reqs.py`) |
+| `reqs.json` | weapon/spell requirements, scaling, weight, type, skill, FP; since 2 Dec 2026 requirements and scaling come from the game (`gamedata/ar.json`, `Rules.reqOf`) when it loads, so this is the fallback and the source of weight/type/skill/FP | workflow `reqs` (`tools/fetch_reqs.py`) |
 | `locations.json` | where-to-find texts per item name (persistent store; fills gaps, never deletes) | workflow `locations` (`tools/fetch_locations.py`), monthly + manual |
-| `overrides/*.json` | manual corrections that always win over the wiki (`locations.json`, `reqs.json`) | by hand; applied by the same tools |
+| `overrides/*.json` | manual corrections that always win over the wiki (`locations.json`, `reqs.json`); `map_anchors.json` (hand anchors for frames the wiki does not pin, e.g. the DLC, read by `tools/game/calibrate_map.py`), `map_frames.json` (frame overrides), `boss_places.json` (bosses without a wiki pin → place or grace to pin them at, `_regions` for region names that differ; read by `map.html` and `functions/_routes.js`) | by hand; applied by the same tools |
 | `map.json`, `places.json` | wiki map markers; item → place links derived from the location texts | workflow `map` (`tools/fetch_map.py`), `tools/build_places.py` |
 | `progression.json` | curated progression table for the advisor (zones, levels, stones, bell bearings) | by hand |
 | (D1 `oauth_*`) | OAuth 2.1 server + MCP endpoint: `functions/_oauth.js` (register, authorize with Steam, token, bearer lookup, grants), `functions/mcp.js` (JSON-RPC, tools), routed in `worker/index.js` outside `/api` | — |

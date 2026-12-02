@@ -86,7 +86,7 @@ Enable it:
 
 ## Game data from the wiki
 
-`data/reqs.json` (requirements, scaling, weights) and the item location texts (`data/locations.json` → `loc` in `data/items.json`) come from eldenring.wiki.gg through the `reqs` and `locations` workflows (Actions → *Run workflow*; `locations` also runs monthly). Each run fills gaps and updates texts but never deletes what the wiki no longer returns; manual corrections go in `data/overrides/` and always win. The run logs are committed to `tools/*_log.txt`.
+`data/reqs.json` (requirements, scaling, weights; requirements and scaling are taken from the game's own params in `gamedata/ar.json` whenever it is published, the wiki file is the fallback) and the item location texts (`data/locations.json` → `loc` in `data/items.json`) come from eldenring.wiki.gg through the `reqs` and `locations` workflows (Actions → *Run workflow*; `locations` also runs monthly). Each run fills gaps and updates texts but never deletes what the wiki no longer returns; manual corrections go in `data/overrides/` and always win. The run logs are committed to `tools/*_log.txt`.
 
 ## Icons
 
