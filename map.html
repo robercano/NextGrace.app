@@ -101,6 +101,12 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     <option value="todo" data-i18n="Pendiente">Pendiente</option>
     <option value="done" data-i18n="Hecho">Hecho</option>
   </select>
+  <select id="bossSel" aria-label="Tipo de jefe">
+    <option value="" data-i18n="Todos los jefes">Todos los jefes</option>
+    <option value="main" data-i18n="Jefes principales">Jefes principales</option>
+    <option value="field" data-i18n="Jefes de campo">Jefes de campo</option>
+    <option value="rem" data-i18n="Con remembranza">Con remembranza</option>
+  </select>
 </div>
 <div class="tools">
   <input id="q" type="search" placeholder="Buscar lugar, gracia u objeto…" data-i18n-ph="Buscar lugar, gracia u objeto…" autocomplete="off">
@@ -360,7 +366,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
       render(); };
   })();
   document.addEventListener("click", e => { const b = e.target.closest("[data-mark]"); if (!b || !CUR) return; const [k, id] = b.dataset.mark.split("|"); const on = Marks.toggle(Marks.charKey(CUR), k, id); if (Cloud.user()) (on ? Cloud.syncMarks(Marks.charKey(CUR)) : Cloud.removeMark(Marks.charKey(CUR), k, id)); map.closePopup(); render(); });
-  for (const b of document.querySelectorAll(".chip[data-l]")) b.onclick = () => { const k = b.dataset.l; vis[k] = !vis[k]; b.setAttribute("aria-pressed", vis[k]); if (k === "user" && vis[k]) openUser(); if (k === "place") $("#placeTypes").hidden = !vis[k]; render(); };
+  for (const b of document.querySelectorAll(".chip[data-l]")) b.onclick = () => { const k = b.dataset.l; vis[k] = !vis[k]; b.setAttribute("aria-pressed", vis[k]); if (k === "user" && vis[k]) openUser(); if (k === "place") $("#placeTypes").hidden = !vis[k]; if (k === "boss") $("#bossSel").hidden = !vis[k]; render(); };
   $("#q").oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
   sel.onchange = () => { CUR = chars[+sel.value]; try { localStorage.setItem("tl.cur", String(CUR.slot)); } catch (e) {} render(); syncMarks(); loadRoute(false); };
 
@@ -387,6 +393,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   $("#importFile").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const arr = JSON.parse(await f.text()); if (Array.isArray(arr)) { userMarkers = userMarkers.concat(arr.filter(m => typeof m.x === "number" && typeof m.y === "number")); saveUser(); openUser(); render(); } } catch (err) { $("#exportMsg").textContent = T("JSON no válido."); } };
 
   $("#stateSel").value = state; $("#stateSel").onchange = e => { state = e.target.value; render(); };
+  // boss type (main / field / with a remembrance): shown while the boss layer is on; also set by #t= in the hash
+  $("#bossSel").value = bossType || ""; $("#bossSel").hidden = !vis.boss; $("#bossSel").onchange = e => { bossType = e.target.value || null; render(); };
   for (const b of document.querySelectorAll(".chip[data-l]")) b.setAttribute("aria-pressed", !!vis[b.dataset.l]);
   if (vis.place) $("#placeTypes").hidden = false;
   if (q) $("#q").value = q;

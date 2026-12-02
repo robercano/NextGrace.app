@@ -154,7 +154,7 @@ from R2 under `/gamedata/`, like the icons):
 - [ ] Map: boss pins (2 Dec 2026: 32 of 35 main bosses, 145 of 173 in all; the DLC ones and the Ashen Capital at the grace of
   their area via `data/overrides/boss_places.json`, "near X" when it is not the arena; several bosses at one spot fanned out;
   route stops that name a boss are pinned too). Missing: Divine Beast Dancing Lion, Promised Consort Radahn, Midra (legacy
-  dungeons without calibration); per-item icons on community markers; boss-type filter visible in the UI (today only through the hash).
+  dungeons without calibration); per-item icons on community markers; boss-type filter: done 2 Dec 2026 (selector next to the state one, shown while the boss layer is on; #t= still works).
 - [ ] Missing icons (name aliases) until the game-extracted pack replaces them.
 - [ ] Account management: let a user withdraw an approved marker of their own.
 - [ ] Location gaps: 287 names without text after the wiki runs; Claude drafts exist for 275 of them in `data/locations_draft.json` but 263 are marked "(unsure)" and are vague or wrong (e.g. Dragon Cult Prayerbook "possibly Fort Faroth"), so only the 12 sure ones are published; review the rest by hand into `data/overrides/locations.json`. Names without text after that (mostly goods: golden runes, pots, altered armor, DLC stubs); fill through monthly runs and `data/overrides/locations.json`.
