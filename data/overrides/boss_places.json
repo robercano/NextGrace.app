@@ -49,5 +49,25 @@
  "Golden Hippopotamus": {
   "at": "Castle Front",
   "approx": true
+ },
+ "_regions": {
+  "_comment": "Boss regions (flags.json) whose name differs from the wiki place: region → {at, approx}.",
+  "Auriza Hero Grave": {
+   "at": "Auriza Hero's Grave"
+  },
+  "Carian Manor": {
+   "at": "Caria Manor"
+  },
+  "Sellia, Town of Sorcery": {
+   "at": "Sellia Town of Sorcery"
+  },
+  "Golden Shade": {
+   "at": "Leyndell, Royal Capital",
+   "approx": true
+  },
+  "Siofra River Bank": {
+   "at": "Siofra River",
+   "approx": true
+  }
  }
 }

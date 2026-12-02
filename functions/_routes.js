@@ -27,7 +27,7 @@ export async function stopIndex(context) {
   if (F) {
     for (const g of F.graces || []) add(g.name, "grace", false, null);
     // a boss is pinned where the map draws it: its region/place, or the grace of its area (data/overrides/boss_places.json)
-    for (const b of F.bosses || []) { const at = BP && BP[b.name] && BP[b.name].at; const t = [b.region, b.name, at].map(n => n && idx.get(norm(n))).find(v => v && v.pinned); add(b.name, "boss", !!t, t ? t.layer : null); }
+    for (const b of F.bosses || []) { const at = BP && ((BP[b.name] && BP[b.name].at) || (BP._regions && BP._regions[b.region] && BP._regions[b.region].at)); const t = [b.region, b.name, at].map(n => n && idx.get(norm(n))).find(v => v && v.pinned); add(b.name, "boss", !!t, t ? t.layer : null); }
   }
   return idx;
 }

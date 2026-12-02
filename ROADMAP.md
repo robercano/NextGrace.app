@@ -151,7 +151,7 @@ from R2 under `/gamedata/`, like the icons):
 - [ ] Advisor, paid tier / bring-your-own-key: let a user paste their own Anthropic key (kept in their browser, calling Anthropic directly) to use the advisor free of charge for the site, and/or charge for the service using the site's key. Decided as the future model if the advisor is to be monetised; not now.
 - [ ] Advisor: if it bothers that it is cut when the site is closed right away, move to a D1 queue + Worker cron. Wiki tool (check scaling/requirements before recommending weapons); maybe "what to do today in 1 hour".
 - [ ] Confirm the Great Rune id table (values other than 0, 3 and 10).
-- [ ] Map: boss pins (2 Dec 2026: 32 of 35 main bosses, 145 of 173 in all; the DLC ones and the Ashen Capital at the grace of
+- [ ] Map: boss pins (2 Dec 2026: 32 of 35 main bosses, 150 of 173 in all; regions whose name differs from the wiki place via `_regions`; the DLC ones and the Ashen Capital at the grace of
   their area via `data/overrides/boss_places.json`, "near X" when it is not the arena; several bosses at one spot fanned out;
   route stops that name a boss are pinned too). Missing: Divine Beast Dancing Lion, Promised Consort Radahn, Midra (legacy
   dungeons without calibration); per-item icons on community markers; boss-type filter: done 2 Dec 2026 (selector next to the state one, shown while the boss layer is on; #t= still works).

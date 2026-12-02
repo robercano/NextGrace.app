@@ -248,7 +248,9 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   const findPlace = name => placeByName.get(name.toLowerCase()) || placeByName.get(norm(name)) || null;
   // bosses without a wiki pin (mostly the DLC): pinned at the grace of their area (data/overrides/boss_places.json)
   const BOSS_AT = BPL || {};
-  const bossPlace = b => findPlace(b.region) || findPlace(b.name) || (BOSS_AT[b.name] && BOSS_AT[b.name].at ? findPlace(BOSS_AT[b.name].at) : null);
+  const REGION_AT = BOSS_AT._regions || {};
+  const bossAlias = b => (BOSS_AT[b.name] && BOSS_AT[b.name].at ? BOSS_AT[b.name] : null) || (REGION_AT[b.region] && REGION_AT[b.region].at ? REGION_AT[b.region] : null);
+  const bossPlace = b => findPlace(b.region) || findPlace(b.name) || (bossAlias(b) ? findPlace(bossAlias(b).at) : null);
   const layerFromName = l => (l || "").includes("GUGR") ? "gugr" : (l || "").includes("SOTE") ? "sote" : "tlb";
   const layerOf = p => layerFromName(p.layer);
   const layerName = k => { const o = $("#layerSel").querySelector(`option[value="${k}"]`); return o ? o.textContent : k; };
@@ -282,7 +284,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     for (const b of F.bosses) { if (bossType === "main" && b.type !== "main") continue; if (bossType === "field" && b.type === "main") continue; if (bossType === "rem" && !b.rem) continue;
       const p = bossPlace(b); if (!p || layerOf(p) !== layer || !match(b.name)) continue;
       const k = p.x + "," + p.y, i = bossAt.get(k) || 0; bossAt.set(k, i + 1); // several bosses at one place: fan them out so none hides another
-      const pos = i ? [p.y + 14 * Math.sin(i * 2.1), p.x + 14 * Math.cos(i * 2.1)] : at(p), approx = BOSS_AT[b.name] && BOSS_AT[b.name].approx && !findPlace(b.region) && !findPlace(b.name); const done = bd.has(b.id) || manual.has("boss:" + b.id); if (state !== "all" && (state === "done") !== done) continue;
+      const pos = i ? [p.y + 14 * Math.sin(i * 2.1), p.x + 14 * Math.cos(i * 2.1)] : at(p), approx = !!(bossAlias(b) && bossAlias(b).approx) && !findPlace(b.region) && !findPlace(b.name); const done = bd.has(b.id) || manual.has("boss:" + b.id); if (state !== "all" && (state === "done") !== done) continue;
       L.marker(pos, { icon: pin("boss" + (done ? "" : " todo"), "boss") }).bindPopup(`<div class="popup"><h4>${wl(b.name)}</h4><div class="m">${T("Jefe")} · ${esc(b.region)}${approx ? " · " + T("cerca de {0}", esc(p.name)) : ""} · ${done ? T("vencido") : T("pendiente")}${b.rem ? " · " + T("remembranza") : ""}</div></div>`).addTo(layers.boss); }
     // places
     for (const p of P.places) { if (p.region || layerOf(p) !== layer || graceNames.has(p.name.toLowerCase()) || !match(p.name)) continue; const pk = GROUP_KIND[p.group] || "place"; if (placeKinds && !placeKinds.has(pk)) continue;
