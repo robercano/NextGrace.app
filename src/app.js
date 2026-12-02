@@ -22,6 +22,8 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS){ // PICKUPS: gamedata/picku
   let SAVE = null, CUR = null, FILENAME = "";
   const WIKI = "https://eldenring.wiki.gg/wiki/";
   const R = Rules.create(DB, REQS); // game rules (requirements, loads, costs…): see src/rules.js
+  // game numbers (gamedata/ar.json): requirements, scaling, AR and upgrade costs; optional, the wiki data covers until it loads
+  if (self.AR && !AR.asked) { AR.asked = true; AR.load().then(ok => { if (ok && CUR) renderChar(CUR); }); }
   const GR_ID = { 9800: 1073742015 }; // goods id of the rune each Great Rune flag stands for (191 = Godrick's …), for the picture and the wiki link
   const { wikiName, baseKey, weightOf, canUse, statBonuses, effStats, stoneCounts, costRange, levelCost, spiritInfo, gloveName, RUNE_VALUE, real } = R;
   const SOFT = R.SOFT_CAPS;

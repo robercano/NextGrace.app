@@ -112,11 +112,21 @@
       if (!w && it.kind === "weapon") { const r = RQ.weapons[wikiName(it)]; if (r && r.weight) w = r.weight; }
       return Math.round(w * 10) / 10;
     }
-    /** reqs.json entry for a weapon or spell, or null. */
+    /** Requirements of a weapon or spell: the game's own numbers (gamedata/ar.json, via src/ar.js) when loaded, merged over the
+     *  reqs.json entry (wiki), which still supplies weight, type, skill, FP, slots and effect, and is the fallback without ar.json.
+     *  Weapon scaling letters are then the game's for that affinity and upgrade level, not the wiki's +0 ones. */
     function reqOf(it) {
       if (!it) return null;
-      if (it.kind === "weapon") { const n = wikiName(it); return RQ.weapons[n] || RQ.weapons[n.replace(INFUSION_WORDS, "").trim()] || null; }
-      if (it.cat === "sorceries" || it.cat === "incantations") return RQ.spells[it.name] || null;
+      const AR = root.AR && root.AR.ready ? root.AR : null;
+      if (it.kind === "weapon") {
+        const n = wikiName(it), wiki = RQ.weapons[n] || RQ.weapons[n.replace(INFUSION_WORDS, "").trim()] || null;
+        const g = AR ? AR.weaponReq(it.id, it.level, null) : null;
+        return g ? Object.assign({}, wiki, { req: g.req, scale: g.scale || (wiki && wiki.scale) || null, src: "game" }) : wiki;
+      }
+      if (it.cat === "sorceries" || it.cat === "incantations") {
+        const wiki = RQ.spells[it.name] || null, g = AR ? AR.spellReq(it.id) : null;
+        return g ? Object.assign({}, wiki, { req: g.req, src: "game" }) : wiki;
+      }
       return null;
     }
     /** Can this character use the item right now?

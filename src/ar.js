@@ -7,6 +7,9 @@
  *       weaponId: the save's item id (base + 100·infusion + level) or the param row; level: upgrade level to evaluate
  *       stats: { strength, dexterity, intelligence, faith, arcane } (effective values, soft caps included)
  *   AR.letter(pct)                               → "S" | "A" | "B" | "C" | "D" | "E" | "-"
+ *   AR.weaponReq(weaponId, level, stats)         → null | { req: {str,dex,int,fai,arc}, scale: {str:"C",…} } from EquipParamWeapon
+ *       (proper*) and the scaling letters at that level for that affinity (stats only matter for the AR, not the letters)
+ *   AR.spellReq(goodsId)                         → null | { req: {int,fai,arc} } from the Magic param (row = goods id − 0x40000000)
  *   AR.upgradeRunes(weaponId, from, to)          → null | runes to go from +from to +to: Σ reinforcePrice × reinforcePriceRate of
  *       every level reached (checked in game, 30 Nov 2026: Black Knife +0→+1 = 160 × 1, Lordsworn's Straight Sword +1→+2 = 250 × 1.2)
  *
@@ -73,6 +76,20 @@
     return total;
   }
 
+  function weaponReq(weaponId, level, stats) {
+    const d = D.data; if (!d || !d.weapons) return null;
+    const w = d.weapons[weaponId - (weaponId % 100)]; if (!w || w.properStrength === undefined) return null;
+    const req = {}; for (const [sk, , suf] of STATS) req[sk] = +w["proper" + suf] || 0;
+    const a = compute(weaponId, level | 0, stats || {}, false);
+    const scale = a ? Object.fromEntries(Object.entries(a.scaling).filter(([, v]) => v !== "-")) : null;
+    return { req, scale: scale && Object.keys(scale).length ? scale : null };
+  }
+  function spellReq(goodsId) {
+    const d = D.data; if (!d || !d.magic) return null;
+    const m = d.magic[goodsId >= 0x40000000 ? goodsId - 0x40000000 : goodsId]; if (!m) return null;
+    return { req: { int: +m.requirementIntellect || 0, fai: +m.requirementFaith || 0, arc: +m.requirementLuck || 0 } };
+  }
+
   function load() {
     if (D.p) return D.p;
     return (D.p = fetch("gamedata/ar.json").then(r => r.ok ? r.json() : null).then(j => {
@@ -81,9 +98,9 @@
         if (!t || !t.fields) return t || {};
         const out = {}; for (const id in t.rows) { const o = {}, r = t.rows[id]; t.fields.forEach((f, i) => { o[f] = r[i]; }); out[id] = o; } return out;
       };
-      D.data = { weapons: expand(j.weapons), reinforce: expand(j.reinforce), graphs: expand(j.graphs), aec: expand(j.aec) }; D.ready = true; return true;
+      D.data = { weapons: expand(j.weapons), reinforce: expand(j.reinforce), graphs: expand(j.graphs), aec: expand(j.aec), magic: j.magic ? expand(j.magic) : null }; D.ready = true; return true;
     }).catch(() => false));
   }
 
-  root.AR = { load, compute, letter, curve, upgradeRunes, TYPES, STATS, get ready() { return D.ready; }, get data() { return D.data; } };
+  root.AR = { load, compute, letter, curve, upgradeRunes, weaponReq, spellReq, TYPES, STATS, get ready() { return D.ready; }, get data() { return D.data; } };
 })(typeof self !== "undefined" ? self : this);

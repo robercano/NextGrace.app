@@ -87,6 +87,7 @@ def main():
     if all(k in data for k in ("EquipParamWeapon", "ReinforceParamWeapon", "CalcCorrectGraph", "AttackElementCorrectParam")):
         ar = {"_source": data["_source"], "weapons": table(data["EquipParamWeapon"], AR_W), "reinforce": table(data["ReinforceParamWeapon"], AR_R),
               "graphs": table(data["CalcCorrectGraph"]), "aec": table(data["AttackElementCorrectParam"])}
+        if "Magic" in data: ar["magic"] = table(data["Magic"], re.compile(r"^requirement(Intellect|Faith|Luck)$"))  # spell requirements
         dst = os.path.join(OUT, "ar.json")
         json.dump(ar, open(dst, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         print(f"→ {dst} ({os.path.getsize(dst) // 1024} KB)")
