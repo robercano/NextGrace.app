@@ -33,6 +33,15 @@ for m in re.finditer(r"\((\d+),\s*\"([^\"]+)\"\)", rd(os.path.join(ER, "bosses.r
     seen.add(name.lower())
     bosses.append({"id": int(m.group(1)), "name": name, "region": place, "type": "field", "rem": False})
 
+# Corrections (2 Dec 2026). ER-Save-Editor lists some fights that SaveForge already has under another flag and name (the map's
+# "defeated" flag vs the 9xxx boss flag): drop those duplicates. And give a region to its field bosses that came without one
+# (from the map in the flag id: m18 Stranded Graveyard, m60_43_33 Weeping Peninsula, m60_50_40 Dragonbarrow, m12_03 Deeproot).
+DUPLICATES = {10000850, 16000800, 13000800, 15000800, 19000810, 31220800}  # Margit, Rykard, Maliketh, Malenia, Radagon/Elden Beast, Godskin Apostle & Noble
+REGION_FIX = {18000850: "Stranded Graveyard", 1043330800: "Weeping Peninsula", 1050400800: "Greyoll's Dragonbarrow", 12030390: "Deeproot Depths"}
+bosses = [b for b in bosses if b["id"] not in DUPLICATES]
+for b in bosses:
+    if b["id"] in REGION_FIX and not b["region"]: b["region"] = REGION_FIX[b["id"]]
+
 out = {"bst": bst, "graces": graces, "bosses": bosses}
 json.dump(out, open(os.path.join(ROOT, "data", "flags.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(len(bst), "bloques;", len(graces), "gracias;", len(bosses), "jefes")
