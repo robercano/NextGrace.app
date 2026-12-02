@@ -112,6 +112,16 @@ test("data: unobtainable rules name real items and bosses", () => {
   for (const r of rules) { for (const n of r.items) assert.ok(names.has(n), "item " + n); if (r.when.boss) assert.ok(bosses.has(r.when.boss), "boss " + r.when.boss); if (r.when.owns) assert.ok(names.has(r.when.owns), "owns " + r.when.owns); }
 });
 
+test("data: boss_places.json names real bosses, regions and places", () => {
+  const flags = JSON.parse(readFileSync("data/flags.json", "utf8")), places = JSON.parse(readFileSync("data/places.json", "utf8")).places;
+  const BP = JSON.parse(readFileSync("data/overrides/boss_places.json", "utf8"));
+  const bosses = new Set(flags.bosses.map(b => b.name)), regions = new Set(flags.bosses.map(b => b.region));
+  // a target is a wiki place or a site of grace (graces get their position from gamedata/graces_pos.json, not in this repo)
+  const targets = new Set(places.map(p => p.name.toLowerCase()).concat(flags.graces.map(g => g.name.toLowerCase())));
+  for (const [k, v] of Object.entries(BP)) { if (k.startsWith("_")) continue; assert.ok(bosses.has(k), "boss " + k); assert.ok(targets.has(v.at.toLowerCase()), k + " → " + v.at); }
+  for (const [k, v] of Object.entries(BP._regions || {})) { if (k.startsWith("_")) continue; assert.ok(regions.has(k), "region " + k); assert.ok(targets.has(v.at.toLowerCase()), k + " → " + v.at); }
+});
+
 test("i18n: every Spanish key used in the pages has an English translation", () => {
   // run src/i18n.js in a sandbox as an English browser: T(key) returns the key itself when there is no translation
   const sandbox = { localStorage: { getItem: k => (k === "tl.lang" ? "en" : null), setItem() {} }, location: { href: "http://x/", search: "" }, navigator: { language: "en-GB" }, document: { documentElement: {} }, console };
