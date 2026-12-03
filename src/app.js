@@ -445,12 +445,21 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS){ // PICKUPS: gamedata/picku
           // flags of the world pickups the game data knows (gamedata/pickups_pos.json): lets the map tell a looted spot from an untouched one
           pickedFlags: PICKUPS && PICKUPS.pickups ? [...new Set(PICKUPS.pickups.map(p => p.flag).filter(f => f && flag(f)))] : [] };
         c.gone = computeGone(c, flag);
+        // diagnostics: index.html#flags=9140-9199,22000800 lists which of those event flags are set (local only, nothing is sent)
+        const probe = (location.hash.match(/flags=([\d,\-]+)/) || [])[1];
+        if (probe) { const ids = []; for (const part of probe.split(",")) { const [a, b] = part.split("-").map(Number); for (let i = a; i <= (b || a) && ids.length < 5000; i++) ids.push(i); }
+          c.flagProbe = { set: ids.filter(i => flag(i) === true), unknown: ids.filter(i => flag(i) === null) }; }
         delete c.eventFlags;
       }
     }
   }
   function showSave(save, name, when) {
     SAVE = save; FILENAME = name;
+    if (save.chars.some(c => c.flagProbe)) { // #flags= diagnostics (see prep): a box with the set flags per character, to copy
+      const box = document.createElement("pre"); box.style.cssText = "position:fixed;left:8px;right:8px;bottom:8px;max-height:40vh;overflow:auto;z-index:9999;background:#000e;color:#cfe;padding:10px;border:1px solid #c9a44a;border-radius:8px;font-size:12px;white-space:pre-wrap";
+      box.textContent = "Flags (#" + location.hash.slice(1) + ")\n" + save.chars.filter(c => c.flagProbe).map(c => `${c.name}: set ${c.flagProbe.set.join(", ") || "—"}${c.flagProbe.unknown.length ? " | not in the flag table: " + c.flagProbe.unknown.slice(0, 20).join(", ") + (c.flagProbe.unknown.length > 20 ? "…" : "") : ""}`).join("\n");
+      document.body.appendChild(box);
+    }
     const chars = save.chars.filter(c => !c.error);
     const sel = $("#charSel");
     sel.innerHTML = chars.map(c => `<option value="${c.slot}">${esc(c.name || "Slot " + (c.slot + 1))} · ${c.level}</option>`).join("");
