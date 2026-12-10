@@ -320,7 +320,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
       for (const it of CATALOG) { if ((PICK_IDS && PICK_IDS.has(it.id)) || have.has(baseKey({ name: it.name, kind: it.kind })) || picked.has(it.id) || manual.has("item:" + it.id)) continue; const pls = P.items[it.id]; if (!pls) continue;
         for (const pi of pls) { const p = P.places[pi]; if (p.region || layerOf(p) !== layer) continue; if (!match(it.name) && !match(p.name)) continue; (byPlace.get(pi) || byPlace.set(pi, []).get(pi)).push(it); } }
       for (const [pi, list] of byPlace) { const p = P.places[pi];
-        L.marker(at(p), { icon: pin("miss", (() => { const n = {}; for (const it of list) { const k = CAT_KIND[it.cat] || "item"; n[k] = (n[k] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1])[0][0]; })(), list.length), zIndexOffset: 500 }).bindPopup(`<div class="popup"><h4>${esc(p.name)}</h4><div class="m">${T("{0} objeto{1} que te faltan", list.length, list.length > 1 ? "s" : "")}</div><ul>${list.map(it => `<li>${wl(it.name)} <button class="chip" data-mark="item|${it.id}" aria-pressed="false" style="font-size:.72rem;padding:1px 7px" title="${T("Marcar a mano que ya lo tienes (si el save no lo refleja)")}">✓ ${T("marcar conseguido")}</button><div class="m">${esc(it.loc.replace(/\s*\[\s*Map Link\s*\]\s*;?/g, ""))}</div></li>`).join("")}</ul></div>`, { maxWidth: 320 }).addTo(layers.miss); }
+        L.marker(at(p), { icon: pin("miss", (() => { const n = {}; for (const it of list) { const k = CAT_KIND[it.cat] || "item"; n[k] = (n[k] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1])[0][0]; })(), list.length), zIndexOffset: 500 }).bindPopup(`<div class="popup"><h4>${wl(p.article || p.name, esc(p.name))}</h4><div class="m">${T("{0} objeto{1} que te faltan", list.length, list.length > 1 ? "s" : "")}</div><ul>${list.map(it => `<li>${wl(it.name)} <button class="chip" data-mark="item|${it.id}" aria-pressed="false" style="font-size:.72rem;padding:1px 7px" title="${T("Marcar a mano que ya lo tienes (si el save no lo refleja)")}">✓ ${T("marcar conseguido")}</button><div class="m">${esc(it.loc.replace(/\s*\[\s*Map Link\s*\]\s*;?/g, ""))}</div></li>`).join("")}</ul></div>`, { maxWidth: 320 }).addTo(layers.miss); }
     }
     // user + community markers
     const remoteIds = new Set(community.filter(m => m.remote).map(m => m.id));
@@ -340,7 +340,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     const layer = $("#layerSel").value, pts = [];
     ROUTE.stops.forEach((s, i) => { const p = resolveStop(s); s._p = p; if (!p || layerOf(p) !== layer) return;
       const m = L.marker(at(p), { icon: L.divIcon({ className: "", html: `<div class="rpin${s.done ? " done" : ""}">${i + 1}</div>`, iconSize: [24, 24], iconAnchor: [12, 12] }), zIndexOffset: 1000 });
-      m.bindPopup(`<div class="popup"><h4>${i + 1}. ${esc(s.name)}</h4><div class="m">${esc(s.why || "")}</div></div>`); routeLayer.addLayer(m); pts.push(at(p)); });
+      m.bindPopup(`<div class="popup"><h4>${i + 1}. ${wl((findPlace(s.name) || {}).article || s.name, esc(s.name))}</h4><div class="m">${esc(s.why || "")}</div></div>`); routeLayer.addLayer(m); pts.push(at(p)); });
     if (pts.length > 1) routeLayer.addLayer(L.polyline(pts, { color: "#d4b35a", weight: 2, opacity: .8, dashArray: "6 6" }));
     const done = ROUTE.stops.filter(s => s.done).length;
     box.hidden = false; box.className = "route" + (routeMin ? " min" : "");
@@ -413,17 +413,24 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   loadRoute(new URLSearchParams(location.hash.slice(1)).get("route") === "1"); // #route=1 (from the report): open on the route
   // #focus=<name>: centre on a place (from the report or the progress lists); bosses and graces resolve to their place
   (function focus() {
-    const h = new URLSearchParams(location.hash.slice(1)); const name = h.get("focus"); if (!name) return;
-    let p = findPlace(name), label = name, kind = T("Lugar");
-    if (!p) { const b = F.bosses.find(x => x.name.toLowerCase() === name.toLowerCase()); if (b) { p = bossPlace(b); kind = T("Jefe"); label = b.name + (p ? " · " + p.name : ""); } }
-    if (!p) { const g = F.graces.find(x => x.name.toLowerCase() === name.toLowerCase()); if (g) { p = findPlace(g.name) || findPlace(g.region); kind = T("Gracia"); label = g.name; } }
-    if (!p) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${esc(name)}</h4><div class="m">${T("No tengo coordenadas de este sitio todavía.")}</div></div>`).openOn(map); return; }
+    const h = new URLSearchParams(location.hash.slice(1)); const name = h.get("focus"); if (!name) return false;
+    // the heading names what the link was about (boss, grace or item from &q=) and links to ITS wiki page; the place it is
+    // shown at goes on the second line with its own wiki link
+    let p = findPlace(name), title = wl(p ? p.article || p.name : name, esc(p ? p.name : name)), kind = T("Lugar"), at0 = "";
+    if (!p) { const b = F.bosses.find(x => x.name.toLowerCase() === name.toLowerCase()); if (b) { p = bossPlace(b); kind = T("Jefe"); title = wl(b.name); } }
+    if (!p) { const g = F.graces.find(x => x.name.toLowerCase() === name.toLowerCase()); if (g) { p = findPlace(g.name) || findPlace(g.region); kind = T("Gracia"); title = wl(g.name); } }
+    const item = h.get("q");
+    if (item && DB && Object.values(DB.items).some(e => e.n === item)) { kind = T("Objeto"); title = wl(item); }
+    if (!p) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${T("No tengo coordenadas de este sitio todavía.")}</div></div>`).openOn(map); return true; }
+    if (kind !== T("Lugar") && p.name.toLowerCase() !== name.toLowerCase() || kind === T("Objeto")) at0 = " · " + T("en {0}", wl(p.article || p.name, esc(p.name)));
     const lay = layerOf(p); if ($("#layerSel").value !== lay) { $("#layerSel").value = lay; setBg(lay); render(); }
     map.setView(at(p), 0, { animate: false });
-    L.popup({ offset: [0, -8] }).setLatLng(at(p)).setContent(`<div class="popup"><h4>${wl(p.article || p.name, esc(label))}</h4><div class="m">${kind} · ${esc(KIND_ES[GROUP_KIND[p.group]] || p.group || "")}</div></div>`).openOn(map);
+    L.popup({ offset: [0, -8] }).setLatLng(at(p)).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${kind}${at0} · ${esc(KIND_ES[GROUP_KIND[p.group]] || p.group || "")}</div></div>`).openOn(map);
+    return true;
+  })() || (() => { // no focus asked: say why the map is empty (a focus popup from the advisor/report wins over these notes)
+    if (CUR && !CUR.progress) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${T("Falta el progreso")}</h4><div class="m">${T('Esta copia de la partida se guardó con una versión anterior. Vuelve a abrir tu .sl2 en la <a href="./">ficha</a> para ver gracias y jefes visitados.')}</div></div>`).openOn(map); }
+    if (!CUR) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${T("Sin partida cargada")}</h4><div class="m">${T('Abre tu .sl2 en la <a href="./">ficha</a> y vuelve: verás gracias, jefes y objetos pendientes.')}</div></div>`).openOn(map); }
   })();
-  if (CUR && !CUR.progress) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${T("Falta el progreso")}</h4><div class="m">${T('Esta copia de la partida se guardó con una versión anterior. Vuelve a abrir tu .sl2 en la <a href="./">ficha</a> para ver gracias y jefes visitados.')}</div></div>`).openOn(map); }
-  if (!CUR) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${T("Sin partida cargada")}</h4><div class="m">${T('Abre tu .sl2 en la <a href="./">ficha</a> y vuelve: verás gracias, jefes y objetos pendientes.')}</div></div>`).openOn(map); }
 })();
 </script>
 </body>
