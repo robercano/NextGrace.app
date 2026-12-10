@@ -77,6 +77,9 @@
     async routePut(charKey, body) { return api("/route/" + encodeURIComponent(charKey), { method: "PUT", body }); },
     async routeDone(charKey, i, done) { return api("/route/" + encodeURIComponent(charKey), { method: "PATCH", body: { i, done } }); },
     async routeDelete(charKey) { return api("/route/" + encodeURIComponent(charKey), { method: "DELETE" }); },
+    // Player profile (speedrun, completionist…) the advisor follows; see functions/_profile.js
+    async profile(charKey) { return api("/profile/" + encodeURIComponent(charKey) + "?lang=" + (root.I18N ? root.I18N.lang : "es")); },
+    async profilePut(charKey, body) { return api("/profile/" + encodeURIComponent(charKey), { method: "PUT", body }); },
     async adviceContext(charKey) { return api("/advice/" + encodeURIComponent(charKey) + "?ctx=1&lang=" + (root.I18N ? root.I18N.lang : "es")); },
     // POST streams ndjson: {beat}/{progress} lines while the model works, then {advice} or {error}
     // opts: {force} regenerate even if the save is unchanged ("another opinion"); {auto} started by the app after uploading a save.

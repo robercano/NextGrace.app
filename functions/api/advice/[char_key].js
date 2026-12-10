@@ -7,6 +7,7 @@
 // the progress flags resolved to names, and a curated progression table (data/progression.json).
 import { splitRouteBlock, cleanStops, stopIndex, putRoute } from "../../_routes.js";
 import { handler, requireUser, json, bad, sha256, advisorEnabled } from "../../_lib.js";
+import { getProfile, profileContext, profileKey } from "../../_profile.js";
 
 // Limits that bound what the Claude key can cost (see docs/ARCHITECTURE.md → "Advisor access"): per character, per user, and for
 // everybody together per day. Admins skip the per-user and global caps. 5.x models think by default and thinking counts
@@ -19,13 +20,13 @@ const maxTokensFor = model => MAX_TOKENS_BY_MODEL[model] || MAX_TOKENS_DEFAULT;
 const MAX_TOKENS = MAX_TOKENS_DEFAULT; // reported in ADVICE_LIMITS
 export const ADVICE_LIMITS = { cooldownH: COOLDOWN_H, dailyCap: DAILY_CAP, globalDailyCap: GLOBAL_DAILY_CAP, maxTokens: MAX_TOKENS };
 const DEFAULT_MODEL = "claude-opus-5-5";
-const PROMPT_VERSION = 6; // 6: attack rating per weapon (AR, game params) + the game's scaling letters for the affinity; 5: equip load with/without load talismans + rule; 4: ```route block (stops for the map); 3: "Hoy en 1 hora" section + compact weapon list for big inventories // bump when SYSTEM/buildContext change: the cached report is then considered stale
+const PROMPT_VERSION = 7; // 7: player profile (functions/_profile.js) in the context and the hash + rule to follow it; 6: attack rating per weapon (AR, game params) + the game's scaling letters for the affinity; 5: equip load with/without load talismans + rule; 4: ```route block (stops for the map); 3: "Hoy en 1 hora" section + compact weapon list for big inventories // bump when SYSTEM/buildContext change: the cached report is then considered stale
 const JOB_TTL_S = 240; // a job older than this is assumed dead whatever it says
 const JOB_DEAD_S = 40; // a job that has not written its heartbeat (beat_at, every 10 s) for this long is dead: the Worker that ran it was
 // evicted (it happens when the browser that started it goes away mid-stream). Other tabs then stop waiting and the one that
 // is looking at the report starts a new run.
 
-const hashOf = async (summary, lang) => (await sha256((summary || "") + "|" + lang + "|p" + PROMPT_VERSION)).slice(0, 16);
+const hashOf = async (summary, lang, profile) => { const pk = profileKey(profile); return (await sha256((summary || "") + "|" + lang + "|p" + PROMPT_VERSION + (pk ? "|" + pk : ""))).slice(0, 16); };
 let jobsReady = false;
 async function jobs(context) {
   if (jobsReady) return;
@@ -57,7 +58,7 @@ async function own(context, u, ck) {
 }
 
 // ---- context for the model ---------------------------------------------
-export function buildContext(row, S, FLAGS, PROG) {
+export function buildContext(row, S, FLAGS, PROG, profile) {
   const p = S.progress || {}; const gv = new Set(p.graces || []), bd = new Set(p.bosses || []);
   const bosses = FLAGS.bosses.map(b => ({ n: b.name, r: b.region, t: b.type, rem: b.rem, done: bd.has(b.id) }));
   const byRegion = {}; for (const b of bosses) { (byRegion[b.r] = byRegion[b.r] || []).push(b); }
@@ -76,6 +77,7 @@ export function buildContext(row, S, FLAGS, PROG) {
   const ST = { str: "FUE", dex: "DES", int: "INT", fai: "FE", arc: "ARC" };
   const fmtW = w => `${w.n}${w.inf ? " (" + w.inf + ")" : ""} +${w.lvl}/${w.max}${w.stored ? " [cofre]" : ""}${w.ar ? " AR " + w.ar + (w.ar2 ? " (a dos manos " + w.ar2 + ")" : "") : ""}${w.req ? " {req " + Object.entries(w.req).filter(([, v]) => v).map(([k, v]) => ST[k] + v).join("/") + (w.sc ? "; esc " + Object.entries(w.sc).map(([k, v]) => ST[k] + ":" + v).join("/") : "") + "; " + (w.use === "ok" ? "usable" : w.use === "boost" ? "usable solo gracias a " + (w.via || "un bonus de equipo") : w.use === "2h" ? "solo a dos manos" : "NO usable, faltan " + (w.miss || "")) + "}" : ""}`;
   const lines = [];
+  const prof = profileContext(profile); if (prof) lines.push(prof + "\n");
   lines.push(`# Personaje: ${row.name} — ${row.class} nivel ${row.level}, ${S.ng ? "NG+" + S.ng : "NG"}, ${Math.round((S.playtime || 0) / 3600)} h jugadas, ${S.deaths} muertes`);
   lines.push(`Atributos: ${Object.entries(S.stats || {}).map(([k, v]) => k + " " + v).join(", ")}. HP ${S.hp}, FP ${S.fp}, SP ${S.sp}.`);
   lines.push(`Frascos: carmesí ${S.flasks && S.flasks.crimson}, cerúleo ${S.flasks && S.flasks.cerulean}. Huecos de talismán: ${S.talismanSlots}. Runa mayor: ${S.equipped && S.equipped.greatRune || "ninguna"}${S.greatRuneActive ? " (activa)" : ""}. Nivel de arma de matchmaking: +${S.matchmakingWpnLvl}.`);
@@ -105,6 +107,7 @@ export const SYSTEM_EN = `You are a veteran Elden Ring advisor (base game and Sh
 - Each weapon may carry "AR N": its real attack rating now with the character's attributes and upgrade level, from the game's own numbers (and two-handed when it differs). Use it to compare weapons and to justify recommendations (e.g. "your X +12 does 412 vs 380 for Y"); the AR doesn't include status build-up (bleed, frost…) or weapon skills, so mention those separately when they matter.
 - Each weapon carries in braces its real requirements, its scaling (letters) and whether the character can use it now ("usable", "two-handed only" or "NOT usable, missing STR+N…"): don't recommend NOT usable weapons unless you propose raising exactly those attributes; if a weapon is "usable only thanks to" a talisman or helm, say so (it depends on keeping it equipped), and prefer weapons that scale with the character's high attributes; if an upgrade isn't possible with the current stones, say which stone is missing and where it's usually found or which bell bearing unlocks it.
 - The equip load comes computed (percentage and roll class: light < 30 %, medium < 70 %, heavy ≤ 100 %) already counting the load talismans worn; when it is light or medium, don't ask them to shed weight. If the class depends on a talisman (heavy without it), mention that in one sentence as a condition, not as a problem.
+- If the context starts with a "Player profile" section ("Perfil del jugador"), it is how the player wants to play: follow it in every section and in the route (what to prioritise, what to skip, which risks to avoid), say in the "Where you are" section in one sentence how you took it into account, and never recommend something it rules out (e.g. leveling up for a low-level run, summons when they play without them). Their note may be in any language.
 - No story spoilers; naming areas, bosses and items is fine.
 - Use exactly these sections (## headings): "Where you are", "What to level and why" (attributes and weapons, 3 weapons at most), "Next steps" (3–5, in order), "Challenges within reach" (bosses and optional areas reasonable for the level), "Things you may have missed" (pending items or graces in areas already explored), "Today in one hour" (what to do if the next session is only one hour long: one goal, the route, what to bring), and close with a "Note" line reminding this is guidance only.
 - After the "Note" line, append the route of "Today in one hour" as a fenced block for the map, exactly in this form (3 to 8 stops, in visiting order; each name must be the exact English name of a site of grace, a boss or a map place; "why" is a short line): \`\`\`route\n[{"name":"Site of Grace or boss or place","why":"what to do there"}]\n\`\`\`
@@ -114,15 +117,16 @@ export const SYSTEM = `Eres un consejero veterano de Elden Ring (juego base y Sh
 - Cada arma puede llevar "AR N": su poder de ataque real ahora mismo con los atributos y el nivel de mejora del personaje, calculado con los números del propio juego (y a dos manos cuando cambia). Úsalo para comparar armas y justificar recomendaciones (p. ej. "tu X +12 hace 412 frente a 380 de Y"); el AR no incluye la acumulación de estados (sangrado, congelación…) ni las habilidades del arma, así que menciónalas aparte cuando importen.
 - Cada arma lleva entre llaves sus requisitos reales, su escalado (letras) y si el personaje puede usarla ahora ("usable", "solo a dos manos" o "NO usable, faltan FUE+N…"): no recomiendes armas NO usables salvo que propongas subir justo esos atributos; si una arma es "usable solo gracias a" un talismán o casco, dilo (depende de llevarlo equipado), y prioriza las que escalen con los atributos altos del personaje; si una mejora no es posible con las piedras actuales, di qué piedra falta y dónde suele conseguirse o qué bell bearing la desbloquea.
 - La carga de equipo viene calculada (porcentaje y clase de rodar: light < 30 %, medium < 70 %, heavy ≤ 100 %) ya contando los talismanes de carga que lleva; si está en light o medium, no le pidas bajar peso. Si la clase depende de un talismán (sin él pasaría a heavy), menciónalo en una frase como condición, no como problema.
+- Si el contexto empieza con una sección "Perfil del jugador", es cómo quiere jugar: síguela en todas las secciones y en la ruta (qué priorizar, qué saltarse, qué riesgos evitar), di en "Dónde estás" en una frase cómo la has tenido en cuenta, y nunca recomiendes algo que excluye (p. ej. subir de nivel en una partida a nivel bajo, invocaciones si juega sin ellas).
 - No reveles tramas ni giros de historia; sí puedes nombrar zonas, jefes y objetos.
 - Usa exactamente estas secciones (## títulos): "Dónde estás", "Qué subir y por qué" (atributos y armas, máximo 3 armas), "Siguientes pasos" (3-5, ordenados), "Retos a tu alcance" (jefes y zonas opcionales razonables para el nivel), "Cosas que se te pueden haber pasado" (objetos o gracias pendientes en zonas ya recorridas), "Hoy en 1 hora" (qué hacer si la próxima sesión dura solo una hora: un objetivo, la ruta y qué llevar), y cierra con una línea "Aviso" recordando que es orientativo.
 - Tras la línea "Aviso", añade la ruta de "Hoy en 1 hora" como bloque para el mapa, exactamente así (de 3 a 8 paradas en orden de visita; cada nombre debe ser el nombre exacto en inglés de una gracia, un jefe o un lugar del mapa; "why" es una línea corta): \`\`\`route\n[{"name":"Gracia o jefe o lugar","why":"qué hacer allí"}]\n\`\`\`
 - Sé directo y conciso: unas 350-500 palabras. Sin introducción ni despedida.`;
 
 // Streams the model's answer (SSE) so neither leg of the connection sits idle; onBeat is called as deltas arrive.
-async function generate(context, row, S, onBeat, lang) {
+async function generate(context, row, S, onBeat, lang, profile) {
   const [FLAGS, PROG] = await Promise.all([asset(context, "/data/flags.json"), asset(context, "/data/progression.json")]);
-  const ctx = buildContext(row, S, FLAGS, PROG) + (lang === "en" ? "\n\n(Notes in the data above are in Spanish; answer in English.)" : "");
+  const ctx = buildContext(row, S, FLAGS, PROG, profile) + (lang === "en" ? "\n\n(Notes in the data above are in Spanish; answer in English.)" : "");
   const model = context.env.ADVICE_MODEL || DEFAULT_MODEL;
   if (context.env.ADVICE_MOCK) { await new Promise(r => setTimeout(r, 1500)); return { text: "## Dónde estás\n(mock) " + ctx.slice(0, 200) + "\n\nAviso: orientativo.\n\n```route\n[{\"name\":\"Gatefront\",\"why\":\"empezar aquí\"},{\"name\":\"Grace: Stormhill Shack\",\"why\":\"activar la gracia\"},{\"name\":\"Margit, the Fell Omen\",\"why\":\"jefe a tu alcance\"},{\"name\":\"Sitio inventado\",\"why\":\"no existe\"}]\n```", model: "mock", usage: null, ctx }; }
   if (!context.env.ANTHROPIC_API_KEY) throw bad("advisor not configured (ANTHROPIC_API_KEY)", 503);
@@ -164,12 +168,12 @@ export const onRequestGet = handler(async context => {
     const row = await own(context, u, ck); const S = JSON.parse(row.summary || "{}");
     const [FLAGS, PROG] = await Promise.all([asset(context, "/data/flags.json"), asset(context, "/data/progression.json")]);
     const a = await context.env.DB.prepare("SELECT text, created_at FROM advice WHERE char_key = ?").bind(ck).first();
-    return json({ context: buildContext(row, S, FLAGS, PROG), advice: a ? a.text : null, adviceAt: a ? a.created_at : null });
+    return json({ context: buildContext(row, S, FLAGS, PROG, await getProfile(context.env, ck)), advice: a ? a.text : null, adviceAt: a ? a.created_at : null });
   }
   if (!advisorEnabled(u, context.env)) return json({ enabled: false, advisor: u.advisor, configured: !!(context.env.ANTHROPIC_API_KEY || context.env.ADVICE_MOCK) });
   const row = await own(context, u, ck);
   const a = await context.env.DB.prepare("SELECT text, model, hash, created_at FROM advice WHERE char_key = ?").bind(ck).first();
-  const hash = await hashOf(row.summary, lang);
+  const hash = await hashOf(row.summary, lang, await getProfile(context.env, ck));
   const used = await usage(context, u.steamid);
   const stale = !a || a.hash !== hash;
   const cool = a ? Math.max(0, COOLDOWN_H * 3600 - (Date.now() - Date.parse(a.created_at + "Z")) / 1000) : 0;
@@ -186,7 +190,8 @@ export const onRequestPost = handler(async context => {
   if (!S.weapons) return bad("summary too old: open the save again while logged in", 409);
   let body = {}; try { body = await context.request.json(); } catch (e) {}
   const lang = body.lang === "en" ? "en" : "es";
-  const hash = await hashOf(row.summary, lang);
+  const profile = await getProfile(context.env, ck);
+  const hash = await hashOf(row.summary, lang, profile);
   const a = await context.env.DB.prepare("SELECT text, model, hash, created_at FROM advice WHERE char_key = ?").bind(ck).first();
   if (a && a.hash === hash && !body.force) return json({ advice: { text: a.text, model: a.model, created_at: a.created_at }, unchanged: true });
   const running = await runningJob(context, ck);
@@ -204,7 +209,7 @@ export const onRequestPost = handler(async context => {
     // heartbeat in D1 so other tabs can tell a live job from a dead one (JOB_DEAD_S)
     const db = setInterval(() => { context.env.DB.prepare("UPDATE advice_jobs SET beat_at = datetime('now'), progress = ? WHERE char_key = ?").bind(last, ck).run().catch(() => {}); }, 10000);
     try {
-      const g = await generate(context, row, S, n => { if (n - last > 400) { last = n; send({ progress: n }); } }, lang);
+      const g = await generate(context, row, S, n => { if (n - last > 400) { last = n; send({ progress: n }); } }, lang, profile);
       const split = splitRouteBlock(g.text); g.text = split.text; // the ```route block goes to the routes table, not into the report
       if (split.stops) { try { const stops = cleanStops(await stopIndex(context), split.stops); await putRoute(context.env, ck, u.steamid, { title: lang === "en" ? "Today in one hour" : "Hoy en 1 hora", stops, source: "advisor" }); } catch (e) { console.error("route block rejected", e && e.message); } }
       await context.env.DB.batch([

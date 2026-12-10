@@ -16,6 +16,7 @@ import * as authCallback from "../functions/api/auth/callback.js";
 import * as authLogout from "../functions/api/auth/logout.js";
 import * as advice from "../functions/api/advice/[char_key].js";
 import * as route from "../functions/api/route/[char_key].js";
+import * as profile from "../functions/api/profile/[char_key].js";
 import * as connections from "../functions/api/connections.js";
 import { handler } from "../functions/_lib.js";
 import { metadata, resourceMetadata, register, authorize, token } from "../functions/_oauth.js";
@@ -41,6 +42,7 @@ const ROUTES = [
   ["/api/auth/logout", authLogout],
   ["/api/advice/:char_key", advice],
   ["/api/route/:char_key", route],
+  ["/api/profile/:char_key", profile],
   ["/api/connections", connections],
   ["/api/history/:char_key", history],
 ].map(([p, mod]) => ({ parts: p.split("/"), mod }));

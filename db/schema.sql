@@ -81,3 +81,10 @@ CREATE TABLE IF NOT EXISTS oauth_clients (client_id TEXT PRIMARY KEY, name TEXT,
 CREATE TABLE IF NOT EXISTS oauth_codes (code TEXT PRIMARY KEY, client_id TEXT NOT NULL, redirect_uri TEXT NOT NULL, challenge TEXT NOT NULL, scope TEXT, steamid TEXT NOT NULL, resource TEXT, expires_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS oauth_tokens (id TEXT PRIMARY KEY, kind TEXT NOT NULL, client_id TEXT NOT NULL, steamid TEXT NOT NULL, scope TEXT, pair TEXT, expires_at TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT (datetime('now')));  -- id = sha256(token); kind access|refresh
 CREATE TABLE IF NOT EXISTS oauth_consents (nonce TEXT PRIMARY KEY, steamid TEXT NOT NULL, expires_at TEXT NOT NULL);
+-- Player profile per character (functions/_profile.js); created on the fly by the Worker too.
+CREATE TABLE IF NOT EXISTS profiles (
+  char_key   TEXT PRIMARY KEY,
+  owner      TEXT NOT NULL,
+  json       TEXT NOT NULL,                       -- { tags: [id…], note }
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);

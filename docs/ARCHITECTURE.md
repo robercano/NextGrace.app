@@ -68,6 +68,7 @@ The sheet and the map share state only through `localStorage`: `tl.last` (slimme
 `GET/POST /api/advisor` and `GET/POST /api/admin/advisor` (`advisor.js`, `admin/advisor.js`) manage **advisor access** (below).
 
 | `GET/PUT/PATCH/DELETE /api/route/:char_key` | `route/[char_key].js` + `_routes.js` | the character's route on the map: ordered stops matched by name against graces, bosses and places (`stopIndex`, `cleanStops`); written by the advisor (its report ends with a ```` ```route ```` block, split off by `splitRouteBlock`), by the user (map panel) or by an MCP client |
+| `GET/PUT /api/profile/:char_key` | `profile/[char_key].js` + `_profile.js` | the character's player profile (`{tags, note}`: speedrun, completionist, no-hit, permadeath…; catalogue and the guidance per tag in `PROFILES`); read by `buildContext` (first section of the context) and part of the advice cache hash, so a change makes the report stale |
 | `GET /api/advice/:char_key?ctx=1` | `advice/[char_key].js` | the advisor's context as text, no model call (the "ask an AI yourself" pane) |
 | `GET/POST /api/connections` | `connections.js` | OAuth grants of the account (list / revoke) |
 | `GET /.well-known/oauth-*`, `POST /oauth/register`, `GET/POST /oauth/authorize`, `POST /oauth/token` | `_oauth.js` (routed in `worker/index.js`) | OAuth 2.1 server for MCP clients: PKCE S256 required, dynamic registration, consent page behind the Steam login (`/api/auth/steam?next=`), hashed access (1 day) + refresh (90 days, rotated) tokens, `MCP_BETA` gate |
@@ -121,6 +122,8 @@ Everything taken from eldenring.wiki.gg is CC BY-SA 4.0 (see `about.html`). `too
 **Add a tab.** A `<button class="tab" data-t="x">` in `#tabs` and a `<section class="screen" id="s-x">` in `index.html`; a `renderX(c)` in `app.js` called from `renderChar`; `showTab` already handles the switching and the URL hash.
 
 **Add an API route.** A module in `functions/api/…` exporting `onRequestGet`/`onRequestPost`…, registered in `ROUTES` in `worker/index.js`; a method in `src/cloud.js`. Use `requireUser` and check ownership (`char_key` prefix = steamid) for anything per character. If it needs a table, add it to `db/schema.sql` and a migration under `db/migrations/`.
+
+**Add a player-profile option.** An entry in `PROFILES` (`functions/_profile.js`: id, `es`/`en` labels, `g` = what it tells the model, in Spanish like the rest of the context) and bump `PROMPT_VERSION`. The UI lists whatever the API returns.
 
 **Add something to the advisor's context.** `Cloud.summarize` (what the browser uploads) → `buildContext` in `functions/api/advice/[char_key].js` (what the model sees) → bump `PROMPT_VERSION` so cached reports are regenerated.
 

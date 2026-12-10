@@ -46,6 +46,19 @@ test("advisor (mock): report streamed, stored, and its route block becomes the r
   const ctx = await j("/api/advice/" + encodeURIComponent(CK) + "?ctx=1"); assert.equal(ctx.status, 200); assert.ok(ctx.body.context.length > 200); assert.ok(ctx.body.advice);
 });
 
+test("player profile: saved per character, cleaned, in the advisor context and the cache hash", async () => {
+  const P = "/api/profile/" + encodeURIComponent(CK);
+  const g0 = await j(P + "?lang=en"); assert.equal(g0.status, 200); assert.equal(g0.body.profile, null); assert.ok(g0.body.options.some(o => o.id === "speedrun" && o.label === "Speedrunner"));
+  const before = await j("/api/advice/" + encodeURIComponent(CK) + "?lang=es"); assert.equal(before.body.stale, false, "fresh report before the profile");
+  const put = await j(P, { method: "PUT", body: { tags: ["permadeath", "bogus", "speedrun", "speedrun"], note: "  solo armas\nde destreza " + "x".repeat(400) } });
+  assert.equal(put.status, 200); assert.deepEqual(put.body.profile.tags, ["speedrun", "permadeath"]); assert.ok(put.body.profile.note.startsWith("solo armas de destreza")); assert.ok(put.body.profile.note.length <= 300);
+  const ctx = await j("/api/advice/" + encodeURIComponent(CK) + "?ctx=1"); assert.match(ctx.body.context, /^# Perfil del jugador/); assert.match(ctx.body.context, /Permadeath/); assert.match(ctx.body.context, /solo armas de destreza/);
+  const after = await j("/api/advice/" + encodeURIComponent(CK) + "?lang=es"); assert.equal(after.body.stale, true, "a new profile makes the report stale");
+  assert.equal((await j(P, {}, "test-user")).status, 403);
+  const clear = await j(P, { method: "PUT", body: { tags: [], note: "" } }); assert.equal(clear.body.profile, null);
+  const back = await j("/api/advice/" + encodeURIComponent(CK) + "?lang=es"); assert.equal(back.body.stale, false, "no profile = the old hash again");
+});
+
 test("routes: put/patch/delete, ownership", async () => {
   const put = await j("/api/route/" + encodeURIComponent(CK), { method: "PUT", body: { title: "T", stops: [{ name: "Church of Elleh", why: "a" }, { name: "stormveil castle" }, { name: "Nowhere Land" }] } });
   assert.equal(put.status, 200); const s = put.body.route.stops; assert.equal(s.length, 3); assert.equal(s[1].name, "Stormveil Castle"); assert.equal(s[2].kind, "text"); assert.equal(put.body.route.source, "user");

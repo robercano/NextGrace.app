@@ -553,7 +553,8 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS){ // PICKUPS: gamedata/picku
     if (!Cloud.user()) { el.innerHTML = `<div class="pane frame"><p class="help">${T("Entra con Steam (botón de cuenta, arriba) y abre tu .sl2 una vez: el consejero trabaja sobre el resumen del personaje guardado en tu cuenta.")}</p><button class="btn primary" id="advLogin">${T("Entrar con Steam")}</button></div>`; $("#advLogin").onclick = () => Cloud.login(); return; }
     const ck = Marks.charKey(c);
     el.innerHTML = `<p class="help">${T("Cargando…")}</p>`;
-    const [r, rt] = await Promise.all([Cloud.advice(ck), Cloud.route(ck).catch(() => null)]); if (CUR !== c) return;
+    const [r, rt, pf] = await Promise.all([Cloud.advice(ck), Cloud.route(ck).catch(() => null), Cloud.profile(ck).catch(() => null)]); if (CUR !== c) return;
+    const prof = pf && !pf.error ? pf : null;
     const route = rt && rt.route && rt.route.stops && rt.route.stops.length ? rt.route : null;
     if (r.error) { el.innerHTML = `<div class="pane frame"><p class="help">${esc(r.status === 404 ? T("Este personaje aún no está en tu cuenta: vuelve a abrir el .sl2 con la sesión iniciada.") : (ERR_ES[r.error] || r.error))}</p></div>`; return; }
     if (r.enabled === false) { renderAdvisorGate(c, el); if (askAllowed()) el.insertAdjacentHTML("beforeend", askPane()); wireAsk(c); return; }
@@ -567,21 +568,42 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS){ // PICKUPS: gamedata/picku
     const same = r.advice && !r.stale; // the report already matches this save: another run only gives a variant
     if (same && ADV.key === ck) ADV.err = null; // a fresh report makes any earlier failure moot (e.g. the stream dropped but the server finished)
     const canRefresh = r.configured && !busy && (Cloud.isAdmin() || (r.cooldown === 0 && r.used < r.cap));
-    const why = !r.configured ? T("El consejero no está configurado en el servidor (falta la clave de la API).") : r.globalFull && !Cloud.isAdmin() ? T("El consejero ha agotado el cupo compartido de hoy; vuelve mañana.") : r.cooldown > 0 && !Cloud.isAdmin() ? T("Podrás pedir otro informe en {0} h.", Math.ceil(r.cooldown / 3600)) : r.used >= r.cap && !Cloud.isAdmin() ? T("Has llegado al máximo diario de informes.") : r.stale && r.advice && !busy ? T("Has abierto una partida más reciente que la de este informe.") : "";
+    const why = !r.configured ? T("El consejero no está configurado en el servidor (falta la clave de la API).") : r.globalFull && !Cloud.isAdmin() ? T("El consejero ha agotado el cupo compartido de hoy; vuelve mañana.") : r.cooldown > 0 && !Cloud.isAdmin() ? T("Podrás pedir otro informe en {0} h.", Math.ceil(r.cooldown / 3600)) : r.used >= r.cap && !Cloud.isAdmin() ? T("Has llegado al máximo diario de informes.") : r.stale && r.advice && !busy ? (prof && prof.profile && prof.profile.updated_at > r.advice.created_at ? T("Has cambiado tu perfil de jugador desde este informe: pulsa «Actualizar» para que lo tenga en cuenta.") : T("Has abierto una partida más reciente que la de este informe.")) : "";
     const status = mine ? ADV.status : r.running ? T("El informe se está generando en el servidor (lo pidió otra pestaña, otro dispositivo o esta página antes de recargarse)… {0} s", r.running.seconds) + (r.running.progress ? " · " + T("{0} caracteres escritos", r.running.progress) : "") : "";
     el.innerHTML = `<div class="advh"><span class="help">${r.advice ? `${T("Generado el {0}", when)}${r.stale ? T(" · desactualizado") : ""}` : T("Todavía no hay informe para este personaje.")}${T(" · {0}/{1} hoy", r.used, r.cap)}</span><button class="btn primary" id="advRefresh" ${canRefresh ? "" : "disabled"}>${busy ? T("Generando…") : !r.advice ? T("Generar informe") : same ? T("Otra opinión") : T("Actualizar")}</button></div>
       ${status ? `<p class="help" id="advStatus">${esc(status)}</p>` : ""}
+      ${prof ? profilePane(prof) : ""}
       ${why ? `<p class="help">${esc(why)}</p>` : ""}
       ${same && !busy ? `<p class="help">${T("Este informe ya corresponde a la partida abierta; se genera solo cuando abres un save nuevo.")}</p>` : ""}
       ${ADV.err && ADV.key === ck ? `<p class="err">${T("No se pudo generar el informe: {0}", esc(ADV.err))}</p>` : ""}
       ${route ? `<p class="help"><a class="ml" href="map.html#route=1">${T("Ruta en el mapa: {0} paradas ({1} hechas)", route.stops.length, route.stops.filter(s => s.done).length)}</a>${route.source === "advisor" ? " · " + T("la propone el informe") : ""}</p>` : ""}
       ${r.advice ? `<div class="pane frame md">${md(r.advice.text)}</div>` : ""}${askAllowed() ? askPane() : ""}`;
-    wireAsk(c);
+    wireAsk(c); if (prof) wireProfile(c, prof);
     if (r.advice) { const link = await reportLinker(); const box = el.querySelector(".md"); if (box && CUR === c) { for (const n of [...box.querySelectorAll("h2, p, li")]) n.innerHTML = link(n.innerHTML); } }
     if (r.running && !mine) setTimeout(() => { if (CUR === c && TAB === "advice" && !(ADV.busy && ADV.key === ck)) renderAdvice(c); }, 5000); // follow a job started elsewhere
     $("#advRefresh").onclick = () => {
       if (same && !confirm(T("El informe ya corresponde a esta partida: generar otro solo dará una variante y cuenta para el cupo diario. ¿Generar de todos modos?"))) return;
       generateAdvice(c, { force: !!same });
+    };
+  }
+  // ---- player profile (speedrun, completionist, no-hit…): per character, stored in the account; the advisor follows it and a change
+  // makes the report stale (functions/_profile.js has the catalogue and what each one tells the model).
+  function profilePane(pf) {
+    const p = pf.profile || { tags: [], note: "" }, on = new Set(p.tags);
+    const names = pf.options.filter(o => on.has(o.id)).map(o => o.label).concat(p.note ? ["«" + (p.note.length > 40 ? p.note.slice(0, 40) + "…" : p.note) + "»"] : []);
+    return `<details class="pane frame prof" ${pf.profile ? "" : "open"}><summary>${T("Tu perfil de jugador")}${names.length ? ": " + esc(names.join(", ")) : ""}</summary>
+      <p class="help">${T("Cómo quieres jugar con este personaje. El consejero adapta el informe y la ruta: qué priorizar, qué saltarse y qué riesgos evitar. Puedes marcar varios.")}</p>
+      <div class="chips">${pf.options.map(o => `<label class="chip"><input type="checkbox" value="${esc(o.id)}" ${on.has(o.id) ? "checked" : ""}> ${esc(o.label)}</label>`).join("")}</div>
+      <textarea id="profNote" rows="2" maxlength="${pf.noteMax || 300}" placeholder="${esc(T("Otro reto o matiz, con tus palabras (opcional): p. ej. «solo armas de destreza», «sin escudos»"))}">${esc(p.note || "")}</textarea>
+      <div class="profrow"><button class="btn primary" id="profSave">${T("Guardar perfil")}</button><span class="help" id="profMsg"></span></div></details>`;
+  }
+  function wireProfile(c, pf) {
+    const b = $("#profSave"); if (!b) return;
+    b.onclick = async () => {
+      const box = b.closest(".prof"), tags = [...box.querySelectorAll(".chip input:checked")].map(i => i.value), note = $("#profNote").value.trim();
+      b.disabled = true; const r = await Cloud.profilePut(Marks.charKey(c), { tags, note });
+      if (r && r.error) { b.disabled = false; $("#profMsg").textContent = T("Error: {0}", r.error); return; }
+      renderAdvice(c);
     };
   }
   async function renderConnections() {

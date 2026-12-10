@@ -7,6 +7,7 @@
 import { json } from "./_lib.js";
 import { bearerUser } from "./_oauth.js";
 import { buildContext } from "./api/advice/[char_key].js";
+import { getProfile } from "./_profile.js";
 import { stopIndex, cleanStops, getRoute, putRoute, ensureRoutes, MAX_STOPS } from "./_routes.js";
 
 const PROTOCOL = "2025-06-18", VERSION = "1.0";
@@ -16,7 +17,7 @@ const CAT_LABEL = { melee_armaments: "weapon", ranged_and_catalysts: "ranged/cat
 
 const TOOLS = [
   { name: "list_characters", description: "The user's Elden Ring characters known to Next Grace (summaries uploaded from their save). Returns char_key, name, class, level, playtime and when the summary was last updated. Call this first.", inputSchema: { type: "object", properties: {} } },
-  { name: "get_character", description: "Full state of one character as the site's advisor sees it: attributes, HP/FP, flasks, equipped gear and equip load, usable weapons with real requirements and scaling, armor owned by slot with weights, talismans, spells, spirit ashes, smithing stones, bosses and graces by region, last grace, and an indicative progression table. Big (10–30k characters); call once per conversation.", inputSchema: { type: "object", properties: { char_key: { type: "string" } }, required: ["char_key"] } },
+  { name: "get_character", description: "Full state of one character as the site's advisor sees it: the player profile (how they want to play: speedrun, completionist, no-hit, permadeath… follow it when advising), attributes, HP/FP, flasks, equipped gear and equip load, usable weapons with real requirements and scaling, armor owned by slot with weights, talismans, spells, spirit ashes, smithing stones, bosses and graces by region, last grace, and an indicative progression table. Big (10–30k characters); call once per conversation.", inputSchema: { type: "object", properties: { char_key: { type: "string" } }, required: ["char_key"] } },
   { name: "get_report", description: "The latest report the site's advisor wrote for this character (Markdown) and when.", inputSchema: { type: "object", properties: { char_key: { type: "string" } }, required: ["char_key"] } },
   { name: "pending_bosses", description: "Bosses not yet defeated, grouped by region (main bosses, field bosses, remembrance holders). Optional region filter (substring, e.g. 'Caelid').", inputSchema: { type: "object", properties: { char_key: { type: "string" }, region: { type: "string" } }, required: ["char_key"] } },
   { name: "pending_graces", description: "Sites of grace not yet discovered, by region. Optional region filter (substring).", inputSchema: { type: "object", properties: { char_key: { type: "string" }, region: { type: "string" } }, required: ["char_key"] } },
@@ -90,7 +91,7 @@ const tools = {
   async get_character(context, u, a) {
     const row = await charRow(context, u, a.char_key);
     const [FLAGS, PROG] = await Promise.all([asset(context, "/data/flags.json"), asset(context, "/data/progression.json")]);
-    return buildContext(row, row.S, FLAGS, PROG) + "\n\n(Labels in this data are in Spanish; the names of items, bosses and places are the English ones.)";
+    return buildContext(row, row.S, FLAGS, PROG, await getProfile(context.env, a.char_key)) + "\n\n(Labels in this data are in Spanish; the names of items, bosses and places are the English ones.)";
   },
   async get_report(context, u, a) {
     const row = await charRow(context, u, a.char_key);
