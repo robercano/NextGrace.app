@@ -72,3 +72,9 @@ from the wiki. Needs the game unpacked with UXM (the `menu` folder is enough), W
    If Pillow cannot decode a texture format the script falls back to `texconv` when it is on PATH.
 3. Commit and push `mapsrc/` in `nextgrace-assets` (it is not synced to the bucket). `tools/game/tile_map.py` then aligns each
    image with the site's map coordinates and writes the tile pyramid to `icons/map/tiles/` (synced to R2).
+4. Tiling (runs anywhere with `pip install opencv-python-headless numpy pillow`; the cloud does it once `mapsrc/` is pushed):
+   `python tools/game/tile_map.py --check` writes `mapsrc/check_<layer>.jpg` (game image blended 50/50 with the old
+   background: they must coincide) and prints the fit per image (inliers, mean error in map units, scale, flip). Then
+   `python tools/game/tile_map.py` writes `icons/map/tiles/<rev>/<layer>/<z>/<x>/<y>.webp` and `icons/map/tiles/manifest.json`
+   in the assets repo; commit and push there and `sync-r2` uploads them. The map uses the tiles as soon as the manifest is in
+   the bucket (the manifest has a ten-minute cache; tiles are immutable, a new run gets a new `<rev>` folder).

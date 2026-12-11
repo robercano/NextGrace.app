@@ -205,8 +205,23 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   const bounds = [[0, 0], [H, W]];
   const bgs = { tlb: "icons/map/tlb.webp", gugr: "icons/map/gugr.webp", sote: "icons/map/sote.webp" };
   let bgLayer = null;
-  function setBg(k) { if (bgLayer) map.removeLayer(bgLayer); bgLayer = L.imageOverlay(bgs[k], bounds).addTo(map); }
+  // Full-resolution backgrounds: a tile pyramid rebuilt from the game's own map tiles (tools/game/stitch_maptiles.py +
+  // tile_map.py, served from R2 as icons/map/tiles/<rev>/<layer>/<z>/<x>/<y>.webp). Until its manifest exists the single
+  // low-resolution image per layer is used.
+  let tileMan = null;
+  function setBg(k) {
+    if (bgLayer) map.removeLayer(bgLayer);
+    const t = tileMan && tileMan.layers && tileMan.layers[k];
+    bgLayer = t ? L.tileLayer(`icons/map/tiles/${tileMan.rev}/${k}/{z}/{x}/{y}.webp`, { bounds, noWrap: true, tileSize: tileMan.tile || 256, minNativeZoom: t.minZoom, maxNativeZoom: t.maxZoom, minZoom: map.getMinZoom(), maxZoom: map.getMaxZoom(), keepBuffer: 3 })
+               : L.imageOverlay(bgs[k], bounds);
+    bgLayer.addTo(map);
+  }
   setBg("tlb"); map.fitBounds(bounds);
+  fetch("icons/map/tiles/manifest.json").then(r => r.ok ? r.json() : null).then(m => {
+    if (!m || !m.rev || !m.layers) return;
+    tileMan = m; map.setMaxZoom(Math.max(2, ...Object.values(m.layers).map(l => l.maxZoom + 2)));
+    setBg($("#layerSel").value);
+  }).catch(() => {});
   $("#layerSel").onchange = e => { setBg(e.target.value); render(); drawRoute(); };
   const layers = { grace: L.layerGroup().addTo(map), boss: L.layerGroup().addTo(map), place: L.layerGroup(), miss: L.layerGroup().addTo(map), user: L.layerGroup().addTo(map) };
   const routeLayer = L.layerGroup().addTo(map);

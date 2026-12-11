@@ -161,6 +161,12 @@ from R2 under `/gamedata/`, like the icons):
   route stops that name a boss are pinned too). Missing: Divine Beast Dancing Lion, Promised Consort Radahn, Midra (legacy
   dungeons without calibration); per-item icons on community markers (done 2 Dec 2026: a marker that names an item shows its icon, `Icons` from src/icons.js); boss-type filter: done 2 Dec 2026 (selector next to the state one, shown while the boss layer is on; #t= still works).
 - [x] Account management: a user can withdraw a marker of their own, approved ones included (2026-12-11, `tl-v134`): `DELETE /api/markers/:id` lets the author delete any status, `GET /api/markers` flags the caller's own with `mine`, the map popup shows "Withdraw my marker"; privacy page says so.
+- [ ] Full-resolution map (11 Dec 2026, `tl-v137`): the backgrounds were one 4096 px image per layer for a 9645×9119 frame
+  (blurry when zooming). Now: `tools/game/stitch_maptiles.py` rebuilds the map from the game's own tiles (`71_maptile`, on
+  Rob's PC → `nextgrace-assets/mapsrc/`), `tools/game/tile_map.py` aligns each image with the frame (SIFT against the old
+  backgrounds, which are only the reference) and writes a tile pyramid to `icons/map/tiles/<rev>/` + `manifest.json`;
+  `map.html` switches to `L.tileLayer` when the manifest exists, else keeps the single image. Pending: Rob runs the stitch
+  step; then tiles → assets repo → R2.
 - [ ] Location gaps: 287 names without text after the wiki runs; Claude drafts exist for 275 of them in `data/locations_draft.json` but 263 are marked "(unsure)" and are vague or wrong (e.g. Dragon Cult Prayerbook "possibly Fort Faroth"), so only the 12 sure ones are published; review the rest by hand into `data/overrides/locations.json`. Names without text after that (mostly goods: golden runes, pots, altered armor, DLC stubs); fill through monthly runs and `data/overrides/locations.json`.
 - [ ] Python tools (`tools/*.py`): docstrings and log messages are still in Spanish; translate when touched.
 - [x] Self-hosted fonts (2026-12-11, `tl-v134`): Cinzel and EB Garamond (OFL) as variable woff2, latin + latin-ext, in `vendor/fonts/` (`fonts.css` + licences); the pages no longer call Google Fonts and the privacy page says no third-party requests are made on load.
