@@ -58,3 +58,17 @@ calibration report says which ones are still missing.
 3. Commit and push `gamedata/` in `nextgrace-assets`. The smithing planner then shows "Poder de ataque" (now and at the target
    level, one- and two-handed, scaling letters) under the stones it needs; without `ar.json` the block simply does not appear.
    `tests/fixtures/params/` holds a four-weapon sample of the same CSV shape, for the tests.
+
+## 4. Map backgrounds at full resolution (20 minutes)
+
+The site's map backgrounds are rebuilt from the game's own map tiles (`Game\menu\71_maptile.tpfbhd`), so nothing is copied
+from the wiki. Needs the game unpacked with UXM (the `menu` folder is enough), WitchyBND and the same Python with soulstruct.
+
+1. Drag `Game\menu\71_maptile.tpfbhd` onto `WitchyBND.exe` → folder `71_maptile-tpfbhd\` with thousands of
+   `MENU_MapTile_*.tpf.dcx` (no need to unpack those one by one: the script reads them). If there are other
+   `71_maptile*.tpfbhd` files (DLC), unpack them too and pass each folder in turn.
+2. `py tools\game\stitch_maptiles.py "C:\...\Game\menu\71_maptile-tpfbhd"` → `nextgrace-assets\mapsrc\M00.webp` (Lands
+   Between), `M01.webp` (underground), `M10.webp` (Realm of Shadow) and `mapsrc\report.json` (grid, tile variants, errors).
+   If Pillow cannot decode a texture format the script falls back to `texconv` when it is on PATH.
+3. Commit and push `mapsrc/` in `nextgrace-assets` (it is not synced to the bucket). `tools/game/tile_map.py` then aligns each
+   image with the site's map coordinates and writes the tile pyramid to `icons/map/tiles/` (synced to R2).
