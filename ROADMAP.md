@@ -147,6 +147,11 @@ from R2 under `/gamedata/`, like the icons):
      full list folded as spoilers, link to the NPC's page on Kat's "Let Me Guide You" guide). The summary carries
      `quests` (done/total/next) → advisor context and MCP `get_character`. Flags were cross-checked between community flag
      logs (er-save-manager's quest log, EldenRingTool, elden-map); nothing copied from them or from the guide.
+   - [x] Interface that scales to every NPC (2026-12-11, `tl-v140`, design agreed with Rob): "Ahora mismo" (in-progress
+     quests with a next step, at most 5, most urgent first: a step marked `choice`, then quests with a warning, then the
+     closest to the end), one compact row per quest that unfolds the steps, filters (status, base/DLC, "con elección"),
+     completed and failed quests folded; map layer "Misiones" with a pin at each active quest's next step (`at` per step);
+     optional quest-level `fail` condition (status "fallida"), no data for it yet.
    - [ ] Rob: check the five NPCs against real saves (a step that is wrong → fix its flag in `quests.json`).
    - [ ] Then the other ~37 NPCs (DLC included), fail states (NPC dead / quest closed) and a map layer for the next step.
 

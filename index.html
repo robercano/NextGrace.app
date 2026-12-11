@@ -94,7 +94,14 @@ main{padding:14px max(14px,env(safe-area-inset-right,0px)) 40px max(14px,env(saf
 .bar .num{font-size:.9rem}
 .coll .bar{grid-template-columns:minmax(7.5em,auto) 1fr auto}
 .coll h3{margin:0 0 4px}
-.quests .quest{padding:6px 12px;border-bottom:1px solid #221f1a}.quests .quest .help{margin:4px 0}.quests details summary{cursor:pointer;font-size:.85rem;color:var(--muted)}
+.quests .bar{grid-template-columns:minmax(9em,13em) 1fr auto}
+.quests h3 small{font-family:var(--body);font-size:.75rem;letter-spacing:0}
+.quests .qsec{padding:4px 12px 8px;border-bottom:1px solid var(--line)}.quests .qsec h4{margin:4px 0;font-family:var(--display);font-size:.78rem;color:var(--gold)}
+.quests .qnow{padding:6px 0;border-bottom:1px solid #221f1a}.quests .qnow:last-child{border-bottom:0}.quests .help{margin:4px 0}.quests .help .btn{font-size:.72rem;padding:1px 8px;margin-left:4px}
+.quests .qf{padding:8px 12px}.quests .qlist{padding:0 12px}
+.quests .qrow{border-bottom:1px solid #221f1a}.quests .qrow>summary{list-style:none;cursor:pointer;padding:7px 0}.quests .qrow>summary::-webkit-details-marker{display:none}.quests .qrow[open]>summary span:first-child{color:var(--gold-2)}
+.quests .qbody{padding:0 0 8px 1.6em}.quests .qi{display:inline-block;width:1.1em;text-align:center;font-weight:normal}.quests .qi.done{color:var(--gold)}.quests .qi.failed{color:var(--bad)}.quests .qi.new{color:var(--muted)}
+.quests .qgrp>summary{cursor:pointer;padding:7px 0;font-size:.85rem;color:var(--muted)}
 .coll .num small{font-size:.7rem;font-family:var(--body);letter-spacing:0}
 
 /* equipment grid */

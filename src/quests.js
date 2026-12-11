@@ -22,7 +22,8 @@
       let lastReq = -1; steps.forEach((s, i) => { if (hit[i] && !s.opt) lastReq = i; });
       const done = steps.filter((s, i) => hit[i] || (!s.opt && i < lastReq)).map(s => s.id);
       const req = steps.filter(s => !s.opt), next = req.find(s => !done.includes(s.id));
-      return { id: q.id, done, seen: steps.filter((s, i) => hit[i]).map(s => s.id), started: done.length > 0, complete: req.length > 0 && !next, next: next ? next.id : null };
+      const complete = req.length > 0 && !next, failed = !complete && test(q.fail, ctx); // fail: optional quest-level condition (NPC dead, quest closed)
+      return { id: q.id, done, seen: steps.filter((s, i) => hit[i]).map(s => s.id), started: done.length > 0, complete, failed, next: next && !failed ? next.id : null };
     });
   }
   const cut = s => s.length > 80 ? s.slice(0, 79) + "…" : s; // the server keeps 80 characters per string (functions/api/characters.js)
@@ -30,8 +31,14 @@
   function summarize(Q, results) {
     const byId = new Map(((Q && Q.quests) || []).map(q => [q.id, q]));
     return results.map(r => { const q = byId.get(r.id); if (!q) return null; const req = q.steps.filter(s => !s.opt), nx = q.steps.find(s => s.id === r.next);
-      return { npc: q.npc, d: req.filter(s => r.done.includes(s.id)).length, t: req.length, st: r.complete ? "done" : r.started ? "on" : "new", next: nx ? cut(nx.t.es) : undefined, where: nx && nx.h ? cut(nx.h.es) : undefined }; }).filter(Boolean);
+      return { npc: q.npc, d: req.filter(s => r.done.includes(s.id)).length, t: req.length, st: r.complete ? "done" : r.failed ? "failed" : r.started ? "on" : "new", next: nx ? cut(nx.t.es) : undefined, where: nx && nx.h ? cut(nx.h.es) : undefined }; }).filter(Boolean);
   }
-  const api = { test, evaluate, summarize };
+  // Status for the UI filters and the "right now" ordering: done / failed / on (in progress) / new (not started)
+  const status = r => r.complete ? "done" : r.failed ? "failed" : r.started ? "on" : "new";
+  // Urgency of an in-progress quest (higher first): the next step is a choice that closes paths, then quests with a warning,
+  // then the ones closest to the end (fraction of required steps done).
+  function urgency(q, r) { const nx = q.steps.find(s => s.id === r.next), req = q.steps.filter(s => !s.opt);
+    return (nx && nx.choice ? 100 : 0) + (q.warn ? 10 : 0) + req.filter(s => r.done.includes(s.id)).length / (req.length || 1); }
+  const api = { test, evaluate, summarize, status, urgency };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Quests = api;
 })(typeof self !== "undefined" ? self : this);

@@ -319,18 +319,42 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     renderDiary(c);
     const pq = $("#plq"); if (pq) pq.oninput = () => { PL.q = pq.value; const pos = pq.selectionStart; renderProgress(c); const n = $("#plq"); if (n) { n.focus(); n.setSelectionRange(pos, pos); } };
   }
-  // NPC quests (pilot): one row per NPC with the next step; the full list folds away because it spoils the story
+  // NPC quests: built to hold every NPC without flooding the tab. "Right now" = the in-progress quests with a next step, most
+  // urgent first (a choice that closes paths, then quests with a warning, then the ones closest to the end), at most 5; below,
+  // one compact row per quest (tap to unfold the steps, which spoil the story), filtered by status / base-DLC / "has a choice";
+  // completed and failed quests fold away in their own groups. The map has a "Misiones" layer with each next step.
+  const QF = { st: "all", dlc: "all", choice: false, open: new Set() };
+  document.addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.q) { if (d.open) QF.open.add(d.dataset.q); else QF.open.delete(d.dataset.q); } }, true);
+  document.addEventListener("click", e => { const b = e.target.closest("[data-qf]"); if (!b || !CUR) return; const [k, v] = b.dataset.qf.split(":"); QF[k] = k === "choice" ? !QF.choice : v; renderProgress(CUR); });
   function questPane(c) {
     if (!QUESTS || !c.quests || !c.quests.length) return "";
     const L = I18N.lang === "en" ? "en" : "es", byId = new Map(QUESTS.quests.map(q => [q.id, q]));
-    const rows = c.quests.map(r => { const q = byId.get(r.id); if (!q) return "";
-      const req = q.steps.filter(s => !s.opt), nd = req.filter(s => r.done.includes(s.id)).length, pct = Math.round(100 * nd / (req.length || 1)), nx = q.steps.find(s => s.id === r.next);
-      const state = r.complete ? T("Completada") : r.started ? T("En curso") : T("Sin empezar");
-      const step = s => { const ok = r.done.includes(s.id); return `<div class="row${ok ? " done" : ""}"><div class="n">${esc(s.t[L])}${s.opt ? `<span class="tag">${T("opcional")}</span>` : ""}</div><div class="q">${ok ? (r.seen.includes(s.id) ? "✓" : `<span title="${T("Deducido: un paso posterior ya está hecho")}">✓*</span>`) : "○"}</div>${s.h ? `<div class="m">${esc(s.h[L])}</div>` : ""}</div>`; };
-      return `<div class="quest"><div class="bar"><span>${esc(q.npc)}</span><i><b style="width:${pct}%;background:${r.complete ? "var(--gold)" : "var(--gold-dim, #8a7a3a)"}"></b></i><span class="num">${nd} / ${req.length} <small class="muted">${state}</small></span></div>
-        ${nx ? `<p class="help"><b>${T("Siguiente:")}</b> ${esc(nx.t[L])}${nx.h ? ` · ${esc(nx.h[L])}` : ""}</p>` : ""}${q.warn ? `<p class="help">⚠ ${esc(q.warn[L])}</p>` : ""}
-        <details><summary>${T("Todos los pasos (contiene spoilers)")}</summary><div class="list">${q.steps.map(step).join("")}</div>${q.guide ? `<p class="help"><a href="${esc(q.guide)}" target="_blank" rel="noopener">${T("Guía detallada en Let Me Guide You (de Kat)")}</a></p>` : ""}</details></div>`; }).join("");
-    return `<div class="pane frame coll quests"><h3>${T("Misiones de NPC")} <span class="tag">${T("piloto")}</span></h3>${rows}<p class="help">${T("Leído de los indicadores de evento de tu partida. Es una primera versión con pocos NPC: si un paso no cuadra con lo que has hecho en el juego, avísanos.")}</p></div>`;
+    const all = c.quests.map(r => ({ r, q: byId.get(r.id) })).filter(x => x.q).map(x => Object.assign(x, { st: Quests.status(x.r), choice: x.q.steps.some(s => s.choice) }));
+    const ICON = { on: "◐", new: "○", done: "✓", failed: "✕" }, LBL = { on: T("En curso"), new: T("Sin empezar"), done: T("Completada"), failed: T("Fallida") };
+    const nextOf = ({ q, r }) => q.steps.find(s => s.id === r.next);
+    const mapLink = s => s && s.at ? ` <a class="btn" href="map.html#focus=${encodeURIComponent(s.at)}">${T("Ver en el mapa")}</a>` : "";
+    const bar = ({ q, r, st }) => { const req = q.steps.filter(s => !s.opt), nd = req.filter(s => r.done.includes(s.id)).length, pct = Math.round(100 * nd / (req.length || 1));
+      return `<i><b style="width:${pct}%;background:${st === "done" ? "var(--gold)" : st === "failed" ? "var(--bad)" : "var(--gold-dim, #8a7a3a)"}"></b></i><span class="num">${nd} / ${req.length}</span>`; };
+    const nextLine = x => { const nx = nextOf(x); return nx ? `<p class="help"><b>${T("Siguiente:")}</b> ${esc(nx.t[L])}${nx.h ? ` · ${esc(nx.h[L])}` : ""}${nx.choice ? ` <span class="tag">${T("elección")}</span>` : ""}${mapLink(nx)}</p>` : ""; };
+    const warnLine = ({ q }) => q.warn ? `<p class="help">⚠ ${esc(q.warn[L])}</p>` : "";
+    const step = r => s => { const ok = r.done.includes(s.id); return `<div class="row${ok ? " done" : ""}"><div class="n">${esc(s.t[L])}${s.opt ? `<span class="tag">${T("opcional")}</span>` : ""}${s.choice ? `<span class="tag">${T("elección")}</span>` : ""}</div><div class="q">${ok ? (r.seen.includes(s.id) ? "✓" : `<span title="${T("Deducido: un paso posterior ya está hecho")}">✓*</span>`) : "○"}</div>${s.h ? `<div class="m">${esc(s.h[L])}</div>` : ""}</div>`; };
+    const row = x => `<details class="qrow" data-q="${esc(x.q.id)}"${QF.open.has(x.q.id) ? " open" : ""}><summary class="bar"><span><b class="qi ${x.st}" title="${LBL[x.st]}">${ICON[x.st]}</b> ${esc(x.q.npc)}${x.q.dlc ? ` <small class="muted">${T("DLC")}</small>` : ""}</span>${bar(x)}</summary>
+      <div class="qbody">${nextLine(x)}${warnLine(x)}<p class="help muted">${T("Todos los pasos (contiene spoilers):")}</p><div class="list">${x.q.steps.map(step(x.r)).join("")}</div>${x.q.guide ? `<p class="help"><a href="${esc(x.q.guide)}" target="_blank" rel="noopener">${T("Guía detallada en Let Me Guide You (de Kat)")}</a></p>` : ""}</div></details>`;
+    // right now
+    const now = all.filter(x => x.st === "on" && x.r.next).sort((a, b) => Quests.urgency(b.q, b.r) - Quests.urgency(a.q, a.r)).slice(0, 5);
+    const card = x => `<div class="qnow"><div class="bar"><span>${esc(x.q.npc)}</span>${bar(x)}</div>${nextLine(x)}${warnLine(x)}</div>`;
+    // filters + list
+    const cnt = k => all.filter(x => x.st === k).length;
+    const f = all.filter(x => (QF.st === "all" || x.st === QF.st) && (QF.dlc === "all" || (QF.dlc === "dlc") === !!x.q.dlc) && (!QF.choice || x.choice));
+    const open = f.filter(x => x.st === "on" || x.st === "new"), done = f.filter(x => x.st === "done"), failed = f.filter(x => x.st === "failed");
+    const chip = (k, v, label) => `<button class="cat" data-qf="${k}:${v}" aria-pressed="${k === "choice" ? QF.choice : QF[k] === v}">${label}</button>`;
+    const fold = (xs, label) => xs.length ? `<details class="qgrp"${QF.st === "done" || QF.st === "failed" ? " open" : ""}><summary>${label} <span class="muted">${xs.length}</span></summary>${xs.map(row).join("")}</details>` : "";
+    const hasDLC = all.some(x => x.q.dlc);
+    return `<div class="pane frame coll quests"><h3>${T("Misiones de NPC")} <span class="tag">${T("piloto")}</span> <small class="muted">${T("{0} en curso · {1} completadas · {2} sin empezar", cnt("on"), cnt("done"), cnt("new"))}${cnt("failed") ? " · " + T("{0} fallidas", cnt("failed")) : ""}</small></h3>
+      ${now.length ? `<div class="qsec"><h4>${T("Ahora mismo")}</h4>${now.map(card).join("")}</div>` : ""}
+      <div class="plf qf">${chip("st", "all", T("Todas"))}${chip("st", "on", T("En curso"))}${chip("st", "new", T("Sin empezar"))}${chip("st", "done", T("Completadas"))}${cnt("failed") ? chip("st", "failed", T("Fallidas")) : ""}${hasDLC ? chip("dlc", "base", T("Juego base")) + chip("dlc", "dlc", T("DLC")) + (QF.dlc !== "all" ? chip("dlc", "all", "×") : "") : ""}${chip("choice", 1, "⚠ " + T("Con elección"))}</div>
+      <div class="qlist">${open.map(row).join("")}${fold(done, T("Completadas"))}${fold(failed, T("Fallidas"))}${f.length ? "" : `<p class="help">${T("Ninguna misión con estos filtros.")}</p>`}</div>
+      <p class="help">${T("Leído de los indicadores de evento de tu partida. Es una primera versión con pocos NPC: si un paso no cuadra con lo que has hecho en el juego, avísanos.")}</p></div>`;
   }
   // ---- session diary (from the account's snapshots) ---------------------------
   const DIARY = { cache: {} };

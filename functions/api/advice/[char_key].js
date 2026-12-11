@@ -100,7 +100,7 @@ export function buildContext(row, S, FLAGS, PROG, profile) {
   lines.push(`# Cenizas (espíritus y de guerra) (${(S.ashes || []).length}): ${(S.ashes || []).slice(0, 80).join(", ")}`);
   lines.push(`# Objetos clave: ${(S.keyItems || []).join(", ")}`);
   lines.push(`\n# Progreso: gracias ${gv.size}/${FLAGS.graces.length}; jefes ${bosses.filter(b => b.done).length}/${bosses.length} (principales ${bosses.filter(b => b.t === "main" && b.done).length}/${bosses.filter(b => b.t === "main").length}); zonas de mapa reveladas ${(p.regions || []).length}.`);
-  if (Array.isArray(S.quests) && S.quests.length) { const st = { done: "completada", on: "en curso", new: "sin empezar" };
+  if (Array.isArray(S.quests) && S.quests.length) { const st = { done: "completada", on: "en curso", new: "sin empezar", failed: "fallida (ya no se puede completar)" };
     lines.push(`Misiones de NPC (seguimiento parcial, solo estos NPC; leído de los flags del save): ${S.quests.map(q => `${q.npc} ${q.d}/${q.t} pasos, ${st[q.st] || q.st}${q.next ? ` — siguiente: ${q.next}${q.where ? ` (${q.where})` : ""}` : ""}`).join("; ")}.`); }
   lines.push(`Gracias por región (descubiertas/total): ${Object.entries(graceByRegion).map(([r, o]) => `${r} ${o.done}/${o.total}`).join("; ")}`);
   lines.push(`Jefes por región [✓ vencido, ✗ pendiente]: ${Object.entries(byRegion).map(([r, bs]) => `${r}: ${bs.map(b => (b.done ? "✓" : "✗") + b.n + (b.rem ? "*" : "")).join(", ")}`).join(" | ")}`);
