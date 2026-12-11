@@ -129,9 +129,10 @@ def fetch_pages(names, kind_of=None):
         if alt:
             print(f"  variantes para {len(missing)} sin página: {len(alt)} títulos", flush=True)
             got = W.wikitext(list(alt))
-            for v, (title, txt) in got.items():
-                for n in alt[v]:
-                    found.setdefault(n, (title, txt))
+            for n in missing:  # first variant that exists, in title_variants order (not in request order)
+                for v in W.title_variants(n, kind_of.get(n))[1:]:
+                    if v in got:
+                        found[n] = got[v]; break
     return found
 
 

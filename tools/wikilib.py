@@ -188,11 +188,15 @@ def title_variants(n, kind=None):
     """Títulos que puede tener la página de un objeto, del más probable al menos (variantes de afinidad solo en armas)."""
     v = [n]
     if "[" in n:
+        v.append(re.sub(r"\s*\[(\d+)\]$", r" \1", n))  # eldenring.wiki.gg: "Golden Rune [1]" lives at "Golden Rune 1"
         v.append(n.replace("[", "(").replace("]", ")"))
         v.append(re.sub(r"\s*\[\d+\]$", "", n))
     for pre in ("Ash of War: ", "Note: ", "Map: "):
         if n.startswith(pre):
             v.append(n[len(pre):])
+    m = re.match(r"^(.*?)\s*\((\d+)\)$", n)  # a few game names use "(N)" for the tier: "Armorer's Cookbook (5)"
+    if m:
+        v.append(f"{m.group(1)} {m.group(2)}")
     if n.startswith("Map: "):
         v.append(n[len("Map: "):] + " (map)")
     if kind == "weapon":
