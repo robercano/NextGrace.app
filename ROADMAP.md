@@ -140,6 +140,15 @@ from R2 under `/gamedata/`, like the icons):
 8. [ ] **Bosses and enemies with positions** (`.msb`), DLC Scadutree / Revered Spirit Ash fragment positions.
 9. [ ] **NPC quests** (`.esd` talk scripts + `.emevd` events, decompiled): per-NPC state chains from flag checks, labelled by
    hand with the dialogue text → a real quest tracker. A project of its own; after 1–3.
+   - [x] Pilot (2026-12-11, `tl-v139`, `PROMPT_VERSION` 9): Ranni, Blaidd, Millicent, Sellen and Fia. Milestone steps written
+     for Next Grace (es/en) in `nextgrace-assets/gamedata/quests.json` (served as `/gamedata/quests.json`), each with a
+     condition: event flag, boss defeated or item owned; `src/quests.js` evaluates them while the save's flags are in memory
+     (a required step also counts when a later one is done: "✓*"). Progress tab: "Misiones de NPC" pane (next step, warning,
+     full list folded as spoilers, link to the NPC's page on Kat's "Let Me Guide You" guide). The summary carries
+     `quests` (done/total/next) → advisor context and MCP `get_character`. Flags were cross-checked between community flag
+     logs (er-save-manager's quest log, EldenRingTool, elden-map); nothing copied from them or from the guide.
+   - [ ] Rob: check the five NPCs against real saves (a step that is wrong → fix its flag in `quests.json`).
+   - [ ] Then the other ~37 NPCs (DLC included), fail states (NPC dead / quest closed) and a map layer for the next step.
 
 ## Pending / ideas
 

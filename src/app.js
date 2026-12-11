@@ -14,7 +14,7 @@
  * Conventions: every user-visible string is Spanish wrapped in T() (English in src/i18n.js); HTML is built with template
  * strings and esc() for any value that comes from the save; CUR is the character on screen, SAVE the parsed file.
  */
-async function main(DB, FLAGS, REQS, UNOBT, PICKUPS){ // PICKUPS: gamedata/pickups_pos.json (positions extracted from the game, served from R2) or null
+async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gamedata/pickups_pos.json (positions extracted from the game, served from R2) or null; QUESTS: gamedata/quests.json (NPC quest steps, src/quests.js) or null
   // ---- state & helpers ---------------------------------------------------------
   const $ = s => document.querySelector(s);
   I18N.apply();
@@ -102,7 +102,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS){ // PICKUPS: gamedata/picku
 
   // ---- requirement tags (data from src/rules.js canUse) ------------------------
   const STAT_SHORT0 = { str: "FUE", dex: "DES", int: "INT", fai: "FE", arc: "ARC" }; const STAT_SHORT = new Proxy(STAT_SHORT0, { get: (o, k) => o[k] ? T(o[k]) : o[k] });
-  self.TL_USE = (c, it) => canUse(c, it); self.TL_WEIGHT = it => weightOf(it); self.TL_LOAD = c => R.equipLoad(c); // used by cloud.js when building the account summary
+  self.TL_USE = (c, it) => canUse(c, it); self.TL_WEIGHT = it => weightOf(it); self.TL_LOAD = c => R.equipLoad(c); self.TL_QUESTS = QUESTS; // used by cloud.js when building the account summary
   // attack rating from the game params (gamedata/ar.json) with the character's effective stats, one- and two-handed, and the
   // real scaling letters of this weapon and affinity; null until ar.json is loaded (or when it is not published)
   self.TL_AR = (c, it) => { if (!self.AR || !AR.ready) return null; const st = effStats(c), a1 = AR.compute(it.id, it.level, st, false); if (!a1) return null; const a2 = AR.compute(it.id, it.level, st, true); return { ar: a1.total, ar2: a2 && a2.total !== a1.total ? a2.total : undefined, sc: Object.fromEntries(Object.entries(a1.scaling).filter(([, v]) => v !== "-")) }; };
@@ -313,10 +313,24 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS){ // PICKUPS: gamedata/picku
     const coll = `<div class="pane frame coll"><h3>${T("Colección")}</h3><div class="bars">${COLL.map(collRow).join("")}</div><p class="help">${T("Objetos únicos que existen en el juego y cuántos tiene este personaje (inventario y cofre, cualquier nivel de mejora). Toca una fila para ver los que faltan y dónde se consiguen.")}${hasDLC ? "" : " " + T("El DLC se cuenta aparte cuando la partida lo tiene.")}</p></div>`;
     el.innerHTML = `<div id="diary"></div><div class="kv tiles">${tile("graces", T("Gracias"))}${tile("main", T("Jefes principales"))}${tile("field", T("Jefes de campo"))}${tile("rem", T("Remembranzas"))}${tile("world", T("Objetos únicos"))}<div><b>${(c.progress.regions || []).length} / ${Object.keys(FLAGS.mapRegions || {}).length}</b><span>${T("Zonas de mapa")}</span></div></div>
       ${panel || `<p class="help">${T("Toca una casilla para ver la lista de pendientes y hechos.")}</p>`}
+      ${questPane(c)}
       ${coll}
       <details><summary>${T("Marcas manuales ({0})", Marks.all(CK).length)}</summary><p class="help">${T("Lo que has marcado a mano para este personaje (lugares en el mapa, jefes, gracias, objetos). Se guarda en este navegador{0}. \"Exportar\" copia el JSON.", Cloud.user() ? T(" y en tu cuenta (sincronizado con Steam)") : T("; si entras con Steam (botón de cuenta arriba) se sincroniza entre dispositivos"))}</p><div class="list">${Marks.all(CK).map(e => `<div class="row"><div class="n">${esc(e.k)} · ${esc(markName(e))}</div><div class="q">${e.at} <button class="btn" data-unmark="${esc(e.k)}|${esc(e.id)}">${T("quitar")}</button></div></div>`).join("") || `<p class="help">${T("Ninguna todavía.")}</p>`}</div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="marksExport">${T("Exportar")}</button><label class="btn" for="marksImport">${T("Importar")}</label><input id="marksImport" type="file" accept=".json" hidden></div></details>`;
     renderDiary(c);
     const pq = $("#plq"); if (pq) pq.oninput = () => { PL.q = pq.value; const pos = pq.selectionStart; renderProgress(c); const n = $("#plq"); if (n) { n.focus(); n.setSelectionRange(pos, pos); } };
+  }
+  // NPC quests (pilot): one row per NPC with the next step; the full list folds away because it spoils the story
+  function questPane(c) {
+    if (!QUESTS || !c.quests || !c.quests.length) return "";
+    const L = I18N.lang === "en" ? "en" : "es", byId = new Map(QUESTS.quests.map(q => [q.id, q]));
+    const rows = c.quests.map(r => { const q = byId.get(r.id); if (!q) return "";
+      const req = q.steps.filter(s => !s.opt), nd = req.filter(s => r.done.includes(s.id)).length, pct = Math.round(100 * nd / (req.length || 1)), nx = q.steps.find(s => s.id === r.next);
+      const state = r.complete ? T("Completada") : r.started ? T("En curso") : T("Sin empezar");
+      const step = s => { const ok = r.done.includes(s.id); return `<div class="row${ok ? " done" : ""}"><div class="n">${esc(s.t[L])}${s.opt ? `<span class="tag">${T("opcional")}</span>` : ""}</div><div class="q">${ok ? (r.seen.includes(s.id) ? "✓" : `<span title="${T("Deducido: un paso posterior ya está hecho")}">✓*</span>`) : "○"}</div>${s.h ? `<div class="m">${esc(s.h[L])}</div>` : ""}</div>`; };
+      return `<div class="quest"><div class="bar"><span>${esc(q.npc)}</span><i><b style="width:${pct}%;background:${r.complete ? "var(--gold)" : "var(--gold-dim, #8a7a3a)"}"></b></i><span class="num">${nd} / ${req.length} <small class="muted">${state}</small></span></div>
+        ${nx ? `<p class="help"><b>${T("Siguiente:")}</b> ${esc(nx.t[L])}${nx.h ? ` · ${esc(nx.h[L])}` : ""}</p>` : ""}${q.warn ? `<p class="help">⚠ ${esc(q.warn[L])}</p>` : ""}
+        <details><summary>${T("Todos los pasos (contiene spoilers)")}</summary><div class="list">${q.steps.map(step).join("")}</div>${q.guide ? `<p class="help"><a href="${esc(q.guide)}" target="_blank" rel="noopener">${T("Guía detallada en Let Me Guide You (de Kat)")}</a></p>` : ""}</details></div>`; }).join("");
+    return `<div class="pane frame coll quests"><h3>${T("Misiones de NPC")} <span class="tag">${T("piloto")}</span></h3>${rows}<p class="help">${T("Leído de los indicadores de evento de tu partida. Es una primera versión con pocos NPC: si un paso no cuadra con lo que has hecho en el juego, avísanos.")}</p></div>`;
   }
   // ---- session diary (from the account's snapshots) ---------------------------
   const DIARY = { cache: {} };
@@ -439,6 +453,8 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS){ // PICKUPS: gamedata/picku
           // flags of the world pickups the game data knows (gamedata/pickups_pos.json): lets the map tell a looted spot from an untouched one
           pickedFlags: PICKUPS && PICKUPS.pickups ? [...new Set(PICKUPS.pickups.map(p => p.flag).filter(f => f && flag(f)))] : [] };
         c.gone = computeGone(c, flag);
+        if (QUESTS && self.Quests) { const bossByName = new Map(FLAGS.bosses.map(b => [b.name, b.id])), haveNames = new Set(c.all.map(i => i.name));
+          c.quests = Quests.evaluate(QUESTS, { flag, boss: n => bossByName.has(n) && flag(bossByName.get(n)) === true, item: n => haveNames.has(n) }); }
         // diagnostics: index.html#flags=9140-9199,22000800 lists which of those event flags are set (local only, nothing is sent)
         const probe = (location.hash.match(/flags=([\d,\-]+)/) || [])[1];
         if (probe) { const ids = []; for (const part of probe.split(",")) { const [a, b] = part.split("-").map(Number); for (let i = a; i <= (b || a) && ids.length < 5000; i++) ids.push(i); }
@@ -813,5 +829,5 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS){ // PICKUPS: gamedata/picku
   } catch (e) {}
 }
 
-Promise.all([fetch("data/items.json").then(r => r.json()), fetch("data/flags.json").then(r => r.json()), fetch("data/reqs.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("data/unobtainable.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("gamedata/pickups_pos.json").then(r => r.ok ? r.json() : null).catch(() => null)]).then(([db, fl, rq, un, pk]) => main(db, fl, rq, un, pk)).catch(e => { document.getElementById("msg").textContent = T("No se pudo cargar la base de datos de objetos: {0}", e.message); });
+Promise.all([fetch("data/items.json").then(r => r.json()), fetch("data/flags.json").then(r => r.json()), fetch("data/reqs.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("data/unobtainable.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("gamedata/pickups_pos.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("gamedata/quests.json").then(r => r.ok ? r.json() : null).catch(() => null)]).then(([db, fl, rq, un, pk, qs]) => main(db, fl, rq, un, pk, qs)).catch(e => { document.getElementById("msg").textContent = T("No se pudo cargar la base de datos de objetos: {0}", e.message); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

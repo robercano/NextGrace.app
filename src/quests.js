@@ -1,0 +1,37 @@
+// NPC quest tracker: evaluates gamedata/quests.json (private repo nextgrace-assets → R2, served as /gamedata/quests.json)
+// against a character while its event flags are still in memory. Pure: works in the browser (window.Quests) and in Node.
+// A step's `when` is a condition: a number = that event flag is set; {boss: name} = boss defeated; {item: name} = owned now;
+// {any: [...]} / {all: [...]}. Flags only record what happened, and some steps can be skipped (e.g. never meeting Renna at the
+// church), so a required step also counts as done when a later required step is done ("implied").
+(function (root) {
+  function test(cond, ctx) {
+    if (cond == null) return false;
+    if (typeof cond === "number") return ctx.flag(cond) === true;
+    if (Array.isArray(cond.any)) return cond.any.some(c => test(c, ctx));
+    if (Array.isArray(cond.all)) return cond.all.length > 0 && cond.all.every(c => test(c, ctx));
+    if (cond.boss) return !!ctx.boss(cond.boss);
+    if (cond.item) return !!ctx.item(cond.item);
+    return false;
+  }
+  // ctx: { flag(id) → true/false/null, boss(name) → bool, item(name) → bool }
+  // → [{ id, done: [stepId], seen: [stepId] (set by the save itself), started, complete, next: stepId|null }]
+  function evaluate(Q, ctx) {
+    if (!Q || !Array.isArray(Q.quests)) return [];
+    return Q.quests.map(q => {
+      const steps = q.steps || [], hit = steps.map(s => test(s.when, ctx));
+      let lastReq = -1; steps.forEach((s, i) => { if (hit[i] && !s.opt) lastReq = i; });
+      const done = steps.filter((s, i) => hit[i] || (!s.opt && i < lastReq)).map(s => s.id);
+      const req = steps.filter(s => !s.opt), next = req.find(s => !done.includes(s.id));
+      return { id: q.id, done, seen: steps.filter((s, i) => hit[i]).map(s => s.id), started: done.length > 0, complete: req.length > 0 && !next, next: next ? next.id : null };
+    });
+  }
+  const cut = s => s.length > 80 ? s.slice(0, 79) + "…" : s; // the server keeps 80 characters per string (functions/api/characters.js)
+  // Compact form for the account summary (Cloud.summarize → the advisor and the MCP read it); texts in Spanish like the context.
+  function summarize(Q, results) {
+    const byId = new Map(((Q && Q.quests) || []).map(q => [q.id, q]));
+    return results.map(r => { const q = byId.get(r.id); if (!q) return null; const req = q.steps.filter(s => !s.opt), nx = q.steps.find(s => s.id === r.next);
+      return { npc: q.npc, d: req.filter(s => r.done.includes(s.id)).length, t: req.length, st: r.complete ? "done" : r.started ? "on" : "new", next: nx ? cut(nx.t.es) : undefined, where: nx && nx.h ? cut(nx.h.es) : undefined }; }).filter(Boolean);
+  }
+  const api = { test, evaluate, summarize };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Quests = api;
+})(typeof self !== "undefined" ? self : this);

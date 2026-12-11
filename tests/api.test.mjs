@@ -185,3 +185,24 @@ test("ar: the attack-rating calculator reads gamedata/ar.json and applies the ga
   assert.equal(JSON.stringify(magic.unmet), JSON.stringify(["dex"])); assert.equal(magic.types[0].bonus, -22); assert.equal(magic.types[1].total, 83);
   assert.equal(sb.AR.compute(999, 0, st), null);
 });
+
+test("quests: gamedata/quests.json is served, evaluated from flags/bosses/items, and reaches the advisor context", async () => {
+  const r = await fetch(BASE + "/gamedata/quests.json"); assert.equal(r.status, 200); const Q = await r.json();
+  const sb = { self: null }; sb.self = sb; vm.createContext(sb); vm.runInContext(readFileSync("src/quests.js", "utf8"), sb); const Qs = sb.Quests;
+  const ctx = (flags, bosses = [], items = []) => ({ flag: id => flags.includes(id), boss: n => bosses.includes(n), item: n => items.includes(n) });
+  let [q] = Qs.evaluate(Q, ctx([])); assert.equal(q.started, false); assert.equal(q.next, "b");
+  [q] = Qs.evaluate(Q, ctx([1002])); assert.deepEqual([...q.done], ["b"]); assert.equal(q.next, "c");
+  [q] = Qs.evaluate(Q, ctx([], [], ["Dark Moon Ring"])); assert.deepEqual([...q.done], ["b", "c", "d"], "earlier required steps are implied, the optional one is not"); assert.deepEqual([...q.seen], ["d"]); assert.equal(q.next, "e");
+  [q] = Qs.evaluate(Q, ctx([1005])); assert.equal(q.started, false, "all: needs every flag");
+  [q] = Qs.evaluate(Q, ctx([1001, 1005, 1006])); assert.equal(q.complete, true); assert.equal(q.next, null);
+  const S = Qs.summarize(Q, Qs.evaluate(Q, ctx([1002]))); assert.equal(S[0].d, 1); assert.equal(S[0].t, 4); assert.equal(S[0].next, "Paso C");
+  const put = await j("/api/characters", { method: "PUT", body: { characters: [{ char_key: CK, name: "Tester", level: 30, class: "Prophet", playtime: 3600, summary: summary(30, { quests: JSON.parse(JSON.stringify(S)) }) }] } }); assert.equal(put.status, 200);
+  const c = await j("/api/advice/" + encodeURIComponent(CK) + "?ctx=1"); assert.match(c.body.context, /Misiones de NPC .*Demo NPC 1\/4 pasos, en curso — siguiente: Paso C/);
+});
+test("data: quests.json (nextgrace-assets, when checked out next to this repo) names real bosses and items, unique step ids", () => {
+  let Q; try { Q = JSON.parse(readFileSync("../nextgrace-assets/gamedata/quests.json", "utf8")); } catch (e) { return; } // not in CI: the file is private
+  const items = JSON.parse(readFileSync("data/items.json", "utf8")).items, flags = JSON.parse(readFileSync("data/flags.json", "utf8"));
+  const names = new Set(Object.values(items).map(e => e.n)), bosses = new Set(flags.bosses.map(b => b.name));
+  const walk = c => { if (typeof c === "number") return assert.ok(flags.bst[Math.floor(c / 1000)] !== undefined, "flag not in the save's table: " + c); if (c.any || c.all) return (c.any || c.all).forEach(walk); if (c.boss) return assert.ok(bosses.has(c.boss), "boss " + c.boss); if (c.item) return assert.ok(names.has(c.item), "item " + c.item); assert.fail("bad condition " + JSON.stringify(c)); };
+  for (const q of Q.quests) { const ids = q.steps.map(s => s.id); assert.equal(new Set(ids).size, ids.length, q.id); for (const s of q.steps) { walk(s.when); assert.ok(s.t.es && s.t.en, q.id + "/" + s.id); } }
+});

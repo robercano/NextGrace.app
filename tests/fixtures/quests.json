@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "note": "Test fixture: made-up flags, same shape as nextgrace-assets/gamedata/quests.json.",
+  "quests": [
+    { "id": "demo", "npc": "Demo NPC", "guide": "https://example.org/demo", "warn": { "es": "aviso", "en": "warning" },
+      "steps": [
+        { "id": "a", "opt": true, "when": 1001, "t": { "es": "Paso A", "en": "Step A" } },
+        { "id": "b", "when": 1002, "t": { "es": "Paso B", "en": "Step B" }, "h": { "es": "Donde B", "en": "Where B" } },
+        { "id": "c", "when": { "boss": "Margit, the Fell Omen" }, "t": { "es": "Paso C", "en": "Step C" } },
+        { "id": "d", "when": { "any": [1004, { "item": "Dark Moon Ring" }] }, "t": { "es": "Paso D", "en": "Step D" }, "h": { "es": "Donde D", "en": "Where D" } },
+        { "id": "e", "when": { "all": [1005, 1006] }, "t": { "es": "Paso E", "en": "Step E" } }
+      ] }
+  ]
+}

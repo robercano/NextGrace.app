@@ -41,7 +41,9 @@
         ashes: (c.all || []).filter(i => i.cat === "ashes" || i.cat === "ashes_of_war").map(i => i.name),
         stones: Object.fromEntries((c.all || []).filter(i => /Smithing Stone/.test(i.name)).map(i => [i.name, i.qty || 1])),
         keyItems: (c.all || []).filter(i => i.cat === "key_items").map(i => i.name).slice(0, 300),
-        flasks: { crimson: c.crimsonFlasks, cerulean: c.ceruleanFlasks }, talismanSlots: 1 + (c.talismanSlots || 0), greatRuneActive: !!c.greatRuneActive, matchmakingWpnLvl: c.matchmakingWpnLvl, blessings: { scadutree: c.scadutree || 0, revered: c.revered || 0 }, lastGrace: c.lastGrace };
+        flasks: { crimson: c.crimsonFlasks, cerulean: c.ceruleanFlasks }, talismanSlots: 1 + (c.talismanSlots || 0), greatRuneActive: !!c.greatRuneActive, matchmakingWpnLvl: c.matchmakingWpnLvl, blessings: { scadutree: c.scadutree || 0, revered: c.revered || 0 }, lastGrace: c.lastGrace,
+        // NPC quests (pilot, src/quests.js): per NPC steps done / total and the next step, in Spanish like the rest of the context
+        quests: c.quests && root.Quests && root.TL_QUESTS ? root.Quests.summarize(root.TL_QUESTS, c.quests) : undefined };
     },
     pushed() { return pushP.catch(() => null); },
     pushCharacters(chars) {
