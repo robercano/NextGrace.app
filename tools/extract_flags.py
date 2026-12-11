@@ -37,9 +37,16 @@ for m in re.finditer(r"\((\d+),\s*\"([^\"]+)\"\)", rd(os.path.join(ER, "bosses.r
 # "defeated" flag vs the 9xxx boss flag): drop those duplicates. And give a region to its field bosses that came without one
 # (from the map in the flag id: m18 Stranded Graveyard, m60_43_33 Weeping Peninsula, m60_50_40 Dragonbarrow, m12_03 Deeproot).
 DUPLICATES = {10000850, 16000800, 13000800, 15000800, 19000810, 31220800}  # Margit, Rykard, Maliketh, Malenia, Radagon/Elden Beast, Godskin Apostle & Noble
+# 11 Dec 2026: more of the same duplicates, whose names differ only in spelling ("and" vs "&", "Faram", "Edtree"...), and
+# Borealis's flag: ER-Save-Editor has 1054560800, but the game sets 1254560800 (the boss lives in a large m60 tile, like the
+# Night's Cavalry Duo at 1248550800; see the Souls Modding event flag list).
+DUPLICATES |= {1051360800, 30010800, 30030800, 30100800, 30120800, 31030800, 31060800, 31070800, 31100800, 31110800, 31180800,
+               32050800, 11000850}
+FLAG_FIX = {1054560800: 1254560800}  # Borealis the Freezing Fog
 REGION_FIX = {18000850: "Stranded Graveyard", 1043330800: "Weeping Peninsula", 1050400800: "Greyoll's Dragonbarrow", 12030390: "Deeproot Depths"}
 bosses = [b for b in bosses if b["id"] not in DUPLICATES]
 for b in bosses:
+    b["id"] = FLAG_FIX.get(b["id"], b["id"])
     if b["id"] in REGION_FIX and not b["region"]: b["region"] = REGION_FIX[b["id"]]
 
 out = {"bst": bst, "graces": graces, "bosses": bosses}
