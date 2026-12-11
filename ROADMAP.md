@@ -22,7 +22,7 @@ Owner: Rob (moderator). Developed against two of his characters: a high-level As
 ## Save format (what was hard to find)
 
 - BND4, header 0x300; 10 slots × (MD5 0x10 + 0x280000); UserData10 after them (active slots +0x1954, profiles +0x195E stride 0x24C: name, level +34, playtime +38; SteamID +4).
-- Slot: GaItem map (0x1400 entries), PlayerGameData 0x1B0 (attributes, runes, UTF-16 name, class, keepsake, +0xBE talisman pouches, +0xBF a spirit-ash level (it went 0→3→4 while Godrick's rune stayed equipped; it was misread as the Great Rune until 2026-11-04). The equipped Great Rune is NOT in the equipment tables (slot 10 reads 0xFFFFFFFF with a rune on): it is one of the event flags 9800–9807, found by diffing a save with and without it (9800 = Godrick's, 9803 = none; 9801 seen on a character with another rune, to be identified; `src/app.js`), +0xF7 rune active, +0xF9/+0xFA flasks), equipment blocks, inventory (12-byte records), spells, quick slots and pouch (as GaItem handles), storage, 29 bytes of scalars (deaths, last grace), event flags 0x1BF99F.
+- Slot: GaItem map (0x1400 entries), PlayerGameData 0x1B0 (attributes, runes, UTF-16 name, class, keepsake, +0xBE talisman pouches, +0xBF a spirit-ash level (it went 0→3→4 while Godrick's rune stayed equipped; it was misread as the Great Rune until 2026-11-04). The equipped Great Rune is in EquippedItems+0x84 (goods handle 0xB0000000 | 191–196, 0 if none; right after the pouch), not in the equipment id table (slot 10 reads 0xFFFFFFFF) nor in event flags 9800–9809 (those pick random NPC placements; misread as the rune until 2026-12-11), +0xF7 rune active, +0xF9/+0xFA flasks), equipment blocks, inventory (12-byte records), spells, quick slots and pouch (as GaItem handles), storage, 29 bytes of scalars (deaths, last grace), event flags 0x1BF99F.
 - Event flags: `block = id/1000 → pos` (SaveForge's BST table); byte = pos·125 + (id%1000)/8; bit = 7 − (id%1000)%8.
 - Weapon id = base·10000 + affinity·100 + level; somber max +10, normal +25.
 
@@ -45,7 +45,7 @@ Owner: Rob (moderator). Developed against two of his characters: a high-level As
 3. Progress from event flags; map with graces, bosses, places, pending items by place, marker editor.
 4. Redesign in the style of the game's menus; hierarchy save → character → Sheet/Map → tabs.
 5. Glyphs by type on the map, place filters, visited/pending states, manual marks per character.
-6. Equipped Great Rune (offset +0xBF).
+6. Equipped Great Rune (EquippedItems+0x84 since 2026-12-11; earlier +0xBF and flags 9800–9807 were wrong).
 7. Alpha with account: Steam OpenID, D1, marks sync, character summaries, community markers with moderation; conversion to Worker with assets.
 8. Glossary with explanations and links on the sheet; moderation with the "send as pending" checkbox.
 9. Progress with tappable tiles → pending/done/all lists by region and link to the filtered map (`map.html#l=boss&t=main&s=todo`); All/Pending/Done selector on the map.
@@ -153,7 +153,6 @@ from R2 under `/gamedata/`, like the icons):
 - [ ] DLC: Scadutree Blessing / Revered Spirit Ash levels on the sheet (they live in PlayerGameData; Elden Ring Compass reads them).
 - [ ] Advisor, paid tier / bring-your-own-key: let a user paste their own Anthropic key (kept in their browser, calling Anthropic directly) to use the advisor free of charge for the site, and/or charge for the service using the site's key. Decided as the future model if the advisor is to be monetised; not now.
 - [ ] Advisor: if it bothers that it is cut when the site is closed right away, move to a D1 queue + Worker cron. Wiki tool (check scaling/requirements before recommending weapons); maybe "what to do today in 1 hour".
-- [ ] Confirm the Great Rune id table (values other than 0, 3 and 10).
 - [ ] Map: boss pins (2 Dec 2026: 32 of 35 main bosses, 154 of 167 in all after dropping 6 duplicate bosses from flags.json and giving 4 field bosses their region; regions whose name differs from the wiki place via `_regions`; the DLC ones and the Ashen Capital at the grace of
   their area via `data/overrides/boss_places.json`, "near X" when it is not the arena; several bosses at one spot fanned out;
   route stops that name a boss are pinned too). Missing: Divine Beast Dancing Lion, Promised Consort Radahn, Midra (legacy

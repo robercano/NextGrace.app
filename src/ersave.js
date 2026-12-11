@@ -123,7 +123,7 @@
     for (let i = 0; i < 10; i++) { const id = r.u32(); r.skip(4); if (id && id !== 0xFFFFFFFF) quick.push(id); }
     r.skip(4);
     for (let i = 0; i < 6; i++) { const id = r.u32(); r.skip(4); if (id && id !== 0xFFFFFFFF) pouch.push(id); }
-    r.skip(8);
+    const greatRuneHandle = r.u32(); r.skip(4); // equipped Great Rune: goods handle 0xB0000000 | id (191–196), 0 if none; then its key-item index
     r.skip(0x18); // gestures equipped
     const nProj = r.i32(); r.skip(nProj * 8);
     r.skip(0x9C); // equipped items (again)
@@ -145,7 +145,7 @@
     return {
       ver, mapId, name, level, runes, totalRunes, stats, hp, maxHp, baseMaxHp, fp, maxFp, baseMaxFp, sp, maxSp, baseMaxSp,
       buildups, gender, archetype, className: CLASSES[archetype] || ("#" + archetype), voice, gift, giftName: GIFTS[gift] || ("#" + gift),
-      talismanSlots, spiritLevel, matchmakingWpnLvl, greatRuneActive: !!greatRuneActive, crimsonFlasks, ceruleanFlasks,
+      talismanSlots, spiritLevel, matchmakingWpnLvl, greatRuneActive: !!greatRuneActive, greatRuneHandle, crimsonFlasks, ceruleanFlasks,
       armStyle, activeSlots, equipIndex, equipIds, equipHandles, inventory, storage, spells, quick, pouch, physick, regions,
       clearCount, deaths, lastGrace, eventFlagsOffset, eventFlags, gaMap, pgdOffset,
     };
@@ -227,11 +227,13 @@
     const stoKeys = char.storage.key.map(it => Object.assign({ qty: it.qty, handle: it.handle, idx: it.idx, stored: true }, R.resolveHandle(it.handle, gm)));
     const eq = char.equipHandles;
     const h = x => (x && x !== 0xFFFFFFFF) ? R.resolveHandle(x, gm) : null;
-    // Equipped Great Rune: slot 10 of the EquippedItems id table per EldenRing-SaveForge spec/06-equipment.md — but it reads
-    // 0xFFFFFFFF even with a rune equipped, so app.js overrides this from event flags 9800–9807 (see there). Kept as a fallback.
-    // (PlayerGameData+0xBF was used before: wrong, it is a spirit-ash level.)
+    // Equipped Great Rune: EquippedItems+0x84 holds its goods handle (0xB0000000 | id, 191–196), 0 if none (er-save-manager,
+    // docs/technical/save-format/elden-ring.md). Not the event flags 9800–9809 (those pick random NPC placements, misread as
+    // the rune until 2026-12-11) nor PlayerGameData+0xBF (a spirit-ash level). Slot 10 of the id table stays as a fallback.
     const GR_NAMES = { 191: "Godrick's Great Rune", 192: "Radahn's Great Rune", 193: "Morgott's Great Rune", 194: "Rykard's Great Rune", 195: "Mohg's Great Rune", 196: "Malenia's Great Rune" };
-    const grId = char.equipIds && char.equipIds.greatRune; const grn = grId !== undefined && grId !== 0xFFFFFFFF && grId !== 0 ? (grId & 0x0FFFFFFF) : 0;
+    const grH = char.greatRuneHandle >>> 0, grId = char.equipIds && char.equipIds.greatRune;
+    const grn = grH && grH !== 0xFFFFFFFF && (grH >>> 28) === 0xB ? (grH & 0x0FFFFFFF)
+      : grId !== undefined && grId !== 0xFFFFFFFF && grId !== 0 ? (grId & 0x0FFFFFFF) : 0;
     const equipped = {
       greatRune: grn ? Object.assign({ kind: "goods", cat: "key_items", sub: "" }, R.byId((0x40000000 + grn) >>> 0, "goods") || {}, { id: (0x40000000 + grn) >>> 0, name: GR_NAMES[grn] || ("Great Rune #" + grn), display: GR_NAMES[grn] || ("Great Rune #" + grn) }) : null,
       rh: eq.rh.map(h), lh: eq.lh.map(h), arrows: eq.arrows.map(h), bolts: eq.bolts.map(h),
