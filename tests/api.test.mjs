@@ -192,6 +192,7 @@ test("quests: gamedata/quests.json is served, evaluated from flags/bosses/items,
   const ctx = (flags, bosses = [], items = []) => ({ flag: id => flags.includes(id), boss: n => bosses.includes(n), item: n => items.includes(n) });
   const ev = (...a) => Qs.evaluate(Q, ctx(...a)).filter(r => r.id === "demo");
   const [o] = Qs.evaluate(Q, ctx([2002, 2001])); assert.equal(o.failed, true); assert.equal(o.next, null); assert.equal(Qs.status(o), "failed");
+  const [o3] = Qs.evaluate(Q, ctx([2002, 2001, 2004])); assert.equal(o3.failed, false, "not: a flag that saves the quest");
   const [o2] = Qs.evaluate(Q, ctx([2002])); assert.equal(Qs.status(o2), "on"); assert.ok(Qs.urgency(Q.quests[0], o2) >= 100, "a choice next comes first");
   let [q] = ev([]); assert.equal(q.started, false); assert.equal(q.next, "b");
   [q] = ev([1002]); assert.deepEqual([...q.done], ["b"]); assert.equal(q.next, "c");
@@ -208,6 +209,6 @@ test("data: quests.json (nextgrace-assets, when checked out next to this repo) n
   const names = new Set(Object.values(items).map(e => e.n)), bosses = new Set(flags.bosses.map(b => b.name));
   let gpos = []; try { gpos = JSON.parse(readFileSync("../nextgrace-assets/gamedata/graces_pos.json", "utf8")).graces; } catch (e) {}
   const placeNames = new Set([...JSON.parse(readFileSync("data/places.json", "utf8")).places.filter(p => !p.region).map(p => p.name), ...gpos.map(g => g.name), ...bosses].map(n => n.toLowerCase())); // "at": what map.html can pin
-  const walk = c => { if (typeof c === "number") return assert.ok(flags.bst[Math.floor(c / 1000)] !== undefined, "flag not in the save's table: " + c); if (c.any || c.all) return (c.any || c.all).forEach(walk); if (c.boss) return assert.ok(bosses.has(c.boss), "boss " + c.boss); if (c.item) return assert.ok(names.has(c.item), "item " + c.item); assert.fail("bad condition " + JSON.stringify(c)); };
+  const walk = c => { if (typeof c === "number") return assert.ok(flags.bst[Math.floor(c / 1000)] !== undefined, "flag not in the save's table: " + c); if (c.any || c.all) return (c.any || c.all).forEach(walk); if (c.not != null) return walk(c.not); if (c.boss) return assert.ok(bosses.has(c.boss), "boss " + c.boss); if (c.item) return assert.ok(names.has(c.item), "item " + c.item); assert.fail("bad condition " + JSON.stringify(c)); };
   for (const q of Q.quests) { const ids = q.steps.map(s => s.id); assert.equal(new Set(ids).size, ids.length, q.id); for (const s of q.steps) { walk(s.when); assert.ok(s.t.es && s.t.en, q.id + "/" + s.id); if (s.at) assert.ok(placeNames.has(s.at.toLowerCase()), "map place " + s.at); } if (q.fail) walk(q.fail); }
 });

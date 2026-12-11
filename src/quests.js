@@ -1,7 +1,7 @@
 // NPC quest tracker: evaluates gamedata/quests.json (private repo nextgrace-assets → R2, served as /gamedata/quests.json)
 // against a character while its event flags are still in memory. Pure: works in the browser (window.Quests) and in Node.
 // A step's `when` is a condition: a number = that event flag is set; {boss: name} = boss defeated; {item: name} = owned now;
-// {any: [...]} / {all: [...]}. Flags only record what happened, and some steps can be skipped (e.g. never meeting Renna at the
+// {any: [...]} / {all: [...]} / {not: cond}. Flags only record what happened, and some steps can be skipped (e.g. never meeting Renna at the
 // church), so a required step also counts as done when a later required step is done ("implied").
 (function (root) {
   function test(cond, ctx) {
@@ -9,6 +9,7 @@
     if (typeof cond === "number") return ctx.flag(cond) === true;
     if (Array.isArray(cond.any)) return cond.any.some(c => test(c, ctx));
     if (Array.isArray(cond.all)) return cond.all.length > 0 && cond.all.every(c => test(c, ctx));
+    if (cond.not != null) return !test(cond.not, ctx);
     if (cond.boss) return !!ctx.boss(cond.boss);
     if (cond.item) return !!ctx.item(cond.item);
     return false;

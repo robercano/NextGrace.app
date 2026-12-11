@@ -152,8 +152,11 @@ from R2 under `/gamedata/`, like the icons):
      closest to the end), one compact row per quest that unfolds the steps, filters (status, base/DLC, "con elección"),
      completed and failed quests folded; map layer "Misiones" with a pin at each active quest's next step (`at` per step);
      optional quest-level `fail` condition (status "fallida"), no data for it yet.
-   - [ ] Rob: check the five NPCs against real saves (a step that is wrong → fix its flag in `quests.json`).
-   - [ ] Then the other ~37 NPCs (DLC included), fail states (NPC dead / quest closed) and a map layer for the next step.
+   - [x] Five more NPCs (2026-12-11, `tl-v141`): Iron Fist Alexander, Nepheli Loux, Goldmask & Brother Corhyn (fails once
+     Maliketh is dead without the revelation: `{not: cond}` added to the conditions), Dung Eater, Hyetta (the Frenzied
+     Flame is an optional "choice" step, not needed to close her story).
+   - [ ] Rob: check the ten NPCs against real saves (a step that is wrong → fix its flag in `quests.json`).
+   - [ ] Then the other ~32 NPCs (DLC included), fail states (NPC dead / quest closed) and a map layer for the next step.
 
 ## Pending / ideas
 
