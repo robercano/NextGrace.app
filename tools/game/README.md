@@ -78,3 +78,33 @@ from the wiki. Needs the game unpacked with UXM (the `menu` folder is enough), W
    `python tools/game/tile_map.py` writes `icons/map/tiles/<rev>/<layer>/<z>/<x>/<y>.webp` and `icons/map/tiles/manifest.json`
    in the assets repo; commit and push there and `sync-r2` uploads them. The map uses the tiles as soon as the manifest is in
    the bucket (the manifest has a ten-minute cache; tiles are immutable, a new run gets a new `<rev>` folder).
+
+## 5. Lore, dialogue and NPC quest scripts (15 minutes)
+
+The game's own text (item descriptions = the lore, every NPC line) and the scripts behind NPC quests (event scripts and
+talk scripts: which flag each step sets and checks, what the NPC gives), so quests and lore no longer depend on wikis or
+guides. Needs the game unpacked with UXM (`msg`, `event` and `script\talk` folders) and the same Python 3.13 with
+soulstruct; **no WitchyBND needed**: the scripts open the `.msgbnd.dcx`, `.emevd.dcx` and `.talkesdbnd.dcx` files directly
+(a folder WitchyBND already unpacked also works). Everything goes to `nextgrace-assets/gamesrc/`, which is **not** synced
+to the bucket and not served; what the site uses from it (lore texts, quest steps) is decided later and copied to
+`gamedata/` by a separate step.
+
+1. Text, English and Spanish, base game + DLC:
+   `py tools\game\text_from_msg.py "C:\...\ELDEN RING\Game\msg"` → `gamesrc/text/en/*.json`, `gamesrc/text/es/*.json`
+   (one file per table: `GoodsCaption`, `WeaponCaption`, `TalkMsg`, `NpcName`, `PlaceName`…; `--langs engus spaspain spaar`
+   adds Latin-American Spanish).
+2. Event scripts: `py tools\game\events_from_emevd.py "C:\...\ELDEN RING\Game\event"` → `gamesrc/events/<map>.json` (every
+   event, instructions decoded with soulstruct's `er-common.emedf.json`), `names.json` (instruction names) and `index.json`
+   (event flag → events that set / check it, item lot → events that award it, calls with their arguments resolved).
+3. TalkParam (talk id → TalkMsg line), into a work folder outside the repos:
+   `py tools\game\params_from_regulation.py "C:\...\ELDEN RING\Game\regulation.bin" C:\ng-work TalkParam NpcParam ShopLineupParam`
+4. Talk scripts: `py tools\game\talk_from_esd.py "C:\...\ELDEN RING\Game\script\talk" --talkparam C:\ng-work\TalkParam.csv`
+   → `gamesrc/talk/<map>.json` (every NPC script as readable state machines), `index.json` (per script: talk ids, flags set
+   and checked, item lots, items given, shops, menu options; flag → scripts) and `dialogue_en.json` / `dialogue_es.json`
+   (each script's lines in order). Command names come from ESDLang's documentation, downloaded once to
+   `%USERPROFILE%\.nextgrace-cache` (without internet they show as ids and the index still works).
+5. Each script prints a summary and writes `report.json` next to its output (errors included). Commit and push `gamesrc/`
+   in `nextgrace-assets` (the CSVs stay in the work folder: never in a repo).
+
+`python tools/game/selftest_text_scripts.py` checks the three readers against synthetic files that soulstruct writes (no
+game data involved).

@@ -137,6 +137,9 @@ from R2 under `/gamedata/`, like the icons):
 6. [ ] **Crafting** (`EquipMtrlSetParam` + cookbooks): what the character can craft with what it carries.
 7. [ ] **Game text** (`.fmg`): official Spanish names (full Spanish UI, English kept as alias for the wiki) and item
    descriptions; served from R2 like the icons.
+   - [~] Extraction ready (2026-12-11): `tools/game/text_from_msg.py` reads the `.msgbnd.dcx` files directly (no WitchyBND)
+     → `nextgrace-assets/gamesrc/text/<en|es>/<Table>.json` (not synced, not served). Pending: Rob runs it; then decide with
+     him how the site uses the lore (descriptions in item details, advisor context…).
 8. [ ] **Bosses and enemies with positions** (`.msb`), DLC Scadutree / Revered Spirit Ash fragment positions.
 9. [ ] **NPC quests** (`.esd` talk scripts + `.emevd` events, decompiled): per-NPC state chains from flag checks, labelled by
    hand with the dialogue text → a real quest tracker. A project of its own; after 1–3.
@@ -157,6 +160,11 @@ from R2 under `/gamedata/`, like the icons):
      Flame is an optional "choice" step, not needed to close her story).
    - [ ] Rob: check the ten NPCs against real saves (a step that is wrong → fix its flag in `quests.json`).
    - [ ] Then the other ~32 NPCs (DLC included), fail states (NPC dead / quest closed) and a map layer for the next step.
+   - [~] Quest data from the game itself (2026-12-11): `tools/game/events_from_emevd.py` (EMEVD event scripts → flag /
+     item-lot index, parameterised calls resolved) and `tools/game/talk_from_esd.py` (talk ESDs → readable state machines,
+     flags set/checked per NPC script, dialogue lines via TalkParam + TalkMsg) write to `nextgrace-assets/gamesrc/`
+     (tools/game/README.md §5). Pending: Rob runs them; then rebuild/verify quest steps from these instead of community
+     flag lists and guides.
 
 ## Pending / ideas
 
