@@ -17,7 +17,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="src/shell.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
 <style>
 :root{--bg:#0b0a0a;--panel:#121110;--panel-2:#1c1a18;--panel-s:#1c1a18;--line:#3a352c;--line-2:#5a5240;--fg:#dcd3bf;--fg-2:#b7ad97;--muted:#7d7563;--accent:#c9a44a;--accent-fg:#1a1508;--gold:#c9a44a;--gold-2:#e2c272;--gold-dim:#8c7332;--ok:#7fb069;--bad:#c85a4a;--user:#5e8fd6;
   --display:"Cinzel",Georgia,"Times New Roman",serif;--body:"EB Garamond",Georgia,"Times New Roman",serif;color-scheme:dark}
@@ -190,7 +190,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   let CUR = chars.find(c => String(c.slot) === curSlot) || chars[0] || null;
   if (CUR) sel.value = String(chars.indexOf(CUR));
   // account: community markers from the database + marks sync (both optional)
-  if (Cloud.available()) { try { const cm = await Cloud.markers(); community = community.concat(cm.map(m => ({ x: m.x, y: m.y, layer: m.layer, item: m.item, note: m.note, by: m.by, status: m.status, id: m.id, remote: true }))); } catch (e) {} }
+  if (Cloud.available()) { try { const cm = await Cloud.markers(); community = community.concat(cm.map(m => ({ x: m.x, y: m.y, layer: m.layer, item: m.item, note: m.note, by: m.by, status: m.status, id: m.id, mine: !!m.mine, remote: true }))); } catch (e) {} }
   async function syncMarks() { if (!Cloud.user() || !CUR) return; const ck = Marks.charKey(CUR), n = Marks.all(ck).length; const r = await Cloud.syncMarks(ck); if (r && !r.error && Marks.all(ck).length !== n) render(); }
 
   const baseKey = i => { let n = i.name || ""; if (i.kind === "weapon" && i.infusion && i.infusion !== "Standard" && n.startsWith(i.infusion + " ")) n = n.slice(i.infusion.length + 1); if (i.kind !== "talisman") n = n.replace(/\s*\+\d+$/, ""); return n.toLowerCase(); };
@@ -326,7 +326,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     const remoteIds = new Set(community.filter(m => m.remote).map(m => m.id));
     for (const m of community.concat(userMarkers.filter(m => !(m.remoteId && remoteIds.has(m.remoteId))))) { if ((m.layer || "tlb") !== layer || !match(m.item || "") && !match(m.note || "")) continue; const own = have ? have.has((m.item || "").toLowerCase().replace(/\s*\+\d+$/, "")) : false;
       const st = m.status === "pending" ? T(" · pendiente de revisión") : m.status === "rejected" ? T(" · rechazado") : m.remote ? "" : m.remoteId ? T(" · enviado") : T(" · solo en este navegador");
-      L.marker([m.y, m.x], { icon: itemPin(m, "user" + (m.status === "pending" ? " todo" : "")) || pin("user" + (m.status === "pending" ? " todo" : ""), "user") }).bindPopup(`<div class="popup"><h4>${m.item ? wl(m.item) : T("Marcador")}</h4><div class="m">${esc(m.note || "")}${own ? " · " + T("ya lo tienes") : ""}${m.by ? " · " + T("por {0}", esc(m.by)) : ""}${st}</div>${m.remote && (Cloud.isAdmin() || m.status === "pending") ? `<button class="chip" data-mdel="${m.id}" style="margin-top:6px">${T("Borrar marcador")}</button>` : ""}</div>`).addTo(layers.user); }
+      L.marker([m.y, m.x], { icon: itemPin(m, "user" + (m.status === "pending" ? " todo" : "")) || pin("user" + (m.status === "pending" ? " todo" : ""), "user") }).bindPopup(`<div class="popup"><h4>${m.item ? wl(m.item) : T("Marcador")}</h4><div class="m">${esc(m.note || "")}${own ? " · " + T("ya lo tienes") : ""}${m.by ? " · " + T("por {0}", esc(m.by)) : ""}${st}</div>${m.remote && (Cloud.isAdmin() || m.mine || m.status === "pending") ? `<button class="chip" data-mdel="${m.id}" data-mine="${m.mine ? 1 : ""}" style="margin-top:6px">${T(m.mine && !Cloud.isAdmin() ? "Retirar mi marcador" : "Borrar marcador")}</button>` : ""}</div>`).addTo(layers.user); }
     for (const k in layers) { if (vis[k]) map.addLayer(layers[k]); else map.removeLayer(layers[k]); }
   }
   // ---- Route: ordered stops from the account (advisor / user / agent), pinned by name and listed in a panel (functions/_routes.js)
@@ -389,10 +389,10 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   $("#mCancel").onclick = () => { $("#sheet").hidden = true; };
   $("#mSave").onclick = () => { if (!pending) return; const item = $("#mItem").value.trim(); if (!item) { $("#mItem").focus(); return; }
     const m = Object.assign(pending, { item, note: $("#mNote").value.trim(), at: new Date().toISOString().slice(0, 10) }); userMarkers.push(m); saveUser(); $("#sheet").hidden = true; adding = false; $("#hint").hidden = true; $("#addBtn").setAttribute("aria-pressed", "false"); render();
-    if (Cloud.user()) Cloud.proposeMarker({ layer: m.layer, x: m.x, y: m.y, item: m.item, note: m.note, pending: $("#mPend").checked }).then(r => { if (r && !r.error) { m.remoteId = r.id; m.status = r.status; community.push(Object.assign({}, m, { remote: true, id: r.id, by: Cloud.user().name })); saveUser(); render(); } }); };
+    if (Cloud.user()) Cloud.proposeMarker({ layer: m.layer, x: m.x, y: m.y, item: m.item, note: m.note, pending: $("#mPend").checked }).then(r => { if (r && !r.error) { m.remoteId = r.id; m.status = r.status; community.push(Object.assign({}, m, { remote: true, mine: true, id: r.id, by: Cloud.user().name })); saveUser(); render(); } }); };
   function openUser() { $("#userList").innerHTML = userMarkers.length ? userMarkers.map((m, i) => `<div>${esc(m.item)} <span class="muted">(${m.x}, ${m.y}, ${m.layer})${m.note ? " · " + esc(m.note) : ""}</span> <button class="chip" data-del="${i}">${T("quitar")}</button></div>`).join("") : `<span class="muted">${T("Todavía no has añadido marcadores. Pulsa “+ Añadir” y toca el mapa.")}</span>`; $("#userSheet").hidden = false; }
-  // delete a community marker from its popup: admins any, authors their own pending ones (DELETE /api/markers/:id checks it)
-  document.addEventListener("click", async e => { const b = e.target.closest("[data-mdel]"); if (!b) return; if (!confirm(T("¿Borrar este marcador para todos?"))) return;
+  // delete a community marker from its popup: admins any, authors their own (pending, rejected or approved: withdraw it). DELETE /api/markers/:id checks it
+  document.addEventListener("click", async e => { const b = e.target.closest("[data-mdel]"); if (!b) return; if (!confirm(T(b.dataset.mine && !Cloud.isAdmin() ? "¿Retirar tu marcador del mapa de la comunidad?" : "¿Borrar este marcador para todos?"))) return;
     const r = await Cloud.deleteMarker(+b.dataset.mdel); if (r && r.error) { alert(r.error); return; }
     community = community.filter(m => !(m.remote && m.id === +b.dataset.mdel)); userMarkers = userMarkers.filter(m => m.remoteId !== +b.dataset.mdel); saveUser(); map.closePopup(); render(); });
   $("#userList").onclick = e => { const b = e.target.closest("[data-del]"); if (!b) return; userMarkers.splice(+b.dataset.del, 1); saveUser(); openUser(); render(); };

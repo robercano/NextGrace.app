@@ -61,7 +61,7 @@ The sheet and the map share state only through `localStorage`: `tl.last` (slimme
 | `GET /api/auth/steam`, `/callback`, `POST /logout` | `auth/*` | Steam OpenID; session cookie `tl_session` (token hashed in `sessions`) |
 | `PUT /api/characters` | `characters.js` | upsert summaries (+ a `history` snapshot per distinct playtime) |
 | `GET/PUT /api/marks/:char_key` | `marks/[char_key].js` | manual marks sync |
-| `GET/POST /api/markers`, `DELETE /api/markers/:id`, `GET/POST /api/admin/markers` | `markers/*`, `admin/markers.js` | community markers with moderation (`pending/approved/rejected`) |
+| `GET/POST /api/markers`, `DELETE /api/markers/:id`, `GET/POST /api/admin/markers` | `markers/*`, `admin/markers.js` | community markers with moderation (`pending/approved/rejected`); the author can delete their own in any status, `mine` flags them in the GET |
 | `GET/POST /api/advice/:char_key` | `advice/[char_key].js` | advisor report: cached by hash(summary + lang + PROMPT_VERSION); POST streams ndjson (`{beat}`, `{progress}`, then `{advice}` or `{error}`); one job per character (`advice_jobs`, heartbeat `beat_at` every 10 s: a job silent for 40 s is dead — the Worker died with the browser that started it — and the page watching it starts a new run) |
 | `GET /api/history/:char_key` | `history/[char_key].js` | snapshots for the session diary |
 

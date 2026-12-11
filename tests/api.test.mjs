@@ -69,6 +69,23 @@ test("routes: put/patch/delete, ownership", async () => {
   const g = await j("/api/route/" + encodeURIComponent(CK)); assert.equal(g.body.route, null);
 });
 
+test("markers: the author can withdraw their own marker, approved ones included; others cannot", async () => {
+  const p = await j("/api/markers", { method: "POST", body: { layer: "tlb", x: 100, y: 200, item: "Test Item", note: "withdraw me" } }, "test-user");
+  assert.equal(p.status, 200); assert.equal(p.body.status, "pending"); const id = p.body.id;
+  assert.equal((await j("/api/admin/markers", { method: "POST", body: { id, action: "approve" } })).status, 200);
+  const mine = (await j("/api/markers?layer=tlb", {}, "test-user")).body.markers.find(m => m.id === id); assert.equal(mine.status, "approved"); assert.equal(mine.mine, 1);
+  const theirs = (await j("/api/markers?layer=tlb", {}, "test-nobody")).body.markers.find(m => m.id === id); assert.equal(theirs.mine, 0);
+  assert.equal((await j("/api/markers/" + id, { method: "DELETE" }, "test-nobody")).status, 403);
+  assert.equal((await j("/api/markers/" + id, { method: "DELETE" }, "test-user")).status, 200);
+  assert.ok(!(await j("/api/markers?layer=tlb", {}, "test-nobody")).body.markers.some(m => m.id === id), "gone for everyone");
+});
+
+test("fonts are self-hosted: no Google Fonts requests from the pages", async () => {
+  for (const f of ["index.html", "map.html", "about.html", "privacy.html"]) { const s = readFileSync(f, "utf8"); assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(s), f); assert.match(s, /vendor\/fonts\/fonts\.css/, f); }
+  const css = await fetch(BASE + "/vendor/fonts/fonts.css"); assert.equal(css.status, 200); const text = await css.text();
+  for (const m of text.matchAll(/url\(([^)]+)\)/g)) { const r = await fetch(BASE + "/vendor/fonts/" + m[1]); assert.equal(r.status, 200, m[1]); await r.arrayBuffer(); }
+});
+
 test("gamedata and icons are served from the bucket, with the asset fallback", async () => {
   const g = await fetch(BASE + "/gamedata/graces_pos.json"); assert.equal(g.status, 200); assert.equal(g.headers.get("x-source"), "r2"); assert.match(g.headers.get("cache-control"), /max-age=600/);
   const edge = await fetch(BASE + "/gamedata/graces_pos.json"); assert.ok(["edge", "r2"].includes(edge.headers.get("x-source")));
