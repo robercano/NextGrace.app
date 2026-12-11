@@ -127,7 +127,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS){ // PICKUPS: gamedata/picku
     $("#stats").innerHTML = Object.keys(names).map(k => { const b = BN[k] ? BN[k].reduce((a, x) => a + x.v, 0) : 0;
       return kvr(svg(k) + names[k], b ? `<span class="bonus" title="${T("Base {0} + {1}", S[k], b)}">${S[k] + b}</span>` : S[k], null, k, b ? T("Base {0} · {1}", S[k], BN[k].map(x => "+" + x.v + " " + x.src).join(" · ")) : null); }).join("");
     const gr = c.enriched.equipped.greatRune;
-    $("#kv").innerHTML = kvr(T("Nivel"), c.level, null, "level") + kvr(T("Clase"), wlink(c.className, esc(c.className)), null, "class") + kvr(T("Regalo"), c.gift ? wlink(c.giftName, esc(c.giftName)) : T("ninguno"), null, "gift") + kvr(T("Runas totales"), c.totalRunes.toLocaleString(I18N.locale()), null, "runes") + kvr(T("Muertes"), c.deaths, null, "deaths") + kvr(T("Ciclo"), ng, null, "ng") + kvr(T("Nivel de arma (matchmaking)"), "+" + c.matchmakingWpnLvl, null, "mmlvl") + kvr(T("Runa mayor equipada"), gr ? wlink(gr.name, esc(gr.name)) : T("ninguna"), null, "greatrune") + kvr(T("Runa mayor activa (Arco de Runa)"), c.greatRuneActive ? T("sí") : T("no"), null, "runearc") + kvr(T("Huecos de talismán"), 1 + c.talismanSlots, null, "talismans")
+    $("#kv").innerHTML = kvr(T("Nivel"), c.level, null, "level") + kvr(T("Clase"), wlink(c.className, esc(c.className)), null, "class") + kvr(T("Regalo"), c.gift ? wlink(c.giftName, esc(c.giftName)) : T("ninguno"), null, "gift") + kvr(T("Runas totales"), c.totalRunes.toLocaleString(I18N.locale()), null, "runes") + kvr(T("Muertes"), c.deaths, null, "deaths") + kvr(T("Ciclo"), ng, null, "ng") + kvr(T("Nivel de arma (matchmaking)"), "+" + c.matchmakingWpnLvl, null, "mmlvl") + kvr(T("Runa mayor equipada"), c.grStale ? T("vuelve a abrir el .sl2 para verla") : gr ? wlink(gr.name, esc(gr.name)) : T("ninguna"), null, "greatrune") + kvr(T("Runa mayor activa (Arco de Runa)"), c.greatRuneActive ? T("sí") : T("no"), null, "runearc") + kvr(T("Huecos de talismán"), 1 + c.talismanSlots, null, "talismans")
       // DLC blessings (PlayerGameData +0xF4/+0xF5): only once the save has them or owns DLC items, so base-game sheets stay as they were
       + (c.scadutree || c.revered || (c.all || []).some(i => i.dlc && i.cat !== "info") ? kvr(T("Bendición del Árbol Umbrío"), c.scadutree + " / 20", null, "scadutree") + kvr(T("Bendición de ceniza venerada"), c.revered + " / 10", null, "revered") : "");
     const B = c.buildups;
@@ -804,6 +804,8 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS){ // PICKUPS: gamedata/picku
   try {
     const last = JSON.parse(localStorage.getItem("tl.last") || "null");
     if (last && last.chars && last.chars.length) {
+      // kept before tl-v132: its Great Rune came from event flags 9800–9807 (wrong); drop it until the save is opened again
+      for (const c of last.chars) if (!c.error && c.greatRuneHandle === undefined) { c.enriched.equipped.greatRune = null; c.grStale = true; }
       for (const c of last.chars) if (!c.error) c.all = c.enriched.inventory.concat(c.enriched.keyItems, c.enriched.storage, c.enriched.storageKeys).filter(real);
       showSave({ chars: last.chars }, last.name, last.when);
       $("#foot").textContent = `${last.name} · ${last.when} · ${T("última partida abierta en este navegador; usa \"Abrir otro .sl2\" para actualizar")}`;
