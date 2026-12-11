@@ -12,6 +12,11 @@ html_handling = "none"          # rutas exactas (map.html, icons.html); "/" sigu
 run_worker_first = ["/icons/*", "/gamedata/*"]
 # ficheros que no se publican como assets: ver .assetsignore
 
+# Cron: every minute the Worker resumes the advisor jobs whose run died with the page that started it (advice_jobs queue,
+# functions/api/advice/[char_key].js → processQueue). An idle run is a single D1 query.
+[triggers]
+crons = ["* * * * *"]
+
 [[d1_databases]]
 binding = "DB"
 database_name = "tarnished-ledger"

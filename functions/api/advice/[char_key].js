@@ -21,34 +21,39 @@ const MAX_TOKENS = MAX_TOKENS_DEFAULT; // reported in ADVICE_LIMITS
 export const ADVICE_LIMITS = { cooldownH: COOLDOWN_H, dailyCap: DAILY_CAP, globalDailyCap: GLOBAL_DAILY_CAP, maxTokens: MAX_TOKENS };
 const DEFAULT_MODEL = "claude-opus-5-5";
 const PROMPT_VERSION = 8; // 8: DLC blessings (Scadutree / Revered Spirit Ash levels) in the context; 7: player profile (functions/_profile.js) in the context and the hash + rule to follow it; 6: attack rating per weapon (AR, game params) + the game's scaling letters for the affinity; 5: equip load with/without load talismans + rule; 4: ```route block (stops for the map); 3: "Hoy en 1 hora" section + compact weapon list for big inventories // bump when SYSTEM/buildContext change: the cached report is then considered stale
-const JOB_TTL_S = 240; // a job older than this is assumed dead whatever it says
-const JOB_DEAD_S = 40; // a job that has not written its heartbeat (beat_at, every 10 s) for this long is dead: the Worker that ran it was
-// evicted (it happens when the browser that started it goes away mid-stream). Other tabs then stop waiting and the one that
-// is looking at the report starts a new run.
+const JOB_TTL_S = 300; // an attempt older than this is assumed dead whatever it says
+const JOB_DEAD_S = 40; // an attempt that has not written its heartbeat (beat_at, every 10 s) for this long is dead: the Worker that ran it
+// was evicted (it happens when the browser that started it goes away mid-stream). The job stays in the queue and the cron
+// (worker/index.js → processQueue, every minute) runs it again, so the report is ready next time the page is opened.
+const MAX_ATTEMPTS = 3; // the first run (the POST that asked for it) + 2 resumptions by the cron; then the job is dropped
 
 const hashOf = async (summary, lang, profile) => { const pk = profileKey(profile); return (await sha256((summary || "") + "|" + lang + "|p" + PROMPT_VERSION + (pk ? "|" + pk : ""))).slice(0, 16); };
+// advice_jobs is the queue (one row per character): created on the fly, see db/schema.sql for the columns.
 let jobsReady = false;
-async function jobs(context) {
+async function jobs(env) {
   if (jobsReady) return;
-  await context.env.DB.prepare("CREATE TABLE IF NOT EXISTS advice_jobs (char_key TEXT PRIMARY KEY, hash TEXT, lang TEXT, started_at TEXT NOT NULL)").run();
-  for (const col of ["beat_at TEXT", "progress INTEGER"]) { try { await context.env.DB.prepare(`ALTER TABLE advice_jobs ADD COLUMN ${col}`).run(); } catch (e) {} }
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS advice_jobs (char_key TEXT PRIMARY KEY, hash TEXT, lang TEXT, started_at TEXT NOT NULL)").run();
+  for (const col of ["beat_at TEXT", "progress INTEGER", "steamid TEXT", "run_id TEXT", "attempts INTEGER NOT NULL DEFAULT 1"]) { try { await env.DB.prepare(`ALTER TABLE advice_jobs ADD COLUMN ${col}`).run(); } catch (e) {} }
   jobsReady = true;
 }
+const ageS = t => Math.round((Date.now() - Date.parse(t + "Z")) / 1000);
+const isDead = j => ageS(j.started_at) > JOB_TTL_S || ageS(j.beat_at || j.started_at) > JOB_DEAD_S;
 async function runningJob(context, ck) {
-  await jobs(context);
-  const j = await context.env.DB.prepare("SELECT hash, lang, started_at, beat_at, progress FROM advice_jobs WHERE char_key = ?").bind(ck).first();
+  await jobs(context.env);
+  const j = await context.env.DB.prepare("SELECT hash, lang, started_at, beat_at, progress, steamid, attempts FROM advice_jobs WHERE char_key = ?").bind(ck).first();
   if (!j) return null;
-  const sec = Math.round((Date.now() - Date.parse(j.started_at + "Z")) / 1000);
-  const idle = Math.round((Date.now() - Date.parse((j.beat_at || j.started_at) + "Z")) / 1000);
-  if (sec > JOB_TTL_S || idle > JOB_DEAD_S) { await context.env.DB.prepare("DELETE FROM advice_jobs WHERE char_key = ?").bind(ck).run(); return null; }
-  return { seconds: Math.max(0, sec), lang: j.lang, progress: j.progress || 0 };
+  const dead = isDead(j);
+  // a dead attempt with retries left (and an owner to bill it to: rows from before the queue have none) waits for the cron
+  if (dead && (j.attempts >= MAX_ATTEMPTS || !j.steamid)) { await context.env.DB.prepare("DELETE FROM advice_jobs WHERE char_key = ?").bind(ck).run(); return null; }
+  return { seconds: Math.max(0, ageS(j.started_at)), lang: j.lang, progress: dead ? 0 : j.progress || 0, queued: dead || undefined, attempt: j.attempts };
 }
 
 async function asset(context, path) {
-  const url = new URL(path, context.request.url);
+  const url = new URL(path, context.request ? context.request.url : SITE);
   const r = await context.env.ASSETS.fetch(new Request(url)); if (!r.ok) throw new Error("asset " + path + " " + r.status); return r.json();
 }
 const decode = s => decodeURIComponent(s);
+const SITE = "https://nextgrace.app/";
 
 async function own(context, u, ck) {
   const row = await context.env.DB.prepare("SELECT char_key, owner, name, level, class, playtime, summary, updated_at FROM characters WHERE char_key = ?").bind(ck).first();
@@ -202,27 +207,79 @@ export const onRequestPost = handler(async context => {
   if (used >= DAILY_CAP && u.role !== "admin") return bad("daily cap reached", 429);
   if (u.role !== "admin" && (await usageAll(context)) >= GLOBAL_DAILY_CAP) return bad("global daily cap reached", 429);
   // Long job (30-120 s): answer as a newline-delimited stream with heartbeats so proxies and mobile browsers keep the connection; last line is the result.
+  // The job is queued in D1 first: if this Worker dies (the page was closed mid-stream) the cron picks it up and finishes it.
   const { readable, writable } = new TransformStream(); const w = writable.getWriter(), enc = new TextEncoder();
   const send = obj => w.write(enc.encode(JSON.stringify(obj) + "\n")).catch(() => {});
-  await context.env.DB.prepare("INSERT INTO advice_jobs (char_key, hash, lang, started_at, beat_at, progress) VALUES (?, ?, ?, datetime('now'), datetime('now'), 0) ON CONFLICT(char_key) DO UPDATE SET hash = excluded.hash, lang = excluded.lang, started_at = datetime('now'), beat_at = datetime('now'), progress = 0").bind(ck, hash, lang).run();
+  const runId = crypto.randomUUID();
+  await context.env.DB.prepare("INSERT INTO advice_jobs (char_key, hash, lang, started_at, beat_at, progress, steamid, run_id, attempts) VALUES (?, ?, ?, datetime('now'), datetime('now'), 0, ?, ?, 1) ON CONFLICT(char_key) DO UPDATE SET hash = excluded.hash, lang = excluded.lang, started_at = datetime('now'), beat_at = datetime('now'), progress = 0, steamid = excluded.steamid, run_id = excluded.run_id, attempts = 1").bind(ck, hash, lang, u.steamid, runId).run();
   const job = (async () => {
-    let beat = Date.now(), last = 0; const hb = setInterval(() => send({ beat: Math.round((Date.now() - beat) / 1000) }), 4000);
-    // heartbeat in D1 so other tabs can tell a live job from a dead one (JOB_DEAD_S)
-    const db = setInterval(() => { context.env.DB.prepare("UPDATE advice_jobs SET beat_at = datetime('now'), progress = ? WHERE char_key = ?").bind(last, ck).run().catch(() => {}); }, 10000);
+    const beat = Date.now(); const hb = setInterval(() => send({ beat: Math.round((Date.now() - beat) / 1000) }), 4000);
     try {
-      const g = await generate(context, row, S, n => { if (n - last > 400) { last = n; send({ progress: n }); } }, lang, profile);
-      const split = splitRouteBlock(g.text); g.text = split.text; // the ```route block goes to the routes table, not into the report
-      if (split.stops) { try { const stops = cleanStops(await stopIndex(context), split.stops); await putRoute(context.env, ck, u.steamid, { title: lang === "en" ? "Today in one hour" : "Hoy en 1 hora", stops, source: "advisor" }); } catch (e) { console.error("route block rejected", e && e.message); } }
-      await context.env.DB.batch([
-        context.env.DB.prepare("INSERT INTO advice (char_key, hash, model, text, created_at) VALUES (?, ?, ?, ?, datetime('now')) ON CONFLICT(char_key) DO UPDATE SET hash = excluded.hash, model = excluded.model, text = excluded.text, created_at = datetime('now')").bind(ck, hash, g.model, g.text),
-        context.env.DB.prepare("INSERT INTO advice_log (steamid, char_key, model, in_tokens, out_tokens) VALUES (?, ?, ?, ?, ?)").bind(u.steamid, ck, g.model, g.usage ? g.usage.input_tokens : null, g.usage ? g.usage.output_tokens : null),
-      ]);
-      await send({ advice: { text: g.text, model: g.model, created_at: new Date().toISOString().slice(0, 19).replace("T", " ") }, usage: g.usage, ctx: context.env.ADVICE_MOCK ? g.ctx : undefined });
+      const g = await runJob(context, { ck, steamid: u.steamid, lang, runId, row, S, profile, hash }, n => send({ progress: n }));
+      await send(g.stored === false ? { error: "superseded by another run" } : { advice: { text: g.text, model: g.model, created_at: new Date().toISOString().slice(0, 19).replace("T", " ") }, usage: g.usage, ctx: context.env.ADVICE_MOCK ? g.ctx : undefined });
     } catch (e) {
-      let msg = e && e.message || String(e); if (e instanceof Response) { try { msg = (await e.json()).error || msg; } catch (x) { msg = e.statusText || msg; } }
-      await send({ error: msg });
-    } finally { clearInterval(hb); clearInterval(db); try { await context.env.DB.prepare("DELETE FROM advice_jobs WHERE char_key = ?").bind(ck).run(); } catch (e) {} try { await w.close(); } catch (e) {} }
+      await send({ error: await errText(e) });
+    } finally { clearInterval(hb); try { await w.close(); } catch (e) {} }
   })();
   if (context.waitUntil) context.waitUntil(job);
   return new Response(readable, { headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store", "x-accel-buffering": "no" } });
 });
+
+const errText = async e => { let msg = e && e.message || String(e); if (e instanceof Response) { try { msg = (await e.json()).error || msg; } catch (x) { msg = e.statusText || msg; } } return msg; };
+
+// One attempt of a queued job: generate, then store the report, the route and the log line — only if this attempt still owns
+// the job (run_id), so a run the cron replaced cannot overwrite the newer one. Heartbeat in D1 (beat_at, progress) every 10 s
+// so the GET and the cron can tell a live attempt from a dead one. The job row is deleted at the end, success or not: only an
+// attempt that dies silently (evicted Worker) is left for the cron.
+async function runJob(context, { ck, steamid, lang, runId, row, S, profile, hash }, onProgress) {
+  const DB = context.env.DB; let last = 0;
+  const db = setInterval(() => { DB.prepare("UPDATE advice_jobs SET beat_at = datetime('now'), progress = ? WHERE char_key = ? AND run_id = ?").bind(last, ck, runId).run().catch(() => {}); }, 10000);
+  try {
+    const g = await generate(context, row, S, n => { if (n - last > 400) { last = n; if (onProgress) onProgress(n); } }, lang, profile);
+    const mine = await DB.prepare("SELECT 1 FROM advice_jobs WHERE char_key = ? AND run_id = ?").bind(ck, runId).first();
+    if (!mine) return Object.assign(g, { stored: false });
+    const split = splitRouteBlock(g.text); g.text = split.text; // the ```route block goes to the routes table, not into the report
+    if (split.stops) { try { const stops = cleanStops(await stopIndex(context), split.stops); await putRoute(context.env, ck, steamid, { title: lang === "en" ? "Today in one hour" : "Hoy en 1 hora", stops, source: "advisor" }); } catch (e) { console.error("route block rejected", e && e.message); } }
+    await DB.batch([
+      DB.prepare("INSERT INTO advice (char_key, hash, model, text, created_at) VALUES (?, ?, ?, ?, datetime('now')) ON CONFLICT(char_key) DO UPDATE SET hash = excluded.hash, model = excluded.model, text = excluded.text, created_at = datetime('now')").bind(ck, hash, g.model, g.text),
+      DB.prepare("INSERT INTO advice_log (steamid, char_key, model, in_tokens, out_tokens) VALUES (?, ?, ?, ?, ?)").bind(steamid, ck, g.model, g.usage ? g.usage.input_tokens : null, g.usage ? g.usage.output_tokens : null),
+      DB.prepare("DELETE FROM advice_jobs WHERE char_key = ? AND run_id = ?").bind(ck, runId),
+    ]);
+    return g;
+  } catch (e) {
+    // a model error is final (the page shows it, or the cron logs it): no retry loop on the Claude key
+    try { await DB.prepare("DELETE FROM advice_jobs WHERE char_key = ? AND run_id = ?").bind(ck, runId).run(); } catch (x) {}
+    throw e;
+  } finally { clearInterval(db); }
+}
+
+// Cron (every minute, wrangler.toml [triggers]): resume the jobs whose attempt died (no heartbeat for JOB_DEAD_S) and drop the
+// ones out of attempts. A resumed job uses the character's current summary and profile, so the report matches the latest save.
+export async function processQueue(env, { limit = 3 } = {}) {
+  await jobs(env);
+  const { results } = await env.DB.prepare("SELECT char_key, hash, lang, started_at, beat_at, steamid, run_id, attempts FROM advice_jobs ORDER BY started_at LIMIT 20").all();
+  const done = [];
+  for (const j of results || []) {
+    if (!isDead(j)) continue;
+    if (j.attempts >= MAX_ATTEMPTS || !j.steamid) { await env.DB.prepare("DELETE FROM advice_jobs WHERE char_key = ? AND run_id IS ?").bind(j.char_key, j.run_id).run(); done.push({ ck: j.char_key, dropped: true }); continue; }
+    if (done.filter(d => !d.dropped).length >= limit) break;
+    const runId = crypto.randomUUID();
+    const claim = await env.DB.prepare("UPDATE advice_jobs SET run_id = ?, attempts = attempts + 1, started_at = datetime('now'), beat_at = datetime('now'), progress = 0 WHERE char_key = ? AND run_id IS ?").bind(runId, j.char_key, j.run_id).run();
+    if (!claim.meta || !claim.meta.changes) continue; // another cron run got it
+    done.push({ ck: j.char_key, run: runId });
+  }
+  // run the claimed jobs in parallel: each is mostly waiting on the model
+  const context = { env, request: null };
+  await Promise.all(done.filter(d => d.run).map(async d => {
+    try {
+      const row = await env.DB.prepare("SELECT char_key, owner, name, level, class, playtime, summary, updated_at FROM characters WHERE char_key = ?").bind(d.ck).first();
+      const j = await env.DB.prepare("SELECT lang, steamid FROM advice_jobs WHERE char_key = ? AND run_id = ?").bind(d.ck, d.run).first();
+      if (!row || !j || row.owner !== j.steamid) { await env.DB.prepare("DELETE FROM advice_jobs WHERE char_key = ? AND run_id = ?").bind(d.ck, d.run).run(); d.error = "character gone"; return; }
+      let S; try { S = JSON.parse(row.summary || "{}"); } catch (e) { S = {}; }
+      const profile = await getProfile(env, d.ck);
+      const g = await runJob(context, { ck: d.ck, steamid: j.steamid, lang: j.lang, runId: d.run, row, S, profile, hash: await hashOf(row.summary, j.lang, profile) });
+      d.ok = g.stored !== false;
+    } catch (e) { d.error = await errText(e); console.error("advice queue", d.ck, d.error); }
+  }));
+  return done;
+}

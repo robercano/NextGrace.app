@@ -62,7 +62,7 @@ The sheet and the map share state only through `localStorage`: `tl.last` (slimme
 | `PUT /api/characters` | `characters.js` | upsert summaries (+ a `history` snapshot per distinct playtime) |
 | `GET/PUT /api/marks/:char_key` | `marks/[char_key].js` | manual marks sync |
 | `GET/POST /api/markers`, `DELETE /api/markers/:id`, `GET/POST /api/admin/markers` | `markers/*`, `admin/markers.js` | community markers with moderation (`pending/approved/rejected`); the author can delete their own in any status, `mine` flags them in the GET |
-| `GET/POST /api/advice/:char_key` | `advice/[char_key].js` | advisor report: cached by hash(summary + lang + PROMPT_VERSION); POST streams ndjson (`{beat}`, `{progress}`, then `{advice}` or `{error}`); one job per character (`advice_jobs`, heartbeat `beat_at` every 10 s: a job silent for 40 s is dead — the Worker died with the browser that started it — and the page watching it starts a new run) |
+| `GET/POST /api/advice/:char_key` | `advice/[char_key].js` | advisor report: cached by hash(summary + lang + PROMPT_VERSION); POST streams ndjson (`{beat}`, `{progress}`, then `{advice}` or `{error}`); one job per character (`advice_jobs`, the queue: heartbeat `beat_at` every 10 s; an attempt silent for 40 s is dead — the Worker died with the browser that started it — and the cron `processQueue`, every minute via `scheduled()` in `worker/index.js`, resumes it with a new `run_id`, up to 3 attempts; only the owning attempt stores the report) |
 | `GET /api/history/:char_key` | `history/[char_key].js` | snapshots for the session diary |
 
 `GET/POST /api/advisor` and `GET/POST /api/admin/advisor` (`advisor.js`, `admin/advisor.js`) manage **advisor access** (below).
@@ -77,7 +77,7 @@ The sheet and the map share state only through `localStorage`: `tl.last` (slimme
 
 **Google Drive** (`src/drive.js`, gated by `DRIVE_BETA` in `app.js`): the browser itself downloads the save from the user's Drive (scope `drive.file` + Picker; public ids in `src/site.js`), polls `modifiedTime` every minute while open; the Worker is not involved.
 
-`functions/_lib.js` has `handler` (error wrapper), `json/bad`, `getUser/requireUser`, cookies and hashing. The schema is in `db/schema.sql` (+ `db/migrations/`); `history` and `advice_jobs` are created lazily by the Worker. A character belongs to the Steam account whose id is in the save (`char_key = <steamid>:<slot>`), so only that account can upload or read it.
+`functions/_lib.js` has `handler` (error wrapper), `json/bad`, `getUser/requireUser`, cookies and hashing. The schema is in `db/schema.sql` (+ `db/migrations/`); `history` and `advice_jobs` are created lazily by the Worker. Cron: `[triggers]` in `wrangler.toml` (every minute) → `scheduled()` → advisor queue. A character belongs to the Steam account whose id is in the save (`char_key = <steamid>:<slot>`), so only that account can upload or read it.
 
 ### Advisor access (who may spend the Claude key)
 

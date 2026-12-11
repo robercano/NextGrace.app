@@ -17,7 +17,7 @@ const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ
 /** Index of stop names: Map(normalized name → { name, kind, pinned, layer }) from places.json (places with coordinates), the game's
  * grace positions when extracted (gamedata/graces_pos.json in R2) and flags.json (graces, bosses: listed even without a pin). */
 export async function stopIndex(context) {
-  const get = async p => { const r = await context.env.ASSETS.fetch(new Request(new URL(p, context.request.url))); return r.ok ? r.json() : null; };
+  const get = async p => { const r = await context.env.ASSETS.fetch(new Request(new URL(p, context.request ? context.request.url : "https://nextgrace.app/"))); return r.ok ? r.json() : null; };
   const [F, P, G, BP] = await Promise.all([get("/data/flags.json"), get("/data/places.json"), gameGraces(context.env), get("/data/overrides/boss_places.json").catch(() => null)]);
   const idx = new Map();
   const layerName = l => (l || "").includes("GUGR") ? "underground" : (l || "").includes("SOTE") ? "DLC" : "overworld";

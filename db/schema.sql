@@ -61,6 +61,17 @@ CREATE TABLE IF NOT EXISTS advice_log (
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS advice_log_user ON advice_log(steamid, created_at);
+-- Advisor queue: one job per character. The POST runs it right away (streaming to the page); if that Worker dies (page closed)
+-- the heartbeat stops and the cron resumes it (attempts ≤ 3). The Worker creates/extends this table on the fly too.
+CREATE TABLE IF NOT EXISTS advice_jobs (
+  char_key TEXT PRIMARY KEY,
+  hash TEXT, lang TEXT,
+  started_at TEXT NOT NULL,                    -- start of the current attempt
+  beat_at TEXT, progress INTEGER,              -- heartbeat every 10 s; chars written so far
+  steamid TEXT,                                -- who asked (billed in advice_log)
+  run_id TEXT,                                 -- the attempt that owns the job; only it may store the report
+  attempts INTEGER NOT NULL DEFAULT 1
+);
 
 -- Steam OpenID: verified response nonces, so a return URL opened twice (installed app + browser) still signs in. Created on the fly by the Worker too.
 CREATE TABLE IF NOT EXISTS openid_nonces (

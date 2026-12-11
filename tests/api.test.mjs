@@ -46,6 +46,15 @@ test("advisor (mock): report streamed, stored, and its route block becomes the r
   const ctx = await j("/api/advice/" + encodeURIComponent(CK) + "?ctx=1"); assert.equal(ctx.status, 200); assert.ok(ctx.body.context.length > 200); assert.ok(ctx.body.advice); assert.match(ctx.body.context, /Bendición del Árbol Umbrío 7\/20, Bendición de ceniza venerada 3\/10/);
 });
 
+test("advisor queue: a job whose Worker died waits for the cron, which finishes it", async () => {
+  const P = "/api/advice/" + encodeURIComponent(CK2) + "?lang=es";
+  const q = await j(P, {}, "test-user"); assert.equal(q.status, 200); assert.ok(q.body.running && q.body.running.queued, "dead job reported as queued: " + JSON.stringify(q.body.running));
+  const busy = await j("/api/advice/" + encodeURIComponent(CK2), { method: "POST", body: { lang: "es" } }, "test-user"); assert.ok(busy.body.running, "no second run while queued");
+  const cron = await fetch(BASE + "/__scheduled?cron=" + encodeURIComponent("* * * * *")); assert.equal(cron.status, 200);
+  let g; for (let i = 0; i < 20; i++) { g = await j(P, {}, "test-user"); if (g.body.advice) break; await new Promise(r => setTimeout(r, 500)); }
+  assert.ok(g.body.advice && g.body.advice.text.includes("(mock)"), "report stored by the cron"); assert.equal(g.body.running, null); assert.equal(g.body.stale, false); assert.equal(g.body.used, 1, "billed to the owner");
+});
+
 test("player profile: saved per character, cleaned, in the advisor context and the cache hash", async () => {
   const P = "/api/profile/" + encodeURIComponent(CK);
   const g0 = await j(P + "?lang=en"); assert.equal(g0.status, 200); assert.equal(g0.body.profile, null); assert.ok(g0.body.options.some(o => o.id === "speedrun" && o.label === "Speedrunner"));

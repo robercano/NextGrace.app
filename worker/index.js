@@ -66,6 +66,8 @@ const METHOD = { GET: "onRequestGet", HEAD: "onRequestGet", POST: "onRequestPost
 const GAMEDATA_PUBLIC = /^\/gamedata\/(\w+_pos|ar|equip)\.json$/;
 
 export default {
+  // Cron (wrangler.toml [triggers]): finish the advisor jobs whose Worker died with the page that started them (advice_jobs queue).
+  async scheduled(event, env, ctx) { ctx.waitUntil(advice.processQueue(env).then(r => { if (r.length) console.log("advice queue", JSON.stringify(r)); })); },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) {
