@@ -20,7 +20,7 @@ const maxTokensFor = model => MAX_TOKENS_BY_MODEL[model] || MAX_TOKENS_DEFAULT;
 const MAX_TOKENS = MAX_TOKENS_DEFAULT; // reported in ADVICE_LIMITS
 export const ADVICE_LIMITS = { cooldownH: COOLDOWN_H, dailyCap: DAILY_CAP, globalDailyCap: GLOBAL_DAILY_CAP, maxTokens: MAX_TOKENS };
 const DEFAULT_MODEL = "claude-opus-5-5";
-const PROMPT_VERSION = 7; // 7: player profile (functions/_profile.js) in the context and the hash + rule to follow it; 6: attack rating per weapon (AR, game params) + the game's scaling letters for the affinity; 5: equip load with/without load talismans + rule; 4: ```route block (stops for the map); 3: "Hoy en 1 hora" section + compact weapon list for big inventories // bump when SYSTEM/buildContext change: the cached report is then considered stale
+const PROMPT_VERSION = 8; // 8: DLC blessings (Scadutree / Revered Spirit Ash levels) in the context; 7: player profile (functions/_profile.js) in the context and the hash + rule to follow it; 6: attack rating per weapon (AR, game params) + the game's scaling letters for the affinity; 5: equip load with/without load talismans + rule; 4: ```route block (stops for the map); 3: "Hoy en 1 hora" section + compact weapon list for big inventories // bump when SYSTEM/buildContext change: the cached report is then considered stale
 const JOB_TTL_S = 240; // a job older than this is assumed dead whatever it says
 const JOB_DEAD_S = 40; // a job that has not written its heartbeat (beat_at, every 10 s) for this long is dead: the Worker that ran it was
 // evicted (it happens when the browser that started it goes away mid-stream). Other tabs then stop waiting and the one that
@@ -81,6 +81,7 @@ export function buildContext(row, S, FLAGS, PROG, profile) {
   lines.push(`# Personaje: ${row.name} — ${row.class} nivel ${row.level}, ${S.ng ? "NG+" + S.ng : "NG"}, ${Math.round((S.playtime || 0) / 3600)} h jugadas, ${S.deaths} muertes`);
   lines.push(`Atributos: ${Object.entries(S.stats || {}).map(([k, v]) => k + " " + v).join(", ")}. HP ${S.hp}, FP ${S.fp}, SP ${S.sp}.`);
   lines.push(`Frascos: carmesí ${S.flasks && S.flasks.crimson}, cerúleo ${S.flasks && S.flasks.cerulean}. Huecos de talismán: ${S.talismanSlots}. Runa mayor: ${S.equipped && S.equipped.greatRune || "ninguna"}${S.greatRuneActive ? " (activa)" : ""}. Nivel de arma de matchmaking: +${S.matchmakingWpnLvl}.`);
+  if (S.blessings) lines.push(`DLC (Shadow of the Erdtree): Bendición del Árbol Umbrío ${S.blessings.scadutree}/20, Bendición de ceniza venerada ${S.blessings.revered}/10 (solo cuentan en el Reino de las Sombras).`);
   if (lastGrace) lines.push(`Última gracia de descanso: ${lastGrace.name} (${lastGrace.region}).`);
   const E = S.equipped || {}; const PH = new Set(["Unarmed", "Head", "Body", "Arms", "Legs"]); for (const k of ["rh", "lh", "talismans"]) E[k] = (E[k] || []).filter(x => x && !PH.has(x)); for (const k of ["head", "chest", "arms", "legs"]) if (PH.has(E[k])) E[k] = null;
   lines.push(`Equipado: mano derecha ${(E.rh || []).filter(Boolean).join(" / ") || "-"}; mano izquierda ${(E.lh || []).filter(Boolean).join(" / ") || "-"}; armadura ${[E.head, E.chest, E.arms, E.legs].filter(Boolean).join(", ") || "-"}; talismanes ${(E.talismans || []).filter(Boolean).join(", ") || "-"}; hechizos memorizados ${(S.spells || []).join(", ") || "-"}.`);

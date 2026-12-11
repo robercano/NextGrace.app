@@ -16,7 +16,7 @@ const j = async (path, opts = {}, cookie = "test-admin") => {
 };
 const summary = (level, extra = {}) => ({ level, class: "Prophet", ng: 0, playtime: 3600, deaths: 3, stats: { vig: 20, min: 15, end: 12, str: 10, dex: 10, int: 7, fai: 24, arc: 8 }, hp: 700, fp: 100, sp: 100,
   equipped: { rh: ["Finger Seal"], lh: [], talismans: [], greatRune: null }, progress: { bosses: [], graces: [], picked: [], regions: [] }, itemCount: 4, haveKeys: [1073742015, 268475456, 268485456, 1000125], weapons: [{ n: "Finger Seal", lvl: 0, max: 25 }], talismans: [], spells: [], spellsOwned: [], ashes: [], stones: {}, keyItems: ["Godrick's Great Rune"],
-  armor: [{ n: "Iron Helmet", s: "head", w: 3.8 }, { n: "Kaiden Helm", s: "head", w: 4.6, stored: true }], load: { load: 52.3, max: 85.9, roll: "medium", pct: 61, boosts: ["Great-Jar's Arsenal"], base: { max: 72.2, roll: "heavy", pct: 72 } }, ...extra });
+  armor: [{ n: "Iron Helmet", s: "head", w: 3.8 }, { n: "Kaiden Helm", s: "head", w: 4.6, stored: true }], load: { load: 52.3, max: 85.9, roll: "medium", pct: 61, boosts: ["Great-Jar's Arsenal"], base: { max: 72.2, roll: "heavy", pct: 72 } }, blessings: { scadutree: 7, revered: 3 }, ...extra });
 
 test("health", async () => { const r = await j("/api/health", {}, ""); assert.equal(r.status, 200); assert.equal(r.body.ok, true); assert.equal(r.body.db, true); });
 
@@ -43,7 +43,7 @@ test("advisor (mock): report streamed, stored, and its route block becomes the r
   const g = await j("/api/advice/" + encodeURIComponent(CK) + "?lang=es"); assert.equal(g.status, 200); assert.ok(g.body.advice && g.body.advice.text.includes("(mock)")); assert.ok(!g.body.advice.text.includes("```route"), "route block stripped from the report");
   const rt = await j("/api/route/" + encodeURIComponent(CK)); assert.equal(rt.body.route.source, "advisor"); assert.ok(rt.body.route.stops.length >= 3);
   const kinds = rt.body.route.stops.map(s => s.kind); assert.ok(kinds.includes("text"), "unknown names are kept as text: " + kinds);
-  const ctx = await j("/api/advice/" + encodeURIComponent(CK) + "?ctx=1"); assert.equal(ctx.status, 200); assert.ok(ctx.body.context.length > 200); assert.ok(ctx.body.advice);
+  const ctx = await j("/api/advice/" + encodeURIComponent(CK) + "?ctx=1"); assert.equal(ctx.status, 200); assert.ok(ctx.body.context.length > 200); assert.ok(ctx.body.advice); assert.match(ctx.body.context, /Bendición del Árbol Umbrío 7\/20, Bendición de ceniza venerada 3\/10/);
 });
 
 test("player profile: saved per character, cleaned, in the advisor context and the cache hash", async () => {

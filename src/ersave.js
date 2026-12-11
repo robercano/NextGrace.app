@@ -103,7 +103,8 @@
     r.skip(2); const voice = r.u8(); const gift = r.u8();
     r.skip(2); const talismanSlots = r.u8(); const spiritLevel = r.u8(); // +0xBF: NOT the Great Rune (it tracked a spirit-ash level: 0→3→4 while Godrick's stayed equipped)
     r.skip(0x18);
-    r.skip(2); const matchmakingWpnLvl = r.u8(); r.skip(0x1C);
+    r.skip(2); const matchmakingWpnLvl = r.u8(); r.skip(0x19);
+    const scadutree = r.u8(), revered = r.u8(); r.skip(1); // +0xF4 Scadutree Blessing (0–20), +0xF5 Revered Spirit Ash Blessing (0–10) (er-save-manager; fromsoftware-rs PlayerGameData)
     const greatRuneActive = r.u8(); r.skip(1);
     const crimsonFlasks = r.u8(), ceruleanFlasks = r.u8();
     r.pos = pgStart + 0x1B0;
@@ -145,7 +146,7 @@
     return {
       ver, mapId, name, level, runes, totalRunes, stats, hp, maxHp, baseMaxHp, fp, maxFp, baseMaxFp, sp, maxSp, baseMaxSp,
       buildups, gender, archetype, className: CLASSES[archetype] || ("#" + archetype), voice, gift, giftName: GIFTS[gift] || ("#" + gift),
-      talismanSlots, spiritLevel, matchmakingWpnLvl, greatRuneActive: !!greatRuneActive, greatRuneHandle, crimsonFlasks, ceruleanFlasks,
+      talismanSlots, spiritLevel, matchmakingWpnLvl, scadutree, revered, greatRuneActive: !!greatRuneActive, greatRuneHandle, crimsonFlasks, ceruleanFlasks,
       armStyle, activeSlots, equipIndex, equipIds, equipHandles, inventory, storage, spells, quick, pouch, physick, regions,
       clearCount, deaths, lastGrace, eventFlagsOffset, eventFlags, gaMap, pgdOffset,
     };

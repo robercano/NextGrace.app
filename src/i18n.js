@@ -22,7 +22,7 @@
     "Vigor": "Vigor", "Mente": "Mind", "Resistencia": "Endurance", "Fuerza": "Strength", "Destreza": "Dexterity", "Inteligencia": "Intelligence", "Fe": "Faith", "Arcano": "Arcane",
     "FUE": "STR", "DES": "DEX", "INT": "INT", "FE": "FAI", "ARC": "ARC",
     "Nivel": "Level", "Clase": "Class", "Regalo": "Keepsake", "ninguno": "none", "ninguna": "none", "Runas totales": "Total runes", "Muertes": "Deaths", "Ciclo": "Cycle",
-    "Nivel de arma (matchmaking)": "Weapon level (matchmaking)", "Runa mayor equipada": "Great Rune equipped", "Runa mayor activa (Arco de Runa)": "Great Rune active (Rune Arc)", "sí": "yes", "no": "no", "Huecos de talismán": "Talisman slots",
+    "Nivel de arma (matchmaking)": "Weapon level (matchmaking)", "Runa mayor equipada": "Great Rune equipped", "Runa mayor activa (Arco de Runa)": "Great Rune active (Rune Arc)", "sí": "yes", "no": "no", "Huecos de talismán": "Talisman slots", "Bendición del Árbol Umbrío": "Scadutree Blessing", "Bendición de ceniza venerada": "Revered Spirit Ash Blessing",
     "Veneno": "Poison", "Putrefacción": "Scarlet Rot", "Hemorragia": "Hemorrhage", "Congelación": "Frostbite", "Sueño": "Sleep", "Locura": "Madness", "Muerte": "Death Blight",
     "Carga de equipo": "Equip load", "Carga ligera": "Light Load", "Carga media": "Medium Load", "Carga pesada": "Heavy Load", "Sobrecargado": "Overloaded", "(aprox.)": "(approx.)",
     "Frasco carmesí": "Crimson flask", "Frasco cerúleo": "Cerulean flask", "Hechizos memorizados": "Memorized spells",
