@@ -10,6 +10,15 @@ A reader for Elden Ring PC saves (`ER0000.sl2`) to prepare the next session from
 
 Owner: Rob (moderator). Developed against two of his characters: a high-level Astrologer with almost everything done and a mid-game Prophet. Interface language: Spanish or English (ES/EN toggle in the header; `?lang=en`, stored in `localStorage` `tl.lang`); item names always in English (the wiki's).
 
+## Por probar (Rob)
+
+Everything waiting for Rob to test on the live site or a real save; each thread adds its items and ticks them once confirmed.
+
+- [ ] Item detail (tl-v146): tap any item in Inventario or Equipo → its official description from the game appears (in
+  Spanish with the official Spanish name when the site is in Spanish, in English otherwise).
+- [ ] NPC quests: Millicent's "Vencer al Commander O'Neil" now marks with the boss kill (it used to wait for Gowry).
+- [ ] NPC quests: Dung Eater step "cell" (flag 35008564) marks after opening his cell; if not, tell the guide thread.
+
 ## Architecture
 
 - **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v146`).
