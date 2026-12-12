@@ -86,6 +86,31 @@ def warp_tile(src, M_unit_to_src, z, tx, ty, cv2, np):
     return img, mask
 
 
+def overlay_alpha(src, ref, M, cv2, np, cell=256, max_diff=10.0):
+    """Alpha for a layer drawn over the darkened Lands Between (the underground): transparent where the game image is
+    black (transparent texels lost in the stitch) and on whole cells that do not look like the reference at all (unused
+    variants, e.g. a second copy of a region): those show the fill instead. The reference only decides; no pixel of it is used."""
+    alpha = np.where(src.max(2) >= 10, 255, 0).astype(np.uint8)
+    sx, sy = ref.shape[1] / W, ref.shape[0] / H
+    dropped = 0
+    for cy in range(0, src.shape[0], cell):
+        for cx in range(0, src.shape[1], cell):
+            m = alpha[cy:cy + cell, cx:cx + cell]
+            if m.mean() < 8: continue
+            (fx0, fy0), (fx1, fy1) = [(M @ np.array([x, y, 1.0]))[:2] for x, y in ((cx, cy), (cx + cell, cy + cell))]
+            if fx0 < 0 or fy0 < 0 or fx1 > W or fy1 > H: continue
+            r = ref[round(fy0 * sy):round(fy1 * sy), round(fx0 * sx):round(fx1 * sx)]
+            if r.size == 0: continue
+            t = cv2.resize(src[cy:cy + cell, cx:cx + cell], (32, 32), interpolation=cv2.INTER_AREA).astype(float)
+            r = cv2.resize(r, (32, 32), interpolation=cv2.INTER_AREA).astype(float)
+            k = cv2.resize(m, (32, 32), interpolation=cv2.INTER_AREA) > 128
+            if k.sum() < 20: continue
+            if np.abs(t - r)[k].mean() > max_diff:
+                alpha[cy:cy + cell, cx:cx + cell] = 0; dropped += 1
+    print(f"  overlay: {dropped} cells unlike the reference left to the fill", flush=True)
+    return cv2.GaussianBlur(alpha, (5, 5), 0)
+
+
 def main():
     for st in (sys.stdout, sys.stderr):  # Windows consoles/pipes default to cp1252
         try: st.reconfigure(encoding="utf-8", errors="replace")
@@ -127,9 +152,10 @@ def main():
         gk, refname, fillk = LAYERS[layer]
         M, info = fit(gk, refname)
         Minv = np.linalg.inv(M)
-        fill = None
+        fill = alpha = None
         if fillk:
             Mf, _ = fit(fillk, "tlb"); fill = (game(fillk), np.linalg.inv(Mf))
+            if layer == "gugr": alpha = overlay_alpha(game(gk), load(os.path.join(a.ref, refname + ".webp"), cv2, np), M, cv2, np)
         zmax = a.max_zoom if a.max_zoom is not None else max(0, math.floor(math.log2(1.4 / info["units_per_px"])) if info["units_per_px"] < 1 else 0)
         zmax = max(zmax, 0) if a.max_zoom is None else zmax
         if a.check:
@@ -151,10 +177,14 @@ def main():
         for ty in range(ty0, 0):
             for tx in range(nx):
                 img, mask = warp_tile(game(gk), Minv, zmax, tx, ty, cv2, np)
+                if alpha is not None:
+                    am, _ = warp_tile(alpha, Minv, zmax, tx, ty, cv2, np)
+                    mask = (mask.astype(np.uint16) * am // 255).astype(np.uint8)
                 if fill is not None and mask.min() < 255:
                     fimg, fmask = warp_tile(fill[0], fill[1], zmax, tx, ty, cv2, np)
                     fimg = (fimg * DARK).astype(np.uint8)
-                    m = (mask > 0)[..., None]; img = np.where(m, img, fimg); mask = np.maximum(mask, fmask)
+                    w = (mask.astype(np.float32) / 255)[..., None]
+                    img = (img * w + fimg * (1 - w)).astype(np.uint8); mask = np.maximum(mask, fmask)
                 # outside the frame: transparent, so the edge tiles do not paint a black band past the map
                 xs = (tx * TS + np.arange(TS)) / s; rows = (ty * TS + np.arange(TS)) / s + H
                 inside = ((rows >= 0) & (rows < H))[:, None] & ((xs >= 0) & (xs < W))[None, :]

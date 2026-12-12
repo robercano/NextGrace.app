@@ -212,11 +212,12 @@ from R2 under `/gamedata/`, like the icons):
   - [x] Bit previews (`--dump-bits`, 12 Dec): bits 0x1–0x2000 are the map fragments, 0x8000–0x100000 the ocean areas
     (matches the Nexus article "Elden Ring Map Assembly: Technical Details"), but several cells carry unused/junk variants
     (a white debug tile, a burnt Leyndell drawn next to the real one), so no bit rule is enough.
-  - [ ] Final stitch: each cell takes the game variant most like the current background at that spot (the old image only
-    chooses, no pixel is copied; offsets measured with `tile_map.py`: M00/M01 ≈ (2, 2.5) units, M10 (−650, −272)).
-    Rob re-runs `stitch_maptiles.py` (default now) and pushes `mapsrc/`.
-  - [ ] `tile_map.py` → tiles + manifest in `nextgrace-assets` → `sync-r2` → check on nextgrace.app. M11 (16×10 tiles) is
-    still unidentified.
+  - [x] Final stitch (12 Dec, assets `6381f5c`): each cell takes the game variant most like the current background at that
+    spot (the old image only chooses, no pixel is copied; offsets measured with `tile_map.py`: M00/M01 ≈ (2, 2.5) units,
+    M10 (−650, −272)). Clean Lands Between and Realm of Shadow.
+  - [x] Tiles `20261212` (assets `8bf0f6a`, 5 476 WebP, 49 MB, zoom −3..0 = native): the underground is an overlay on the
+    darkened Lands Between (black texels and 80 cells unlike the reference fall back to the fill, `overlay_alpha`).
+  - [ ] `sync-r2` → check on nextgrace.app. M11 (16×10 tiles) is still unidentified and unused.
 - [ ] Location gaps (reviewed 11 Dec 2026, `tl-v138`): most of the 263 "(unsure)" drafts were names the wiki reader could not find, because eldenring.wiki.gg titles tiered items without brackets ("Golden Rune [1]" → `Golden Rune 1`); `title_variants` now tries that, and the locations run filled 177 of them with wiki text. `data/overrides/locations.json` now holds 100 hand-checked texts: generic tiers the wiki leaves as "Loot." (Golden/Hero's Runes, Somber Smithing Stones, Grave/Ghost Gloveworts with their bell bearing), map fragments, DLC spirit ashes and gear, arrows, and items that are cut content (Ragged set, Millicent's Tunic, Holy Water Grease…, marked as such). 12 still without text, waiting for Rob: Ancient Dragon Florissax, Carian Knight's Bloody Shield, Duelist's Furled Finger, Small Red Effigy, Erdtree Prayerbook, Golden Order Principles, Fetal Position, The Carian Oath, Fugitive Warrior's Recipe [5], Jolán and Anna, Land of Shadow, Meeting Place Map. The remaining `(unsure)` drafts stay unpublished (`apply_locations.py` skips them). Names without text after that (about 100: altered armor, DLC stubs…): fill through monthly runs and `data/overrides/locations.json`.
 - [ ] Python tools (`tools/*.py`): docstrings and log messages are still in Spanish; translate when touched.
 - [x] Self-hosted fonts (2026-12-11, `tl-v134`): Cinzel and EB Garamond (OFL) as variable woff2, latin + latin-ext, in `vendor/fonts/` (`fonts.css` + licences); the pages no longer call Google Fonts and the privacy page says no third-party requests are made on load.
