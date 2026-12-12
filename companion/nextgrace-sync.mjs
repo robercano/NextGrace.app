@@ -7,7 +7,10 @@
 //   node nextgrace-sync.mjs --once       read and upload once, then exit
 //   node nextgrace-sync.mjs --login      sign in again          --logout   forget the token on this PC
 //   node nextgrace-sync.mjs --install    start it hidden with Windows (a shortcut in the Startup folder)   --uninstall
-//   options: --save <path to ER0000.sl2> (default: the newest %APPDATA%\EldenRing\<steamid>\ER0000.sl2), --site <url>
+//   node nextgrace-sync.mjs --dry-run    read the save and print what would be uploaded, without signing in or uploading
+//   options: --save <path to ER0000.sl2> (default: the newest %APPDATA%\EldenRing\<steamid>\ER0000.sl2), --site <url>,
+//            --local <checkout of NextGrace.app> (development: scripts and data/ from there, gamedata/ from a sibling
+//            nextgrace-assets/gamedata when present, otherwise from the site)
 //
 // How it reads the save: it downloads the site's own scripts (src/ersave.js, rules.js, pipeline.js, cloud.js…) and data files
 // from the site and runs them here, so the summary is exactly the one the web builds and a parser fix on the site reaches the
@@ -45,7 +48,12 @@ function findSave() {
 // ---- the site's code and data, run here ----------------------------------------------------------------------------------------
 const SCRIPTS = ["src/ersave.js", "src/rules.js", "src/ar.js", "src/quests.js", "src/marks.js", "src/cloud.js", "src/pipeline.js"];
 let ENGINE = null;
+const LOCAL = opt("--local");
 async function get(url, kind) {
+  if (LOCAL) {
+    const f = url.startsWith("gamedata/") ? path.join(LOCAL, "..", "nextgrace-assets", url) : path.join(LOCAL, url);
+    if (fs.existsSync(f)) { const t = fs.readFileSync(f, "utf8"); return kind === "text" ? t : JSON.parse(t); }
+  }
   const r = await fetch(new URL(url, SITE + "/"), { headers: { "user-agent": "NextGrace-companion/" + VERSION } });
   if (!r.ok) { if (kind === "optional") return null; throw new Error(`${url}: HTTP ${r.status}`); }
   return kind === "text" ? r.text() : r.json();
@@ -54,7 +62,9 @@ async function loadEngine() {
   if (ENGINE && Date.now() - ENGINE.at < CODE_TTL_MS) return ENGINE;
   const store = new Map();
   const sandbox = { console, URL, TextDecoder, TextEncoder, setTimeout, clearTimeout, Promise, Map, Set,
-    fetch: (u, o) => fetch(new URL(String(u), SITE + "/"), o), // ar.js asks for "gamedata/ar.json", relative to the page
+    fetch: async (u, o) => { // ar.js asks for "gamedata/ar.json", relative to the page
+      const j = LOCAL && /^gamedata\//.test(String(u)) ? await get(String(u), "optional").catch(() => null) : null;
+      return j ? new Response(JSON.stringify(j), { headers: { "content-type": "application/json" } }) : fetch(new URL(String(u), SITE + "/"), o); },
     localStorage: { getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k) } };
   sandbox.self = sandbox; sandbox.window = sandbox; vm.createContext(sandbox);
   for (const s of SCRIPTS) vm.runInContext(await get(s, "text"), sandbox, { filename: SITE + "/" + s });
@@ -155,6 +165,13 @@ async function main() {
   const file = findSave();
   if (!file || !fs.existsSync(file)) { console.error("No encuentro ER0000.sl2 (¿has jugado en este PC?). Indícalo con --save <ruta>."); process.exit(1); }
   log(`Next Grace companion ${VERSION} · ${SITE} · ${file}`);
+  if (flag("--dry-run")) {
+    const t0 = Date.now(), s = await summarize(fs.readFileSync(file));
+    console.log(`SteamID ${s.steamId}, ${s.characters.length} personaje(s), ${Date.now() - t0} ms (AR ${ENGINE.S.AR && ENGINE.S.AR.ready ? "sí" : "no"}, misiones ${ENGINE.S.TL_QUESTS ? "sí" : "no"})`);
+    for (const c of s.characters) { const S = c.summary, p = S.progress || {};
+      console.log(`- ${c.char_key} ${c.name} · nv ${c.level} · ${c.class} · ${Math.round(c.playtime / 3600)} h · jefes ${(p.bosses || []).length} · gracias ${(p.graces || []).length} · objetos ${S.itemCount} · armas ${(S.weapons || []).length} (con AR ${(S.weapons || []).filter(w => w.ar).length}) · misiones ${(S.quests || []).length || 0} · ${JSON.stringify(S).length} bytes`); }
+    return;
+  }
   await token(false); // sign in first if needed, before the game is running
   if (flag("--once")) { await upload(file); return; }
   let seen = null, pending = null;
