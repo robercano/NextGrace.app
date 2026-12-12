@@ -164,10 +164,11 @@ from R2 under `/gamedata/`, like the icons):
      item-lot index, parameterised calls resolved) and `tools/game/talk_from_esd.py` (talk ESDs → readable state machines,
      flags set/checked per NPC script, dialogue lines via TalkParam + TalkMsg) write to `nextgrace-assets/gamesrc/`
      (tools/game/README.md §5). Rob ran them 2026-12-12 (gamesrc in nextgrace-assets: 47.8k/47.3k texts en/es, 365 talk
-     scripts, 4.9k events, no errors). `tools/game/quest_check.py` cross-checks quests.json: 65 of 94 flags of the ten
-     NPCs are set by that NPC's own talk script or an event; the other 29 are item-acquisition flags (4xxxxx, 95xx) that
-     need `gamesrc/itemlots.json` (`itemlots_from_params.py`, pending Rob), plus 114 (Ranni's ending) and 35008564
-     (Dung Eater's cell, probably an object/door flag).
+     scripts, 4.9k events, no errors). `tools/game/quest_check.py` cross-checks quests.json against the talk
+     scripts, events and item lots (`gamesrc/itemlots.json`): 93 of the 94 flags of the ten NPCs are set where the step
+     says (the NPC's own script, an event, or the lot of the item the step names). Fixed: Millicent's "Defeat Commander
+     O'Neil" used 400310, which is Gowry handing over the repaired needle → now the boss. Unresolved: 35008564 (Dung
+     Eater's cell; no script or lot sets it, probably an object/door flag).
 
 ## Pending / ideas
 
