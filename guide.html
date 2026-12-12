@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a0a">
+<title data-i18n="Next Grace · Guía">Next Grace · Guía</title>
+<link rel="canonical" href="https://nextgrace.app/guide.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<style>
+:root{--bg:#0b0a0a;--panel:#16151480;--line:#3a352c;--line-2:#5a5240;--fg:#dcd3bf;--fg-2:#b7ad97;--muted:#7d7563;--gold:#c9a44a;--gold-2:#e2c272;--good:#8fb573;--bad:#c9775a;--display:"Cinzel",Georgia,serif;--body:"EB Garamond",Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(ellipse at 50% 0%,#1c1813 0%,#0b0a0a 60%);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.4;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+main{max-width:760px;margin:0 auto;padding:14px 16px 40px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+header h1{font-family:var(--display);font-size:1rem;letter-spacing:.08em;color:var(--gold-2);margin:0}
+.btn{background:transparent;border:1px solid var(--line-2);color:var(--fg);padding:5px 12px;font-family:var(--display);font-size:.78rem;letter-spacing:.06em;text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn.lang{margin-left:auto;padding:5px 8px;font-size:.7rem;letter-spacing:.1em}
+section{border:1px solid var(--line);background:var(--panel);padding:10px 14px 12px;margin-bottom:12px}
+h2{font-family:var(--display);font-size:.72rem;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;padding:2px 0 6px;border-bottom:1px solid var(--line);margin:0 0 8px;font-weight:600}
+a{color:var(--gold-2)}
+.muted{color:var(--muted);font-size:.9rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.bar input[type=search],.bar select{background:#0f0e0d;border:1px solid var(--line-2);color:var(--fg);font:inherit;padding:6px 10px}
+.bar input[type=search]{flex:1 1 220px}
+.bar label{display:flex;align-items:center;gap:6px;color:var(--fg-2);font-size:.95rem}
+#list{list-style:none;padding:0;margin:0}
+#list li a{display:flex;align-items:center;gap:10px;padding:5px 4px;border-bottom:1px solid #2a2620;text-decoration:none;color:var(--fg)}
+#list li a:hover{background:#ffffff08}
+#list .ico,.item .ico{width:36px;height:36px;object-fit:contain;flex:none}
+#list .noico{width:36px;flex:none}
+#list .k{margin-left:auto;color:var(--muted);font-size:.85rem;text-align:right}
+.have{color:var(--good)}.miss{color:var(--bad)}
+.item .top{display:flex;gap:14px;align-items:flex-start}
+.item .top .ico{width:96px;height:96px}
+.item h2.name{font-size:1rem;text-transform:none;letter-spacing:.06em;color:var(--gold-2);border:0;padding:0;margin:0 0 2px}
+.item .sub{color:var(--fg-2);font-size:.95rem}
+.desc{white-space:pre-line;font-style:italic;color:var(--fg-2);margin:8px 0 0}
+.facts{padding-left:20px;margin:0}.facts li{margin:0 0 6px}
+.src{color:var(--muted);font-size:.8rem;margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+<header><a class="btn" href="./" data-i18n="← Ficha">← Ficha</a><h1 data-i18n="Guía">Guía</h1><button class="btn lang" data-lang-toggle>EN</button></header>
+<div id="item"></div>
+<section id="search">
+<div class="bar">
+<input type="search" id="q" data-i18n-ph="Buscar objeto, arma, hechizo…" placeholder="Buscar objeto, arma, hechizo…" autocomplete="off">
+<select id="cat"></select>
+<label id="missWrap" hidden><input type="checkbox" id="missOnly"> <span data-i18n="Solo lo que me falta">Solo lo que me falta</span></label>
+</div>
+<p class="muted" id="count"></p>
+<ul id="list"></ul>
+</section>
+<p class="muted" data-i18n="gd.foot">Descripciones y nombres oficiales: del juego (© FromSoftware / Bandai Namco), mostrados a quien ya lo tiene. Precios, sitios exactos y quién lo entrega: sacados de los datos del juego por Next Grace. Texto de «Dónde se consigue»: eldenring.wiki.gg (CC BY-SA 4.0).</p>
+<p class="muted"><a href="about.html" data-i18n="Créditos y licencias">Créditos y licencias</a></p>
+</main>
+<script src="src/i18n.js"></script>
+<script src="src/site.js"></script>
+<script src="src/icons.js"></script>
+<script>
+/* guide.html — own guide, phase 1: one page per item (owned or not) with the official name and description (gamedata/itemtext_<lang>.json),
+ * where to get it (data/items.json loc, wiki text) and facts from the game data (gamedata/itemguide.json: shop prices, exact map spots,
+ * handed out by an NPC or an event). Search over every item; #id=<items.json id> opens an item (save ids with level/affinity are accepted).
+ * Have/missing comes from the sheet through localStorage tl.last / tl.cur, like map.html. Game data files are optional: the page still works without them. */
+(async function () {
+  I18N.apply();
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const lang = I18N.lang === "en" ? "en" : "es";
+  const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [DB, REQS, TXT, GUIDE] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json")]);
+  if (!DB) { $("#count").textContent = T("Los datos del juego no están disponibles ahora mismo."); return; }
+  const txt = TXT || {}, guide = GUIDE || {};
+  // categories (items.json "c") grouped for the filter
+  const GROUPS = [["", "Todo"], ["arms", "Armas y escudos", ["melee_armaments", "ranged_and_catalysts", "shields", "arrows_and_bolts"]], ["armor", "Armaduras", ["head", "chest", "arms", "legs"]],
+    ["tal", "Talismanes", ["talismans"]], ["aow", "Cenizas de guerra", ["ashes_of_war"]], ["spells", "Hechizos", ["sorceries", "incantations"]], ["ashes", "Cenizas de espíritu", ["ashes"]],
+    ["key", "Objetos clave", ["key_items", "info"]], ["tools", "Consumibles y materiales", ["tools", "crafting_materials", "bolstering_materials", "gestures", ""]]];
+  const CATNAME = { melee_armaments: "Arma", ranged_and_catalysts: "Arma a distancia o catalizador", shields: "Escudo", arrows_and_bolts: "Flechas y virotes", head: "Cabeza", chest: "Torso", arms: "Brazos", legs: "Piernas",
+    talismans: "Talismán", ashes_of_war: "Ceniza de guerra", sorceries: "Hechizo", incantations: "Encantamiento", ashes: "Ceniza de espíritu", key_items: "Objeto clave", info: "Nota o mapa",
+    tools: "Consumible", crafting_materials: "Material de creación", bolstering_materials: "Material de mejora", gestures: "Gesto", "": "Objeto" };
+  $("#cat").innerHTML = GROUPS.map(([k, n]) => `<option value="${k}">${esc(T(n))}</option>`).join("");
+  // one entry per item: weapons without affinity variants, spirit ashes without their +N copies
+  const ITEMS = Object.entries(DB.items).filter(([id, e]) => !(e.k === "weapon" && (+id) % 10000) && !(e.c === "ashes" && /\s\+\d+$/.test(e.n)) && e.n !== "Unarmed")
+    .map(([id, e]) => { const t = txt[id], n = t && t.n && !/\?\w+\?/.test(t.n) ? t.n : ""; return { id, e, name: n || e.n.replace(/^\?\w+\?\s*/, ""), s: n + "\n" + e.n }; });
+  for (const it of ITEMS) it.s = it.s.toLowerCase();
+  ITEMS.sort((a, b) => a.name.localeCompare(b.name, I18N.locale()));
+  const BYID = new Map(ITEMS.map(i => [i.id, i]));
+  const find = id => { id = +id; for (const k of [id, id - (id % 100), id - (id % 10000)]) if (BYID.has(String(k))) return BYID.get(String(k)); return null; };
+
+  // the character on the sheet (optional): what it has, by base name like map.html
+  let last = null; try { last = JSON.parse(localStorage.getItem("tl.last") || "null"); } catch (e) {}
+  const chars = (last && last.chars || []).filter(c => !c.error); let cur = null; try { cur = localStorage.getItem("tl.cur"); } catch (e) {}
+  const CUR = chars.find(c => String(c.slot) === cur) || chars[0] || null;
+  const baseKey = i => { let n = i.name || ""; if (i.kind === "weapon" && i.infusion && i.infusion !== "Standard" && n.startsWith(i.infusion + " ")) n = n.slice(i.infusion.length + 1); if (i.kind !== "talisman") n = n.replace(/\s*\+\d+$/, ""); return n.toLowerCase(); };
+  const HAVE = CUR ? new Set((CUR.all || []).map(baseKey)) : null;
+  const has = it => HAVE ? HAVE.has(baseKey({ name: it.e.n, kind: it.e.k })) : null;
+  if (HAVE) $("#missWrap").hidden = false;
+
+  if (self.Icons) Icons.load().then(() => { if (Icons.size()) { list(); show(); } });
+  const icon = it => (self.Icons && Icons.img({ id: +it.id, name: it.e.n, kind: it.e.k })) || "";
+
+  const groupOf = c => (GROUPS.find(g => g[2] && g[2].includes(c)) || [""])[0];
+  function list() {
+    const q = $("#q").value.trim().toLowerCase(), g = $("#cat").value, miss = HAVE && $("#missOnly").checked;
+    const hits = ITEMS.filter(it => (!g || groupOf(it.e.c) === g) && (!q || it.s.includes(q)) && (!miss || !has(it)));
+    $("#count").textContent = T("{0} objetos", hits.length.toLocaleString(I18N.locale())) + (hits.length > 80 ? " · " + T("se muestran los 80 primeros") : "");
+    $("#list").innerHTML = hits.slice(0, 80).map(it => { const h = has(it);
+      return `<li><a href="#id=${it.id}">${icon(it) || '<span class="noico"></span>'}<span>${esc(it.name)}${h === true ? ` <span class="have" title="${esc(T("Lo tienes"))}">✓</span>` : ""}</span><span class="k">${esc(T(CATNAME[it.e.c] || "Objeto"))}</span></a></li>`; }).join("");
+  }
+
+  const STAT = { str: "FUE", dex: "DES", int: "INT", fai: "FE", arc: "ARC" };
+  const runes = n => n.toLocaleString(I18N.locale());
+  function show() {
+    const id = new URLSearchParams(location.hash.slice(1)).get("id"), box = $("#item");
+    const it = id && find(id); if (!it) { box.innerHTML = ""; document.title = T("Next Grace · Guía"); return; }
+    const e = it.e, t = txt[it.id] || {}, gd = guide[it.id] || {}, R = REQS && ((REQS.weapons || {})[e.n] || (REQS.spells || {})[e.n]);
+    document.title = it.name + " · Next Grace";
+    const sub = [T(CATNAME[e.c] || "Objeto"), e.s, e.w ? T("Peso {0}", e.w) : null, e.u ? T("mejora hasta +{0}", e.u) : null, e.dlc ? "Shadow of the Erdtree" : null].filter(Boolean).join(" · ");
+    const req = R && R.req ? Object.entries(R.req).filter(([, v]) => v).map(([k, v]) => `${T(STAT[k])} ${v}`).join(" · ") : "";
+    const scale = R && R.scale ? Object.entries(R.scale).map(([k, v]) => `${T(STAT[k])} ${v}`).join(" · ") : "";
+    const facts = [];
+    if (gd.shop) facts.push(gd.shop.length === 1 ? T("Se vende en una tienda por {0} runas.", runes(gd.shop[0])) : T("Se vende en {0} tiendas, desde {1} runas.", gd.shop.length, runes(Math.min(...gd.shop))));
+    if (gd.spots) facts.push(T("Está tirado en {0} sitio(s) exacto(s) del mapa.", gd.spots) + ` <a href="map.html#l=miss&amp;q=${encodeURIComponent(e.n)}">${esc(T("Ver en el mapa"))}</a>`);
+    if (gd.npc) facts.push(T("Te lo entrega un personaje al hablar con él (o como recompensa de su misión)."));
+    if (gd.event) facts.push(T("Lo da un evento del juego: un jefe, un cofre o una misión."));
+    const h = has(it);
+    box.innerHTML = `<section class="item"><div class="top">${icon(it)}<div><h2 class="name">${esc(it.name)}</h2>${it.name !== e.n ? `<div class="sub">${esc(e.n)}</div>` : ""}<div class="sub">${esc(sub)}</div>`
+      + (req ? `<div class="sub">${esc(T("Requisitos"))}: ${esc(req)}${scale ? ` · ${esc(T("Escalado"))}: ${esc(scale)}` : ""}</div>` : "")
+      + (h === null ? "" : `<div class="${h ? "have" : "miss"}">${esc(h ? T("Lo tienes ({0})", CUR.name) : T("Te falta ({0})", CUR.name))}</div>`) + `</div></div>`
+      + (t.d ? `<p class="desc">${esc(t.d)}</p>` : "")
+      + `</section><section><h2>${esc(T("Dónde se consigue"))}</h2>`
+      + (facts.length ? `<ul class="facts">${facts.map(f => `<li>${f}</li>`).join("")}</ul>` : "")
+      + (e.loc ? `<p>${esc(e.loc.replace(/\s+([.,;])/g, "$1").replace(/\s{2,}/g, " "))}</p><div class="src">${esc(T("Texto: eldenring.wiki.gg (CC BY-SA 4.0)"))}${e.locd ? " · " + esc(T("(borrador generado por IA, sin verificar)")) : ""}</div>` : (facts.length ? "" : `<p class="muted">${esc(T("Sin datos todavía."))}</p>`))
+      + `<p><a href="https://eldenring.wiki.gg/wiki/${encodeURIComponent(e.n.replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(T("Ver en la wiki"))}</a></p></section>`;
+    box.scrollIntoView({ block: "start" });
+  }
+  let tm = 0; $("#q").oninput = () => { clearTimeout(tm); tm = setTimeout(list, 120); };
+  $("#cat").onchange = list; $("#missOnly").onchange = list;
+  addEventListener("hashchange", show);
+  list(); show();
+})();
+</script>
+</body>
+</html>

@@ -100,6 +100,7 @@ test("gamedata and icons are served from the bucket, with the asset fallback", a
   const edge = await fetch(BASE + "/gamedata/graces_pos.json"); assert.ok(["edge", "r2"].includes(edge.headers.get("x-source")));
   const miss = await fetch(BASE + "/gamedata/nope.json"); assert.equal(miss.status, 404);
   const txt = await fetch(BASE + "/gamedata/itemtext_en.json"); assert.equal(txt.status, 200, "item descriptions (guide, option B) are public"); assert.equal((await txt.json())["1000000"].n, "Dagger");
+  const gd = await fetch(BASE + "/gamedata/itemguide.json"); assert.equal(gd.status, 200, "guide facts are public"); assert.deepEqual((await gd.json())["1000000"].shop, [400]);
   const raw = await fetch(BASE + "/gamedata/itemtext_fr.json"); assert.equal(raw.status, 404);
   const dump = await fetch(BASE + "/gamedata/graces_world.json"); assert.equal(dump.status, 404, "intermediate *_world.json dumps are never served, even when present in the bucket");
   const man = await fetch(BASE + "/icons/map/tiles/manifest.json"); assert.equal(man.status, 200); assert.equal((await man.json()).rev, "test"); assert.match(man.headers.get("cache-control"), /max-age=600/, "the tiles manifest is replaced in place: short cache, unlike the immutable tiles");
@@ -169,7 +170,7 @@ test("i18n: every Spanish key used in the pages has an English translation", () 
   const sandbox = { localStorage: { getItem: k => (k === "tl.lang" ? "en" : null), setItem() {} }, location: { href: "http://x/", search: "" }, navigator: { language: "en-GB" }, document: { documentElement: {} }, console };
   sandbox.self = sandbox; vm.createContext(sandbox); vm.runInContext(readFileSync("src/i18n.js", "utf8"), sandbox);
   const en = new Proxy({}, { has: (_, k) => sandbox.I18N.has(k) });
-  const used = new Set(); const files = ["src/app.js", "src/build.js", "src/shell.js", "map.html", "index.html", "about.html", "privacy.html"];
+  const used = new Set(); const files = ["src/app.js", "src/build.js", "src/shell.js", "map.html", "index.html", "about.html", "privacy.html", "guide.html"];
   for (const f of files) { const s = readFileSync(f, "utf8"); for (const m of s.matchAll(/\bT\("((?:[^"\\]|\\.)*)"/g)) { try { used.add(JSON.parse('"' + m[1] + '"')); } catch (e) { used.add(m[1]); } } for (const m of s.matchAll(/data-i18n(?:-title)?="([^"]+)"/g)) used.add(m[1]); }
   const missing = [...used].filter(k => !(k in en)); assert.deepEqual(missing, [], "missing EN for: " + missing.slice(0, 20).join(" | "));
 });

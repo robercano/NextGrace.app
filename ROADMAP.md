@@ -46,6 +46,10 @@ qué falló (eso abre el arreglo).
 - [ ] **Nombre y descripción oficiales en el detalle de cada objeto** (`tl-v146`). Inventario o Equipo → toca varios
   objetos (un arma, un talismán, uno del DLC) con la web en ES y luego en EN: sale la descripción del juego en ese idioma, y en
   ES también el nombre oficial en español.
+- [ ] **Guía de objetos** (`tl-v148`). Hoja → pie de página "Guía" (o en el detalle de un objeto, "Ver ficha en la guía").
+  Busca algo en español y en inglés ("daga", "dagger", "piedra de forja"), prueba el filtro de categoría y "Solo lo que me
+  falta". Abre varias fichas (un arma, un hechizo, una ceniza, algo del DLC): nombre y descripción oficiales, requisitos,
+  "Lo tienes / Te falta", precio de tienda, "Ver en el mapa" cuando hay sitios exactos. Dime si algún dato no cuadra.
 
 ### Prioridad media
 
@@ -66,7 +70,7 @@ qué falló (eso abre el arreglo).
 
 ## Architecture
 
-- **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v147`).
+- **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v148`).
 - **Deployment**: Cloudflare **Worker with static assets** (not Pages): `wrangler.toml` + `worker/index.js`, which routes `/api/*` to the handlers in `functions/api/**` (written in the Pages Functions shape, in case it goes back to Pages) and serves the rest as files (`html_handling = "none"`, `/` → `index.html` in the worker). `.assetsignore` excludes code, tools and docs. Automatic deploy on every push to `main` (Workers Builds, `npx wrangler deploy`). Bindings live in `wrangler.toml`: D1 `DB` (`tarnished-ledger`), R2 `ICONS`, e-mail `EMAIL`. Secrets in the dashboard: `ANTHROPIC_API_KEY`, `STEAM_API_KEY`, `ADMIN_EMAIL`, `ADMIN_STEAMIDS`.
 - **Database (D1)**: `db/schema.sql` (+ `db/migrations/`). Tables: `users`, `sessions` (hashed token, cookie `tl_session` 30 days), `characters` (`char_key = <steamid>:<slot>`, JSON summary; never the .sl2), `marks` (manual marks per character), `markers` (community; `pending|approved|rejected`), `advice` and `advice_log` (advisor), `history` and `advice_jobs` (created lazily by the Worker).
 - **Auth**: Steam OpenID (public identity only; name and avatar from the public profile XML, no Web API key). A character can only be synced by the Steam account that owns the save.
@@ -262,11 +266,16 @@ from R2 under `/gamedata/`, like the icons):
   moving to C (full dialogue + search) later if all goes well; our own text under CC BY-SA 4.0 in the public repo; drafts
   written in this project's Claude threads from `gamesrc` (not the advisor's API), checked against the game and, as
   reference only, other sources, and reviewed by Rob before publishing. Phases:
-  - [~] 1. Item and equipment pages. Done: official name + description en/es in every item detail
+  - [x] 1. Item and equipment pages. Done: official name + description en/es in every item detail
     (`tools/game/itemtext_from_gamesrc.py` → `gamedata/itemtext_<en|es>.json`, 4,150 of 4,184 items, public through
-    `GAMEDATA_PUBLIC`; tl-v146). Next: a page per item (where it is, who gives it, shop, stats, link to save and map).
+    `GAMEDATA_PUBLIC`; tl-v146). Done: "Guía" page `guide.html` (tl-v148): search over every item (owned or not, es/en
+    names, category filter, "only what I'm missing"), one page per item (`#id=`) with official name and description,
+    category, weight, requirements and scaling, have/missing for the current character, where to get it (wiki text) and
+    facts from the game data (`tools/game/itemguide_from_gamesrc.py` → `gamedata/itemguide.json`: shop prices, exact spots
+    with a map link, handed out by an NPC or an event; 1,740 items). Linked from every item detail ("Ver ficha en la
+    guía") and the sheet footer. Phase 1 done; pending Rob's check.
   - [ ] 2. Shop and NPC pages (needs `NpcParam` + the NPC ↔ talk script link from the MSB).
-  - [ ] 3. Quests for the ~32 remaining NPCs.
+  - [x] 3. Quests: 43 NPCs in `quests.json` (ROADMAP item 9, tl-v139–tl-v145).
   - [ ] 4. Boss and place pages (enemies and bosses with positions, ROADMAP item 8).
   - [ ] 5. Lore summaries by character and region.
 

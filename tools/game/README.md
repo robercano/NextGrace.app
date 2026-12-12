@@ -117,6 +117,10 @@ to the bucket and not served; what the site uses from it (lore texts, quest step
 `python tools/game/itemtext_from_gamesrc.py` (anywhere) writes `gamedata/itemtext_en.json` / `itemtext_es.json`: official
 name and description of every item in `data/items.json`, shown in the item detail (guide, option B: short quotes only).
 
+`python tools/game/itemguide_from_gamesrc.py` (anywhere, after `itemlots_from_params.py`, `pickups_from_msb.py` and the talk/event
+indexes) writes `gamedata/itemguide.json`: per item, shop prices, number of exact map spots and whether an NPC or a map event
+hands it out (facts only, no text); read by the guide page `guide.html`.
+
 `python tools/game/quest_check.py [--npc Name] [--missing]` (runs anywhere, cloud included) checks every flag in
 `gamedata/quests.json` against `gamesrc/`: which talk script, event, item lot or shop row sets it and how many check it.
 
