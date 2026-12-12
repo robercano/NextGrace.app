@@ -199,7 +199,7 @@ from R2 under `/gamedata/`, like the icons):
   route stops that name a boss are pinned too). Missing: Divine Beast Dancing Lion, Promised Consort Radahn, Midra (legacy
   dungeons without calibration); per-item icons on community markers (done 2 Dec 2026: a marker that names an item shows its icon, `Icons` from src/icons.js); boss-type filter: done 2 Dec 2026 (selector next to the state one, shown while the boss layer is on; #t= still works).
 - [x] Account management: a user can withdraw a marker of their own, approved ones included (2026-12-11, `tl-v134`): `DELETE /api/markers/:id` lets the author delete any status, `GET /api/markers` flags the caller's own with `mine`, the map popup shows "Withdraw my marker"; privacy page says so.
-- [ ] Full-resolution map (started 11 Dec 2026). The backgrounds were one 4096 px image per layer for a 9645×9119 frame
+- [x] Full-resolution map (11–12 Dec 2026, live). The backgrounds were one 4096 px image per layer for a 9645×9119 frame
   (blurry when zooming). Rob wants the art only from his own copy of the game, never downloaded from the wiki. Steps:
   - [x] Site side (`tl-v137`): `map.html` uses `L.tileLayer` (`icons/map/tiles/<rev>/<layer>/<z>/<x>/<y>.webp`) when
     `icons/map/tiles/manifest.json` exists, otherwise the single image; manifest with a short cache (`_icons.js`, `sw.js`).
@@ -217,7 +217,8 @@ from R2 under `/gamedata/`, like the icons):
     M10 (−650, −272)). Clean Lands Between and Realm of Shadow.
   - [x] Tiles `20261212` (assets `8bf0f6a`, 5 476 WebP, 49 MB, zoom −3..0 = native): the underground is an overlay on the
     darkened Lands Between (black texels and 80 cells unlike the reference fall back to the fill, `overlay_alpha`).
-  - [ ] `sync-r2` → check on nextgrace.app. M11 (16×10 tiles) is still unidentified and unused.
+  - [x] `sync-r2` (12 Dec) → live on nextgrace.app: the map loads `icons/map/tiles/20261212/…` from R2. M11 (16×10
+    tiles) is still unidentified and unused.
 - [ ] Location gaps (reviewed 11 Dec 2026, `tl-v138`): most of the 263 "(unsure)" drafts were names the wiki reader could not find, because eldenring.wiki.gg titles tiered items without brackets ("Golden Rune [1]" → `Golden Rune 1`); `title_variants` now tries that, and the locations run filled 177 of them with wiki text. `data/overrides/locations.json` now holds 100 hand-checked texts: generic tiers the wiki leaves as "Loot." (Golden/Hero's Runes, Somber Smithing Stones, Grave/Ghost Gloveworts with their bell bearing), map fragments, DLC spirit ashes and gear, arrows, and items that are cut content (Ragged set, Millicent's Tunic, Holy Water Grease…, marked as such). 12 still without text, waiting for Rob: Ancient Dragon Florissax, Carian Knight's Bloody Shield, Duelist's Furled Finger, Small Red Effigy, Erdtree Prayerbook, Golden Order Principles, Fetal Position, The Carian Oath, Fugitive Warrior's Recipe [5], Jolán and Anna, Land of Shadow, Meeting Place Map. The remaining `(unsure)` drafts stay unpublished (`apply_locations.py` skips them). Names without text after that (about 100: altered armor, DLC stubs…): fill through monthly runs and `data/overrides/locations.json`.
 - [ ] Python tools (`tools/*.py`): docstrings and log messages are still in Spanish; translate when touched.
 - [x] Self-hosted fonts (2026-12-11, `tl-v134`): Cinzel and EB Garamond (OFL) as variable woff2, latin + latin-ext, in `vendor/fonts/` (`fonts.css` + licences); the pages no longer call Google Fonts and the privacy page says no third-party requests are made on load.
