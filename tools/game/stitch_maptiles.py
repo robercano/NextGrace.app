@@ -4,10 +4,11 @@ stitch_maptiles.py — rebuilds the in-game world map at full resolution from th
 (Game/menu/71_maptile.tpfbhd), so the site's map backgrounds come from the owner's copy of the game and nothing is copied
 from anywhere else. Runs on the PC with the game unpacked (UXM); see tools/game/README.md, section 4.
 
-Input: the folder WitchyBND makes from 71_maptile.tpfbhd (thousands of MENU_MapTile_*.tpf.dcx). Each .tpf.dcx holds one
-DDS texture; DCX is decompressed with soulstruct (the game's oo2core DLL, same as pickups_from_msb.py), the TPF container is
-read by a minimal reader below and the DDS decoded with Pillow. Folders of already converted .dds or .png tiles (texconv)
-work too.
+Input: the game's menu folder unpacked with UXM (Game/menu), or the 71_maptile*.tpfbhd files themselves: the split
+binder (.tpfbhd + .tpfbdt) is read directly, no WitchyBND needed. Each entry is a MENU_MapTile_*.tpf.dcx holding one
+DDS texture; DCX is decompressed with soulstruct (the game's oo2core DLL, same as pickups_from_msb.py), the TPF container
+is read by a minimal reader below and the DDS decoded with Pillow. A folder WitchyBND made from the binder, or folders of
+already converted .dds / .png tiles (texconv), work too.
 
 Tile names: MENU_MapTile_M<map>_L<level>_<x>_<y>_<mask>. M00 = the Lands Between, M01 = underground, M10 = Realm of Shadow;
 L0 is the most detailed level. <mask> marks variants of a tile (map states); the default variant 00000000 wins, otherwise the
@@ -17,7 +18,7 @@ Output (game art: private assets repo only, never the public one): <assets>/maps
 mapsrc/report.json. mapsrc/ is not synced to the bucket; tools/game/tile_map.py turns it into the site's tile pyramid.
 
   py -m pip install soulstruct pillow
-  py tools\\game\\stitch_maptiles.py "C:\\...\\Game\\menu\\71_maptile-tpfbhd"            # stitches L0 of every map
+  py tools\\game\\stitch_maptiles.py "C:\\...\\ELDEN RING\\Game\\menu"                    # stitches L0 of every map
   py tools\\game\\stitch_maptiles.py <folder> --level 1 --maps M00 --mask M00:00000001   # options
 """
 import argparse, collections, glob, io, json, os, re, struct, subprocess, sys, tempfile
@@ -68,18 +69,88 @@ def decode_dds(data, name):
         return Image.open(os.path.join(d, "t.png")).convert("RGB")
 
 
-def scan(folder):
-    """{(map, level, x, y, mask): path} for every tile file under folder."""
-    found = {}
-    for path in glob.glob(os.path.join(folder, "**", "*"), recursive=True):
+def read_bxf4(bhd_path):
+    """Minimal split-binder reader (BHF4 header + BDT data, layout as in SoulsFormats' BXF4): [(name, bytes)].
+    soulstruct's Binder is the fallback (2.6 fails on some split binders)."""
+    h = open(bhd_path, "rb").read()
+    if h[:4] != b"BHF4": raise ValueError("not a BHF4 header")
+    if h[9]: raise ValueError("big-endian binder")
+    bdt = os.path.splitext(bhd_path)[0] + os.path.splitext(bhd_path)[1].replace("bhd", "bdt")
+    d = open(bdt, "rb").read()
+    count = struct.unpack_from("<i", h, 0x0C)[0]; entry_size = struct.unpack_from("<q", h, 0x20)[0]
+    unicode, raw = h[0x30], h[0x31]
+    bit_big_endian = not h[0x0A]
+    rev = bit_big_endian or (raw & 1 and not raw & 0x80)
+    fmt = raw if rev else int(f"{raw:08b}"[::-1], 2)
+    out, p = [], 0x40
+    for _ in range(count):
+        q = p + 8
+        size = struct.unpack_from("<q", h, q)[0]; q += 8
+        if fmt & 0x20: q += 8  # uncompressed size
+        if fmt & 0x10: off = struct.unpack_from("<q", h, q)[0]; q += 8
+        else: off = struct.unpack_from("<I", h, q)[0]; q += 4
+        if fmt & 0x02: q += 4  # id
+        name = ""
+        if fmt & 0x0C:
+            no = struct.unpack_from("<I", h, q)[0]; q += 4
+            if unicode:
+                e = no
+                while h[e:e + 2] != b"\0\0": e += 2
+                name = h[no:e].decode("utf-16-le")
+            else:
+                name = h[no:h.index(b"\0", no)].decode("shift-jis", "replace")
+        if fmt == 0x04: q += 8
+        out.append((name, d[off:off + size]))
+        p += entry_size
+    return out
+
+
+def binder_entries(bhd):
+    try:
+        return read_bxf4(bhd)
+    except Exception as e:
+        print(f"  built-in reader failed on {os.path.basename(bhd)} ({type(e).__name__}: {e}); trying soulstruct", flush=True)
+        from soulstruct.containers import Binder
+        return [(en.name, en.data) for en in Binder.from_path(bhd).entries]
+
+
+def dcx_bytes(data):
+    from soulstruct.dcx import decompress
+    raw, _ = decompress(data)
+    return raw
+
+
+def tile_image(raw_tpf_or_dcx, name):
+    raw = dcx_bytes(raw_tpf_or_dcx) if raw_tpf_or_dcx[:4] == b"DCX\0" else raw_tpf_or_dcx
+    texs = read_tpf(raw)
+    if not texs: raise ValueError("empty TPF")
+    return decode_dds(texs[0][1], texs[0][0] or name)
+
+
+def scan(src):
+    """{(map, level, x, y, mask): loader} for every tile under src: a folder (files, or 71_maptile*.tpfbhd binders in it,
+    searched recursively) or a .tpfbhd file."""
+    found, binders = {}, []
+    paths = [src] if os.path.isfile(src) else glob.glob(os.path.join(src, "**", "*"), recursive=True)
+    for path in paths:
         low = path.lower()
+        if low.endswith("bhd") and "maptile" in low: binders.append(path); continue
         if not (low.endswith(".tpf.dcx") or low.endswith(".tpf") or low.endswith(".dds") or low.endswith(".png")): continue
         m = NAME.search(os.path.basename(path))
         if not m: continue
         key = ("M" + m.group(1).zfill(2), int(m.group(2)), int(m.group(3)), int(m.group(4)), m.group(5).upper())
-        # prefer the ready image over the container when both exist
-        if key not in found or low.endswith(".png") or (low.endswith(".dds") and found[key].lower().endswith(".dcx")): found[key] = path
-    return found
+        rank = 2 if low.endswith(".png") else 1 if low.endswith(".dds") else 0  # prefer the ready image over the container
+        if key not in found or rank > found[key][0]: found[key] = (rank, (lambda p=path: load_tile(p)))
+    for bhd in sorted(binders):
+        entries = binder_entries(bhd)
+        n = 0
+        for name, data in entries:
+            m = NAME.search(name.replace("\\", "/").rsplit("/", 1)[-1])
+            if not m: continue
+            key = ("M" + m.group(1).zfill(2), int(m.group(2)), int(m.group(3)), int(m.group(4)), m.group(5).upper())
+            if key not in found: found[key] = (-1, (lambda d=data, nm=name: tile_image(d, nm))); n += 1
+        print(f"{os.path.basename(bhd)}: {len(entries)} entries, {n} map tiles", flush=True)
+    return {k: v[1] for k, v in found.items()}
 
 
 def load_tile(path):
@@ -87,14 +158,7 @@ def load_tile(path):
     low = path.lower()
     if low.endswith(".png"): return Image.open(path).convert("RGB")
     if low.endswith(".dds"): return decode_dds(open(path, "rb").read(), path)
-    if low.endswith(".dcx"):
-        from soulstruct.dcx import decompress
-        raw, _ = decompress(path)
-    else:
-        raw = open(path, "rb").read()
-    texs = read_tpf(raw)
-    if not texs: raise ValueError("empty TPF")
-    return decode_dds(texs[0][1], texs[0][0])
+    return tile_image(open(path, "rb").read(), path)
 
 
 def main():
@@ -110,7 +174,7 @@ def main():
     Image.MAX_IMAGE_PIXELS = None
 
     found = scan(a.folder)
-    if not found: sys.exit(f"no MENU_MapTile_* files under {a.folder}")
+    if not found: sys.exit(f"no MENU_MapTile_* tiles under {a.folder} (expected Game\\menu with 71_maptile.tpfbhd/.tpfbdt from UXM)")
     report = {"level": a.level, "maps": {}}
     variants = collections.defaultdict(collections.Counter)
     for (mp, lv, x, y, mask) in found: variants[(mp, lv)][mask] += 1
@@ -121,12 +185,12 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     for mp in wanted:
         cells = collections.defaultdict(dict)
-        for (m, lv, x, y, mask), path in found.items():
-            if m == mp and lv == a.level: cells[(x, y)][mask] = path
+        for (m, lv, x, y, mask), loader in found.items():
+            if m == mp and lv == a.level: cells[(x, y)][mask] = loader
         if not cells: print(f"{mp}: no tiles at level {a.level}"); continue
         xs = [x for x, _ in cells]; ys = [y for _, y in cells]
         x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-        first = load_tile(next(iter(cells.values()))[sorted(next(iter(cells.values())))[0]])
+        c0 = next(iter(cells.values())); first = c0[sorted(c0)[0]]()
         ts = first.size[0]
         W, H = (x1 - x0 + 1) * ts, (y1 - y0 + 1) * ts
         print(f"{mp}: grid x {x0}..{x1}, y {y0}..{y1}, tile {first.size[0]}x{first.size[1]} → {W}x{H}", flush=True)
@@ -135,12 +199,12 @@ def main():
         for i, ((x, y), byMask) in enumerate(sorted(cells.items())):
             mask = prefer.get(mp) if prefer.get(mp) in byMask else ("00000000" if "00000000" in byMask else sorted(byMask)[0])
             try:
-                t = load_tile(byMask[mask])
+                t = byMask[mask]()
                 if t.size != (ts, ts): t = t.resize((ts, ts), Image.LANCZOS)
                 # rows: tile y grows downwards on the canvas; tile_map.py detects and fixes a flipped map when it registers it
                 canvas.paste(t, ((x - x0) * ts, (y - y0) * ts)); used[mask] += 1
             except Exception as e:
-                errors.append(f"{os.path.basename(byMask[mask])}: {type(e).__name__}: {str(e)[:100]}")
+                errors.append(f"{mp} {x},{y} {mask}: {type(e).__name__}: {str(e)[:100]}")
             if i % 200 == 0: print(f"  {i}/{len(cells)}", flush=True)
         dst = os.path.join(a.out, f"{mp}.webp")
         canvas.save(dst, "WEBP", quality=a.quality, method=4)

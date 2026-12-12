@@ -61,15 +61,15 @@ calibration report says which ones are still missing.
 
 ## 4. Map backgrounds at full resolution (20 minutes)
 
-The site's map backgrounds are rebuilt from the game's own map tiles (`Game\menu\71_maptile.tpfbhd`), so nothing is copied
-from the wiki. Needs the game unpacked with UXM (the `menu` folder is enough), WitchyBND and the same Python with soulstruct.
+The site's map backgrounds are rebuilt from the game's own map tiles (`Game\menu\71_maptile.tpfbhd` + `.tpfbdt`), so nothing
+is copied from the wiki. Needs the game unpacked with UXM (the `menu` folder is enough) and the same Python with soulstruct
+(for the DCX decompression with the game's oo2core DLL). No WitchyBND: the script reads the split binder itself.
 
-1. Drag `Game\menu\71_maptile.tpfbhd` onto `WitchyBND.exe` → folder `71_maptile-tpfbhd\` with thousands of
-   `MENU_MapTile_*.tpf.dcx` (no need to unpack those one by one: the script reads them). If there are other
-   `71_maptile*.tpfbhd` files (DLC), unpack them too and pass each folder in turn.
-2. `py tools\game\stitch_maptiles.py "C:\...\Game\menu\71_maptile-tpfbhd"` → `nextgrace-assets\mapsrc\M00.webp` (Lands
+1. UXM → *Unpack* (or *Selective unpack* with `menu` ticked) so that `Game\menu\71_maptile.tpfbhd` and `.tpfbdt` exist.
+2. `py tools\game\stitch_maptiles.py "C:\...\ELDEN RING\Game\menu"` → `nextgrace-assets\mapsrc\M00.webp` (Lands
    Between), `M01.webp` (underground), `M10.webp` (Realm of Shadow) and `mapsrc\report.json` (grid, tile variants, errors).
-   If Pillow cannot decode a texture format the script falls back to `texconv` when it is on PATH.
+   Every `*maptile*.tpfbhd` under the folder is read (DLC included). If Pillow cannot decode a texture format the script
+   falls back to `texconv` when it is on PATH. A folder already unpacked with WitchyBND works too.
 3. Commit and push `mapsrc/` in `nextgrace-assets` (it is not synced to the bucket). `tools/game/tile_map.py` then aligns each
    image with the site's map coordinates and writes the tile pyramid to `icons/map/tiles/` (synced to R2).
 4. Tiling (runs anywhere with `pip install opencv-python-headless numpy pillow`; the cloud does it once `mapsrc/` is pushed):
