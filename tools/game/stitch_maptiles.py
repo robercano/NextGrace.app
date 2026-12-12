@@ -175,6 +175,9 @@ def load_tile(path):
 
 
 def main():
+    for st in (sys.stdout, sys.stderr):  # Windows consoles/pipes default to cp1252
+        try: st.reconfigure(encoding="utf-8", errors="replace")
+        except Exception: pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("folder")
     ap.add_argument("--level", type=int, default=0)
@@ -211,7 +214,7 @@ def main():
         c0 = next(iter(cells.values())); first = c0[sorted(c0)[0]]()
         ts = first.size[0]
         W, H = (x1 - x0 + 1) * ts, (y1 - y0 + 1) * ts
-        print(f"{mp}: grid x {x0}..{x1}, y {y0}..{y1}, tile {first.size[0]}x{first.size[1]} → {W}x{H}", flush=True)
+        print(f"{mp}: grid x {x0}..{x1}, y {y0}..{y1}, tile {first.size[0]}x{first.size[1]} -> {W}x{H}", flush=True)
         canvas = Image.new("RGB", (W, H), (0, 0, 0))
         used, errors, alpha_tiles = collections.Counter(), [], 0
         allow = int(allows[mp], 16) if mp in allows else None
@@ -289,7 +292,7 @@ def main():
         report["maps"][mp] = {"grid": [x0, x1, y0, y1], "tile": ts, "size": [W, H], "used_masks": dict(used),
                               "masks": dict(variants[(mp, a.level)]), "errors": errors[:50], "error_count": len(errors),
                               "alpha_tiles": alpha_tiles, "rows": "bottom-up", "chosen_by_ref": by_ref}
-        print(f"  → {dst} ({os.path.getsize(dst) // 1024} KB), {len(errors)} errors" + (f", e.g. {errors[0]}" if errors else ""))
+        print(f"  -> {dst} ({os.path.getsize(dst) // 1024} KB), {len(errors)} errors" + (f", e.g. {errors[0]}" if errors else ""))
     report["all_levels"] = {f"{m} L{lv}": dict(c) for (m, lv), c in sorted(variants.items())}
     json.dump(report, open(os.path.join(a.out, "report.json"), "w"), indent=1)
     print("report:", os.path.join(a.out, "report.json"))

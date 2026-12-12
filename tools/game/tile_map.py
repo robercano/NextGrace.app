@@ -87,6 +87,9 @@ def warp_tile(src, M_unit_to_src, z, tx, ty, cv2, np):
 
 
 def main():
+    for st in (sys.stdout, sys.stderr):  # Windows consoles/pipes default to cp1252
+        try: st.reconfigure(encoding="utf-8", errors="replace")
+        except Exception: pass
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--src", default=os.path.join(ASSETS, "mapsrc"))
     ap.add_argument("--ref", default=os.path.join(ASSETS, "icons", "map"))
@@ -110,7 +113,7 @@ def main():
     def fit(k, refname):
         if k not in fits:
             M, info = register(game(k), load(os.path.join(a.ref, refname + ".webp"), cv2, np), cv2, np)
-            print(f"{k} → frame: {info}", flush=True)
+            print(f"{k} -> frame: {info}", flush=True)
             if info["inliers"] < 40 or info["err_units"] > 25: print(f"  WARNING: weak fit for {k}; check the preview")
             fits[k] = (M, info)
         return fits[k]
@@ -173,7 +176,7 @@ def main():
                 parent[(tx, ty)] = cv2.resize(q, (TS, TS), interpolation=cv2.INTER_AREA)
             tiles = parent
         manifest["layers"][layer] = {"minZoom": a.min_zoom, "maxZoom": zmax, "fit": info}
-        print(f"{layer}: zoom {a.min_zoom}..{zmax}, {count} tiles in {time.time() - t0:.0f}s → {base}", flush=True)
+        print(f"{layer}: zoom {a.min_zoom}..{zmax}, {count} tiles in {time.time() - t0:.0f}s -> {base}", flush=True)
     if not a.check:
         os.makedirs(a.out, exist_ok=True)
         json.dump(manifest, open(os.path.join(a.out, "manifest.json"), "w"), indent=1)
