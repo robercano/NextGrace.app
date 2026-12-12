@@ -137,9 +137,10 @@ from R2 under `/gamedata/`, like the icons):
 6. [ ] **Crafting** (`EquipMtrlSetParam` + cookbooks): what the character can craft with what it carries.
 7. [ ] **Game text** (`.fmg`): official Spanish names (full Spanish UI, English kept as alias for the wiki) and item
    descriptions; served from R2 like the icons.
-   - [~] Extraction ready (2026-12-11): `tools/game/text_from_msg.py` reads the `.msgbnd.dcx` files directly (no WitchyBND)
-     → `nextgrace-assets/gamesrc/text/<en|es>/<Table>.json` (not synced, not served). Pending: Rob runs it; then decide with
-     him how the site uses the lore (descriptions in item details, advisor context…).
+   - [x] Extraction (2026-12-12): `tools/game/text_from_msg.py` → `nextgrace-assets/gamesrc/text/<en|es>/<Table>.json`
+     (47.8k en / 47.3k es entries, not synced, not served).
+   - [ ] Decide with Rob how the site uses it (official Spanish names, lore in item details, advisor context…), then copy
+     what is needed to `gamedata/` and add it to `GAMEDATA_PUBLIC`.
 8. [ ] **Bosses and enemies with positions** (`.msb`), DLC Scadutree / Revered Spirit Ash fragment positions.
 9. [ ] **NPC quests** (`.esd` talk scripts + `.emevd` events, decompiled): per-NPC state chains from flag checks, labelled by
    hand with the dialogue text → a real quest tracker. A project of its own; after 1–3.
@@ -160,15 +161,22 @@ from R2 under `/gamedata/`, like the icons):
      Flame is an optional "choice" step, not needed to close her story).
    - [ ] Rob: check the ten NPCs against real saves (a step that is wrong → fix its flag in `quests.json`).
    - [ ] Then the other ~32 NPCs (DLC included), fail states (NPC dead / quest closed) and a map layer for the next step.
-   - [~] Quest data from the game itself (2026-12-11): `tools/game/events_from_emevd.py` (EMEVD event scripts → flag /
-     item-lot index, parameterised calls resolved) and `tools/game/talk_from_esd.py` (talk ESDs → readable state machines,
-     flags set/checked per NPC script, dialogue lines via TalkParam + TalkMsg) write to `nextgrace-assets/gamesrc/`
-     (tools/game/README.md §5). Rob ran them 2026-12-12 (gamesrc in nextgrace-assets: 47.8k/47.3k texts en/es, 365 talk
-     scripts, 4.9k events, no errors). `tools/game/quest_check.py` cross-checks quests.json against the talk
-     scripts, events and item lots (`gamesrc/itemlots.json`): 93 of the 94 flags of the ten NPCs are set where the step
-     says (the NPC's own script, an event, or the lot of the item the step names). Fixed: Millicent's "Defeat Commander
-     O'Neil" used 400310, which is Gowry handing over the repaired needle → now the boss. Unresolved: 35008564 (Dung
-     Eater's cell; no script or lot sets it, probably an object/door flag).
+   - [x] Extraction pipeline from the game itself (2026-12-11/12; tools/game/README.md §5; game unpacked first with UXM:
+     `msg`, `event`, `script`, `regulation.bin`; the Spanish folder is `msg\spaes`). Everything in
+     `nextgrace-assets/gamesrc/` (not synced to the bucket, not served). Run by Rob on 2026-12-12, no errors:
+     - [x] Text en/es, base + DLC (`text_from_msg.py` → `gamesrc/text/`): 47,832 en / 47,258 es entries, 45–46 tables.
+     - [x] Event scripts (`events_from_emevd.py` → `gamesrc/events/`): 589 files, 4,908 events, 10,295 flags indexed,
+       parameterised calls resolved.
+     - [x] Talk scripts (`talk_from_esd.py` → `gamesrc/talk/`): 365 NPC scripts, flags set/checked per script, dialogue
+       4,336 lines en / 4,144 es (via TalkParam + TalkMsg).
+     - [x] Item lots and shops (`itemlots_from_params.py` → `gamesrc/itemlots.json`): lot → items + pickup flag, flag → lots.
+   - [x] Ten NPCs checked against the game (2026-12-12, `tools/game/quest_check.py`): 93 of 94 flags in `quests.json` are set
+     where the step says (the NPC's own talk script, an event, the end of an event, or the lot of the item the step names).
+   - [x] Fix (2026-12-12, assets 5ae0a79): Millicent "Defeat Commander O'Neil" used 400310, which is Gowry handing over the
+     repaired needle (lot 103100) → now `{boss: "Commander O'Neil"}`.
+   - [ ] Dung Eater step "cell" (flag 35008564): no talk script, event or item lot sets it; probably a door/object flag.
+     Rob confirms on a save whether it marks after opening the cell; otherwise swap it for another condition.
+   - [ ] Next NPCs: write their steps from `gamesrc` (dialogue + flags per talk script) and check with `quest_check.py`.
 
 ## Pending / ideas
 
