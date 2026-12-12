@@ -11,8 +11,10 @@ is read by a minimal reader below and the DDS decoded with Pillow. A folder Witc
 already converted .dds / .png tiles (texconv), work too.
 
 Tile names: MENU_MapTile_M<map>_L<level>_<x>_<y>_<mask>. M00 = the Lands Between, M01 = underground, M10 = Realm of Shadow;
-L0 is the most detailed level. <mask> marks variants of a tile (map states); the default variant 00000000 wins, otherwise the
-lowest mask. Every variant found is listed in the report so another one can be picked with --mask.
+L0 is the most detailed level. <mask> is a bit set of map fragments: 00000000 is the tile with nothing revealed, and a cell
+that one or more fragments draw on has one variant per combination of them (e.g. 1, 8 and 9 = both). The fully revealed
+map is the variant with the most bits per cell (ties: the highest mask); --base stitches the unrevealed 00000000 tiles and
+--mask MAP:MASK forces one variant where it exists. Every variant found is listed in the report.
 
 Output (game art: private assets repo only, never the public one): <assets>/mapsrc/M00.webp, M01.webp, M10.webp plus
 mapsrc/report.json. mapsrc/ is not synced to the bucket; tools/game/tile_map.py turns it into the site's tile pyramid.
@@ -167,6 +169,7 @@ def main():
     ap.add_argument("--level", type=int, default=0)
     ap.add_argument("--maps", default="", help="comma list, e.g. M00,M10 (default: all found)")
     ap.add_argument("--mask", action="append", default=[], help="MAP:MASK to prefer another tile variant, e.g. M00:00000001")
+    ap.add_argument("--base", action="store_true", help="unrevealed map (mask 00000000) instead of the fully revealed one")
     ap.add_argument("--out", default=os.path.join(ASSETS, "mapsrc"))
     ap.add_argument("--quality", type=int, default=92)
     a = ap.parse_args()
@@ -197,7 +200,9 @@ def main():
         canvas = Image.new("RGB", (W, H), (0, 0, 0))
         used, errors = collections.Counter(), []
         for i, ((x, y), byMask) in enumerate(sorted(cells.items())):
-            mask = prefer.get(mp) if prefer.get(mp) in byMask else ("00000000" if "00000000" in byMask else sorted(byMask)[0])
+            if prefer.get(mp) in byMask: mask = prefer[mp]
+            elif a.base and "00000000" in byMask: mask = "00000000"
+            else: mask = max(byMask, key=lambda k: (bin(int(k, 16)).count("1"), int(k, 16)))  # every fragment revealed
             try:
                 t = byMask[mask]()
                 if t.size != (ts, ts): t = t.resize((ts, ts), Image.LANCZOS)
