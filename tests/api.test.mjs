@@ -99,6 +99,8 @@ test("gamedata and icons are served from the bucket, with the asset fallback", a
   const g = await fetch(BASE + "/gamedata/graces_pos.json"); assert.equal(g.status, 200); assert.equal(g.headers.get("x-source"), "r2"); assert.match(g.headers.get("cache-control"), /max-age=600/);
   const edge = await fetch(BASE + "/gamedata/graces_pos.json"); assert.ok(["edge", "r2"].includes(edge.headers.get("x-source")));
   const miss = await fetch(BASE + "/gamedata/nope.json"); assert.equal(miss.status, 404);
+  const txt = await fetch(BASE + "/gamedata/itemtext_en.json"); assert.equal(txt.status, 200, "item descriptions (guide, option B) are public"); assert.equal((await txt.json())["1000000"].n, "Dagger");
+  const raw = await fetch(BASE + "/gamedata/itemtext_fr.json"); assert.equal(raw.status, 404);
   const dump = await fetch(BASE + "/gamedata/graces_world.json"); assert.equal(dump.status, 404, "intermediate *_world.json dumps are never served, even when present in the bucket");
   const man = await fetch(BASE + "/icons/map/tiles/manifest.json"); assert.equal(man.status, 200); assert.equal((await man.json()).rev, "test"); assert.match(man.headers.get("cache-control"), /max-age=600/, "the tiles manifest is replaced in place: short cache, unlike the immutable tiles");
   const idx = await fetch(BASE + "/icons/index.json"); assert.equal(idx.status, 200); assert.ok(Array.isArray(await idx.json()));

@@ -12,7 +12,7 @@ Owner: Rob (moderator). Developed against two of his characters: a high-level As
 
 ## Architecture
 
-- **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v142`).
+- **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v146`).
 - **Deployment**: Cloudflare **Worker with static assets** (not Pages): `wrangler.toml` + `worker/index.js`, which routes `/api/*` to the handlers in `functions/api/**` (written in the Pages Functions shape, in case it goes back to Pages) and serves the rest as files (`html_handling = "none"`, `/` → `index.html` in the worker). `.assetsignore` excludes code, tools and docs. Automatic deploy on every push to `main` (Workers Builds, `npx wrangler deploy`). Bindings live in `wrangler.toml`: D1 `DB` (`tarnished-ledger`), R2 `ICONS`, e-mail `EMAIL`. Secrets in the dashboard: `ANTHROPIC_API_KEY`, `STEAM_API_KEY`, `ADMIN_EMAIL`, `ADMIN_STEAMIDS`.
 - **Database (D1)**: `db/schema.sql` (+ `db/migrations/`). Tables: `users`, `sessions` (hashed token, cookie `tl_session` 30 days), `characters` (`char_key = <steamid>:<slot>`, JSON summary; never the .sl2), `marks` (manual marks per character), `markers` (community; `pending|approved|rejected`), `advice` and `advice_log` (advisor), `history` and `advice_jobs` (created lazily by the Worker).
 - **Auth**: Steam OpenID (public identity only; name and avatar from the public profile XML, no Web API key). A character can only be synced by the Steam account that owns the save.
@@ -203,11 +203,18 @@ from R2 under `/gamedata/`, like the icons):
 
 ## Pending / ideas
 
-- [ ] Own guide / wiki built from the game data (proposal 2026-12-12, waiting for Rob's decisions): auto-generated
-  item/equipment, shop, NPC, boss and place pages linked to each other and to the save, plus our own text (quest steps,
-  how to get there, lore summaries; drafts by the advisor, reviewed by Rob). Recommended publishing option B: our text +
-  the official item description on each item page, served from the bucket (`GAMEDATA_PUBLIC`), no full dialogue
-  transcripts. Decisions pending: option A/B/C, licence of our text (CC BY-SA?), advisor drafts, first phase (items).
+- [~] Own guide / wiki built from the game data (proposal doc 2026-12-12). Decided by Rob on 2026-12-12: publishing option B
+  (our text + the official item description on each item page, served from the bucket; no full dialogue transcripts),
+  moving to C (full dialogue + search) later if all goes well; our own text under CC BY-SA 4.0 in the public repo; drafts
+  written in this project's Claude threads from `gamesrc` (not the advisor's API), checked against the game and, as
+  reference only, other sources, and reviewed by Rob before publishing. Phases:
+  - [~] 1. Item and equipment pages. Done: official name + description en/es in every item detail
+    (`tools/game/itemtext_from_gamesrc.py` → `gamedata/itemtext_<en|es>.json`, 4,150 of 4,184 items, public through
+    `GAMEDATA_PUBLIC`; tl-v146). Next: a page per item (where it is, who gives it, shop, stats, link to save and map).
+  - [ ] 2. Shop and NPC pages (needs `NpcParam` + the NPC ↔ talk script link from the MSB).
+  - [ ] 3. Quests for the ~32 remaining NPCs.
+  - [ ] 4. Boss and place pages (enemies and bosses with positions, ROADMAP item 8).
+  - [ ] 5. Lore summaries by character and region.
 
 - Collection / checklist (decided 2026-11-05, inspired by CyberGiant's Automatic Checklist; no new tab, no checkboxes — the save decides):
   - [x] Progress tab: "Colección" pane, one bar per collectible category (weapons, shields, armor, talismans, ashes of war, spirit ashes, sorceries, incantations) with owned / total, DLC counted apart once the save has the DLC; tapping a row opens the inventory in "No tengo" for that group.

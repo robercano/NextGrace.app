@@ -63,7 +63,7 @@ function match(pathname) {
 const METHOD = { GET: "onRequestGet", HEAD: "onRequestGet", POST: "onRequestPost", PUT: "onRequestPut", DELETE: "onRequestDelete", PATCH: "onRequestPatch", OPTIONS: "onRequestOptions" };
 
 /** The game-data files the site may serve from the bucket: everything else under /gamedata/ stays private. */
-const GAMEDATA_PUBLIC = /^\/gamedata\/(\w+_pos|ar|equip|quests)\.json$/;
+const GAMEDATA_PUBLIC = /^\/gamedata\/(\w+_pos|ar|equip|quests|itemtext_(?:en|es))\.json$/;
 
 export default {
   // Cron (wrangler.toml [triggers]): finish the advisor jobs whose Worker died with the page that started them (advice_jobs queue).

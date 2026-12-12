@@ -114,6 +114,9 @@ to the bucket and not served; what the site uses from it (lore texts, quest step
 5. Each script prints a summary and writes `report.json` next to its output (errors included). Commit and push `gamesrc/`
    in `nextgrace-assets` (the CSVs stay in the work folder: never in a repo).
 
+`python tools/game/itemtext_from_gamesrc.py` (anywhere) writes `gamedata/itemtext_en.json` / `itemtext_es.json`: official
+name and description of every item in `data/items.json`, shown in the item detail (guide, option B: short quotes only).
+
 `python tools/game/quest_check.py [--npc Name] [--missing]` (runs anywhere, cloud included) checks every flag in
 `gamedata/quests.json` against `gamesrc/`: which talk script, event, item lot or shop row sets it and how many check it.
 
