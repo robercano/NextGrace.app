@@ -197,6 +197,12 @@ from R2 under `/gamedata/`, like the icons):
 
 ## Pending / ideas
 
+- [ ] Own guide / wiki built from the game data (proposal 2026-12-12, waiting for Rob's decisions): auto-generated
+  item/equipment, shop, NPC, boss and place pages linked to each other and to the save, plus our own text (quest steps,
+  how to get there, lore summaries; drafts by the advisor, reviewed by Rob). Recommended publishing option B: our text +
+  the official item description on each item page, served from the bucket (`GAMEDATA_PUBLIC`), no full dialogue
+  transcripts. Decisions pending: option A/B/C, licence of our text (CC BY-SA?), advisor drafts, first phase (items).
+
 - Collection / checklist (decided 2026-11-05, inspired by CyberGiant's Automatic Checklist; no new tab, no checkboxes — the save decides):
   - [x] Progress tab: "Colección" pane, one bar per collectible category (weapons, shields, armor, talismans, ashes of war, spirit ashes, sorceries, incantations) with owned / total, DLC counted apart once the save has the DLC; tapping a row opens the inventory in "No tengo" for that group.
   - [x] Inventory "No tengo": items that can no longer be obtained in this playthrough are marked ✕ (grey) with the reason in the detail and a link to hide/show them; rules in `data/unobtainable.json` (`{"boss": name}` = closed once that boss is dead, `{"owns": item}` = exclusive reward). Seeded with the documented cases (Volcano Manor contracts after Rykard, Seluvis's puppets after Astel, Bolt of Gransax after Maliketh, Millicent's choice, Alexander's shard); the Sellen/Jerren rewards were checked against a finished save and are NOT exclusive. Grow the table as cases are confirmed (DLC: Leda/Ansbach/Thiollier/Jolán choices).
