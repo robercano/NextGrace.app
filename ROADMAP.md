@@ -43,6 +43,13 @@ qué falló (eso abre el arreglo).
   - "Optimizar AR" con, por ejemplo, 10 niveles y tu Vigor actual: los puntos van a los atributos con los que escala el arma.
   - Elige un arma que no tengas (de "Todas las armas"): "Qué te falta" dice dónde está, con "Ver en el mapa", y las piedras.
   - Una afinidad cuya piedra de afilar no tienes dice cuál falta. Cambia de personaje y vuelve: cada uno guarda su plan.
+- [ ] **Planificador de builds, fase 2: armadura y talismanes** (`tl-v149`). Pestaña "Build" → "Armadura y talismanes":
+  - Con "Usar lo que llevas puesto", la carga (peso / máximo y tipo de rodada) debe coincidir con la del juego, y la
+    poise, la absorción y las resistencias de la armadura con lo que marca el juego (las resistencias del juego suman
+    además las del nivel: aquí solo la parte de la armadura).
+  - Pon un Radagon's Soreseal o un Arsenal Charm: suben los atributos/carga y el AR del plan cambia.
+  - Elige piezas o talismanes que no tienes: "Qué te falta" dice dónde están. Un talismán en un hueco que no tienes
+    pide Talisman Pouch.
 - [ ] **Nombre y descripción oficiales en el detalle de cada objeto** (`tl-v146`). Inventario o Equipo → toca varios
   objetos (un arma, un talismán, uno del DLC) con la web en ES y luego en EN: sale la descripción del juego en ese idioma, y en
   ES también el nombre oficial en español.
@@ -70,7 +77,7 @@ qué falló (eso abre el arreglo).
 
 ## Architecture
 
-- **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v148`).
+- **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v149`).
 - **Deployment**: Cloudflare **Worker with static assets** (not Pages): `wrangler.toml` + `worker/index.js`, which routes `/api/*` to the handlers in `functions/api/**` (written in the Pages Functions shape, in case it goes back to Pages) and serves the rest as files (`html_handling = "none"`, `/` → `index.html` in the worker). `.assetsignore` excludes code, tools and docs. Automatic deploy on every push to `main` (Workers Builds, `npx wrangler deploy`). Bindings live in `wrangler.toml`: D1 `DB` (`tarnished-ledger`), R2 `ICONS`, e-mail `EMAIL`. Secrets in the dashboard: `ANTHROPIC_API_KEY`, `STEAM_API_KEY`, `ADMIN_EMAIL`, `ADMIN_STEAMIDS`.
 - **Database (D1)**: `db/schema.sql` (+ `db/migrations/`). Tables: `users`, `sessions` (hashed token, cookie `tl_session` 30 days), `characters` (`char_key = <steamid>:<slot>`, JSON summary; never the .sl2), `marks` (manual marks per character), `markers` (community; `pending|approved|rejected`), `advice` and `advice_log` (advisor), `history` and `advice_jobs` (created lazily by the Worker).
 - **Auth**: Steam OpenID (public identity only; name and avatar from the public profile XML, no Web API key). A character can only be synced by the Steam account that owns the save.
@@ -324,8 +331,12 @@ from R2 under `/gamedata/`, like the icons):
     - [x] Phase 1 (`tl-v147`): "Build" tab on the sheet (`src/build.js`): a weapon (owned or any), affinity, upgrade level, stat
       points with +/-, AR one/two-handed from `gamedata/ar.json`, an optimizer that spends N levels on the most AR with a
       minimum Vigor, the AR of every affinity, and what is missing (weapon, whetblade, stones, runes) with where to get it.
-    - [ ] Phase 2: armor (weight, poise, absorption, roll) and talismans (only the effects we model: stats and load);
-      needs a lean armor file in `nextgrace-assets/gamedata/` (equip.json is 6 MB).
+    - [x] Phase 2 (`tl-v149`): armor and talismans in the plan: four armor pickers and four talisman pickers (owned or any;
+      slots past the character's pouches marked locked), equip load and roll class with the planned Endurance and load
+      talismans, poise, damage negation (multiplied like the game) and resistances now → plan, attribute boosts of the planned
+      gear feed the planned AR and the optimizer, and missing pieces / Talisman Pouch / overload in "what is missing".
+      Armor numbers: `gamedata/armor.json` (51 KB, `tools/game/equip_from_params.py --armor-only` from equip.json; assets
+      `d4f6139`). Other talisman effects (damage %, defense…) are not modelled: they live in SpEffectParam, not extracted.
   - [~] Automatic save upload: a small desktop app that uploads the summary every time the game saves (thread "Upload the
     save automatically"; supersedes "watch the .sl2" below).
   - [ ] Completion and achievements: % of items, bosses, graces and quests, with the Steam achievements linked to what is

@@ -14,6 +14,11 @@
  *       point (looking ahead up to 10 points, so flat stretches of the curves and integer rounding don't stop it).
  *       Points that no longer raise the AR are left unspent (`left`).
  *   Build.compareAffinities(AR, baseId, level, stats, twoHand) → [{ i, name, id, ar, unmet }] sorted by AR, best first
+ *   Build.loadArmor()                        → Promise<table|null>: gamedata/armor.json ({fields, rows: {saveItemId: [...]}}, made by
+ *                                              tools/game/equip_from_params.py from EquipParamProtector; private repo → R2)
+ *   Build.armorStats(table, ids)             → { pieces, weight, poise, neg: {phys…holy}, res: {immunity…vitality} } for the worn
+ *       pieces: poise and resistances add up; damage negation multiplies like in the game: 100 × (1 − Π(1 − n/100))
+ *   Build.ARMOR_SLOTS, Build.NEG, Build.RES   → slot names, negation keys, resistance keys (in armor.json's order)
  */
 (function (root) {
   "use strict";
@@ -83,5 +88,27 @@
       .filter(Boolean).sort((x, y) => (x.unmet.length - y.unmet.length) || (y.ar - x.ar));
   }
 
-  root.Build = { AFFINITIES, WHETBLADE, STATS, DMG, affinities, effective, levelsCost, optimize, compareAffinities, baseOf };
+  const ARMOR_SLOTS = ["head", "chest", "arms", "legs"];
+  const NEG = ["phys", "strike", "slash", "pierce", "magic", "fire", "lightning", "holy"], RES = ["immunity", "robustness", "focus", "vitality"];
+  let armorP = null;
+  function loadArmor() {
+    return armorP || (armorP = fetch("gamedata/armor.json").then(r => r.ok ? r.json() : null).then(j => j && j.rows ? j : null).catch(() => null));
+  }
+  function armorStats(table, ids) {
+    const out = { pieces: 0, weight: 0, poise: 0, neg: {}, res: {} }, keep = {};
+    for (const k of NEG) keep[k] = 1; for (const k of RES) out.res[k] = 0;
+    if (!table) { for (const k of NEG) out.neg[k] = 0; return out; }
+    const F = table.fields, at = f => F.indexOf(f);
+    for (const id of ids) {
+      const r = id && table.rows[id]; if (!r) continue; out.pieces++;
+      out.weight += +r[at("weight")] || 0; out.poise += +r[at("poise")] || 0;
+      for (const k of NEG) keep[k] *= 1 - (+r[at(k)] || 0) / 100;
+      for (const k of RES) out.res[k] += +r[at(k)] || 0;
+    }
+    for (const k of NEG) out.neg[k] = Math.round((1 - keep[k]) * 1000) / 10;
+    out.weight = Math.round(out.weight * 10) / 10;
+    return out;
+  }
+
+  root.Build = { AFFINITIES, WHETBLADE, STATS, DMG, affinities, effective, levelsCost, optimize, compareAffinities, baseOf, ARMOR_SLOTS, NEG, RES, loadArmor, armorStats };
 })(typeof self !== "undefined" ? self : this);

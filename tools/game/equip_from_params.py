@@ -15,6 +15,10 @@ equip_from_params.py — the game's equipment numbers, from Smithbox CSV exports
   python tools/game/equip_from_params.py C:\\trabajo         (the folder with the CSVs; missing ones are skipped)
   → <assets repo>/gamedata/ar.json     weapons + reinforce + graphs + aec, lean: what src/ar.js needs for the attack rating
   → <assets repo>/gamedata/equip.json  everything else (armor, talismans, spells, materials, and the weapon rows with names)
+  → <assets repo>/gamedata/armor.json  lean armor table for the build planner (src/build.js): per save item id
+                                       (0x10000000 + row) weight, poise, damage negation % and resistances
+
+  python tools/game/equip_from_params.py --armor-only   rebuilds armor.json from an existing gamedata/equip.json
 
 Field names are kept as Smithbox prints them (Paramdex), filtered by the patterns below, so the browser code can refer to
 them by name; if a name differs between Paramdex versions, src/ar.js prints what it misses.
@@ -67,7 +71,30 @@ def extract(folder, name):
     print(f"  {name}: {len(out)} rows, {len(keep)} fields kept: {', '.join(head[i] for i in keep[:8])}{'…' if len(keep) > 8 else ''}")
     return out
 
+# armor.json: what the build planner shows per piece. Negation = (1 − cut rate) × 100, as the game's status screen; poise =
+# toughnessCorrectRate × 1000 (Bull-Goat Armor 0.047 → 47); immunity = resistPoison (= resistDisease), robustness =
+# resistBlood (= resistFreeze), focus = resistSleep (= resistMadness), vitality = resistCurse.
+ARMOR_FIELDS = ["weight", "poise", "phys", "strike", "slash", "pierce", "magic", "fire", "lightning", "holy", "immunity", "robustness", "focus", "vitality"]
+def lean_armor(prot):
+    neg = lambda e, k: round((1 - float(e.get(k, 1))) * 100, 1)
+    rows = {}
+    for rid, e in prot.items():
+        if int(rid) < 1000 or not float(e.get("weight", 0) or 0) and float(e.get("neutralDamageCutRate", 1)) >= 1: continue  # placeholders and unused rows
+        rows[str(0x10000000 + int(rid))] = [round(float(e.get("weight", 0)), 1), round(float(e.get("toughnessCorrectRate", 0)) * 1000),
+            neg(e, "neutralDamageCutRate"), neg(e, "blowDamageCutRate"), neg(e, "slashDamageCutRate"), neg(e, "thrustDamageCutRate"),
+            neg(e, "magicDamageCutRate"), neg(e, "fireDamageCutRate"), neg(e, "thunderDamageCutRate"), neg(e, "darkDamageCutRate"),
+            int(e.get("resistPoison", 0)), int(e.get("resistBlood", 0)), int(e.get("resistSleep", 0)), int(e.get("resistCurse", 0))]
+    return {"_source": "EquipParamProtector via tools/game/equip_from_params.py", "fields": ARMOR_FIELDS, "rows": rows}
+
+def write_armor(prot):
+    dst = os.path.join(OUT, "armor.json")
+    a = lean_armor(prot)
+    json.dump(a, open(dst, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"→ {dst} ({len(a['rows'])} pieces, {os.path.getsize(dst) // 1024} KB)")
+
 def main():
+    if sys.argv[1:2] == ["--armor-only"]:
+        write_armor(json.load(open(os.path.join(OUT, "equip.json"), encoding="utf-8"))["EquipParamProtector"]); return
     if len(sys.argv) < 2:
         print(__doc__); sys.exit(1)
     folder = sys.argv[1]
@@ -93,6 +120,7 @@ def main():
         print(f"→ {dst} ({os.path.getsize(dst) // 1024} KB)")
     else:
         print("  ar.json not written: it needs EquipParamWeapon, ReinforceParamWeapon, CalcCorrectGraph and AttackElementCorrectParam")
+    if "EquipParamProtector" in data: write_armor(data["EquipParamProtector"])
     dst = os.path.join(OUT, "equip.json")
     json.dump(data, open(dst, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"→ {dst} ({os.path.getsize(dst) // 1024} KB)")

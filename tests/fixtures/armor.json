@@ -1,0 +1,1 @@
+{"_source":"made-up numbers for the tests (the real file is gamedata/armor.json in nextgrace-assets)","fields":["weight","poise","phys","strike","slash","pierce","magic","fire","lightning","holy","immunity","robustness","focus","vitality"],"rows":{"268575556":[10,20,20,20,20,20,10,10,10,10,30,30,30,30],"268575456":[5,10,10,10,10,10,5,5,5,5,20,20,20,20]}}

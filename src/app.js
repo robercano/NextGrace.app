@@ -259,12 +259,33 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
 
   // ---- build planner (src/build.js on top of src/ar.js) ------------------------------
   // one weapon (owned or any), affinity, upgrade level, planned attribute points; AR now vs planned, the AR of every
-  // affinity, and what is missing (weapon, whetblade, stones, runes) with where to get it. Saved per character in localStorage.
-  const BLD = { st: null, key: null, places: null };
+  // affinity, armor and talismans (load, poise, negation, attribute bonuses), and what is missing (weapon, whetblade, stones,
+  // runes, armor, talismans) with where to get it. Saved per character in localStorage.
+  const BLD = { st: null, key: null, places: null, armor: null };
   const BLD_CATS = new Set(["melee_armaments", "ranged_and_catalysts", "shields"]);
   const ALL_WEAPONS = Object.entries(DB.items).filter(([id, e]) => e.k === "weapon" && !(+id % 10000) && BLD_CATS.has(e.c)).map(([id, e]) => ({ id: +id, name: e.n, max: e.u || 25, loc: e.loc || "" })).sort((a, b) => a.name.localeCompare(b.name));
   const bldOwned = c => { const m = new Map(); for (const it of c.all || []) { if (it.kind !== "weapon" || !BLD_CATS.has(it.cat)) continue; const b = Build.baseOf(it.id), o = m.get(b); if (!o || (it.level | 0) > (o.level | 0)) m.set(b, it); } return m; };
   const bldHas = (c, name) => (c.all || []).some(i => i.name === name);
+  const bldItem = id => { const e = id && DB.items[id]; return e ? { id: +id, name: e.n, display: e.n, kind: e.k, cat: e.c, sub: e.s || "" } : null; };
+  const BLD_PLACEHOLDER = /^(Type \d+|Head|Body|Arms|Legs|Travel Hairstyle)$/;
+  const ALL_ARMOR = {}; for (const k of Build.ARMOR_SLOTS) ALL_ARMOR[k] = Object.entries(DB.items).filter(([, e]) => e.k === "armor" && e.c === k && !BLD_PLACEHOLDER.test(e.n)).map(([id, e]) => ({ id: +id, name: e.n })).sort((a, b) => a.name.localeCompare(b.name));
+  const ALL_TALISMANS = Object.entries(DB.items).filter(([, e]) => e.k === "talisman").map(([id, e]) => ({ id: +id, name: e.n })).sort((a, b) => a.name.localeCompare(b.name));
+  // the planned gear: what the plan says (st.gear / st.tal), else what the character wears; the planned weapon takes the slot
+  // where that weapon already is, or the first right-hand slot
+  function bldGear(c, st) {
+    const E = c.enriched.equipped, g = {};
+    for (const k of Build.ARMOR_SLOTS) g[k] = st.gear && st.gear[k] !== undefined ? bldItem(st.gear[k]) : (E[k] && real(E[k]) ? E[k] : null);
+    g.talismans = st.tal ? st.tal.map(bldItem) : [0, 1, 2, 3].map(i => (E.talismans || [])[i] || null).map(t => t && real(t) ? t : null);
+    const w = DB.items[st.base], wi = { id: st.base + 100 * st.aff + st.level, name: w.n, kind: "weapon", cat: w.c };
+    const rh = (E.rh || []).slice(); let at = rh.findIndex(x => x && x.kind === "weapon" && Build.baseOf(x.id) === st.base); if (at < 0) at = 0; rh[at] = wi;
+    g.rh = rh; return g;
+  }
+  // a stand-in character with the planned attributes and gear, so the rules (statBonuses, equipLoad) work on it unchanged
+  function bldChar(c, st) {
+    const g = bldGear(c, st), stats = {}; for (const k of Build.STATS) stats[k] = Math.min(99, (c.stats[k] | 0) + (st.add[k] | 0));
+    return { stats, greatRuneActive: c.greatRuneActive, enriched: { equipped: Object.assign({}, c.enriched.equipped, { head: g.head, chest: g.chest, arms: g.arms, legs: g.legs, talismans: g.talismans.filter(Boolean), rh: g.rh }) }, gear: g };
+  }
+  const bldBonus = ch => { const b = {}, BN = statBonuses(ch); for (const k in BN) b[k] = BN[k].reduce((a, x) => a + x.v, 0); return b; };
   function bldState(c) {
     const key = "tl.build." + Marks.charKey(c);
     if (BLD.key === key && BLD.st) return BLD.st;
@@ -287,12 +308,13 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     const el = $("#build"); if (!el) return;
     if (!self.AR || !self.Build) { el.innerHTML = ""; return; }
     if (!AR.ready) { el.innerHTML = `<p class="help">${T("Cargando los datos del juego…")}</p>`; AR.load().then(ok => { if (CUR === c) ok ? renderBuild(c) : (el.innerHTML = `<p class="help">${T("Los datos del juego no están disponibles ahora mismo.")}</p>`); }); return; }
+    if (!BLD.armor) { BLD.armor = Build.loadArmor().then(t => { BLD.armor = t || { none: true }; if (CUR === c) renderBuild(c); }); }
     if (!BLD.places) { BLD.places = fetch("data/places.json").then(r => r.ok ? r.json() : null).catch(() => null).then(p => { BLD.places = p || { places: [], items: {} }; if (CUR === c) renderBuild(c); }); }
     const st = bldState(c), own = bldOwned(c), wDb = DB.items[st.base], maxLv = wDb.u || 25, somber = maxLv <= 10;
     const affs = Build.affinities(AR, st.base); if (!affs.some(a => a.i === st.aff)) st.aff = affs.length ? affs[0].i : 0;
     st.level = Math.max(0, Math.min(maxLv, st.level | 0));
     const id = st.base + 100 * st.aff, mine = own.get(st.base);
-    const bonus = {}; const BN = statBonuses(c); for (const k in BN) bonus[k] = BN[k].reduce((a, x) => a + x.v, 0);
+    const pc = bldChar(c, st), G = pc.gear, bonus = bldBonus(pc);
     const S = c.stats, add = st.add, n = Object.values(add).reduce((a, b) => a + b, 0);
     const planned = Build.effective(S, bonus, add), now = effStats(c);
     const pocket = c.all.filter(i => RUNE_VALUE[i.name]).reduce((a, i) => a + RUNE_VALUE[i.name] * (i.qty || 1), 0), avail = c.runes + pocket;
@@ -328,6 +350,29 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     }
     const upRunes = st.level > from ? AR.upgradeRunes(id, from, st.level) || 0 : 0, runesNeed = lvCost + upRunes;
     if (runesNeed > avail) miss.push(`<div class="no"><span>${T("Runas (niveles + forja)")}</span><span>${fmt(avail)} / ${fmt(runesNeed)}</span></div>`);
+    // armor and talismans
+    const slots = 1 + Math.min(3, c.talismanSlots || 0), AT = BLD.armor && BLD.armor.rows ? BLD.armor : null, E = c.enriched.equipped;
+    const ids = E2 => Build.ARMOR_SLOTS.map(k => E2[k] && E2[k].id);
+    const armNow = Build.armorStats(AT, ids(E)), armPlan = Build.armorStats(AT, ids(G)), ldNow = R.equipLoad(c), ldPlan = R.equipLoad(pc);
+    const SLOT_T = { head: T("Cabeza"), chest: T("Pecho"), arms: T("Brazos"), legs: T("Piernas") };
+    const pick = (attr, cur, ownL, allL, lbl) => `<label class="help bgl"><span>${lbl}</span><select ${attr}><option value="0">${T("— nada —")}</option><optgroup label="${T("Lo que tienes")}">${ownL.map(w => `<option value="${w.id}"${cur && cur.id === w.id ? " selected" : ""}>${esc(w.name)}</option>`).join("")}</optgroup><optgroup label="${T("Todo")}">${allL.filter(w => !ownL.includes(w)).map(w => `<option value="${w.id}"${cur && cur.id === w.id ? " selected" : ""}>${esc(w.name)}</option>`).join("")}</optgroup></select></label>`;
+    const ownNames = new Set((c.all || []).map(i => i.name));
+    const armorSel = Build.ARMOR_SLOTS.map(k => pick(`data-b-gear="${k}"`, G[k], ALL_ARMOR[k].filter(a => ownNames.has(a.name)), ALL_ARMOR[k], SLOT_T[k])).join("");
+    const talSel = [0, 1, 2, 3].map(i => pick(`data-b-tal="${i}"`, G.talismans[i], ALL_TALISMANS.filter(a => ownNames.has(a.name)), ALL_TALISMANS, T("Talismán {0}", i + 1) + (i >= slots ? ` <span class="tag nope">${T("bloqueado")}</span>` : ""))).join("");
+    const ROLL = { light: [T("Carga ligera"), "#7fc8ff"], medium: [T("Carga media"), "var(--fg)"], heavy: [T("Carga pesada"), "#e0b23c"], over: [T("Sobrecargado"), "var(--bad)"] };
+    const ldTxt = l => `${l.load.toFixed(1)} / ${l.max.toFixed(1)} · <span style="color:${ROLL[l.roll][1]}">${ROLL[l.roll][0]}</span> ${Math.round(l.ratio * 100)} %`;
+    const cmpRow = (lbl, a, b, unit, better) => { const d = Math.round((b - a) * 10) / 10; return `<div><span>${lbl}</span><span>${a}${unit} → <b>${b}${unit}</b>${d ? ` <small class="${(better ? d > 0 : d < 0) ? "ok" : "bad"}">(${d > 0 ? "+" : ""}${d})</small>` : ""}</span></div>`; };
+    const NEG_T = { phys: T("Física"), strike: T("Contundente"), slash: T("Cortante"), pierce: T("Perforante"), magic: T("Mágica"), fire: T("Fuego"), lightning: T("Rayo"), holy: T("Sagrada") };
+    const RES_T = { immunity: T("Inmunidad"), robustness: T("Robustez"), focus: T("Concentración"), vitality: T("Vitalidad") };
+    const armorOut = `<div class="need bcmp"><div class="muted small"><span></span><span>${T("ahora → plan")}</span></div>
+        <div><span>${T("Carga de equipo")}</span><span></span></div><div class="muted small"><span>${ldTxt(ldNow)}</span><span></span></div><div class="small"><span>${ldTxt(ldPlan)}</span><span></span></div>
+        ${AT ? cmpRow(T("Poise (armadura)"), armNow.poise, armPlan.poise, "", true) + Build.NEG.map(k => cmpRow(T("Absorción {0}", NEG_T[k]), armNow.neg[k], armPlan.neg[k], " %", true)).join("") + Build.RES.map(k => cmpRow(RES_T[k] + " " + T("(armadura)"), armNow.res[k], armPlan.res[k], "", true)).join("")
+          : `<p class="help">${BLD.armor && BLD.armor.none ? T("Los datos de armaduras no están disponibles ahora mismo.") : T("Cargando los datos del juego…")}</p>`}</div>`;
+    for (const k of Build.ARMOR_SLOTS) if (G[k] && !ownNames.has(G[k].name)) miss.push(`<div class="no"><span>${T("No tienes {0}", esc(G[k].name))}</span><span></span></div>${bldWhere(G[k].name)}`);
+    G.talismans.forEach((t, i) => { if (t && !ownNames.has(t.name)) miss.push(`<div class="no"><span>${T("No tienes {0}", esc(t.name))}</span><span></span></div>${bldWhere(t.name)}`); });
+    const usedSlots = G.talismans.reduce((m, t, i) => t ? i + 1 : m, 0);
+    if (usedSlots > slots) miss.push(`<div class="no"><span>${T("Te faltan {0} huecos de talismán (Talisman Pouch)", usedSlots - slots)}</span><span></span></div>${bldWhere("Talisman Pouch")}`);
+    if (ldPlan.roll === "over") miss.push(`<div class="no"><span>${T("Con este equipo vas sobrecargado: sube Resistencia o quita peso")}</span><span></span></div>`);
     if (arPlan && arPlan.unmet.length) miss.push(`<div class="no"><span>${T("Requisitos sin cumplir: {0}", arPlan.unmet.map(k => T(AR_S[k])).join(", "))}</span><span></span></div>`);
     el.innerHTML = `
       <div class="pane frame"><h3>${T("Arma")}</h3>
@@ -351,6 +396,11 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
         <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="bOpt">${T("Optimizar AR")}</button><button class="btn" id="bReset">${T("Reiniciar")}</button></div>
         <p class="help" id="bOptMsg">${BLD.msg || T("Optimizar reparte los niveles: primero el Vigor mínimo, luego los requisitos del arma y el resto donde más AR da cada punto. Puedes retocar con +/−.")}</p>
       </div>
+      <div class="pane frame"><h3>${T("Armadura y talismanes")}</h3>
+        <div class="bgear">${armorSel}</div><div class="bgear">${talSel}</div>
+        <div style="display:flex;gap:8px;margin:6px 0"><button class="btn" id="bWear">${T("Usar lo que llevas puesto")}</button></div>
+        ${armorOut}
+        <p class="help">${T("De los talismanes y la armadura solo cuentan aquí el peso, la poise, la absorción, las resistencias, los atributos que suben y la carga máxima (Arsenal Charm, Erdtree's Favor…); el resto de efectos aún no. Lo que suben a los atributos ya está en el AR del plan.")}</p></div>
       <div class="pane frame"><h3>${T("Afinidades con tus atributos del plan")}</h3><div class="list">${affRows}</div></div>
       <div class="pane frame"><h3>${T("Qué te falta")}</h3><div class="need">${miss.length ? miss.join("") : `<div class="yes"><span>${T("✓ Tienes todo lo necesario")}</span><span></span></div>`}</div>
         ${whet ? `<p class="help">${T("Para cambiar la afinidad también necesitas una ceniza de guerra que la admita.")}</p>` : ""}</div>`;
@@ -362,6 +412,8 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     else if (t.id === "bAff") st.aff = +t.value;
     else if (t.id === "bLvl") st.level = +t.value || 0;
     else if (t.id === "b2h") st.twoHand = t.checked;
+    else if (t.dataset.bGear) { st.gear = st.gear || {}; st.gear[t.dataset.bGear] = +t.value; }
+    else if (t.dataset.bTal) { if (!st.tal) st.tal = bldGear(CUR, st).talismans.map(x => x ? x.id : 0); st.tal[+t.dataset.bTal] = +t.value; }
     else if (t.id === "bPts") { st.points = Math.max(0, +t.value | 0); bldSave(); return; }
     else if (t.id === "bVig") { st.minVigor = Math.max(1, Math.min(99, +t.value | 0)); bldSave(); return; }
     else return;
@@ -372,8 +424,9 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     const b = e.target.closest("[data-b-stat]"); if (b) { const k = b.dataset.bStat; st.add[k] = Math.max(0, (st.add[k] || 0) + +b.dataset.d); if (!st.add[k]) delete st.add[k]; bldSave(); renderBuild(CUR); return; }
     const a = e.target.closest("[data-b-aff]"); if (a) { st.aff = +a.dataset.bAff; bldSave(); renderBuild(CUR); return; }
     if (e.target.id === "bReset") { st.add = {}; bldSave(); renderBuild(CUR); return; }
+    if (e.target.id === "bWear") { st.gear = null; st.tal = null; bldSave(); renderBuild(CUR); return; }
     if (e.target.id === "bOpt") {
-      const c = CUR, bonus = {}, BN = statBonuses(c); for (const k in BN) bonus[k] = BN[k].reduce((x, y) => x + y.v, 0);
+      const c = CUR, bonus = bldBonus(bldChar(c, Object.assign({}, st, { add: {} })));
       const pts = st.points == null ? +$("#bPts").value : st.points, vig = st.minVigor == null ? c.stats.vigor : st.minVigor;
       const r = Build.optimize(AR, { id: st.base + 100 * st.aff, level: st.level, base: c.stats, bonus, points: pts, minVigor: vig, twoHand: st.twoHand });
       if (!r) return; st.add = r.add;

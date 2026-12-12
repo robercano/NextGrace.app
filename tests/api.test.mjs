@@ -208,6 +208,11 @@ test("build: the planner spends levels on the most AR, meets requirements first 
   const cmp = Build.compareAffinities(AR, 1000000, 0, Build.effective(base, {}, r.add), false);
   assert.equal(cmp.length, 3); assert.ok(cmp[0].ar >= cmp[1].ar || cmp[0].unmet.length < cmp[1].unmet.length);
   assert.equal(Build.levelsCost(12, 2, l => l), 25);
+  // armor: served from the bucket; poise and resistances add, negation multiplies (20 % and 10 % → 28 %)
+  const ra = await fetch(BASE + "/gamedata/armor.json"); assert.equal(ra.status, 200); const armor = await ra.json();
+  const a = Build.armorStats(armor, [268575456, 268575556, null, 999]);
+  assert.equal(a.pieces, 2); assert.equal(a.weight, 15); assert.equal(a.poise, 30); assert.equal(a.neg.phys, 28); assert.equal(a.res.immunity, 50);
+  assert.equal(Build.armorStats(null, [268575456]).neg.phys, 0);
 });
 
 test("quests: gamedata/quests.json is served, evaluated from flags/bosses/items, and reaches the advisor context", async () => {
