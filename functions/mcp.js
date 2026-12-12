@@ -43,6 +43,7 @@ export async function mcp(context) {
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { allow: "POST, DELETE" } });
   const u = await bearerUser(context);
   if (!u) return json({ error: "unauthorized" }, 401, { "www-authenticate": `Bearer resource_metadata="${o}/.well-known/oauth-protected-resource"` });
+  if (!u.scope.includes("read")) return json({ error: "this token has no MCP access (scope)" }, 403); // e.g. the desktop companion's sync-only token
   let body; try { body = await request.json(); } catch (e) { return json(rpcErr(null, -32700, "parse error"), 400); }
   const msgs = Array.isArray(body) ? body : [body]; const out = [];
   for (const m of msgs) {

@@ -30,6 +30,7 @@ browser                                  Cloudflare Worker (worker/index.js)
 |---|---|
 | `index.html` | The sheet: onboarding, character picker, tabs (Status, Equipment, Inventory, Smithing, Progress, Advisor), account sheet. All CSS is inline (game-menu look). Static strings carry `data-i18n`. |
 | `src/ersave.js` | Save parser (`ERSave.parse(ArrayBuffer)` → `{steamId, chars[]}`) and `ERSave.enrich(char, DB)` which resolves item ids to names/categories and builds `equipped`, `inventory`, `storage`, `spells`, `quick`, `pouch`. Also `makeFlagReader` for event flags. Read-only; works in Node too (used by tools). The save layout is documented in `ROADMAP.md`. |
+| `src/pipeline.js` | `Pipeline.create({DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS, lang})` → `prep(save)` (enrich, event flags → `c.progress`, `c.gone`, `c.quests`, then drops the flags) and `publish(root)` (the `TL_*` helpers `Cloud.summarize` reads). No DOM: the desktop companion runs it in Node. |
 | `src/rules.js` | Game knowledge as pure functions: level cost, soft caps, equipment stat bonuses, "can I use this" (`canUse`), equip load, smithing-stone costs, spirit-ash levels, rune values. Each block says where its numbers come from. **If a number on screen looks wrong, start here.** |
 | `src/icons.js` | Item pictures: site icons (`icons/index.json`) plus a user-imported pack (IndexedDB). `Icons.find(item)` tries several keys (id, name slug, without affinity/level…); add a candidate there if a new naming scheme appears. |
 | `src/app.js` | All UI of the sheet. `main(DB, FLAGS, REQS)` is called once the data files are loaded. Organised by tab (see the index comment at the top). State: `SAVE` (parsed file), `CUR` (character on screen), `TAB`. |
@@ -47,7 +48,7 @@ The sheet and the map share state only through `localStorage`: `tl.last` (slimme
 
 ### Data flow when a save is opened
 
-`loadFile` → `ERSave.parse` → `prep` (enrich, resolve event flags into `c.progress`) → `showSave`/`pick` → `renderChar` (which renders every tab) → `Cloud.pushCharacters` (summary to the account) → `autoAdvice` (starts a report if the stored one is stale).
+`loadFile` → `ERSave.parse` → `prep` (`Pipeline.prep`: enrich, resolve event flags into `c.progress`) → `showSave`/`pick` → `renderChar` (which renders every tab) → `Cloud.pushCharacters` (summary to the account) → `autoAdvice` (starts a report if the stored one is stale).
 
 ## Back end (Cloudflare Worker)
 
@@ -60,7 +61,7 @@ The sheet and the map share state only through `localStorage`: `tl.last` (slimme
 | `GET /api/health` | `health.js` | bindings check |
 | `GET/DELETE /api/me` | `me.js` | current user + characters / delete account |
 | `GET /api/auth/steam`, `/callback`, `POST /logout` | `auth/*` | Steam OpenID; session cookie `tl_session` (token hashed in `sessions`) |
-| `PUT /api/characters` | `characters.js` | upsert summaries (+ a `history` snapshot per distinct playtime) |
+| `PUT /api/characters` | `characters.js` | upsert summaries (+ a `history` snapshot per play session: an upload within 3 h of the last snapshot updates it). Session cookie, or a Bearer token with the `sync` scope (desktop companion) |
 | `GET/PUT /api/marks/:char_key` | `marks/[char_key].js` | manual marks sync |
 | `GET/POST /api/markers`, `DELETE /api/markers/:id`, `GET/POST /api/admin/markers` | `markers/*`, `admin/markers.js` | community markers with moderation (`pending/approved/rejected`); the author can delete their own in any status, `mine` flags them in the GET |
 | `GET/POST /api/advice/:char_key` | `advice/[char_key].js` | advisor report: cached by hash(summary + lang + PROMPT_VERSION); POST streams ndjson (`{beat}`, `{progress}`, then `{advice}` or `{error}`); one job per character (`advice_jobs`, the queue: heartbeat `beat_at` every 10 s; an attempt silent for 40 s is dead — the Worker died with the browser that started it — and the cron `processQueue`, every minute via `scheduled()` in `worker/index.js`, resumes it with a new `run_id`, up to 3 attempts; only the owning attempt stores the report) |
@@ -75,6 +76,8 @@ The sheet and the map share state only through `localStorage`: `tl.last` (slimme
 | `GET /.well-known/oauth-*`, `POST /oauth/register`, `GET/POST /oauth/authorize`, `POST /oauth/token` | `_oauth.js` (routed in `worker/index.js`) | OAuth 2.1 server for MCP clients: PKCE S256 required, dynamic registration, consent page behind the Steam login (`/api/auth/steam?next=`), hashed access (1 day) + refresh (90 days, rotated) tokens, `MCP_BETA` gate |
 | `POST /mcp` | `mcp.js` | MCP server (Streamable HTTP, JSON-RPC over POST, JSON responses): `list_characters`, `get_character` (= `buildContext`), `get_report`, `pending_bosses`, `pending_graces`, `owned_items` (what the character has, armor with weights), `missing_items`, `find_places` (names with/without a pin), `get_route`, `set_route`, `add_stop`, `mark_stop`, `clear_route` |
 | `GET /icons/*`, `GET /gamedata/*.json` | `_icons.js` | R2 objects behind the edge cache (`x-source: edge|r2|assets`); under `/gamedata/` only `*_pos.json`, `ar.json`, `equip.json`, `quests.json` and `itemtext_en|es.json` (official item name + description, loaded by the item detail in `app.js`; `GAMEDATA_PUBLIC` in `worker/index.js`), anything else is a 404 even if it is in the bucket; `run_worker_first` in `wrangler.toml` must list both prefixes or the assets layer answers 404 first |
+
+**Desktop companion** (`companion/nextgrace-sync.mjs`, Node 20+, no dependencies; served as a static file for download, instructions in `companion/README.md`): watches `%APPDATA%\EldenRing\<steamid>\ER0000.sl2`, and on each game save downloads the site's own scripts (`ersave`, `rules`, `ar`, `quests`, `marks`, `cloud`, `pipeline`) and data files, runs them in a `vm` context and `PUT`s the summaries with an OAuth token of scope `sync` (PKCE, loopback redirect `http://127.0.0.1:<port>/cb`; tokens in `%APPDATA%\NextGrace\companion.json`). `sync` is open to every account (not gated by `MCP_BETA`), can only upload characters, and `/mcp` refuses it. A browser-only watcher is not possible: Chrome's File System Access blocklist covers `%APPDATA%`. If a module or data file the companion loads is renamed, update `SCRIPTS` / `loadEngine` there and the `companion:` API test.
 
 **Google Drive** (`src/drive.js`, gated by `DRIVE_BETA` in `app.js`): the browser itself downloads the save from the user's Drive (scope `drive.file` + Picker; public ids in `src/site.js`), polls `modifiedTime` every minute while open; the Worker is not involved.
 
