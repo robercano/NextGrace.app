@@ -14,7 +14,10 @@ Tile names: MENU_MapTile_M<map>_L<level>_<x>_<y>_<mask>. M00 = the Lands Between
 L0 is the most detailed level. <mask> is a bit set of map fragments: 00000000 is the tile with nothing revealed, and a cell
 that one or more fragments draw on has one variant per combination of them (e.g. 1, 8 and 9 = both). The fully revealed
 map is the variant with the most bits per cell (ties: the highest mask); --base stitches the unrevealed 00000000 tiles and
---mask MAP:MASK forces one variant where it exists. Every variant found is listed in the report.
+--mask MAP:MASK forces one variant where it exists. Some bits are world states rather than fragments (e.g. the capital
+after the Erdtree burns): --allow MAP:BITS keeps only variants made of those bits, and --dump-bits writes one preview per
+bit (mapsrc/bits/<map>_<bit>.jpg) to tell them apart. Tile rows are bottom-up (y grows northwards). Every variant found is
+listed in the report.
 
 Output (game art: private assets repo only, never the public one): <assets>/mapsrc/M00.webp, M01.webp, M10.webp plus
 mapsrc/report.json. mapsrc/ is not synced to the bucket; tools/game/tile_map.py turns it into the site's tile pyramid.
@@ -60,7 +63,7 @@ def read_tpf(b):
 def decode_dds(data, name):
     from PIL import Image
     try:
-        im = Image.open(io.BytesIO(data)); im.load(); return im.convert("RGB")
+        im = Image.open(io.BytesIO(data)); im.load(); return im.convert("RGBA")
     except Exception:
         pass
     # formats Pillow cannot read: texconv (DirectXTex) if it is on PATH
@@ -68,7 +71,7 @@ def decode_dds(data, name):
         src = os.path.join(d, "t.dds"); open(src, "wb").write(data)
         try: subprocess.run(["texconv", "-nologo", "-y", "-ft", "png", "-o", d, src], check=True, capture_output=True)
         except Exception as e: raise RuntimeError(f"{name}: Pillow cannot decode this DDS and texconv is not on PATH ({e})")
-        return Image.open(os.path.join(d, "t.png")).convert("RGB")
+        return Image.open(os.path.join(d, "t.png")).convert("RGBA")
 
 
 def read_bxf4(bhd_path):
@@ -158,7 +161,7 @@ def scan(src):
 def load_tile(path):
     from PIL import Image
     low = path.lower()
-    if low.endswith(".png"): return Image.open(path).convert("RGB")
+    if low.endswith(".png"): return Image.open(path).convert("RGBA")
     if low.endswith(".dds"): return decode_dds(open(path, "rb").read(), path)
     return tile_image(open(path, "rb").read(), path)
 
@@ -170,6 +173,8 @@ def main():
     ap.add_argument("--maps", default="", help="comma list, e.g. M00,M10 (default: all found)")
     ap.add_argument("--mask", action="append", default=[], help="MAP:MASK to prefer another tile variant, e.g. M00:00000001")
     ap.add_argument("--base", action="store_true", help="unrevealed map (mask 00000000) instead of the fully revealed one")
+    ap.add_argument("--allow", action="append", default=[], help="MAP:HEXBITS, only variants whose mask uses these bits, e.g. M00:0003FFFF")
+    ap.add_argument("--dump-bits", action="store_true", help="also write mapsrc/bits/<map>_<bit>.jpg, one preview per mask bit")
     ap.add_argument("--out", default=os.path.join(ASSETS, "mapsrc"))
     ap.add_argument("--quality", type=int, default=92)
     a = ap.parse_args()
@@ -184,6 +189,7 @@ def main():
     for (mp, lv), c in sorted(variants.items()):
         print(f"{mp} L{lv}: {sum(c.values())} tiles, masks {dict(sorted(c.items()))}")
     prefer = dict(s.upper().split(":", 1) for s in a.mask)
+    allows = dict(s.upper().split(":", 1) for s in a.allow)
     wanted = [m.strip().upper() for m in a.maps.split(",") if m.strip()] or sorted({k[0] for k in found})
     os.makedirs(a.out, exist_ok=True)
     for mp in wanted:
@@ -198,23 +204,55 @@ def main():
         W, H = (x1 - x0 + 1) * ts, (y1 - y0 + 1) * ts
         print(f"{mp}: grid x {x0}..{x1}, y {y0}..{y1}, tile {first.size[0]}x{first.size[1]} → {W}x{H}", flush=True)
         canvas = Image.new("RGB", (W, H), (0, 0, 0))
-        used, errors = collections.Counter(), []
+        used, errors, alpha_tiles = collections.Counter(), [], 0
+        allow = int(allows[mp], 16) if mp in allows else None
+        def tile(byMask, mask):
+            """the variant over the base tile (variants with transparent pixels are overlays)"""
+            nonlocal alpha_tiles
+            t = byMask[mask]()
+            if t.size != (ts, ts): t = t.resize((ts, ts), Image.LANCZOS)
+            if t.mode == "RGBA" and t.getchannel("A").getextrema()[0] < 255:
+                alpha_tiles += 1
+                if mask != "00000000" and "00000000" in byMask:
+                    b = byMask["00000000"]().convert("RGBA")
+                    if b.size != (ts, ts): b = b.resize((ts, ts), Image.LANCZOS)
+                    t = Image.alpha_composite(b, t)
+            return t.convert("RGB")
+        pos = lambda x, y: ((x - x0) * ts, (y1 - y) * ts)  # rows are bottom-up
         for i, ((x, y), byMask) in enumerate(sorted(cells.items())):
+            cands = [k for k in byMask if allow is None or int(k, 16) & ~allow == 0] or list(byMask)
             if prefer.get(mp) in byMask: mask = prefer[mp]
             elif a.base and "00000000" in byMask: mask = "00000000"
-            else: mask = max(byMask, key=lambda k: (bin(int(k, 16)).count("1"), int(k, 16)))  # every fragment revealed
+            else: mask = max(cands, key=lambda k: (bin(int(k, 16)).count("1"), int(k, 16)))  # every (allowed) fragment revealed
             try:
-                t = byMask[mask]()
-                if t.size != (ts, ts): t = t.resize((ts, ts), Image.LANCZOS)
-                # rows: tile y grows downwards on the canvas; tile_map.py detects and fixes a flipped map when it registers it
-                canvas.paste(t, ((x - x0) * ts, (y - y0) * ts)); used[mask] += 1
+                canvas.paste(tile(byMask, mask), pos(x, y)); used[mask] += 1
             except Exception as e:
                 errors.append(f"{mp} {x},{y} {mask}: {type(e).__name__}: {str(e)[:100]}")
             if i % 200 == 0: print(f"  {i}/{len(cells)}", flush=True)
+        if a.dump_bits:
+            bd = os.path.join(a.out, "bits"); os.makedirs(bd, exist_ok=True)
+            sc = 8; small = ts // sc
+            base = Image.new("RGB", (W // sc, H // sc))
+            for (x, y), byMask in cells.items():
+                if "00000000" in byMask:
+                    try: base.paste(tile(byMask, "00000000").resize((small, small)), tuple(v // sc for v in pos(x, y)))
+                    except Exception: pass
+            dim = Image.eval(base, lambda v: v * 35 // 100)
+            bits = sorted({b for (x, y), bm in cells.items() for k in bm for b in range(32) if int(k, 16) >> b & 1})
+            for b in bits:
+                im, n = dim.copy(), 0
+                for (x, y), byMask in cells.items():
+                    ks = sorted((k for k in byMask if int(k, 16) >> b & 1), key=lambda k: (bin(int(k, 16)).count("1"), int(k, 16)))
+                    if not ks: continue
+                    try: im.paste(tile(byMask, ks[0]).resize((small, small)), tuple(v // sc for v in pos(x, y))); n += 1
+                    except Exception: pass
+                im.save(os.path.join(bd, f"{mp}_{1 << b:08X}.jpg"), quality=80)
+                print(f"  bit {1 << b:08X}: {n} cells", flush=True)
         dst = os.path.join(a.out, f"{mp}.webp")
         canvas.save(dst, "WEBP", quality=a.quality, method=4)
         report["maps"][mp] = {"grid": [x0, x1, y0, y1], "tile": ts, "size": [W, H], "used_masks": dict(used),
-                              "masks": dict(variants[(mp, a.level)]), "errors": errors[:50], "error_count": len(errors)}
+                              "masks": dict(variants[(mp, a.level)]), "errors": errors[:50], "error_count": len(errors),
+                              "alpha_tiles": alpha_tiles, "rows": "bottom-up"}
         print(f"  → {dst} ({os.path.getsize(dst) // 1024} KB), {len(errors)} errors" + (f", e.g. {errors[0]}" if errors else ""))
     report["all_levels"] = {f"{m} L{lv}": dict(c) for (m, lv), c in sorted(variants.items())}
     json.dump(report, open(os.path.join(a.out, "report.json"), "w"), indent=1)
