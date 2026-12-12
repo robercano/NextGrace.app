@@ -175,7 +175,9 @@ from R2 under `/gamedata/`, like the icons):
    - [ ] Review pass against the reference guide (Let Me Guide You, link + credit only, our own wording) — in progress
      (2026-12-12): per NPC compare steps, order, fail states, cross-quest dependencies, choices and area-reset hints;
      add Seluvis and Queelign. Every new flag checked with quest_check.py.
-     Done: pilot + batch 2 (10 NPCs: reset hints, Ranni/Astel and Alexander/Fire Giant steps, warnings).
+     Done: pilot + batch 2 (10 NPCs: reset hints, Ranni/Astel and Alexander/Fire Giant steps, warnings);
+     batches 3-4 (Boc gains Bellum/tools/Leyndell steps, Juno is in the Mountaintops not Gelmir, choice hints;
+     Yura and Rogier have no page in the guide).
    - [ ] Rob: check the NPCs against real saves (he will review them all at the end) (a step that is wrong → fix its flag in `quests.json`).
    - [ ] Remaining: Melina (story, tied to endings), Dryleaf Dane and Hornsent Grandam (DLC, too few steps to track); more fail states (NPC dead).
    - [x] Extraction pipeline from the game itself (2026-12-11/12; tools/game/README.md §5; game unpacked first with UXM:
