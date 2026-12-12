@@ -23,7 +23,7 @@ import csv, json, os, sys, glob, struct, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 # Extracted game data stays out of the public repo: it goes to the private assets repo (NEXTGRACE_ASSETS or ../nextgrace-assets)/gamedata
 OUT = os.path.join(os.environ.get("NEXTGRACE_ASSETS") or os.path.join(os.path.dirname(ROOT), "nextgrace-assets"), "gamedata")
-CAT = {1: 0x00000000, 2: 0x10000000, 3: 0x20000000, 4: 0x40000000, 5: 0x80000000, 6: 0x80000000}  # lotItemCategory: 1 weapon, 2 protector, 3 accessory, 4 goods, 5/6 gem (ash of war)
+CAT = {1: 0x40000000, 2: 0x00000000, 3: 0x10000000, 4: 0x20000000, 5: 0x80000000}  # lotItemCategory: 1 goods, 2 weapon, 3 protector, 4 accessory, 5 gem (ash of war). Fixed 2026-12-12: it was shifted (1 = weapon…), so 96 of 2,484 treasure items matched items.json
 
 def read_param_csv(path):
     with open(path, newline="", encoding="utf-8-sig") as f:
