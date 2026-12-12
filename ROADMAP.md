@@ -172,6 +172,10 @@ from R2 under `/gamedata/`, like the icons):
    - [x] Batch 7, minor NPCs (2026-12-12, `tl-v144`): Gideon, Gowry, Diallos, Jar-Bairn, Thops, Bernahl, Blackguard
      Boggart, Gurranq, Miriel, Gatekeeper Gostoc, D (both). Same method (quest_check.py): 41 quests, 311 flags, every
      new flag has a setter in the game's scripts/events.
+   - [ ] Review pass against the reference guide (Let Me Guide You, link + credit only, our own wording) — in progress
+     (2026-12-12): per NPC compare steps, order, fail states, cross-quest dependencies, choices and area-reset hints;
+     add Seluvis and Queelign. Every new flag checked with quest_check.py.
+     Done: pilot + batch 2 (10 NPCs: reset hints, Ranni/Astel and Alexander/Fire Giant steps, warnings).
    - [ ] Rob: check the NPCs against real saves (he will review them all at the end) (a step that is wrong → fix its flag in `quests.json`).
    - [ ] Remaining: Melina (story, tied to endings), Dryleaf Dane and Hornsent Grandam (DLC, too few steps to track); more fail states (NPC dead).
    - [x] Extraction pipeline from the game itself (2026-12-11/12; tools/game/README.md §5; game unpacked first with UXM:
