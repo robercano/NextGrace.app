@@ -4,7 +4,7 @@ text_from_msg.py — every text of the game (item names and descriptions, NPC di
 from the game's own message files, in English and Spanish, base game and DLC. Source for lore (item descriptions) and for
 labelling NPC quests (dialogue lines, TalkMsg). Runs on the PC with the game unpacked (UXM); see tools/game/README.md §5.
 
-Input: the `Game\\msg` folder (or `Game`). Each language folder (engus, spaspain, …) holds `item*.msgbnd.dcx` and
+Input: the `Game\\msg` folder (or `Game`). Each language folder (engus, spaes, spaar, …) holds `item*.msgbnd.dcx` and
 `menu*.msgbnd.dcx` (base, `_dlc01`, `_dlc02`); each BND holds the FMG text tables. They are read directly (soulstruct
 decompresses DCX and unpacks BND4; the FMG reader is below), so WitchyBND is not needed. A folder WitchyBND already
 unpacked (loose `.fmg` files) works too.
@@ -15,7 +15,7 @@ dropped; plus gamesrc/text/report.json (tables, entries per language, source fil
 
   py -m pip install soulstruct           (Python 3.13; outside Windows also pyooz)
   py tools\\game\\text_from_msg.py "C:\\...\\ELDEN RING\\Game\\msg"
-  py tools\\game\\text_from_msg.py <msg folder> --langs engus spaspain spaar    (default: engus spaspain)
+  py tools\\game\\text_from_msg.py <msg folder> --langs engus spaspain spaar    (default: engus spaes spaspain)
 
 Tables worth knowing: GoodsName/GoodsInfo/GoodsCaption (items: name, short and long description), WeaponName/…Caption,
 ProtectorName/…Caption (armor), AccessoryName/…Caption (talismans), GemName/…Caption (ashes of war), ArtsName/…Caption
@@ -27,7 +27,7 @@ import argparse, collections, os, re, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gamefiles import GAMESRC, iter_inner, write_json  # noqa: E402
 
-LANG_CODES = {"engus": "en", "spaspain": "es", "spaar": "es-419"}
+LANG_CODES = {"engus": "en", "spaes": "es", "spaspain": "es", "spaar": "es-419"}  # the Spanish folder is spaes in current versions
 
 
 def read_fmg(b):
@@ -61,7 +61,7 @@ def table_name(inner):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("msg", help="Game\\msg folder (or Game, or one language folder)")
-    ap.add_argument("--langs", nargs="+", default=["engus", "spaspain"])
+    ap.add_argument("--langs", nargs="+", default=["engus", "spaes", "spaspain"])
     ap.add_argument("--out", default=os.path.join(GAMESRC, "text"))
     a = ap.parse_args()
 

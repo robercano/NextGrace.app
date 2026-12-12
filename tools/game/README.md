@@ -95,7 +95,7 @@ to the bucket and not served; what the site uses from it (lore texts, quest step
    minutes and a few hundred MB.
 1. Text, English and Spanish, base game + DLC:
    `py tools\game\text_from_msg.py "C:\...\ELDEN RING\Game\msg"` → `gamesrc/text/en/*.json`, `gamesrc/text/es/*.json`
-   (one file per table: `GoodsCaption`, `WeaponCaption`, `TalkMsg`, `NpcName`, `PlaceName`…; `--langs engus spaspain spaar`
+   (one file per table: `GoodsCaption`, `WeaponCaption`, `TalkMsg`, `NpcName`, `PlaceName`…; `--langs engus spaes spaar`
    adds Latin-American Spanish).
 2. Event scripts: `py tools\game\events_from_emevd.py "C:\...\ELDEN RING\Game\event"` → `gamesrc/events/<map>.json` (every
    event, instructions decoded with soulstruct's `er-common.emedf.json`), `names.json` (instruction names) and `index.json`
