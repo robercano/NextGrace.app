@@ -12,12 +12,51 @@ Owner: Rob (moderator). Developed against two of his characters: a high-level As
 
 ## Por probar (Rob)
 
-Everything waiting for Rob to test on the live site or a real save; each thread adds its items and ticks them once confirmed.
+Lo que ya está publicado y falta comprobar con un save real, ordenado por prioridad. Cada hilo que publique algo que necesite
+tu prueba añade aquí una línea con la versión, qué abrir y qué mirar. Al probarlo: marca `[x]` con la fecha, o escribe debajo
+qué falló (eso abre el arreglo).
 
-- [ ] Item detail (tl-v146): tap any item in Inventario or Equipo → its official description from the game appears (in
-  Spanish with the official Spanish name when the site is in Spanish, in English otherwise).
-- [ ] NPC quests: Millicent's "Vencer al Commander O'Neil" now marks with the boss kill (it used to wait for Gowry).
-- [ ] NPC quests: Dung Eater step "cell" (flag 35008564) marks after opening his cell; if not, tell the guide thread.
+### Prioridad alta
+
+- [ ] **Misiones de NPC del DLC** (`tl-v143`, `tl-v145`). Abre el .sl2 con el personaje que tiene el DLC → Progreso →
+  "Misiones de NPC" → filtro DLC. Para Leda, Ansbach, Thiollier, Hornsent, Moore, Freyja, Igon, Ymir y Jolán, Florissax y
+  Queelign, mira que los pasos en ✓ son los que ya hiciste y que "siguiente" es lo que te toca. Ojo con Queelign: ¿sus dos
+  invasiones se marcan al vencerlo o ya al hablar con él? Con un personaje sin DLC, no debe salir ninguna misión del DLC.
+- [ ] **Misiones de NPC del juego base** (`tl-v139`–`tl-v145`, 33 NPC). Lo mismo con los dos personajes (el Astrólogo
+  avanzado y el Profeta a medias). Fíjate sobre todo en:
+  - Seluvis: ¿se marca el paso de dar la poción (a Nepheli o a Gideon)? Es el flag menos seguro.
+  - Yura y Rogier: no tienen página en la guía de referencia, solo están revisados contra los scripts del juego.
+  - Dung Eater, paso "celda": ¿se marca después de abrir su celda en la Ciudad Subterránea (flag 35008564)? Si no, hay
+    que cambiar la condición.
+  - Millicent, "Commander O'Neil": debe marcarse al matar al jefe, no al recibir la aguja reparada.
+- [ ] **Capa "Misiones" del mapa** (`tl-v140`). `map.html` → activa la capa Misiones: cada misión activa tiene un pin donde
+  está su siguiente paso, y el pin abre la misión correcta.
+- [ ] **Mapa a resolución completa** (teselas `20261212`). Abre el mapa y haz zoom máximo en Limgrave, Leyndell y el Reino
+  de las Sombras, y luego en el subterráneo (Siofra, Raíz Profunda, Nokron, Mohgwyn): todo nítido, sin cuadros blancos,
+  sin casillas desplazadas ni un Leyndell quemado, y los pines de gracias y jefes encima de su dibujo.
+- [ ] **Máximos en la hoja** (`tl-v142`). Hoja → recuadro del personaje: talismanes "n (4)", Grandes Runas "n (6)",
+  cargas de frasco "n (14)", mejora del frasco "+n (+12)", ranuras de memoria "n (10)", Scadutree "n (20)", Ceniza
+  venerada "n (10)". Vida, PM, aguante y carga siguen como "actual / máx".
+- [ ] **Nombre y descripción oficiales en el detalle de cada objeto** (`tl-v146`). Inventario o Equipo → toca varios
+  objetos (un arma, un talismán, uno del DLC) con la web en ES y luego en EN: sale la descripción del juego en ese idioma, y en
+  ES también el nombre oficial en español.
+
+### Prioridad media
+
+- [ ] **Textos de ubicación que solo puedes dar tú** (hilo "Review unsure location texts"): dónde se consigue cada uno de
+  estos 12: Ancient Dragon Florissax, Carian Knight's Bloody Shield, Duelist's Furled Finger, Small Red Effigy, Erdtree
+  Prayerbook, Golden Order Principles, Fetal Position, The Carian Oath, Fugitive Warrior's Recipe [5], Jolán and Anna,
+  Land of Shadow, Meeting Place Map.
+- [ ] **Consejero automático y cola** (`tl-v135`). Abre un save nuevo: el informe empieza solo. Cierra la pestaña a mitad,
+  vuelve a los 2 minutos: el informe está guardado (lo termina el servidor).
+- [ ] **Retirar un marcador tuyo** (`tl-v134`). Mapa → abre un marcador que hayas propuesto → "Retirar mi marcador": desaparece.
+- [ ] **Gracias del sur y este del DLC**. Cuando descubras Cerulean Coast, Jagged Peak o Rauh, mira si sus gracias caen en
+  su sitio en el mapa; si no, coloca ahí anclas (como hiciste con las cinco primeras).
+
+### Pendiente de ti (no son pruebas)
+
+- [ ] Antes de abrir el consejero a todos: límite de gasto mensual en Anthropic, regla de rate limiting de Cloudflare en
+  `/api/advice*` y Hotlink Protection.
 
 ## Architecture
 
@@ -264,6 +303,17 @@ from R2 under `/gamedata/`, like the icons):
   - [x] `sync-r2` (12 Dec) → live on nextgrace.app: the map loads `icons/map/tiles/20261212/…` from R2. M11 (16×10
     tiles) is still unidentified and unused.
 - [ ] Location gaps (reviewed 11 Dec 2026, `tl-v138`): most of the 263 "(unsure)" drafts were names the wiki reader could not find, because eldenring.wiki.gg titles tiered items without brackets ("Golden Rune [1]" → `Golden Rune 1`); `title_variants` now tries that, and the locations run filled 177 of them with wiki text. `data/overrides/locations.json` now holds 100 hand-checked texts: generic tiers the wiki leaves as "Loot." (Golden/Hero's Runes, Somber Smithing Stones, Grave/Ghost Gloveworts with their bell bearing), map fragments, DLC spirit ashes and gear, arrows, and items that are cut content (Ragged set, Millicent's Tunic, Holy Water Grease…, marked as such). 12 still without text, waiting for Rob: Ancient Dragon Florissax, Carian Knight's Bloody Shield, Duelist's Furled Finger, Small Red Effigy, Erdtree Prayerbook, Golden Order Principles, Fetal Position, The Carian Oath, Fugitive Warrior's Recipe [5], Jolán and Anna, Land of Shadow, Meeting Place Map. The remaining `(unsure)` drafts stay unpublished (`apply_locations.py` skips them). Names without text after that (about 100: altered armor, DLC stubs…): fill through monthly runs and `data/overrides/locations.json`.
+- [ ] Ideas to become the reference Elden Ring app (12 Dec 2026, agreed with Rob; all built on reading the save):
+  - [~] Build planner on the character: pick weapon and talismans, see AR, requirements and where to put the levels, with
+    what the save has or is missing and where to get it (thread "Build a build planner from the save").
+  - [~] Automatic save upload: a small desktop app that uploads the summary every time the game saves (thread "Upload the
+    save automatically"; supersedes "watch the .sl2" below).
+  - [ ] Completion and achievements: % of items, bosses, graces and quests, with the Steam achievements linked to what is
+    still missing.
+  - [ ] Spoiler-free mode: hide bosses, places and lore the save has not discovered yet.
+  - [ ] Sharing: a public link to a build or to the progress, without personal data.
+  - [ ] NG+ and respec planner: what to do before finishing the playthrough (missable items, quest locks) and how many
+    Larval Tears are left.
 - [ ] Python tools (`tools/*.py`): docstrings and log messages are still in Spanish; translate when touched.
 - [x] Self-hosted fonts (2026-12-11, `tl-v134`): Cinzel and EB Garamond (OFL) as variable woff2, latin + latin-ext, in `vendor/fonts/` (`fonts.css` + licences); the pages no longer call Google Fonts and the privacy page says no third-party requests are made on load.
 - [ ] Optional on PC: watch the .sl2 with the File System Access API to refresh without opening the file by hand.
