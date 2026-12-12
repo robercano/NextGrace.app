@@ -172,14 +172,18 @@ from R2 under `/gamedata/`, like the icons):
    - [x] Batch 7, minor NPCs (2026-12-12, `tl-v144`): Gideon, Gowry, Diallos, Jar-Bairn, Thops, Bernahl, Blackguard
      Boggart, Gurranq, Miriel, Gatekeeper Gostoc, D (both). Same method (quest_check.py): 41 quests, 311 flags, every
      new flag has a setter in the game's scripts/events.
-   - [ ] Review pass against the reference guide (Let Me Guide You, link + credit only, our own wording) — in progress
-     (2026-12-12): per NPC compare steps, order, fail states, cross-quest dependencies, choices and area-reset hints;
+   - [x] Review pass against the reference guide (Let Me Guide You, link + credit only, our own wording)
+     (2026-12-12, `tl-v145`): per NPC compare steps, order, fail states, cross-quest dependencies, choices and area-reset hints;
      add Seluvis and Queelign. Every new flag checked with quest_check.py.
      Done: pilot + batch 2 (10 NPCs: reset hints, Ranni/Astel and Alexander/Fire Giant steps, warnings);
      batches 3-4 (Boc gains Bellum/tools/Leyndell steps, Juno is in the Mountaintops not Gelmir, choice hints;
-     Yura and Rogier have no page in the guide).
+     Yura and Rogier have no page in the guide); DLC (Leda/Hornsent/Ansbach duel choices as warnings, Ymir bells,
+     Florissax concoction branch, Moore's Kindred of Rot); minor NPCs (D's brother step, Thops key route, Jar-Bairn
+     needs Alexander at the Fire Giant). New: Preceptor Seluvis (potion choice, secret room, Amber Draught) and Fire
+     Knight Queelign (DLC: two invasions, Prayer Room, Iris choice). 43 quests, 327 flags, all with a game setter.
    - [ ] Rob: check the NPCs against real saves (he will review them all at the end) (a step that is wrong → fix its flag in `quests.json`).
-   - [ ] Remaining: Melina (story, tied to endings), Dryleaf Dane and Hornsent Grandam (DLC, too few steps to track); more fail states (NPC dead).
+   - [ ] Remaining: Melina (story, tied to endings), Dryleaf Dane and Hornsent Grandam (DLC, too few steps to track); fail states
+     driven by NPC death flags (the guide's lock conditions are in the warnings for now).
    - [x] Extraction pipeline from the game itself (2026-12-11/12; tools/game/README.md §5; game unpacked first with UXM:
      `msg`, `event`, `script`, `regulation.bin`; the Spanish folder is `msg\spaes`). Everything in
      `nextgrace-assets/gamesrc/` (not synced to the bucket, not served). Run by Rob on 2026-12-12, no errors:
