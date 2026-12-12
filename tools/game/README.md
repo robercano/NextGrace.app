@@ -89,6 +89,10 @@ soulstruct; **no WitchyBND needed**: the scripts open the `.msgbnd.dcx`, `.emevd
 to the bucket and not served; what the site uses from it (lore texts, quest steps) is decided later and copied to
 `gamedata/` by a separate step.
 
+0. If `Game` has no `msg`, `event` or `script` folders (only `Data0–3.bdt` and `DLC.bdt`), unpack them first with
+   UXM Selective Unpacker: point it at `eldenring.exe`, open the file selection, tick only `msg`, `event`, `script`
+   (at least `script/talk`) and `regulation.bin`, and press *Unpack* (not *Patch*: the game keeps reading the BDTs). A few
+   minutes and a few hundred MB.
 1. Text, English and Spanish, base game + DLC:
    `py tools\game\text_from_msg.py "C:\...\ELDEN RING\Game\msg"` → `gamesrc/text/en/*.json`, `gamesrc/text/es/*.json`
    (one file per table: `GoodsCaption`, `WeaponCaption`, `TalkMsg`, `NpcName`, `PlaceName`…; `--langs engus spaspain spaar`
