@@ -31,7 +31,7 @@
   // Compact form for the account summary (Cloud.summarize → the advisor and the MCP read it); texts in Spanish like the context.
   function summarize(Q, results) {
     const byId = new Map(((Q && Q.quests) || []).map(q => [q.id, q]));
-    return results.map(r => { const q = byId.get(r.id); if (!q) return null; const req = q.steps.filter(s => !s.opt), nx = q.steps.find(s => s.id === r.next);
+    return results.map(r => { const q = byId.get(r.id); if (!q || (q.dlc && !r.started)) return null; /* unstarted DLC quests: noise for the advisor, and a base-game save cannot start them */ const req = q.steps.filter(s => !s.opt), nx = q.steps.find(s => s.id === r.next);
       return { npc: q.npc, d: req.filter(s => r.done.includes(s.id)).length, t: req.length, st: r.complete ? "done" : r.failed ? "failed" : r.started ? "on" : "new", next: nx ? cut(nx.t.es) : undefined, where: nx && nx.h ? cut(nx.h.es) : undefined }; }).filter(Boolean);
   }
   // Status for the UI filters and the "right now" ordering: done / failed / on (in progress) / new (not started)

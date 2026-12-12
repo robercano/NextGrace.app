@@ -321,7 +321,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     const coll = `<div class="pane frame coll"><h3>${T("Colección")}</h3><div class="bars">${COLL.map(collRow).join("")}</div><p class="help">${T("Objetos únicos que existen en el juego y cuántos tiene este personaje (inventario y cofre, cualquier nivel de mejora). Toca una fila para ver los que faltan y dónde se consiguen.")}${hasDLC ? "" : " " + T("El DLC se cuenta aparte cuando la partida lo tiene.")}</p></div>`;
     el.innerHTML = `<div id="diary"></div><div class="kv tiles">${tile("graces", T("Gracias"))}${tile("main", T("Jefes principales"))}${tile("field", T("Jefes de campo"))}${tile("rem", T("Remembranzas"))}${tile("world", T("Objetos únicos"))}<div><b>${(c.progress.regions || []).length} / ${Object.keys(FLAGS.mapRegions || {}).length}</b><span>${T("Zonas de mapa")}</span></div></div>
       ${panel || `<p class="help">${T("Toca una casilla para ver la lista de pendientes y hechos.")}</p>`}
-      ${questPane(c)}
+      ${questPane(c, hasDLC)}
       ${coll}
       <details><summary>${T("Marcas manuales ({0})", Marks.all(CK).length)}</summary><p class="help">${T("Lo que has marcado a mano para este personaje (lugares en el mapa, jefes, gracias, objetos). Se guarda en este navegador{0}. \"Exportar\" copia el JSON.", Cloud.user() ? T(" y en tu cuenta (sincronizado con Steam)") : T("; si entras con Steam (botón de cuenta arriba) se sincroniza entre dispositivos"))}</p><div class="list">${Marks.all(CK).map(e => `<div class="row"><div class="n">${esc(e.k)} · ${esc(markName(e))}</div><div class="q">${e.at} <button class="btn" data-unmark="${esc(e.k)}|${esc(e.id)}">${T("quitar")}</button></div></div>`).join("") || `<p class="help">${T("Ninguna todavía.")}</p>`}</div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="marksExport">${T("Exportar")}</button><label class="btn" for="marksImport">${T("Importar")}</label><input id="marksImport" type="file" accept=".json" hidden></div></details>`;
     renderDiary(c);
@@ -334,10 +334,10 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   const QF = { st: "all", dlc: "all", choice: false, open: new Set() };
   document.addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.q) { if (d.open) QF.open.add(d.dataset.q); else QF.open.delete(d.dataset.q); } }, true);
   document.addEventListener("click", e => { const b = e.target.closest("[data-qf]"); if (!b || !CUR) return; const [k, v] = b.dataset.qf.split(":"); QF[k] = k === "choice" ? !QF.choice : v; renderProgress(CUR); });
-  function questPane(c) {
+  function questPane(c, hasDLC) { // hasDLC false: the Shadow of the Erdtree quests are left out (a base-game save cannot start them)
     if (!QUESTS || !c.quests || !c.quests.length) return "";
     const L = I18N.lang === "en" ? "en" : "es", byId = new Map(QUESTS.quests.map(q => [q.id, q]));
-    const all = c.quests.map(r => ({ r, q: byId.get(r.id) })).filter(x => x.q).map(x => Object.assign(x, { st: Quests.status(x.r), choice: x.q.steps.some(s => s.choice) }));
+    const all = c.quests.map(r => ({ r, q: byId.get(r.id) })).filter(x => x.q && (hasDLC || !x.q.dlc)).map(x => Object.assign(x, { st: Quests.status(x.r), choice: x.q.steps.some(s => s.choice) }));
     const ICON = { on: "◐", new: "○", done: "✓", failed: "✕" }, LBL = { on: T("En curso"), new: T("Sin empezar"), done: T("Completada"), failed: T("Fallida") };
     const nextOf = ({ q, r }) => q.steps.find(s => s.id === r.next);
     const mapLink = s => s && s.at ? ` <a class="btn" href="map.html#focus=${encodeURIComponent(s.at)}">${T("Ver en el mapa")}</a>` : "";
@@ -357,12 +357,12 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     const open = f.filter(x => x.st === "on" || x.st === "new"), done = f.filter(x => x.st === "done"), failed = f.filter(x => x.st === "failed");
     const chip = (k, v, label) => `<button class="cat" data-qf="${k}:${v}" aria-pressed="${k === "choice" ? QF.choice : QF[k] === v}">${label}</button>`;
     const fold = (xs, label) => xs.length ? `<details class="qgrp"${QF.st === "done" || QF.st === "failed" ? " open" : ""}><summary>${label} <span class="muted">${xs.length}</span></summary>${xs.map(row).join("")}</details>` : "";
-    const hasDLC = all.some(x => x.q.dlc);
-    return `<div class="pane frame coll quests"><h3>${T("Misiones de NPC")} <span class="tag">${T("piloto")}</span> <small class="muted">${T("{0} en curso · {1} completadas · {2} sin empezar", cnt("on"), cnt("done"), cnt("new"))}${cnt("failed") ? " · " + T("{0} fallidas", cnt("failed")) : ""}</small></h3>
+    const anyDLC = all.some(x => x.q.dlc);
+    return `<div class="pane frame coll quests"><h3>${T("Misiones de NPC")} <span class="tag">${T("beta")}</span> <small class="muted">${T("{0} en curso · {1} completadas · {2} sin empezar", cnt("on"), cnt("done"), cnt("new"))}${cnt("failed") ? " · " + T("{0} fallidas", cnt("failed")) : ""}</small></h3>
       ${now.length ? `<div class="qsec"><h4>${T("Ahora mismo")}</h4>${now.map(card).join("")}</div>` : ""}
-      <div class="plf qf">${chip("st", "all", T("Todas"))}${chip("st", "on", T("En curso"))}${chip("st", "new", T("Sin empezar"))}${chip("st", "done", T("Completadas"))}${cnt("failed") ? chip("st", "failed", T("Fallidas")) : ""}${hasDLC ? chip("dlc", "base", T("Juego base")) + chip("dlc", "dlc", T("DLC")) + (QF.dlc !== "all" ? chip("dlc", "all", "×") : "") : ""}${chip("choice", 1, "⚠ " + T("Con elección"))}</div>
+      <div class="plf qf">${chip("st", "all", T("Todas"))}${chip("st", "on", T("En curso"))}${chip("st", "new", T("Sin empezar"))}${chip("st", "done", T("Completadas"))}${cnt("failed") ? chip("st", "failed", T("Fallidas")) : ""}${anyDLC ? chip("dlc", "base", T("Juego base")) + chip("dlc", "dlc", T("DLC")) + (QF.dlc !== "all" ? chip("dlc", "all", "×") : "") : ""}${chip("choice", 1, "⚠ " + T("Con elección"))}</div>
       <div class="qlist">${open.map(row).join("")}${fold(done, T("Completadas"))}${fold(failed, T("Fallidas"))}${f.length ? "" : `<p class="help">${T("Ninguna misión con estos filtros.")}</p>`}</div>
-      <p class="help">${T("Leído de los indicadores de evento de tu partida. Es una primera versión con pocos NPC: si un paso no cuadra con lo que has hecho en el juego, avísanos.")}</p></div>`;
+      <p class="help">${T("Leído de los indicadores de evento de tu partida. Está en pruebas: si un paso no cuadra con lo que has hecho en el juego, avísanos.")}</p></div>`;
   }
   // ---- session diary (from the account's snapshots) ---------------------------
   const DIARY = { cache: {} };

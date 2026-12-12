@@ -164,8 +164,13 @@ from R2 under `/gamedata/`, like the icons):
      before the third contract), Boc, Kenneth Haight, Roderika, Patches, Latenna, White Mask Varre, Yura, Rogier. Every
      flag checked with `tools/game/quest_check.py` against the game's talk scripts, events and item lots (gamesrc/):
      182 flags, only Dung Eater's cell-door flag has no script setter (kept, with talk flags as alternatives).
+   - [x] Batches 5 and 6, Shadow of the Erdtree (2026-12-12, `tl-v143`): Needle Knight Leda, Sir Ansbach, Thiollier,
+     Hornsent, Moore, Redmane Freyja, Igon, Count Ymir & Jolán, Ancient Dragon Florissax. Talk scripts identified by
+     their lines (t414 Hornsent, t415 Moore, t416 Ansbach, t417 Freyja, t418 Leda, t419 Thiollier, t420 Ymir, t409
+     Jolán, t403 Igon, t406 Florissax); steps from first-talk flags per place, the scripts' item lots and bosses. DLC
+     quests are hidden on saves without the DLC and left out of the summary until started. 30 NPCs, 236 flags.
    - [ ] Rob: check the NPCs against real saves (he will review them all at the end) (a step that is wrong → fix its flag in `quests.json`).
-   - [ ] Then the other ~21 NPCs (DLC included), fail states (NPC dead / quest closed) and a map layer for the next step.
+   - [ ] Remaining: Dryleaf Dane, Hornsent Grandam, Gideon, Gowry, Diallos, Jar-Bairn, Thops, Bernahl, Blackguard Boggart, Gurranq, Miriel, Melina, Gatekeeper Gostoc, D (both); more fail states (NPC dead).
    - [x] Extraction pipeline from the game itself (2026-12-11/12; tools/game/README.md §5; game unpacked first with UXM:
      `msg`, `event`, `script`, `regulation.bin`; the Spanish folder is `msg\spaes`). Everything in
      `nextgrace-assets/gamesrc/` (not synced to the bucket, not served). Run by Rob on 2026-12-12, no errors:
