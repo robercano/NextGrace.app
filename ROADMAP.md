@@ -306,6 +306,11 @@ from R2 under `/gamedata/`, like the icons):
 - [ ] Ideas to become the reference Elden Ring app (12 Dec 2026, agreed with Rob; all built on reading the save):
   - [~] Build planner on the character: pick weapon and talismans, see AR, requirements and where to put the levels, with
     what the save has or is missing and where to get it (thread "Build a build planner from the save").
+    - [~] Phase 1: "Build" tab on the sheet (`src/build.js`): a weapon (owned or any), affinity, upgrade level, stat
+      points with +/-, AR one/two-handed from `gamedata/ar.json`, an optimizer that spends N levels on the most AR with a
+      minimum Vigor, the AR of every affinity, and what is missing (weapon, whetblade, stones, runes) with where to get it.
+    - [ ] Phase 2: armor (weight, poise, absorption, roll) and talismans (only the effects we model: stats and load);
+      needs a lean armor file in `nextgrace-assets/gamedata/` (equip.json is 6 MB).
   - [~] Automatic save upload: a small desktop app that uploads the summary every time the game saves (thread "Upload the
     save automatically"; supersedes "watch the .sl2" below).
   - [ ] Completion and achievements: % of items, bosses, graces and quests, with the Steam achievements linked to what is
