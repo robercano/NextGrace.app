@@ -231,6 +231,10 @@ details summary{cursor:pointer;color:var(--fg-2);font-family:var(--display);font
 .planner .sum{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin-top:8px;font-variant-numeric:tabular-nums}
 .planner .sum b{color:var(--gold-2)}
 .planner .sum .neg{color:var(--bad)}
+.bsel{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}.bsel select{flex:1 1 12em;min-width:0}.bsel input[type=number]{width:4.5em}
+.bsel .b2h{display:flex;gap:4px;align-items:center;white-space:nowrap}
+.bplan{margin-top:0;border-top:0}.bopt{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.bopt input{width:4.5em;margin-left:4px}
+#build .row.sel{background:#c9a44a14}#build .row .m.tags{padding-left:0}#build .need a.btn{display:inline-block;margin:2px 0 6px}
 .prof .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.prof .chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);padding:4px 9px;border-radius:14px;font-size:.88rem;cursor:pointer}.prof .chip:has(input:checked){border-color:var(--gold);color:var(--gold)}.prof textarea{width:100%;box-sizing:border-box;background:#0d0c0b;color:var(--fg);border:1px solid var(--line);padding:8px;font:inherit;font-size:.95rem;margin-bottom:6px}.prof{margin-bottom:10px}.prof .profrow{display:flex;align-items:center;gap:10px}
 .advh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .md{line-height:1.5}
@@ -253,6 +257,7 @@ details summary{cursor:pointer;color:var(--fg-2);font-family:var(--display);font
   <div class="tabs" role="tablist" id="tabs" hidden>
     <button class="tab" role="tab" data-t="status" aria-selected="true" data-i18n="Estado">Estado</button>
     <button class="tab" role="tab" data-t="equip" aria-selected="false" data-i18n="Equipo">Equipo</button>
+    <button class="tab" role="tab" data-t="build" aria-selected="false" data-i18n="Build">Build</button>
     <button class="tab" role="tab" data-t="inv" aria-selected="false" data-i18n="Inventario">Inventario</button>
     <button class="tab" role="tab" data-t="forge" aria-selected="false" data-i18n="Forja">Forja</button>
     <button class="tab" role="tab" data-t="progress" aria-selected="false" data-i18n="Progreso">Progreso</button>
@@ -305,6 +310,12 @@ details summary{cursor:pointer;color:var(--fg-2);font-family:var(--display);font
       <div class="eqsec"><h3 data-i18n="Acceso rápido y bolsa">Acceso rápido y bolsa</h3><div class="eqgrid" id="eqQuick"></div></div>
       <div class="eqsec"><h3 data-i18n="Hechizos memorizados">Hechizos memorizados</h3><div class="eqgrid" id="eqSpells"></div></div>
       <div class="eqsec"><h3 data-i18n="Frasco de Physick">Frasco de Physick</h3><div class="eqgrid" id="eqPhysick"></div></div>
+    </section>
+
+    <!-- BUILD PLANNER (renderBuild in src/app.js, logic in src/build.js) -->
+    <section class="screen" id="s-build" aria-hidden="true">
+      <p class="help" data-i18n="Planifica una build con tu personaje: elige un arma (tuya o cualquiera), su afinidad y nivel, reparte niveles y mira el poder de ataque y lo que te falta.">Planifica una build con tu personaje: elige un arma (tuya o cualquiera), su afinidad y nivel, reparte niveles y mira el poder de ataque y lo que te falta.</p>
+      <div id="build"></div>
     </section>
 
     <!-- INVENTORY -->
@@ -363,6 +374,7 @@ details summary{cursor:pointer;color:var(--fg-2);font-family:var(--display);font
 <script src="src/ersave.js"></script>
 <script src="src/rules.js"></script>
 <script src="src/ar.js"></script>
+<script src="src/build.js"></script>
 <script src="src/icons.js"></script>
 <script src="src/i18n.js"></script>
 <script src="src/site.js"></script>

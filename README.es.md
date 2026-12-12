@@ -2,7 +2,7 @@
 
 **https://nextgrace.app** (beta privada por ahora). Antes se llamaba "Tarnished Ledger"; el repo de GitHub es robercano/NextGrace.app.
 
-Lector de partidas de Elden Ring (PC, `ER0000.sl2`) que funciona entero en el navegador: ficha del personaje, equipo, inventario, planificador de forja, progreso, mapa interactivo y un "consejero" que redacta un informe para la siguiente sesión. Pensado para consultarlo desde el móvil.
+Lector de partidas de Elden Ring (PC, `ER0000.sl2`) que funciona entero en el navegador: ficha del personaje, equipo, planificador de builds (arma, afinidad y niveles con el poder de ataque real), inventario, planificador de forja, progreso, mapa interactivo y un "consejero" que redacta un informe para la siguiente sesión. Pensado para consultarlo desde el móvil.
 
 El save se lee en el navegador y **nunca se sube ni se modifica**. Opcionalmente puedes entrar con Steam para guardar tus marcas y un resumen de tus personajes en tu cuenta, proponer marcadores al mapa de la comunidad y pedir el informe del consejero.
 

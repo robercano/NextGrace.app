@@ -37,6 +37,12 @@ qué falló (eso abre el arreglo).
 - [ ] **Máximos en la hoja** (`tl-v142`). Hoja → recuadro del personaje: talismanes "n (4)", Grandes Runas "n (6)",
   cargas de frasco "n (14)", mejora del frasco "+n (+12)", ranuras de memoria "n (10)", Scadutree "n (20)", Ceniza
   venerada "n (10)". Vida, PM, aguante y carga siguen como "actual / máx".
+- [ ] **Planificador de builds, fase 1** (`tl-v147`). Hoja → pestaña "Build" con cada personaje. Mira que:
+  - Sale tu arma de la mano derecha con su afinidad y nivel, y "Ahora" da el mismo AR que el juego (con y sin "a dos manos").
+  - Elige otra afinidad o +N y el AR "Con el plan" cambia; compara una o dos con lo que dice el juego al infusionar/mejorar.
+  - "Optimizar AR" con, por ejemplo, 10 niveles y tu Vigor actual: los puntos van a los atributos con los que escala el arma.
+  - Elige un arma que no tengas (de "Todas las armas"): "Qué te falta" dice dónde está, con "Ver en el mapa", y las piedras.
+  - Una afinidad cuya piedra de afilar no tienes dice cuál falta. Cambia de personaje y vuelve: cada uno guarda su plan.
 - [ ] **Nombre y descripción oficiales en el detalle de cada objeto** (`tl-v146`). Inventario o Equipo → toca varios
   objetos (un arma, un talismán, uno del DLC) con la web en ES y luego en EN: sale la descripción del juego en ese idioma, y en
   ES también el nombre oficial en español.
@@ -60,7 +66,7 @@ qué falló (eso abre el arreglo).
 
 ## Architecture
 
-- **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v146`).
+- **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v147`).
 - **Deployment**: Cloudflare **Worker with static assets** (not Pages): `wrangler.toml` + `worker/index.js`, which routes `/api/*` to the handlers in `functions/api/**` (written in the Pages Functions shape, in case it goes back to Pages) and serves the rest as files (`html_handling = "none"`, `/` → `index.html` in the worker). `.assetsignore` excludes code, tools and docs. Automatic deploy on every push to `main` (Workers Builds, `npx wrangler deploy`). Bindings live in `wrangler.toml`: D1 `DB` (`tarnished-ledger`), R2 `ICONS`, e-mail `EMAIL`. Secrets in the dashboard: `ANTHROPIC_API_KEY`, `STEAM_API_KEY`, `ADMIN_EMAIL`, `ADMIN_STEAMIDS`.
 - **Database (D1)**: `db/schema.sql` (+ `db/migrations/`). Tables: `users`, `sessions` (hashed token, cookie `tl_session` 30 days), `characters` (`char_key = <steamid>:<slot>`, JSON summary; never the .sl2), `marks` (manual marks per character), `markers` (community; `pending|approved|rejected`), `advice` and `advice_log` (advisor), `history` and `advice_jobs` (created lazily by the Worker).
 - **Auth**: Steam OpenID (public identity only; name and avatar from the public profile XML, no Web API key). A character can only be synced by the Steam account that owns the save.
@@ -306,7 +312,7 @@ from R2 under `/gamedata/`, like the icons):
 - [ ] Ideas to become the reference Elden Ring app (12 Dec 2026, agreed with Rob; all built on reading the save):
   - [~] Build planner on the character: pick weapon and talismans, see AR, requirements and where to put the levels, with
     what the save has or is missing and where to get it (thread "Build a build planner from the save").
-    - [~] Phase 1: "Build" tab on the sheet (`src/build.js`): a weapon (owned or any), affinity, upgrade level, stat
+    - [x] Phase 1 (`tl-v147`): "Build" tab on the sheet (`src/build.js`): a weapon (owned or any), affinity, upgrade level, stat
       points with +/-, AR one/two-handed from `gamedata/ar.json`, an optimizer that spends N levels on the most AR with a
       minimum Vigor, the AR of every affinity, and what is missing (weapon, whetblade, stones, runes) with where to get it.
     - [ ] Phase 2: armor (weight, poise, absorption, roll) and talismans (only the effects we model: stats and load);

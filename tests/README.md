@@ -4,7 +4,7 @@
 `tests/seed.sql`) and runs:
 
 - `api.test.mjs` (node:test, no dependencies): health, auth, character summaries, advisor gate and mock report (with its route
-  block), routes, marker withdrawal, self-hosted fonts, bucket serving, the whole OAuth + MCP flow, the unobtainable rules, and that every Spanish string used in
+  block), routes, marker withdrawal, the build planner (optimizer, affinities), self-hosted fonts, bucket serving, the whole OAuth + MCP flow, the unobtainable rules, and that every Spanish string used in
   the pages has an English translation. Runs in CI on every push (`.github/workflows/tests.yml`).
 - `ui.test.mjs` (Playwright, Chromium): the sheet, the collection pane, the inventory and the map with a route. Needs a real
   save, which is private, so it runs locally only:

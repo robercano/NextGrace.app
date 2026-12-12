@@ -8,7 +8,7 @@
  * Sections, in order (search for "// ----"):
  *   state & helpers · icons · catalogue (what "No tengo" compares against) · tabs · glossary tips · requirement tags
  *   Status tab: renderChar → renderUnused, renderPlanner, renderEquip, renderProgress, renderForge, renderInv
- *   Equipment tab (renderEquip) · Smithing tab (renderForge, planUpdate, renderSpirits) · Progress tab (renderProgress, renderDiary)
+ *   Equipment tab (renderEquip) · Build tab (renderBuild, src/build.js) · Smithing tab (renderForge, planUpdate, renderSpirits) · Progress tab (renderProgress, renderDiary)
  *   Inventory tab (renderInv, chips) · loading a save (prep, showSave, pick, loadFile) · Advisor tab · account sheet · start-up
  *
  * Conventions: every user-visible string is Spanish wrapped in T() (English in src/i18n.js); HTML is built with template
@@ -151,6 +151,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     renderEquip(c);
     renderProgress(c);
     renderForge(c);
+    renderBuild(c);
     renderInv();
   }
 
@@ -255,6 +256,131 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     ITEMTEXT = ITEMTEXT || fetch(`/gamedata/itemtext_${I18N.lang === "en" ? "en" : "es"}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
     return ITEMTEXT.then(m => m && (m[id] || m[id - (id % 100)] || m[id - (id % 10000)]) || null);
   }
+
+  // ---- build planner (src/build.js on top of src/ar.js) ------------------------------
+  // one weapon (owned or any), affinity, upgrade level, planned attribute points; AR now vs planned, the AR of every
+  // affinity, and what is missing (weapon, whetblade, stones, runes) with where to get it. Saved per character in localStorage.
+  const BLD = { st: null, key: null, places: null };
+  const BLD_CATS = new Set(["melee_armaments", "ranged_and_catalysts", "shields"]);
+  const ALL_WEAPONS = Object.entries(DB.items).filter(([id, e]) => e.k === "weapon" && !(+id % 10000) && BLD_CATS.has(e.c)).map(([id, e]) => ({ id: +id, name: e.n, max: e.u || 25, loc: e.loc || "" })).sort((a, b) => a.name.localeCompare(b.name));
+  const bldOwned = c => { const m = new Map(); for (const it of c.all || []) { if (it.kind !== "weapon" || !BLD_CATS.has(it.cat)) continue; const b = Build.baseOf(it.id), o = m.get(b); if (!o || (it.level | 0) > (o.level | 0)) m.set(b, it); } return m; };
+  const bldHas = (c, name) => (c.all || []).some(i => i.name === name);
+  function bldState(c) {
+    const key = "tl.build." + Marks.charKey(c);
+    if (BLD.key === key && BLD.st) return BLD.st;
+    let st = null; try { st = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
+    if (!st || !DB.items[st.base]) {
+      const E = c.enriched.equipped, rh = (E.rh || []).find(x => x && real(x) && x.kind === "weapon"), own = bldOwned(c);
+      const w = rh || [...own.values()][0] || { id: ALL_WEAPONS[0].id, level: 0 };
+      st = { base: Build.baseOf(w.id), aff: Math.floor((w.id % 10000) / 100), level: w.level | 0, twoHand: false, add: {}, points: null, minVigor: null };
+    }
+    BLD.key = key; BLD.st = st; return st;
+  }
+  const bldSave = () => { try { localStorage.setItem(BLD.key, JSON.stringify(BLD.st)); } catch (e) {} };
+  // where to get an item: the location text plus a map link when places.json knows its place
+  function bldWhere(name) {
+    const id = Object.keys(DB.items).find(k => DB.items[k].n === name), e = id && DB.items[id];
+    const pl = BLD.places && id && BLD.places.items[id] ? BLD.places.places[BLD.places.items[id][0]] : null;
+    return `${e && e.loc ? `<div class="muted small">${esc(e.loc)}</div>` : ""}${pl ? `<a class="btn" href="map.html#focus=${encodeURIComponent(pl.name)}&q=${encodeURIComponent(name)}">${T("Ver en el mapa")}</a>` : ""}`;
+  }
+  function renderBuild(c) {
+    const el = $("#build"); if (!el) return;
+    if (!self.AR || !self.Build) { el.innerHTML = ""; return; }
+    if (!AR.ready) { el.innerHTML = `<p class="help">${T("Cargando los datos del juego…")}</p>`; AR.load().then(ok => { if (CUR === c) ok ? renderBuild(c) : (el.innerHTML = `<p class="help">${T("Los datos del juego no están disponibles ahora mismo.")}</p>`); }); return; }
+    if (!BLD.places) { BLD.places = fetch("data/places.json").then(r => r.ok ? r.json() : null).catch(() => null).then(p => { BLD.places = p || { places: [], items: {} }; if (CUR === c) renderBuild(c); }); }
+    const st = bldState(c), own = bldOwned(c), wDb = DB.items[st.base], maxLv = wDb.u || 25, somber = maxLv <= 10;
+    const affs = Build.affinities(AR, st.base); if (!affs.some(a => a.i === st.aff)) st.aff = affs.length ? affs[0].i : 0;
+    st.level = Math.max(0, Math.min(maxLv, st.level | 0));
+    const id = st.base + 100 * st.aff, mine = own.get(st.base);
+    const bonus = {}; const BN = statBonuses(c); for (const k in BN) bonus[k] = BN[k].reduce((a, x) => a + x.v, 0);
+    const S = c.stats, add = st.add, n = Object.values(add).reduce((a, b) => a + b, 0);
+    const planned = Build.effective(S, bonus, add), now = effStats(c);
+    const pocket = c.all.filter(i => RUNE_VALUE[i.name]).reduce((a, i) => a + RUNE_VALUE[i.name] * (i.qty || 1), 0), avail = c.runes + pocket;
+    let affordable = 0, acc = 0; for (let l = c.level; l < 713; l++) { acc += levelCost(l); if (acc > avail) break; affordable++; }
+    const lvCost = Build.levelsCost(c.level, n, levelCost);
+    const arPlan = AR.compute(id, st.level, planned, st.twoHand), arNow = mine ? AR.compute(mine.id, mine.level | 0, now, st.twoHand) : null;
+    const fmt = v => v.toLocaleString(I18N.locale());
+    // weapon pickers
+    const opt = (w, sel) => `<option value="${w.id}"${sel ? " selected" : ""}>${esc(w.name)}</option>`;
+    const ownList = ALL_WEAPONS.filter(w => own.has(w.id));
+    const wsel = `<select id="bWeapon" aria-label="${T("Arma")}"><optgroup label="${T("Tus armas")}">${ownList.map(w => opt(w, w.id === st.base)).join("")}</optgroup><optgroup label="${T("Todas las armas")}">${ALL_WEAPONS.filter(w => !own.has(w.id)).map(w => opt(w, w.id === st.base)).join("")}</optgroup></select>`;
+    const asel = `<select id="bAff" aria-label="${T("Afinidad")}"${affs.length < 2 ? " disabled" : ""}>${affs.map(a => `<option value="${a.i}"${a.i === st.aff ? " selected" : ""}>${esc(a.name)}</option>`).join("")}</select>`;
+    // attribute rows
+    const req = (AR.weaponReq(id, st.level, null) || { req: {} }).req, RK = { strength: "str", dexterity: "dex", intelligence: "int", faith: "fai", arcane: "arc" };
+    const row = k => { const v = S[k] + (add[k] || 0), [s1, s2] = SOFT[k], need = req[RK[k]] || 0, eff = planned[k];
+      const short = need && (st.twoHand && k === "strength" ? Math.floor(eff * 1.5) < need : eff < need);
+      const cls = short ? "cap" : v >= s2 ? "cap" : v >= s1 ? "soft" : "";
+      return `<div class="pr"><span>${svg(k)}${STAT_ES[k]}${need ? `<span class="help" style="margin-left:6px">${T("req. {0}", need)}</span>` : ""}</span><span class="cur">${S[k]}${bonus[k] ? `<small class="help"> (+${bonus[k]})</small>` : ""}</span><span class="new ${cls}" title="${short ? T("no llegas al requisito") : ""}">${v}</span><span class="pm"><button data-b-stat="${k}" data-d="-1"${add[k] ? "" : " disabled"}>−</button><button data-b-stat="${k}" data-d="1"${v >= 99 ? " disabled" : ""}>+</button></span></div>`; };
+    const arLine = (lbl, r) => r ? `<div class="${r.unmet.length ? "no" : "yes"}"><span>${lbl}</span><span><b>${r.total}</b></span></div><div class="muted small"><span>${r.types.map(t => `${T(AR_T[t.k])} ${t.total}`).join(" · ")}</span><span>${Object.entries(r.scaling).filter(([, l]) => l !== "-").map(([k, l]) => `${T(AR_S[k])} ${l}`).join(" · ")}</span></div>` : "";
+    const delta = arPlan && arNow ? arPlan.total - arNow.total : null;
+    // affinities compared with the planned stats
+    const cmp = Build.compareAffinities(AR, st.base, st.level, planned, st.twoHand);
+    const affRows = !affs.length ? `<p class="help">${T("No hay datos del juego para esta arma.")}</p>` : cmp.length > 1 ? cmp.map((a, i) => `<div class="row click${a.i === st.aff ? " sel" : ""}" data-b-aff="${a.i}" role="button" tabindex="0"><div class="n">${esc(a.name)}</div><div class="q">${a.ar}</div>${(() => { const tg = (i === 0 ? `<span class="tag max">${T("la mejor")}</span>` : "") + (a.unmet.length ? `<span class="tag nope">${T("requisitos sin cumplir")}</span>` : "") + (Build.WHETBLADE[a.name] && !bldHas(c, Build.WHETBLADE[a.name]) ? `<span class="tag">${T("falta {0}", esc(Build.WHETBLADE[a.name]))}</span>` : ""); return tg ? `<div class="m tags">${tg}</div>` : ""; })()}</div>`).join("") : `<p class="help">${T("Esta arma no admite cambiar de afinidad.")}</p>`;
+    // what is missing
+    const miss = [];
+    if (!mine) miss.push(`<div class="no"><span>${T("No tienes {0}", esc(wDb.n))}</span><span></span></div>${bldWhere(wDb.n)}`);
+    const whet = Build.WHETBLADE[Build.AFFINITIES[st.aff]];
+    if (whet && !bldHas(c, whet)) miss.push(`<div class="no"><span>${T("Te falta {0} para la afinidad {1}", esc(whet), esc(Build.AFFINITIES[st.aff]))}</span><span></span></div>${bldWhere(whet)}`);
+    const from = mine ? mine.level | 0 : 0;
+    if (st.level > from) {
+      const need = costRange(from, st.level, somber), have = stoneCounts(c);
+      for (const [nm, q] of Object.entries(need)) if ((have[nm] || 0) < q) miss.push(`<div class="no"><span>${esc(nm)}</span><span>${have[nm] || 0} / ${q}</span></div>`);
+    }
+    const upRunes = st.level > from ? AR.upgradeRunes(id, from, st.level) || 0 : 0, runesNeed = lvCost + upRunes;
+    if (runesNeed > avail) miss.push(`<div class="no"><span>${T("Runas (niveles + forja)")}</span><span>${fmt(avail)} / ${fmt(runesNeed)}</span></div>`);
+    if (arPlan && arPlan.unmet.length) miss.push(`<div class="no"><span>${T("Requisitos sin cumplir: {0}", arPlan.unmet.map(k => T(AR_S[k])).join(", "))}</span><span></span></div>`);
+    el.innerHTML = `
+      <div class="pane frame"><h3>${T("Arma")}</h3>
+        <div class="bsel">${wsel}</div>
+        <div class="bsel">${asel}<label class="help" for="bLvl">+</label><input id="bLvl" type="number" inputmode="numeric" min="0" max="${maxLv}" value="${st.level}" aria-label="${T("Nivel de mejora")}"><label class="help b2h"><input type="checkbox" id="b2h"${st.twoHand ? " checked" : ""}> ${T("a dos manos")}</label></div>
+        <p class="help">${mine ? T("La tienes: {0}", esc(mine.display)) + (mine.stored ? T(" (está en el cofre)") : "") : T("No la tienes todavía.")}</p>
+      </div>
+      <div class="pane frame"><h3>${T("Poder de ataque")}</h3><div class="need ar">
+        ${arNow ? arLine(T("Ahora: {0}", esc(mine.display)), arNow) : ""}
+        ${arLine(T("Con el plan: {0}{1} +{2}", st.aff ? Build.AFFINITIES[st.aff] + " " : "", esc(wDb.n), st.level), arPlan)}
+        ${delta !== null ? `<div class="muted small"><span>${T("Diferencia")}</span><span>${delta >= 0 ? "+" : ""}${delta}</span></div>` : ""}
+        ${!arPlan ? `<p class="help">${T("No hay datos del juego para esta arma.")}</p>` : ""}
+      </div><p class="help">${T("Según los datos del juego. No incluye buffs, la acumulación de estados (sangrado, veneno…) ni el escalado de hechizos.")}</p></div>
+      <div class="pane frame planner bplan"><h3>${T("Atributos")}</h3>
+        ${Object.keys(STAT_ES).map(row).join("")}
+        <div class="sum"><span>${T("Nivel")}</span><span><b>${c.level}</b> → <b>${c.level + n}</b> (+${n})</span>
+          <span>${T("Coste en runas")}</span><span><b>${fmt(lvCost)}</b></span>
+          <span>${T("Runas disponibles")}</span><span><b>${fmt(avail)}</b></span></div>
+        <div class="bopt"><label class="help">${T("Niveles a repartir")} <input id="bPts" type="number" inputmode="numeric" min="0" max="700" value="${st.points == null ? affordable : st.points}"></label>
+          <label class="help">${T("Vigor mínimo")} <input id="bVig" type="number" inputmode="numeric" min="1" max="99" value="${st.minVigor == null ? S.vigor : st.minVigor}"></label></div>
+        <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="bOpt">${T("Optimizar AR")}</button><button class="btn" id="bReset">${T("Reiniciar")}</button></div>
+        <p class="help" id="bOptMsg">${BLD.msg || T("Optimizar reparte los niveles: primero el Vigor mínimo, luego los requisitos del arma y el resto donde más AR da cada punto. Puedes retocar con +/−.")}</p>
+      </div>
+      <div class="pane frame"><h3>${T("Afinidades con tus atributos del plan")}</h3><div class="list">${affRows}</div></div>
+      <div class="pane frame"><h3>${T("Qué te falta")}</h3><div class="need">${miss.length ? miss.join("") : `<div class="yes"><span>${T("✓ Tienes todo lo necesario")}</span><span></span></div>`}</div>
+        ${whet ? `<p class="help">${T("Para cambiar la afinidad también necesitas una ceniza de guerra que la admita.")}</p>` : ""}</div>`;
+    BLD.msg = null;
+  }
+  document.addEventListener("change", e => {
+    if (!CUR || !BLD.st || !e.target.closest("#build")) return; const st = BLD.st, t = e.target;
+    if (t.id === "bWeapon") { const b = +t.value, mine = bldOwned(CUR).get(b); st.base = b; st.aff = mine ? Math.floor((mine.id % 10000) / 100) : 0; st.level = mine ? mine.level | 0 : (DB.items[b].u || 25); }
+    else if (t.id === "bAff") st.aff = +t.value;
+    else if (t.id === "bLvl") st.level = +t.value || 0;
+    else if (t.id === "b2h") st.twoHand = t.checked;
+    else if (t.id === "bPts") { st.points = Math.max(0, +t.value | 0); bldSave(); return; }
+    else if (t.id === "bVig") { st.minVigor = Math.max(1, Math.min(99, +t.value | 0)); bldSave(); return; }
+    else return;
+    bldSave(); renderBuild(CUR);
+  });
+  document.addEventListener("click", e => {
+    if (!CUR || !BLD.st || !e.target.closest("#build")) return; const st = BLD.st;
+    const b = e.target.closest("[data-b-stat]"); if (b) { const k = b.dataset.bStat; st.add[k] = Math.max(0, (st.add[k] || 0) + +b.dataset.d); if (!st.add[k]) delete st.add[k]; bldSave(); renderBuild(CUR); return; }
+    const a = e.target.closest("[data-b-aff]"); if (a) { st.aff = +a.dataset.bAff; bldSave(); renderBuild(CUR); return; }
+    if (e.target.id === "bReset") { st.add = {}; bldSave(); renderBuild(CUR); return; }
+    if (e.target.id === "bOpt") {
+      const c = CUR, bonus = {}, BN = statBonuses(c); for (const k in BN) bonus[k] = BN[k].reduce((x, y) => x + y.v, 0);
+      const pts = st.points == null ? +$("#bPts").value : st.points, vig = st.minVigor == null ? c.stats.vigor : st.minVigor;
+      const r = Build.optimize(AR, { id: st.base + 100 * st.aff, level: st.level, base: c.stats, bonus, points: pts, minVigor: vig, twoHand: st.twoHand });
+      if (!r) return; st.add = r.add;
+      BLD.msg = (r.met ? "" : T("Con {0} niveles no llegas a los requisitos. ", pts)) + (r.left ? (r.left === 1 ? T("Sobra 1 nivel que ya no sube el AR: ponlo en Vigor, Resistencia o Mente.") : T("Sobran {0} niveles que ya no suben el AR: ponlos en Vigor, Resistencia o Mente.", r.left)) : T("Reparto hecho: {0} niveles.", r.spent));
+      bldSave(); renderBuild(c);
+    }
+  });
 
   // ---- forge ----------------------------------------------------------------
   function renderForge(c) {

@@ -169,7 +169,7 @@ test("i18n: every Spanish key used in the pages has an English translation", () 
   const sandbox = { localStorage: { getItem: k => (k === "tl.lang" ? "en" : null), setItem() {} }, location: { href: "http://x/", search: "" }, navigator: { language: "en-GB" }, document: { documentElement: {} }, console };
   sandbox.self = sandbox; vm.createContext(sandbox); vm.runInContext(readFileSync("src/i18n.js", "utf8"), sandbox);
   const en = new Proxy({}, { has: (_, k) => sandbox.I18N.has(k) });
-  const used = new Set(); const files = ["src/app.js", "src/shell.js", "map.html", "index.html", "about.html", "privacy.html"];
+  const used = new Set(); const files = ["src/app.js", "src/build.js", "src/shell.js", "map.html", "index.html", "about.html", "privacy.html"];
   for (const f of files) { const s = readFileSync(f, "utf8"); for (const m of s.matchAll(/\bT\("((?:[^"\\]|\\.)*)"/g)) { try { used.add(JSON.parse('"' + m[1] + '"')); } catch (e) { used.add(m[1]); } } for (const m of s.matchAll(/data-i18n(?:-title)?="([^"]+)"/g)) used.add(m[1]); }
   const missing = [...used].filter(k => !(k in en)); assert.deepEqual(missing, [], "missing EN for: " + missing.slice(0, 20).join(" | "));
 });
@@ -186,6 +186,27 @@ test("ar: the attack-rating calculator reads gamedata/ar.json and applies the ga
   const magic = sb.AR.compute(1000400, 0, { strength: 4, dexterity: 4, intelligence: 60, faith: 1, arcane: 1 }, true); // two-handed: STR 6 ≥ 5 ok, DEX 4 < 9 → −40 % of the physical base
   assert.equal(JSON.stringify(magic.unmet), JSON.stringify(["dex"])); assert.equal(magic.types[0].bonus, -22); assert.equal(magic.types[1].total, 83);
   assert.equal(sb.AR.compute(999, 0, st), null);
+});
+
+test("build: the planner spends levels on the most AR, meets requirements first and compares affinities", async () => {
+  const data = JSON.parse(readFileSync("tests/fixtures/ar.json", "utf8"));
+  const sb = { self: null, fetch: async () => ({ ok: true, json: async () => data }) }; sb.self = sb; vm.createContext(sb);
+  vm.runInContext(readFileSync("src/ar.js", "utf8"), sb); vm.runInContext(readFileSync("src/build.js", "utf8"), sb);
+  assert.equal(await sb.AR.load(), true); const { AR, Build } = sb;
+  assert.equal(JSON.stringify(Build.affinities(AR, 1000125).map(a => a.name)), JSON.stringify(["Standard", "Heavy", "Fire"])); // fixture rows 1000000, 1000100, 1000400 (offset 400 = Fire in the game; the fixture gives it magic damage)
+  assert.equal(Build.WHETBLADE.Magic, "Glintstone Whetblade"); assert.equal(Build.WHETBLADE.Standard, undefined);
+  const base = { vigor: 10, mind: 10, endurance: 10, strength: 4, dexterity: 4, intelligence: 9, faith: 9, arcane: 9 };
+  assert.equal(Build.effective(base, { strength: 5 }, { strength: 95 }).strength, 99); // capped at 99
+  const r = Build.optimize(AR, { id: 1000000, level: 0, base, bonus: {}, points: 40, minVigor: 20, twoHand: false });
+  assert.equal(r.add.vigor, 10); assert.ok(r.met, "dagger requirements met"); assert.equal(r.spent + r.left, 40);
+  assert.ok(!r.add.intelligence && !r.add.faith && !r.add.arcane, "no points on stats the dagger does not scale with");
+  const plain = AR.compute(1000000, 0, Build.effective(base, {}, { vigor: 10, strength: 15, dexterity: 15 }), false).total;
+  assert.ok(r.ar.total >= plain, `optimized ${r.ar.total} ≥ even split ${plain}`);
+  const short = Build.optimize(AR, { id: 1000400, level: 0, base, bonus: {}, points: 2, minVigor: 0, twoHand: false }); // the fixture row needs DEX 9
+  assert.equal(short.met, false);
+  const cmp = Build.compareAffinities(AR, 1000000, 0, Build.effective(base, {}, r.add), false);
+  assert.equal(cmp.length, 3); assert.ok(cmp[0].ar >= cmp[1].ar || cmp[0].unmet.length < cmp[1].unmet.length);
+  assert.equal(Build.levelsCost(12, 2, l => l), 25);
 });
 
 test("quests: gamedata/quests.json is served, evaluated from flags/bosses/items, and reaches the advisor context", async () => {
