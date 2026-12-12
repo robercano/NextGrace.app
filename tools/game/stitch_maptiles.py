@@ -19,6 +19,11 @@ after the Erdtree burns): --allow MAP:BITS keeps only variants made of those bit
 bit (mapsrc/bits/<map>_<bit>.jpg) to tell them apart. Tile rows are bottom-up (y grows northwards). Every variant found is
 listed in the report.
 
+Some variants are unused or junk (a white debug tile, a burnt Leyndell drawn beside the real one), so by default each cell
+takes the variant that looks most like the site's current background at that spot (icons/map/<layer>.webp in the assets
+repo, aligned with the offsets in REF below, measured by tools/game/tile_map.py): it only picks among the game's own tiles,
+no pixel of the reference is used. --no-ref falls back to the most-bits rule.
+
 Output (game art: private assets repo only, never the public one): <assets>/mapsrc/M00.webp, M01.webp, M10.webp plus
 mapsrc/report.json. mapsrc/ is not synced to the bucket; tools/game/tile_map.py turns it into the site's tile pyramid.
 
@@ -30,6 +35,9 @@ import argparse, collections, glob, io, json, os, re, struct, subprocess, sys, t
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 ASSETS = os.environ.get("NEXTGRACE_ASSETS") or os.path.join(os.path.dirname(ROOT), "nextgrace-assets")
+# map → (reference background, frame offset of the stitched image in map units: frame = stitched px + offset). Rows bottom-up.
+REF = {"M00": ("tlb", 2.0, 2.5), "M01": ("gugr", 1.9, 2.4), "M10": ("sote", -649.8, -272.2)}
+FRAME = (9645, 9119)
 NAME = re.compile(r"MENU_MapTile_M(\d+)_L(\d+)_(\d+)_(\d+)_([0-9A-Fa-f]+)", re.I)
 
 
@@ -175,6 +183,7 @@ def main():
     ap.add_argument("--base", action="store_true", help="unrevealed map (mask 00000000) instead of the fully revealed one")
     ap.add_argument("--allow", action="append", default=[], help="MAP:HEXBITS, only variants whose mask uses these bits, e.g. M00:0003FFFF")
     ap.add_argument("--dump-bits", action="store_true", help="also write mapsrc/bits/<map>_<bit>.jpg, one preview per mask bit")
+    ap.add_argument("--no-ref", action="store_true", help="do not use the current backgrounds to choose among tile variants")
     ap.add_argument("--out", default=os.path.join(ASSETS, "mapsrc"))
     ap.add_argument("--quality", type=int, default=92)
     a = ap.parse_args()
@@ -219,11 +228,38 @@ def main():
                     t = Image.alpha_composite(b, t)
             return t.convert("RGB")
         pos = lambda x, y: ((x - x0) * ts, (y1 - y) * ts)  # rows are bottom-up
+        ref = None
+        if not a.no_ref and mp in REF and os.path.exists(os.path.join(ASSETS, "icons", "map", REF[mp][0] + ".webp")):
+            ref = Image.open(os.path.join(ASSETS, "icons", "map", REF[mp][0] + ".webp")).convert("RGB")
+            print(f"  choosing variants by likeness to icons/map/{REF[mp][0]}.webp", flush=True)
+        from PIL import ImageChops, ImageStat
+        def ref_crop(x, y):
+            if ref is None: return None
+            _, ox, oy = REF[mp]; px, py = pos(x, y)
+            fx, fy = px + ox, py + oy
+            if fx < 0 or fy < 0 or fx + ts > FRAME[0] or fy + ts > FRAME[1]: return None
+            sx, sy = ref.size[0] / FRAME[0], ref.size[1] / FRAME[1]
+            return ref.crop((round(fx * sx), round(fy * sy), round((fx + ts) * sx), round((fy + ts) * sy))).resize((32, 32), Image.BILINEAR)
+        def likeness(byMask, k, rc):
+            t = tile(byMask, k).resize((32, 32), Image.BILINEAR)
+            return sum(ImageStat.Stat(ImageChops.difference(t, rc)).mean) / 3
+        by_ref = 0
         for i, ((x, y), byMask) in enumerate(sorted(cells.items())):
             cands = [k for k in byMask if allow is None or int(k, 16) & ~allow == 0] or list(byMask)
             if prefer.get(mp) in byMask: mask = prefer[mp]
             elif a.base and "00000000" in byMask: mask = "00000000"
-            else: mask = max(cands, key=lambda k: (bin(int(k, 16)).count("1"), int(k, 16)))  # every (allowed) fragment revealed
+            else:
+                mask = max(cands, key=lambda k: (bin(int(k, 16)).count("1"), int(k, 16)))  # every (allowed) fragment revealed
+                rc = ref_crop(x, y) if len(cands) > 1 else None
+                if rc is not None:
+                    try:
+                        d = {k: likeness(byMask, k, rc) for k in cands}
+                        best = min(d.values())
+                        # among the variants within 3 levels of the best, the one with most bits
+                        mask = max((k for k in cands if d[k] <= best + 3), key=lambda k: (bin(int(k, 16)).count("1"), int(k, 16)))
+                        by_ref += 1
+                    except Exception as e:
+                        errors.append(f"{mp} {x},{y} likeness: {type(e).__name__}: {str(e)[:80]}")
             try:
                 canvas.paste(tile(byMask, mask), pos(x, y)); used[mask] += 1
             except Exception as e:
@@ -252,7 +288,7 @@ def main():
         canvas.save(dst, "WEBP", quality=a.quality, method=4)
         report["maps"][mp] = {"grid": [x0, x1, y0, y1], "tile": ts, "size": [W, H], "used_masks": dict(used),
                               "masks": dict(variants[(mp, a.level)]), "errors": errors[:50], "error_count": len(errors),
-                              "alpha_tiles": alpha_tiles, "rows": "bottom-up"}
+                              "alpha_tiles": alpha_tiles, "rows": "bottom-up", "chosen_by_ref": by_ref}
         print(f"  → {dst} ({os.path.getsize(dst) // 1024} KB), {len(errors)} errors" + (f", e.g. {errors[0]}" if errors else ""))
     report["all_levels"] = {f"{m} L{lv}": dict(c) for (m, lv), c in sorted(variants.items())}
     json.dump(report, open(os.path.join(a.out, "report.json"), "w"), indent=1)

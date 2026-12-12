@@ -209,9 +209,12 @@ from R2 under `/gamedata/`, like the icons):
     WitchyBND) → `nextgrace-assets/mapsrc/M00|M01|M10|M11.webp`. 28 469 tiles, 0 errors on Rob's PC.
   - [x] Fixes from the first real run: tile rows are bottom-up; the mask in the tile name is a bit set of map fragments
     (00000000 = unrevealed, the underground came out empty), so the revealed variant is picked.
-  - [ ] Some mask bits are world states, not fragments (patches of other states when every bit is taken). Rob runs
-    `stitch_maptiles.py … --dump-bits` (one preview per bit in `mapsrc/bits/`), then the fragment bits are chosen and
-    the final stitch runs with `--allow MAP:BITS`.
+  - [x] Bit previews (`--dump-bits`, 12 Dec): bits 0x1–0x2000 are the map fragments, 0x8000–0x100000 the ocean areas
+    (matches the Nexus article "Elden Ring Map Assembly: Technical Details"), but several cells carry unused/junk variants
+    (a white debug tile, a burnt Leyndell drawn next to the real one), so no bit rule is enough.
+  - [ ] Final stitch: each cell takes the game variant most like the current background at that spot (the old image only
+    chooses, no pixel is copied; offsets measured with `tile_map.py`: M00/M01 ≈ (2, 2.5) units, M10 (−650, −272)).
+    Rob re-runs `stitch_maptiles.py` (default now) and pushes `mapsrc/`.
   - [ ] `tile_map.py` → tiles + manifest in `nextgrace-assets` → `sync-r2` → check on nextgrace.app. M11 (16×10 tiles) is
     still unidentified.
 - [ ] Location gaps (reviewed 11 Dec 2026, `tl-v138`): most of the 263 "(unsure)" drafts were names the wiki reader could not find, because eldenring.wiki.gg titles tiered items without brackets ("Golden Rune [1]" → `Golden Rune 1`); `title_variants` now tries that, and the locations run filled 177 of them with wiki text. `data/overrides/locations.json` now holds 100 hand-checked texts: generic tiers the wiki leaves as "Loot." (Golden/Hero's Runes, Somber Smithing Stones, Grave/Ghost Gloveworts with their bell bearing), map fragments, DLC spirit ashes and gear, arrows, and items that are cut content (Ragged set, Millicent's Tunic, Holy Water Grease…, marked as such). 12 still without text, waiting for Rob: Ancient Dragon Florissax, Carian Knight's Bloody Shield, Duelist's Furled Finger, Small Red Effigy, Erdtree Prayerbook, Golden Order Principles, Fetal Position, The Carian Oath, Fugitive Warrior's Recipe [5], Jolán and Anna, Land of Shadow, Meeting Place Map. The remaining `(unsure)` drafts stay unpublished (`apply_locations.py` skips them). Names without text after that (about 100: altered armor, DLC stubs…): fill through monthly runs and `data/overrides/locations.json`.
