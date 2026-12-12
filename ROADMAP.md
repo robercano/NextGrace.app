@@ -169,8 +169,11 @@ from R2 under `/gamedata/`, like the icons):
      their lines (t414 Hornsent, t415 Moore, t416 Ansbach, t417 Freyja, t418 Leda, t419 Thiollier, t420 Ymir, t409
      Jolán, t403 Igon, t406 Florissax); steps from first-talk flags per place, the scripts' item lots and bosses. DLC
      quests are hidden on saves without the DLC and left out of the summary until started. 30 NPCs, 236 flags.
+   - [x] Batch 7, minor NPCs (2026-12-12, `tl-v144`): Gideon, Gowry, Diallos, Jar-Bairn, Thops, Bernahl, Blackguard
+     Boggart, Gurranq, Miriel, Gatekeeper Gostoc, D (both). Same method (quest_check.py): 41 quests, 311 flags, every
+     new flag has a setter in the game's scripts/events.
    - [ ] Rob: check the NPCs against real saves (he will review them all at the end) (a step that is wrong → fix its flag in `quests.json`).
-   - [ ] Remaining: Dryleaf Dane, Hornsent Grandam, Gideon, Gowry, Diallos, Jar-Bairn, Thops, Bernahl, Blackguard Boggart, Gurranq, Miriel, Melina, Gatekeeper Gostoc, D (both); more fail states (NPC dead).
+   - [ ] Remaining: Melina (story, tied to endings), Dryleaf Dane and Hornsent Grandam (DLC, too few steps to track); more fail states (NPC dead).
    - [x] Extraction pipeline from the game itself (2026-12-11/12; tools/game/README.md §5; game unpacked first with UXM:
      `msg`, `event`, `script`, `regulation.bin`; the Spanish folder is `msg\spaes`). Everything in
      `nextgrace-assets/gamesrc/` (not synced to the bucket, not served). Run by Rob on 2026-12-12, no errors:
