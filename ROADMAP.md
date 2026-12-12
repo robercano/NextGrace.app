@@ -58,6 +58,15 @@ qué falló (eso abre el arreglo).
   falta". Abre varias fichas (un arma, un hechizo, una ceniza, algo del DLC): nombre y descripción oficiales, requisitos,
   "Lo tienes / Te falta", precio de tienda, "Ver en el mapa" cuando hay sitios exactos. Dime si algún dato no cuadra.
 
+- [ ] **Subida automática con el compañero de escritorio** (`tl-v150`). En Hoppie (necesita Node 20+): descarga
+  `nextgrace-sync.mjs` desde Cuenta → "Subida automática desde el PC", ejecuta `node nextgrace-sync.mjs --once`, entra
+  con Steam y pulsa Permitir: debe decir "Subido: <tus personajes>". Después `node nextgrace-sync.mjs --install`, reinicia
+  sesión de Windows, juega un rato y descansa en una gracia: en `%APPDATA%\NextGrace\companion.log` sale una línea
+  "Subido" por cada guardado, y en el móvil el diario y el consejero reflejan lo último. Mira también que en Cuenta →
+  Conexiones aparece "Next Grace companion (HOPPIE)" y que Revocar lo para.
+- [ ] **Ficha y progreso tras el cambio interno de lectura** (`tl-v150`). Abre el .sl2 en la web como siempre: la hoja,
+  Progreso (jefes, gracias, misiones de NPC) y "No tengo" (objetos ya imposibles) salen igual que antes.
+
 ### Prioridad media
 
 - [ ] **Textos de ubicación que solo puedes dar tú** (hilo "Review unsure location texts"): dónde se consigue cada uno de
@@ -77,7 +86,7 @@ qué falló (eso abre el arreglo).
 
 ## Architecture
 
-- **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v149`).
+- **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v150`).
 - **Deployment**: Cloudflare **Worker with static assets** (not Pages): `wrangler.toml` + `worker/index.js`, which routes `/api/*` to the handlers in `functions/api/**` (written in the Pages Functions shape, in case it goes back to Pages) and serves the rest as files (`html_handling = "none"`, `/` → `index.html` in the worker). `.assetsignore` excludes code, tools and docs. Automatic deploy on every push to `main` (Workers Builds, `npx wrangler deploy`). Bindings live in `wrangler.toml`: D1 `DB` (`tarnished-ledger`), R2 `ICONS`, e-mail `EMAIL`. Secrets in the dashboard: `ANTHROPIC_API_KEY`, `STEAM_API_KEY`, `ADMIN_EMAIL`, `ADMIN_STEAMIDS`.
 - **Database (D1)**: `db/schema.sql` (+ `db/migrations/`). Tables: `users`, `sessions` (hashed token, cookie `tl_session` 30 days), `characters` (`char_key = <steamid>:<slot>`, JSON summary; never the .sl2), `marks` (manual marks per character), `markers` (community; `pending|approved|rejected`), `advice` and `advice_log` (advisor), `history` and `advice_jobs` (created lazily by the Worker).
 - **Auth**: Steam OpenID (public identity only; name and avatar from the public profile XML, no Web API key). A character can only be synced by the Steam account that owns the save.
@@ -337,8 +346,24 @@ from R2 under `/gamedata/`, like the icons):
       gear feed the planned AR and the optimizer, and missing pieces / Talisman Pouch / overload in "what is missing".
       Armor numbers: `gamedata/armor.json` (51 KB, `tools/game/equip_from_params.py --armor-only` from equip.json; assets
       `d4f6139`). Other talisman effects (damage %, defense…) are not modelled: they live in SpEffectParam, not extracted.
-  - [~] Automatic save upload: a small desktop app that uploads the summary every time the game saves (thread "Upload the
-    save automatically"; supersedes "watch the .sl2" below).
+  - [~] Automatic save upload (thread "Upload the save automatically"). Chrome refuses files under `%APPDATA%`, where the
+    save lives (File System Access blocklist: `DIR_ROAMING_APP_DATA` is `kBlockAllChildren`), so a browser-only watcher
+    would still need something on the PC; a desktop companion was chosen instead.
+    - [x] `src/pipeline.js` (`tl-v150`): `prep` (save → enriched characters, progress, unobtainable, quests) and the
+      `TL_*` globals `Cloud.summarize` reads, out of `app.js`, so the same code runs in the page and in Node.
+    - [x] OAuth scope `sync` (open to every account, not only the MCP beta): the token can only `PUT /api/characters`
+      (`/mcp` answers 403, `/api/me` sees no user). History: uploads within 3 h of the last snapshot update that row, so
+      autosaves do not add a diary row each.
+    - [x] `companion/nextgrace-sync.mjs` (Node 20+, no dependencies): finds the newest `%APPDATA%\EldenRing\*\ER0000.sl2`,
+      polls it every 5 s, waits 4 s for the game to finish writing, runs the site's own scripts and data (downloaded from
+      nextgrace.app, refreshed every 6 h) in a `vm` context and uploads the summaries; sign-in with PKCE + loopback
+      redirect; `--once`, `--install` (a hidden `.vbs` in the Windows Startup folder, log in `%APPDATA%\NextGrace`).
+      Download link and instructions in the account sheet (`companion/README.md`); Connections now shown to every user
+      so anyone can revoke it.
+    - [x] Dry run on Hoppie with the real save (13 Dec): both characters read in 1.4 s, same counts as the sheet (154/135 bosses, 43 quests each), nothing uploaded.
+    - [ ] Later: a packaged `.exe` (Node SEA) with a tray icon, so players do not need Node; signing to avoid SmartScreen.
+    - [ ] Related idea: the sheet on the phone still renders only a save opened on that device; showing the account's
+      latest summary there would make the upload visible on the phone too.
   - [ ] Completion and achievements: % of items, bosses, graces and quests, with the Steam achievements linked to what is
     still missing.
   - [ ] Spoiler-free mode: hide bosses, places and lore the save has not discovered yet.
@@ -347,7 +372,7 @@ from R2 under `/gamedata/`, like the icons):
     Larval Tears are left.
 - [ ] Python tools (`tools/*.py`): docstrings and log messages are still in Spanish; translate when touched.
 - [x] Self-hosted fonts (2026-12-11, `tl-v134`): Cinzel and EB Garamond (OFL) as variable woff2, latin + latin-ext, in `vendor/fonts/` (`fonts.css` + licences); the pages no longer call Google Fonts and the privacy page says no third-party requests are made on load.
-- [ ] Optional on PC: watch the .sl2 with the File System Access API to refresh without opening the file by hand.
+- [x] ~~Optional on PC: watch the .sl2 with the File System Access API~~: not possible, Chrome blocks `%APPDATA%`; replaced by the desktop companion (above).
 
 ## How to work
 

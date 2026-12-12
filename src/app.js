@@ -21,7 +21,8 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   let SAVE = null, CUR = null, FILENAME = "";
   const WIKI = "https://eldenring.wiki.gg/wiki/";
-  const R = Rules.create(DB, REQS); // game rules (requirements, loads, costs…): see src/rules.js
+  const P = Pipeline.create({ DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS, lang: () => I18N.lang }); // save → enriched characters (src/pipeline.js), shared with the desktop companion
+  const R = P.R; // game rules (requirements, loads, costs…): see src/rules.js
   // game numbers (gamedata/ar.json): requirements, scaling, AR and upgrade costs; optional, the wiki data covers until it loads
   if (self.AR && !AR.asked) { AR.asked = true; AR.load().then(ok => { if (ok && CUR) renderChar(CUR); }); }
   const { wikiName, baseKey, weightOf, canUse, statBonuses, effStats, stoneCounts, costRange, levelCost, spiritInfo, gloveName, RUNE_VALUE, real } = R;
@@ -63,15 +64,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     return c.missing;
   }
   // Items this playthrough can no longer obtain (data/unobtainable.json: closed quests, exclusive choices): id → why
-  const BY_NAME = new Map(); for (const [id, e] of Object.entries(DB.items)) if (!BY_NAME.has(e.n)) BY_NAME.set(e.n, +id);
-  const goneFor = c => c.gone || new Map();
-  function computeGone(c, flag) { // called while the save's event flags are still in memory (they are dropped after the progress is computed)
-    const gone = new Map(); if (!UNOBT || !UNOBT.rules) return gone;
-    const bossByName = new Map(FLAGS.bosses.map(b => [b.name, b.id])), haveNames = new Set(c.all.map(i => i.name));
-    const holds = w => w.boss ? !!flag(bossByName.get(w.boss)) : w.owns ? haveNames.has(w.owns) : w.flag ? !!flag(w.flag) : false;
-    for (const r of UNOBT.rules) if (holds(r.when || {})) for (const n of r.items) { const id = BY_NAME.get(n); if (id && !haveNames.has(n)) gone.set(id, r.why && (r.why[I18N.lang] || r.why.es) || ""); }
-    return gone;
-  }
+  const goneFor = c => c.gone || new Map(); // items this playthrough can no longer obtain (P.computeGone, data/unobtainable.json)
   let hideGone = false; try { hideGone = localStorage.getItem("tl.hideGone") === "1"; } catch (e) {}
   const FOLD = new Set(["head", "chest", "arms", "legs", "key_items"]); // categories folded in "No tengo · Todo" until tapped
 
@@ -102,10 +95,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
 
   // ---- requirement tags (data from src/rules.js canUse) ------------------------
   const STAT_SHORT0 = { str: "FUE", dex: "DES", int: "INT", fai: "FE", arc: "ARC" }; const STAT_SHORT = new Proxy(STAT_SHORT0, { get: (o, k) => o[k] ? T(o[k]) : o[k] });
-  self.TL_USE = (c, it) => canUse(c, it); self.TL_WEIGHT = it => weightOf(it); self.TL_LOAD = c => R.equipLoad(c); self.TL_QUESTS = QUESTS; // used by cloud.js when building the account summary
-  // attack rating from the game params (gamedata/ar.json) with the character's effective stats, one- and two-handed, and the
-  // real scaling letters of this weapon and affinity; null until ar.json is loaded (or when it is not published)
-  self.TL_AR = (c, it) => { if (!self.AR || !AR.ready) return null; const st = effStats(c), a1 = AR.compute(it.id, it.level, st, false); if (!a1) return null; const a2 = AR.compute(it.id, it.level, st, true); return { ar: a1.total, ar2: a2 && a2.total !== a1.total ? a2.total : undefined, sc: Object.fromEntries(Object.entries(a1.scaling).filter(([, v]) => v !== "-")) }; };
+  P.publish(self); // TL_USE/TL_WEIGHT/TL_LOAD/TL_QUESTS/TL_AR: read by cloud.js when building the account summary
   const useCls = u => !u ? "" : u.boosted ? " boost" : u.ok ? "" : u.twoHand ? " use2h" : " nope";
   const useTag = u => !u ? "" : u.boosted ? `<span class="tag boost">${T("con {0}", esc(u.via.join(" + ")))}${u.twoHand ? T(", a dos manos") : ""}</span>` : u.ok ? "" : u.twoHand ? `<span class="tag use2h">${T("a dos manos")}</span>` : `<span class="tag nope">${T("faltan {0}", u.missing.map(m => `${STAT_SHORT[m.k]} ${m.need - m.have}`).join(", "))}</span>`;
   const useMeta = u => !u ? "" : u.boosted ? T("solo gracias a {0}{1}: tus atributos base no llegan", u.via.join(I18N.lang === "en" ? " and " : " y "), u.twoHand ? T(" (y a dos manos)") : "") : u.ok ? "" : u.twoHand ? T("solo a dos manos") : T("no cumples: {0}", u.missing.map(m => T("{0} {1} (tienes {2})", STAT_SHORT[m.k], m.need, m.have)).join(", "));
@@ -661,27 +651,10 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
 
   // ---- loading a save -----------------------------------------------------------
   function prep(save) {
-    for (const c of save.chars) {
-      if (c.error) continue;
-      c.steamId = save.steamId || "0";
-      c.enriched = ERSave.enrich(c, DB);
-      c.all = c.enriched.inventory.concat(c.enriched.keyItems, c.enriched.storage, c.enriched.storageKeys).filter(real);
-      if (c.eventFlags) {
-        const flag = ERSave.makeFlagReader(FLAGS.bst, c.eventFlags);
-        c.progress = { graces: FLAGS.graces.filter(g => flag(g.id)).map(g => g.id), bosses: FLAGS.bosses.filter(b => flag(b.id)).map(b => b.id),
-          picked: Object.entries(FLAGS.pickups || {}).filter(([, f]) => flag(f)).map(([id]) => +id), regions: Object.keys(FLAGS.mapRegions || {}).filter(k => flag(+k)).map(Number),
-          // flags of the world pickups the game data knows (gamedata/pickups_pos.json): lets the map tell a looted spot from an untouched one
-          pickedFlags: PICKUPS && PICKUPS.pickups ? [...new Set(PICKUPS.pickups.map(p => p.flag).filter(f => f && flag(f)))] : [] };
-        c.gone = computeGone(c, flag);
-        if (QUESTS && self.Quests) { const bossByName = new Map(FLAGS.bosses.map(b => [b.name, b.id])), haveNames = new Set(c.all.map(i => i.name));
-          c.quests = Quests.evaluate(QUESTS, { flag, boss: n => bossByName.has(n) && flag(bossByName.get(n)) === true, item: n => haveNames.has(n) }); }
-        // diagnostics: index.html#flags=9140-9199,22000800 lists which of those event flags are set (local only, nothing is sent)
-        const probe = (location.hash.match(/flags=([\d,\-]+)/) || [])[1];
-        if (probe) { const ids = []; for (const part of probe.split(",")) { const [a, b] = part.split("-").map(Number); for (let i = a; i <= (b || a) && ids.length < 5000; i++) ids.push(i); }
-          c.flagProbe = { set: ids.filter(i => flag(i) === true), unknown: ids.filter(i => flag(i) === null) }; }
-        delete c.eventFlags;
-      }
-    }
+    // diagnostics: index.html#flags=9140-9199,22000800 lists which of those event flags are set (local only, nothing is sent)
+    const probe = (location.hash.match(/flags=([\d,\-]+)/) || [])[1], ids = [];
+    if (probe) for (const part of probe.split(",")) { const [a, b] = part.split("-").map(Number); for (let i = a; i <= (b || a) && ids.length < 5000; i++) ids.push(i); }
+    P.prep(save, { probe: ids });
   }
   function showSave(save, name, when) {
     SAVE = save; FILENAME = name;
@@ -984,7 +957,8 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
       <div class="row"><div class="n">${T("Resumen de personajes de la partida abierta")}</div><button class="btn" id="doPush" ${SAVE ? "" : "disabled"}>${T("Guardar en la cuenta")}</button></div>
       ${Cloud.isAdmin() ? `<h3 style="margin-top:14px">${T("Moderación")}</h3><div id="modq" class="help">${T("Cargando propuestas…")}</div><h3 style="margin-top:14px">${T("Consejero: solicitudes y gasto")}</h3><div id="modadv" class="help">${T("Cargando…")}</div>
       <h3 style="margin-top:14px">${T("Iconos del servidor (R2)")}</h3><div id="modicons" class="help">${T("Cargando…")}</div>` : ""}
-      ${Cloud.isAdmin() ? `<h3 style="margin-top:14px">${T("Conexiones (MCP)")}</h3><p class="help">${T("Apps conectadas a tu cuenta con OAuth, como Claude. Para añadir una: en claude.ai, Ajustes → Conectores → Añadir conector personalizado → URL {0}", "https://nextgrace.app/mcp")}</p><div id="conns" class="help">${T("Cargando…")}</div>` : ""}
+      <h3 style="margin-top:14px">${T("Subida automática desde el PC")}</h3><p class="help">${T("El compañero de escritorio vigila tu partida en el PC y, cada vez que el juego guarda, la lee allí y sube solo el resumen a tu cuenta, sin abrir el .sl2 aquí. Necesita Node.js 20 o superior.")} <a href="companion/nextgrace-sync.mjs" download>${T("Descargar el compañero")}</a> · <a href="https://github.com/robercano/NextGrace.app/blob/main/companion/README.md" target="_blank" rel="noopener">${T("Instrucciones")}</a></p>
+      <h3 style="margin-top:14px">${T("Conexiones")}</h3>${Cloud.isAdmin() ? `<p class="help">${T("Apps conectadas a tu cuenta con OAuth, como Claude. Para añadir una: en claude.ai, Ajustes → Conectores → Añadir conector personalizado → URL {0}", "https://nextgrace.app/mcp")}</p>` : ""}<div id="conns" class="help">${T("Cargando…")}</div>
       <h3 style="margin-top:14px">${T("Privacidad")}</h3>
       <div class="row"><div class="n help">${T("Borra tu usuario, personajes, marcas e informes del servidor. Tus marcadores ya publicados en el mapa de la comunidad se conservan de forma anónima.")} <a href="privacy.html">${T("Política de privacidad")}</a></div><button class="btn" id="doDelete">${T("Borrar cuenta")}</button></div>`);
     if ($("#conns")) renderConnections();

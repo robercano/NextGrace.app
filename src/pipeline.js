@@ -1,0 +1,62 @@
+/* pipeline.js — from a parsed save to what the sheet and the account summary need, with no DOM. Used by the sheet (src/app.js)
+ * and by the desktop companion (companion/nextgrace-sync.mjs), which runs these same files from nextgrace.app under Node so
+ * both read a save the same way.
+ *
+ *   const P = Pipeline.create({ DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS, lang })   (data/*.json and gamedata/*.json, as loaded)
+ *   P.prep(save, { probe })   → enriches every character in place: enriched, all, progress, gone, quests (event flags dropped)
+ *   P.R                       → Rules.create(DB, REQS)
+ *   P.computeGone(c, flag)    → Map id → why, items this playthrough can no longer obtain (data/unobtainable.json)
+ *   P.publish(root)           → sets root.TL_USE/TL_WEIGHT/TL_LOAD/TL_QUESTS/TL_AR, read by Cloud.summarize (src/cloud.js)
+ *
+ * Needs ERSave (src/ersave.js) and Rules (src/rules.js); Quests (src/quests.js) and AR (src/ar.js) are optional.
+ */
+(function (root) {
+  function create(o) {
+    const { DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS } = o, lang = () => (typeof o.lang === "function" ? o.lang() : o.lang) || "es";
+    const ERSave = root.ERSave, R = root.Rules.create(DB, REQS);
+    const BY_NAME = new Map(); for (const [id, e] of Object.entries(DB.items)) if (!BY_NAME.has(e.n)) BY_NAME.set(e.n, +id);
+
+    function computeGone(c, flag) { // called while the save's event flags are still in memory (they are dropped after the progress is computed)
+      const gone = new Map(); if (!UNOBT || !UNOBT.rules) return gone;
+      const bossByName = new Map(FLAGS.bosses.map(b => [b.name, b.id])), haveNames = new Set(c.all.map(i => i.name));
+      const holds = w => w.boss ? !!flag(bossByName.get(w.boss)) : w.owns ? haveNames.has(w.owns) : w.flag ? !!flag(w.flag) : false;
+      for (const r of UNOBT.rules) if (holds(r.when || {})) for (const n of r.items) { const id = BY_NAME.get(n); if (id && !haveNames.has(n)) gone.set(id, r.why && (r.why[lang()] || r.why.es) || ""); }
+      return gone;
+    }
+
+    // opts.probe: event-flag ids to report per character (diagnostics, index.html#flags=…) → c.flagProbe
+    function prep(save, opts) {
+      opts = opts || {};
+      for (const c of save.chars) {
+        if (c.error) continue;
+        c.steamId = save.steamId || "0";
+        c.enriched = ERSave.enrich(c, DB);
+        c.all = c.enriched.inventory.concat(c.enriched.keyItems, c.enriched.storage, c.enriched.storageKeys).filter(R.real);
+        if (c.eventFlags) {
+          const flag = ERSave.makeFlagReader(FLAGS.bst, c.eventFlags);
+          c.progress = { graces: FLAGS.graces.filter(g => flag(g.id)).map(g => g.id), bosses: FLAGS.bosses.filter(b => flag(b.id)).map(b => b.id),
+            picked: Object.entries(FLAGS.pickups || {}).filter(([, f]) => flag(f)).map(([id]) => +id), regions: Object.keys(FLAGS.mapRegions || {}).filter(k => flag(+k)).map(Number),
+            // flags of the world pickups the game data knows (gamedata/pickups_pos.json): lets the map tell a looted spot from an untouched one
+            pickedFlags: PICKUPS && PICKUPS.pickups ? [...new Set(PICKUPS.pickups.map(p => p.flag).filter(f => f && flag(f)))] : [] };
+          c.gone = computeGone(c, flag);
+          if (QUESTS && root.Quests) { const bossByName = new Map(FLAGS.bosses.map(b => [b.name, b.id])), haveNames = new Set(c.all.map(i => i.name));
+            c.quests = root.Quests.evaluate(QUESTS, { flag, boss: n => bossByName.has(n) && flag(bossByName.get(n)) === true, item: n => haveNames.has(n) }); }
+          if (opts.probe && opts.probe.length) c.flagProbe = { set: opts.probe.filter(i => flag(i) === true), unknown: opts.probe.filter(i => flag(i) === null) };
+          delete c.eventFlags;
+        }
+      }
+      return save;
+    }
+
+    // what Cloud.summarize reads from the page (kept as globals so cloud.js stays independent of the sheet)
+    function publish(r) {
+      r.TL_USE = (c, it) => R.canUse(c, it); r.TL_WEIGHT = it => R.weightOf(it); r.TL_LOAD = c => R.equipLoad(c); r.TL_QUESTS = QUESTS;
+      // attack rating from the game params (gamedata/ar.json) with the character's effective stats, one- and two-handed, and the
+      // real scaling letters of this weapon and affinity; null until ar.json is loaded (or when it is not published)
+      r.TL_AR = (c, it) => { const AR = root.AR; if (!AR || !AR.ready) return null; const st = R.effStats(c), a1 = AR.compute(it.id, it.level, st, false); if (!a1) return null; const a2 = AR.compute(it.id, it.level, st, true); return { ar: a1.total, ar2: a2 && a2.total !== a1.total ? a2.total : undefined, sc: Object.fromEntries(Object.entries(a1.scaling).filter(([, v]) => v !== "-")) }; };
+    }
+
+    return { R, prep, computeGone, publish };
+  }
+  root.Pipeline = { create };
+})(typeof self !== "undefined" ? self : this);

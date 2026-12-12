@@ -149,6 +149,47 @@ test("oauth + mcp: registration, consent, PKCE, tools, revocation", async () => 
   const after = await fetch(BASE + "/mcp", { method: "POST", headers: { authorization: "Bearer " + refreshed.access_token, "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 9, method: "ping" }) }); assert.equal(after.status, 401, "revoked token is dead");
 });
 
+test("companion: sync-only token uploads summaries and nothing else; autosaves share one diary row", async () => {
+  const NOBODY = "76561198000000003", CKN = NOBODY + ":2", cb = "http://127.0.0.1:53999/cb";
+  const reg = await (await fetch(BASE + "/oauth/register", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ client_name: "Next Grace companion (test)", redirect_uris: [cb] }) })).json();
+  assert.ok(reg.client_id, "loopback redirect accepted");
+  const verifier = randomBytes(32).toString("base64url"), challenge = createHash("sha256").update(verifier).digest("base64url");
+  const q = { response_type: "code", client_id: reg.client_id, redirect_uri: cb, state: "s", code_challenge: challenge, code_challenge_method: "S256", scope: "sync" };
+  const page = await fetch(BASE + "/oauth/authorize?" + new URLSearchParams(q), { headers: { cookie: "tl_session=test-nobody" } });
+  assert.equal(page.status, 200, "sync is open to accounts outside the MCP beta"); const html = await page.text();
+  assert.match(html, /Subir el resumen/); assert.doesNotMatch(html, /Leer tus personajes/);
+  const nonce = /name="nonce" value="([^"]+)"/.exec(html)[1];
+  const ok = await fetch(BASE + "/oauth/authorize", { method: "POST", redirect: "manual", headers: { cookie: "tl_session=test-nobody", "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ ...q, nonce, decision: "allow" }) });
+  const code = new URL(ok.headers.get("location")).searchParams.get("code");
+  const tok = await (await fetch(BASE + "/oauth/token", { method: "POST", body: new URLSearchParams({ grant_type: "authorization_code", code, client_id: reg.client_id, redirect_uri: cb, code_verifier: verifier }) })).json();
+  assert.equal(tok.scope, "sync");
+  const put = (playtime, level, t = tok.access_token) => fetch(BASE + "/api/characters", { method: "PUT", headers: { authorization: "Bearer " + t, "content-type": "application/json" }, body: JSON.stringify({ characters: [{ char_key: CKN, name: "Sync", level, class: "Prophet", playtime, summary: summary(level, { playtime }) }, { char_key: CK, name: "Not mine", level: 1, summary: summary(1) }] }) });
+  const r1 = await put(7200, 30); assert.equal(r1.status, 200); const b1 = await r1.json(); assert.equal(b1.count, 1); assert.equal(b1.skipped, 1);
+  assert.equal((await put(7500, 31)).status, 200); // the next autosave, minutes later: same play session
+  const hist = await j("/api/history/" + CKN, {}, "test-nobody"); assert.equal(hist.status, 200);
+  const rows = hist.body.snapshots || hist.body.history || hist.body; assert.equal(rows.length, 1, "one row per play session: " + JSON.stringify(hist.body).slice(0, 200));
+  const mcp = await fetch(BASE + "/mcp", { method: "POST", headers: { authorization: "Bearer " + tok.access_token, "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "ping" }) });
+  assert.equal(mcp.status, 403, "a sync token cannot use the MCP tools");
+  const me = await fetch(BASE + "/api/me", { headers: { authorization: "Bearer " + tok.access_token } }); assert.ok(me.status === 401 || !(await me.json()).user, "nor read the account");
+  // a read/write (MCP) token cannot upload characters
+  const reg2 = await (await fetch(BASE + "/oauth/register", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ client_name: "MCP", redirect_uris: [cb] }) })).json();
+  const q2 = { ...q, client_id: reg2.client_id, scope: "read write" };
+  const n2 = /name="nonce" value="([^"]+)"/.exec(await (await fetch(BASE + "/oauth/authorize?" + new URLSearchParams(q2), { headers: { cookie: "tl_session=test-admin" } })).text())[1];
+  const ok2 = await fetch(BASE + "/oauth/authorize", { method: "POST", redirect: "manual", headers: { cookie: "tl_session=test-admin", "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ ...q2, nonce: n2, decision: "allow" }) });
+  const tok2 = await (await fetch(BASE + "/oauth/token", { method: "POST", body: new URLSearchParams({ grant_type: "authorization_code", code: new URL(ok2.headers.get("location")).searchParams.get("code"), client_id: reg2.client_id, redirect_uri: cb, code_verifier: verifier }) })).json();
+  assert.equal((await put(8000, 32, tok2.access_token)).status, 403);
+});
+
+test("companion: the site's scripts run outside the page (pipeline in a vm, as the companion does)", async () => {
+  const sb = { console, URL, TextDecoder, TextEncoder, fetch: (u, o) => fetch(new URL(String(u), BASE + "/"), o), localStorage: { getItem: () => null, setItem() {}, removeItem() {} } }; sb.self = sb; vm.createContext(sb);
+  for (const f of ["src/ersave.js", "src/rules.js", "src/ar.js", "src/quests.js", "src/marks.js", "src/cloud.js", "src/pipeline.js"]) { const r = await fetch(BASE + "/" + f); assert.equal(r.status, 200, f + " is served"); vm.runInContext(await r.text(), sb, { filename: f }); }
+  const get = f => JSON.parse(readFileSync(f, "utf8"));
+  const P = sb.Pipeline.create({ DB: get("data/items.json"), FLAGS: get("data/flags.json"), REQS: get("data/reqs.json"), UNOBT: get("data/unobtainable.json"), PICKUPS: null, QUESTS: null, lang: "es" });
+  P.publish(sb); for (const k of ["TL_USE", "TL_WEIGHT", "TL_LOAD", "TL_AR"]) assert.equal(typeof sb[k], "function", k);
+  assert.equal(typeof sb.ERSave.parse, "function"); assert.equal(typeof sb.Cloud.summarize, "function"); assert.equal(sb.Marks.charKey({ steamId: "1", slot: 2 }), "1:2");
+  const r = await fetch(BASE + "/companion/nextgrace-sync.mjs"); assert.equal(r.status, 200, "the companion can be downloaded from the site");
+});
+
 test("data: unobtainable rules name real items and bosses", () => {
   const items = JSON.parse(readFileSync("data/items.json", "utf8")).items, flags = JSON.parse(readFileSync("data/flags.json", "utf8")), rules = JSON.parse(readFileSync("data/unobtainable.json", "utf8")).rules;
   const names = new Set(Object.values(items).map(e => e.n)), bosses = new Set(flags.bosses.map(b => b.name));

@@ -1,8 +1,10 @@
 // PUT /api/characters → upsert character summaries for the logged-in user. Body: { characters: [{ char_key, name, level, class, playtime, summary }] }
-import { handler, requireUser, readJson, json, bad } from "../_lib.js";
+import { handler, getUser, readJson, json, bad } from "../_lib.js";
+import { bearerUser } from "../_oauth.js";
 // The summary is built by the browser (Cloud.summarize) and cannot be verified against the save, so it is bounded here: a real
 // character never exceeds these sizes, and a fabricated one must not be able to inflate the advisor's prompt.
 // A finished character (Gabriell, level 220) has ~450 weapons, 150 talismans, 200 spells, 170 ashes, 230 key items, 2200 ids: 135 KB.
+const SESSION_H = 3; // history: uploads closer than this to the last snapshot belong to the same play session
 const CAPS = { weapons: 900, talismans: 200, spells: 14, spellsOwned: 300, ashes: 450, keyItems: 400, armor: 800, haveKeys: 4000 }, STR = 80, MAX_BYTES = 320 * 1024;
 function sanitizeSummary(S) {
   if (!S || typeof S !== "object" || Array.isArray(S)) return {};
@@ -18,7 +20,11 @@ function sanitizeSummary(S) {
   return out;
 }
 export const onRequestPut = handler(async context => {
-  const u = await requireUser(context); const body = await readJson(context.request, 2 * 1024 * 1024);
+  // the sheet (session cookie) or the desktop companion (Bearer token with the "sync" scope, companion/nextgrace-sync.mjs)
+  const s = await getUser(context), b = s ? null : await bearerUser(context);
+  const u = s || (b && b.scope.includes("sync") ? b : null);
+  if (!u) return json({ error: b ? "this token cannot upload characters (scope)" : "login required" }, b ? 403 : 401);
+  const body = await readJson(context.request, 2 * 1024 * 1024);
   const list = Array.isArray(body.characters) ? body.characters.slice(0, 10) : [];
   const stmts = []; let skipped = 0;
   for (const c of list) {
@@ -39,8 +45,12 @@ export const onRequestPut = handler(async context => {
       const S = c.summary || {}, p = S.progress || {};
       const snap = { level: c.level | 0, playtime: c.playtime | 0, deaths: S.deaths | 0, runes: S.totalRunes | 0, stats: S.stats || null, graces: p.graces || [], bosses: p.bosses || [], items: S.itemCount | 0,
         weapons: (S.weapons || []).filter(w => w.lvl > 0).map(w => [w.n + (w.inf ? " (" + w.inf + ")" : ""), w.lvl]), flasks: S.flasks || null, spells: (S.spellsOwned || []).length, talismans: (S.talismans || []).length };
-      const last = await context.env.DB.prepare("SELECT playtime FROM history WHERE char_key = ? ORDER BY id DESC LIMIT 1").bind(c.char_key).first();
-      if (!last || last.playtime !== snap.playtime) hist.push(context.env.DB.prepare("INSERT INTO history (char_key, playtime, snap) VALUES (?, ?, ?)").bind(c.char_key, snap.playtime, JSON.stringify(snap)));
+      // the desktop companion uploads on every game save: within SESSION_H of the last snapshot it is the same play session, so
+      // that row is updated instead of adding one per autosave (the diary compares consecutive rows)
+      const last = await context.env.DB.prepare("SELECT id, playtime, created_at > datetime('now', ?) AS recent FROM history WHERE char_key = ? ORDER BY id DESC LIMIT 1").bind(`-${SESSION_H} hours`, c.char_key).first();
+      if (last && last.playtime === snap.playtime) continue;
+      if (last && last.recent && snap.playtime > last.playtime) hist.push(context.env.DB.prepare("UPDATE history SET playtime = ?, snap = ? WHERE id = ?").bind(snap.playtime, JSON.stringify(snap), last.id));
+      else hist.push(context.env.DB.prepare("INSERT INTO history (char_key, playtime, snap) VALUES (?, ?, ?)").bind(c.char_key, snap.playtime, JSON.stringify(snap)));
     }
     if (hist.length) await context.env.DB.batch(hist);
   } catch (e) { console.error("history", e); }

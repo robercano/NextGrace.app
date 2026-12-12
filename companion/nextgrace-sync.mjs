@@ -1,0 +1,170 @@
+#!/usr/bin/env node
+// Next Grace companion: watches the Elden Ring save on this PC and, each time the game writes it, reads it HERE and uploads
+// only the character summaries to your Next Grace account (the same summary the sheet uploads when you open the .sl2).
+// The save file never leaves this computer. No dependencies: Node 20 or newer.
+//
+//   node nextgrace-sync.mjs              watch the save and upload on every change (first run: sign in with Steam in the browser)
+//   node nextgrace-sync.mjs --once       read and upload once, then exit
+//   node nextgrace-sync.mjs --login      sign in again          --logout   forget the token on this PC
+//   node nextgrace-sync.mjs --install    start it hidden with Windows (a shortcut in the Startup folder)   --uninstall
+//   options: --save <path to ER0000.sl2> (default: the newest %APPDATA%\EldenRing\<steamid>\ER0000.sl2), --site <url>
+//
+// How it reads the save: it downloads the site's own scripts (src/ersave.js, rules.js, pipeline.js, cloud.js…) and data files
+// from the site and runs them here, so the summary is exactly the one the web builds and a parser fix on the site reaches the
+// companion without a new version. Sign-in is the site's OAuth (PKCE, loopback redirect) with the scope "sync", which can only
+// upload character summaries (it cannot read the account or use the MCP connector); revoke it from Account → Connections.
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import http from "node:http";
+import vm from "node:vm";
+import crypto from "node:crypto";
+import { spawn } from "node:child_process";
+
+const VERSION = "0.1.0";
+const args = process.argv.slice(2), flag = f => args.includes(f), opt = (f, d) => { const i = args.indexOf(f); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
+const SITE = opt("--site", process.env.NEXTGRACE_SITE || "https://nextgrace.app").replace(/\/+$/, "");
+const WIN = process.platform === "win32";
+const CONF_DIR = WIN ? path.join(process.env.APPDATA || os.homedir(), "NextGrace") : path.join(os.homedir(), ".config", "nextgrace");
+const CONF = path.join(CONF_DIR, "companion.json");
+const POLL_MS = 5000, SETTLE_MS = 4000, CODE_TTL_MS = 6 * 3600e3;
+
+const log = (...a) => console.log(new Date().toLocaleTimeString(), ...a);
+const readConf = () => { try { return JSON.parse(fs.readFileSync(CONF, "utf8")); } catch (e) { return {}; } };
+const writeConf = c => { fs.mkdirSync(CONF_DIR, { recursive: true }); fs.writeFileSync(CONF, JSON.stringify(c, null, 2), { mode: 0o600 }); };
+
+// ---- the save ---------------------------------------------------------------------------------------------------------------
+function findSave() {
+  const explicit = opt("--save"); if (explicit) return explicit;
+  const base = path.join(process.env.APPDATA || path.join(os.homedir(), "AppData", "Roaming"), "EldenRing");
+  let best = null;
+  try { for (const d of fs.readdirSync(base)) { const f = path.join(base, d, "ER0000.sl2"); try { const st = fs.statSync(f); if (!best || st.mtimeMs > best.t) best = { f, t: st.mtimeMs }; } catch (e) {} } } catch (e) {}
+  return best && best.f;
+}
+
+// ---- the site's code and data, run here ----------------------------------------------------------------------------------------
+const SCRIPTS = ["src/ersave.js", "src/rules.js", "src/ar.js", "src/quests.js", "src/marks.js", "src/cloud.js", "src/pipeline.js"];
+let ENGINE = null;
+async function get(url, kind) {
+  const r = await fetch(new URL(url, SITE + "/"), { headers: { "user-agent": "NextGrace-companion/" + VERSION } });
+  if (!r.ok) { if (kind === "optional") return null; throw new Error(`${url}: HTTP ${r.status}`); }
+  return kind === "text" ? r.text() : r.json();
+}
+async function loadEngine() {
+  if (ENGINE && Date.now() - ENGINE.at < CODE_TTL_MS) return ENGINE;
+  const store = new Map();
+  const sandbox = { console, URL, TextDecoder, TextEncoder, setTimeout, clearTimeout, Promise, Map, Set,
+    fetch: (u, o) => fetch(new URL(String(u), SITE + "/"), o), // ar.js asks for "gamedata/ar.json", relative to the page
+    localStorage: { getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k) } };
+  sandbox.self = sandbox; sandbox.window = sandbox; vm.createContext(sandbox);
+  for (const s of SCRIPTS) vm.runInContext(await get(s, "text"), sandbox, { filename: SITE + "/" + s });
+  const [DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS] = await Promise.all([get("data/items.json"), get("data/flags.json"), get("data/reqs.json", "optional"),
+    get("data/unobtainable.json", "optional"), get("gamedata/pickups_pos.json", "optional"), get("gamedata/quests.json", "optional")]);
+  const P = sandbox.Pipeline.create({ DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS, lang: "es" });
+  P.publish(sandbox);
+  if (sandbox.AR) await sandbox.AR.load().catch(() => false); // attack rating in the summary, as the sheet does before uploading
+  return ENGINE = { at: Date.now(), S: sandbox, P };
+}
+async function summarize(buf) {
+  const { S, P } = await loadEngine();
+  const save = S.ERSave.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
+  P.prep(save);
+  const chars = save.chars.filter(c => !c.error);
+  return { steamId: save.steamId, characters: chars.map(c => ({ char_key: S.Marks.charKey(c), name: c.name, level: c.level, class: c.className, playtime: c.playtimeSec, summary: S.Cloud.summarize(c) })) };
+}
+
+// ---- sign-in (OAuth 2.1 + PKCE, loopback redirect) --------------------------------------------------------------------------
+const b64url = b => Buffer.from(b).toString("base64url");
+function openBrowser(url) {
+  const [cmd, a] = WIN ? ["rundll32", ["url.dll,FileProtocolHandler", url]] : process.platform === "darwin" ? ["open", [url]] : ["xdg-open", [url]];
+  try { spawn(cmd, a, { detached: true, stdio: "ignore" }).unref(); } catch (e) {}
+}
+async function login() {
+  const verifier = b64url(crypto.randomBytes(32)), challenge = b64url(crypto.createHash("sha256").update(verifier).digest()), state = b64url(crypto.randomBytes(12));
+  const server = http.createServer(); await new Promise(r => server.listen(0, "127.0.0.1", r));
+  const redirect = `http://127.0.0.1:${server.address().port}/cb`;
+  const reg = await (await fetch(SITE + "/oauth/register", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ client_name: `Next Grace companion (${os.hostname()})`, redirect_uris: [redirect] }) })).json();
+  if (!reg.client_id) throw new Error("registration failed: " + JSON.stringify(reg));
+  const url = `${SITE}/oauth/authorize?` + new URLSearchParams({ response_type: "code", client_id: reg.client_id, redirect_uri: redirect, state, code_challenge: challenge, code_challenge_method: "S256", scope: "sync" });
+  log("Abre este enlace para entrar con Steam y autorizar la subida (se abre solo en el navegador):\n  " + url);
+  openBrowser(url);
+  const code = await new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error("no answer from the browser in 10 minutes")), 600e3);
+    server.on("request", (req, res) => {
+      const q = new URL(req.url, redirect).searchParams; if (!req.url.startsWith("/cb")) { res.writeHead(404).end(); return; }
+      const ok = q.get("state") === state && q.get("code");
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(`<!doctype html><meta charset="utf-8"><title>Next Grace</title><body style="font:16px system-ui;background:#111;color:#eee;padding:40px">${ok ? "Listo: ya puedes cerrar esta pestaña. El compañero de Next Grace subirá el resumen cada vez que guardes." : "No se autorizó (" + (q.get("error") || "estado inválido") + ")."}</body>`);
+      clearTimeout(t); ok ? resolve(q.get("code")) : reject(new Error(q.get("error") || "bad state"));
+    });
+  }).finally(() => server.close());
+  const tok = await (await fetch(SITE + "/oauth/token", { method: "POST", body: new URLSearchParams({ grant_type: "authorization_code", code, client_id: reg.client_id, redirect_uri: redirect, code_verifier: verifier }) })).json();
+  if (!tok.access_token) throw new Error("token: " + JSON.stringify(tok));
+  const c = { site: SITE, client_id: reg.client_id, access: tok.access_token, refresh: tok.refresh_token, expires: Date.now() + (tok.expires_in - 600) * 1000 };
+  writeConf(c); log("Sesión guardada en " + CONF); return c;
+}
+async function token(force) {
+  let c = readConf(); if (c.site !== SITE || !c.refresh) return (await login()).access;
+  if (!force && c.access && Date.now() < c.expires) return c.access;
+  const r = await fetch(SITE + "/oauth/token", { method: "POST", body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: c.refresh, client_id: c.client_id }) });
+  const t = await r.json().catch(() => ({}));
+  if (!t.access_token) { log("La sesión caducó o se revocó; hay que entrar otra vez."); return (await login()).access; }
+  c = Object.assign(c, { access: t.access_token, refresh: t.refresh_token, expires: Date.now() + (t.expires_in - 600) * 1000 }); writeConf(c); return c.access;
+}
+
+// ---- upload ------------------------------------------------------------------------------------------------------------------
+let lastSent = "";
+async function upload(file) {
+  const buf = fs.readFileSync(file);
+  const s = await summarize(buf);
+  if (!s.characters.length) { log("No hay personajes legibles en " + file); return; }
+  const body = JSON.stringify({ characters: s.characters }), hash = crypto.createHash("sha256").update(body).digest("hex");
+  if (hash === lastSent) { log("Sin cambios en los personajes."); return; }
+  let r;
+  for (const force of [false, true]) {
+    r = await fetch(SITE + "/api/characters", { method: "PUT", headers: { authorization: "Bearer " + await token(force), "content-type": "application/json", "user-agent": "NextGrace-companion/" + VERSION }, body });
+    if (r.status !== 401) break;
+  }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { log(`Error al subir (${r.status}): ${j.error || r.statusText}`); return; }
+  lastSent = hash;
+  log(`Subido: ${s.characters.map(c => `${c.name} (nv ${c.level})`).join(", ")}` + (j.skipped ? ` · ${j.skipped} de otra cuenta de Steam, no se suben` : ""));
+}
+
+// ---- Windows startup ------------------------------------------------------------------------------------------------------------
+function startupFile() { return path.join(process.env.APPDATA || "", "Microsoft", "Windows", "Start Menu", "Programs", "Startup", "NextGrace-sync.vbs"); }
+function install() {
+  if (!WIN) { console.log("--install solo en Windows; en otros sistemas añádelo a tu arranque a mano."); return; }
+  const me = fileURLToPathSafe(import.meta.url), extra = args.filter(a => a !== "--install").map(a => ` "${a}"`).join("");
+  // a .cmd runs node with the output in companion.log; a .vbs in the Startup folder starts it without a console window
+  const cmd = path.join(CONF_DIR, "companion.cmd"), logf = path.join(CONF_DIR, "companion.log");
+  fs.mkdirSync(CONF_DIR, { recursive: true });
+  fs.writeFileSync(cmd, `@"${process.execPath}" "${me}"${extra} >> "${logf}" 2>&1\r\n`);
+  fs.writeFileSync(startupFile(), `CreateObject("WScript.Shell").Run """${cmd}""", 0, False\r\n`);
+  console.log("Instalado: arrancará con Windows (" + startupFile() + "). Registro: " + logf);
+  console.log("Para arrancarlo ya sin reiniciar: doble clic en ese archivo .vbs, o ejecuta: wscript \"" + startupFile() + "\"");
+}
+function fileURLToPathSafe(u) { return decodeURIComponent(new URL(u).pathname).replace(/^\/([A-Za-z]:)/, "$1").replace(/\//g, path.sep); }
+
+// ---- main ----------------------------------------------------------------------------------------------------------------------
+async function main() {
+  if (flag("--version")) { console.log(VERSION); return; }
+  if (flag("--logout")) { try { fs.unlinkSync(CONF); } catch (e) {} console.log("Sesión olvidada en este PC (revócala también en Cuenta → Conexiones)."); return; }
+  if (flag("--uninstall")) { try { fs.unlinkSync(startupFile()); console.log("Quitado del arranque."); } catch (e) { console.log("No estaba instalado."); } return; }
+  if (flag("--install")) { if (!readConf().refresh) await login(); install(); return; }
+  if (flag("--login")) { await login(); if (!flag("--once")) return; }
+  const file = findSave();
+  if (!file || !fs.existsSync(file)) { console.error("No encuentro ER0000.sl2 (¿has jugado en este PC?). Indícalo con --save <ruta>."); process.exit(1); }
+  log(`Next Grace companion ${VERSION} · ${SITE} · ${file}`);
+  await token(false); // sign in first if needed, before the game is running
+  if (flag("--once")) { await upload(file); return; }
+  let seen = null, pending = null;
+  const sig = () => { try { const st = fs.statSync(file); return st.mtimeMs + ":" + st.size; } catch (e) { return null; } };
+  const run = async (retry) => { try { await upload(file); } catch (e) { log("Error: " + (e && e.message || e)); if (!retry) pending = setTimeout(() => run(true), 15000); } }; // a half-written file: try again once
+  seen = sig(); await run();
+  log("Vigilando la partida. Deja esta ventana abierta (o usa --install para que arranque solo).");
+  setInterval(() => {
+    const s = sig(); if (!s || s === seen) return; seen = s;
+    clearTimeout(pending); pending = setTimeout(run, SETTLE_MS); // the game writes the file in several steps: wait until it is quiet
+  }, POLL_MS);
+}
+main().catch(e => { console.error("Error:", e && e.message || e); process.exit(1); });

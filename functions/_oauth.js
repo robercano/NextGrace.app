@@ -8,11 +8,13 @@
 //   POST /oauth/token                              authorization_code (+ PKCE) and refresh_token grants
 //
 // Tokens are random and stored hashed (like sessions). Access tokens last ACCESS_DAYS, refresh tokens REFRESH_DAYS and rotate.
-// Who may connect: MCP_BETA ("admins" during the beta, else anyone the advisor is enabled for).
+// Who may connect: MCP_BETA ("admins" during the beta, else anyone the advisor is enabled for). The scope "sync" alone (the
+// desktop companion, companion/nextgrace-sync.mjs: it uploads character summaries, like the sheet does) is open to every account;
+// a sync-only token cannot use /mcp, and only sync tokens are accepted by PUT /api/characters.
 import { json, bad, sha256, randomToken, cookies, getUser, advisorEnabled } from "./_lib.js";
 
 export const MCP_BETA = "admins"; // "admins" | "advisor"
-export const SCOPES = ["read", "write"];
+export const SCOPES = ["read", "write", "sync"];
 const ACCESS_DAYS = 1, REFRESH_DAYS = 90, CODE_MIN = 10;
 
 let ready = false;
@@ -66,7 +68,7 @@ export async function authorize(context) {
   const { request, env } = context; const url = new URL(request.url);
   const q = request.method === "POST" ? new URLSearchParams(await request.text()) : url.searchParams;
   const client_id = q.get("client_id") || "", redirect_uri = q.get("redirect_uri") || "", state = q.get("state") || "", challenge = q.get("code_challenge") || "";
-  const scope = (q.get("scope") || SCOPES.join(" ")).split(/[\s+]+/).filter(s => SCOPES.includes(s)).join(" ") || "read", resource = q.get("resource") || "";
+  const scope = (q.get("scope") || "read write").split(/[\s+]+/).filter(s => SCOPES.includes(s)).join(" ") || "read", resource = q.get("resource") || "";
   const c = await client(env, client_id); if (!c) return err("invalid_client", "unknown client_id");
   if (!c.uris.includes(redirect_uri)) return err("invalid_request", "redirect_uri not registered");
   const back = (params) => new Response(null, { status: 302, headers: { location: redirect_uri + (redirect_uri.includes("?") ? "&" : "?") + new URLSearchParams(Object.assign(state ? { state } : {}, params)).toString() } });
@@ -74,7 +76,8 @@ export async function authorize(context) {
   if (!challenge || (q.get("code_challenge_method") || "S256") !== "S256") return back({ error: "invalid_request", error_description: "PKCE S256 required" });
   const u = await getUser(context);
   if (!u) { const next = url.pathname + url.search; if (request.method === "POST") return err("access_denied", "session expired; open the link again"); return new Response(null, { status: 302, headers: { location: "/api/auth/steam?next=" + encodeURIComponent(next) } }); }
-  if (!mcpAllowed(u, env)) return page(`<h1>Next Grace</h1><p>${esc(u.name || u.steamid)}: ${lang(request) === "en" ? "the MCP connector is in private beta; this account is not in it yet." : "el conector MCP está en beta privada; esta cuenta todavía no está en ella."}</p>`, 403);
+  const syncOnly = scope === "sync";
+  if (!syncOnly && !mcpAllowed(u, env)) return page(`<h1>Next Grace</h1><p>${esc(u.name || u.steamid)}: ${lang(request) === "en" ? "the MCP connector is in private beta; this account is not in it yet." : "el conector MCP está en beta privada; esta cuenta todavía no está en ella."}</p>`, 403);
   if (request.method === "GET") {
     const nonce = randomToken(16);
     await env.DB.prepare("INSERT INTO oauth_consents (nonce, steamid, expires_at) VALUES (?, ?, datetime('now', '+10 minutes'))").bind(nonce, u.steamid).run();
@@ -82,7 +85,8 @@ export async function authorize(context) {
     const hidden = ["client_id", "redirect_uri", "state", "code_challenge", "code_challenge_method", "response_type", "scope", "resource"].map(k => `<input type="hidden" name="${k}" value="${esc(q.get(k) || "")}">`).join("");
     return page(`<h1>Next Grace</h1>
 <p><b>${esc(c.name)}</b> ${en ? "wants to use your Next Grace account" : "quiere usar tu cuenta de Next Grace"} (${esc(u.name || u.steamid)}).</p>
-<ul><li>${en ? "Read your characters, reports, pending bosses and graces, missing items" : "Leer tus personajes, informes, jefes y gracias pendientes, objetos que te faltan"}</li>
+<ul>${scope.includes("read") ? `<li>${en ? "Read your characters, reports, pending bosses and graces, missing items" : "Leer tus personajes, informes, jefes y gracias pendientes, objetos que te faltan"}</li>` : ""}
+${scope.includes("sync") ? `<li>${en ? "Upload the summary of your characters each time the game saves (read on your PC; the save file itself never leaves it)" : "Subir el resumen de tus personajes cada vez que el juego guarda (se lee en tu PC; el archivo de partida no sale de él)"}</li>` : ""}
 ${scope.includes("write") ? `<li>${en ? "Write routes on your map" : "Escribir rutas en tu mapa"}</li>` : ""}</ul>
 <p class="s">${en ? "Never your save file: the account only holds summaries. You can revoke this from Account → Connections." : "Nunca tu archivo de partida: la cuenta solo guarda resúmenes. Puedes revocarlo en Cuenta → Conexiones."}</p>
 <form method="post" action="/oauth/authorize">${hidden}<input type="hidden" name="nonce" value="${nonce}">
