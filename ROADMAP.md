@@ -163,8 +163,11 @@ from R2 under `/gamedata/`, like the icons):
    - [~] Quest data from the game itself (2026-12-11): `tools/game/events_from_emevd.py` (EMEVD event scripts → flag /
      item-lot index, parameterised calls resolved) and `tools/game/talk_from_esd.py` (talk ESDs → readable state machines,
      flags set/checked per NPC script, dialogue lines via TalkParam + TalkMsg) write to `nextgrace-assets/gamesrc/`
-     (tools/game/README.md §5). Pending: Rob runs them; then rebuild/verify quest steps from these instead of community
-     flag lists and guides.
+     (tools/game/README.md §5). Rob ran them 2026-12-12 (gamesrc in nextgrace-assets: 47.8k/47.3k texts en/es, 365 talk
+     scripts, 4.9k events, no errors). `tools/game/quest_check.py` cross-checks quests.json: 65 of 94 flags of the ten
+     NPCs are set by that NPC's own talk script or an event; the other 29 are item-acquisition flags (4xxxxx, 95xx) that
+     need `gamesrc/itemlots.json` (`itemlots_from_params.py`, pending Rob), plus 114 (Ranni's ending) and 35008564
+     (Dung Eater's cell, probably an object/door flag).
 
 ## Pending / ideas
 

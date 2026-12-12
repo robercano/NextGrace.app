@@ -107,8 +107,15 @@ to the bucket and not served; what the site uses from it (lore texts, quest step
    and checked, item lots, items given, shops, menu options; flag → scripts) and `dialogue_en.json` / `dialogue_es.json`
    (each script's lines in order). Command names come from ESDLang's documentation, downloaded once to
    `%USERPROFILE%\.nextgrace-cache` (without internet they show as ids and the index still works).
+4b. Item lots and shops (turns `AwardItemLot(103200)` into "gives item X, sets flag 400xxx"):
+   `py tools\game\params_from_regulation.py "…\Game\regulation.bin" C:\ng-work ItemLotParam_map ItemLotParam_enemy ShopLineupParam`
+   then `py tools\game\itemlots_from_params.py C:\ng-work` → `gamesrc/itemlots.json` (lot → items and pickup flags,
+   shop rows, flag → lots/rows).
 5. Each script prints a summary and writes `report.json` next to its output (errors included). Commit and push `gamesrc/`
    in `nextgrace-assets` (the CSVs stay in the work folder: never in a repo).
+
+`python tools/game/quest_check.py [--npc Name] [--missing]` (runs anywhere, cloud included) checks every flag in
+`gamedata/quests.json` against `gamesrc/`: which talk script, event, item lot or shop row sets it and how many check it.
 
 `python tools/game/selftest_text_scripts.py` checks the three readers against synthetic files that soulstruct writes (no
 game data involved).
