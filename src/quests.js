@@ -27,6 +27,21 @@
       return { id: q.id, done, seen: steps.filter((s, i) => hit[i]).map(s => s.id), started: done.length > 0, complete, failed, next: next && !failed ? next.id : null };
     });
   }
+  // A character kept from an earlier visit (localStorage tl.last) carries results computed with an older quests.json: a step added
+  // since then is missing from `done` even when a later step is confirmed (Ranni's Astel step, 2026-12-13). The flags are gone, so
+  // rebuild done / next / complete from the steps the save confirmed (`seen`) with the same "implied" rule as evaluate; `failed`
+  // is kept as it was. Quests that did not exist then come back as not started.
+  function reconcile(Q, results) {
+    if (!Q || !Array.isArray(Q.quests) || !Array.isArray(results)) return results;
+    const byId = new Map(results.map(r => [r.id, r]));
+    return Q.quests.map(q => {
+      const old = byId.get(q.id) || { seen: [], failed: false }, steps = q.steps || [], seen = new Set(old.seen || []), hit = steps.map(s => seen.has(s.id));
+      let lastReq = -1; steps.forEach((s, i) => { if (hit[i] && !s.opt) lastReq = i; });
+      const done = steps.filter((s, i) => hit[i] || (!s.opt && i < lastReq)).map(s => s.id);
+      const req = steps.filter(s => !s.opt), next = req.find(s => !done.includes(s.id)), complete = req.length > 0 && !next, failed = !complete && !!old.failed;
+      return { id: q.id, done, seen: steps.filter((s, i) => hit[i]).map(s => s.id), started: done.length > 0, complete, failed, next: next && !failed ? next.id : null };
+    });
+  }
   const cut = s => s.length > 80 ? s.slice(0, 79) + "…" : s; // the server keeps 80 characters per string (functions/api/characters.js)
   // Compact form for the account summary (Cloud.summarize → the advisor and the MCP read it); texts in Spanish like the context.
   function summarize(Q, results) {
@@ -40,6 +55,6 @@
   // then the ones closest to the end (fraction of required steps done).
   function urgency(q, r) { const nx = q.steps.find(s => s.id === r.next), req = q.steps.filter(s => !s.opt);
     return (nx && nx.choice ? 100 : 0) + (q.warn ? 10 : 0) + req.filter(s => r.done.includes(s.id)).length / (req.length || 1); }
-  const api = { test, evaluate, summarize, status, urgency };
+  const api = { test, evaluate, reconcile, summarize, status, urgency };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Quests = api;
 })(typeof self !== "undefined" ? self : this);

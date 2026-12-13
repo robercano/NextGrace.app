@@ -150,6 +150,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 <script src="src/marks.js"></script>
 <script src="src/cloud.js"></script>
 <script src="src/icons.js"></script>
+<script src="src/quests.js"></script>
 <script src="src/shell.js"></script>
 <script>
 /*
@@ -180,6 +181,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   // ---- save data (written by index page) ---------------------------------
   let last = null; try { last = JSON.parse(localStorage.getItem("tl.last") || "null"); } catch (e) {}
   const chars = (last && last.chars || []).filter(c => !c.error);
+  if (QD && self.Quests) for (const c of chars) if (c.quests) c.quests = Quests.reconcile(QD, c.quests); // results kept from an older quests.json
   const sel = $("#charSel");
   if (chars.length) { sel.innerHTML = chars.map((c, i) => `<option value="${i}">${esc(c.name)} · ${c.level}</option>`).join(""); } // kept hidden: the "who" chip drives it
   // shared header (src/shell.js); the account sheet here is minimal (marks, moderation and deletion live on the sheet page)

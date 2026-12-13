@@ -53,6 +53,8 @@ qué falló (eso abre el arreglo).
 - [ ] **Nombre y descripción oficiales en el detalle de cada objeto** (`tl-v146`). Inventario o Equipo → toca varios
   objetos (un arma, un talismán, uno del DLC) con la web en ES y luego en EN: sale la descripción del juego en ese idioma, y en
   ES también el nombre oficial en español.
+- [ ] **Paso de Astel en la misión de Ranni** (`tl-v152`). Recarga la web (sin volver a abrir el .sl2) con Arcano → Progreso →
+  Ranni: "Vencer a Astel" sale ✓ o ✓* (deducido), no ○.
 - [ ] **Bloqueo de Nepheli Loux** (datos, sin versión de la web). Progreso → misión de Nepheli: el aviso menciona el bloqueo al
   quemar el Árbol Áureo y al vencer a Maliketh sin The Stormhawk King; en un personaje que la haya perdido así sale como
   «fallida».
@@ -92,7 +94,7 @@ qué falló (eso abre el arreglo).
 
 ## Architecture
 
-- **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v151`).
+- **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v152`).
 - **Deployment**: Cloudflare **Worker with static assets** (not Pages): `wrangler.toml` + `worker/index.js`, which routes `/api/*` to the handlers in `functions/api/**` (written in the Pages Functions shape, in case it goes back to Pages) and serves the rest as files (`html_handling = "none"`, `/` → `index.html` in the worker). `.assetsignore` excludes code, tools and docs. Automatic deploy on every push to `main` (Workers Builds, `npx wrangler deploy`). Bindings live in `wrangler.toml`: D1 `DB` (`tarnished-ledger`), R2 `ICONS`, e-mail `EMAIL`. Secrets in the dashboard: `ANTHROPIC_API_KEY`, `STEAM_API_KEY`, `ADMIN_EMAIL`, `ADMIN_STEAMIDS`.
 - **Database (D1)**: `db/schema.sql` (+ `db/migrations/`). Tables: `users`, `sessions` (hashed token, cookie `tl_session` 30 days), `characters` (`char_key = <steamid>:<slot>`, JSON summary; never the .sl2), `marks` (manual marks per character), `markers` (community; `pending|approved|rejected`), `advice` and `advice_log` (advisor), `history` and `advice_jobs` (created lazily by the Worker).
 - **Auth**: Steam OpenID (public identity only; name and avatar from the public profile XML, no Web API key). A character can only be synced by the Steam account that owns the save.
@@ -240,6 +242,9 @@ from R2 under `/gamedata/`, like the icons):
    - [x] Five more NPCs (2026-12-11, `tl-v141`): Iron Fist Alexander, Nepheli Loux, Goldmask & Brother Corhyn (fails once
      Maliketh is dead without the revelation: `{not: cond}` added to the conditions), Dung Eater, Hyetta (the Frenzied
      Flame is an optional "choice" step, not needed to close her story).
+   - [x] Stale quest steps on a kept save (2026-12-13, Rob's report: Ranni's "Vencer a Astel" showed ○ although the quest was
+     complete): `tl.last` keeps results computed with an older quests.json (the Astel step came later), so a step added since
+     was missing. `Quests.reconcile` rebuilds done/next from the confirmed steps when a kept save is shown (sheet and map); tl-v152.
    - [x] Nepheli Loux lock (2026-12-13, Rob asked): confirmed in the game's common event 4239. She disappears (state 4223)
      if the Erdtree is burned (flag 110, set at the Forge of the Giants) while she is still before the Omenkiller at the
      Village of the Albinaurics (states 4225–4227), or if Maliketh is beaten (9116) in state 4228 without The Stormhawk

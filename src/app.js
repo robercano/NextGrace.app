@@ -1017,6 +1017,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
       // kept before tl-v132: its Great Rune came from event flags 9800–9807 (wrong); drop it until the save is opened again
       for (const c of last.chars) if (!c.error && c.greatRuneHandle === undefined) { c.enriched.equipped.greatRune = null; c.grStale = true; }
       for (const c of last.chars) if (!c.error) c.all = c.enriched.inventory.concat(c.enriched.keyItems, c.enriched.storage, c.enriched.storageKeys).filter(real);
+      if (QUESTS && self.Quests) for (const c of last.chars) if (!c.error && c.quests) c.quests = Quests.reconcile(QUESTS, c.quests); // results kept from an older quests.json
       showSave({ chars: last.chars }, last.name, last.when);
       $("#foot").textContent = `${last.name} · ${last.when} · ${T("última partida abierta en este navegador; usa \"Abrir otro .sl2\" para actualizar")}`;
     }
