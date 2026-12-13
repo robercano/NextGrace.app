@@ -121,6 +121,10 @@ name and description of every item in `data/items.json`, shown in the item detai
 indexes) writes `gamedata/itemguide.json`: per item, shop prices, number of exact map spots and whether an NPC or a map event
 hands it out (facts only, no text); read by the guide page `guide.html`.
 
+`python tools/game/lore_sources.py [subject ...]` (anywhere) writes `gamesrc/lore/<subject>.json`: every item caption and
+TalkMsg line that names a subject of `tools/game/lore_subjects.json` (aliases; `speaker` = regexes over TalkMsg ids for the
+subject's own lines), en + es, with ids. These packs are the source for the summaries in `data/lore.json` (own text, CC BY-SA).
+
 `python tools/game/quest_check.py [--npc Name] [--missing]` (runs anywhere, cloud included) checks every flag in
 `gamedata/quests.json` against `gamesrc/`: which talk script, event, item lot or shop row sets it and how many check it.
 

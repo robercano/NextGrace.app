@@ -1,0 +1,115 @@
+{
+  "_doc": "Lore summaries of the guide (phase 5), written for Next Grace from the game's own texts and published under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). status: draft (only shown with ?draft=1, waiting for Rob's review) or ok (public). sources.items: items.json ids whose descriptions back the summary (linked from the page); sources.talk: TalkMsg ids of the dialogue lines used (kept for review, the lines are not published). Source packs: tools/game/lore_sources.py.",
+  "entries": {
+    "godrick": {
+      "status": "draft",
+      "title": { "es": "Godrick el Injertado", "en": "Godrick the Grafted" },
+      "body": {
+        "es": [
+          "Godrick es el semidiós que gobierna el Castillo de Velo Tormentoso, en lo alto de los acantilados de Necrolimbo, y uno de los portadores de esquirlas: guarda una de las Grandes Runas que salieron del Anillo de Elden al romperse. Su runa es la del centro del anillo, la que lo sujetaba todo.",
+          "Se presenta como heredero del linaje dorado de Godfrey, el primer Señor del Círculo, y su armadura y su hacha lucen esos símbolos. Pero las descripciones del juego lo pintan como un hombre débil que huyó de Leyndell, la capital, llevándose tesoros y los restos de su ejército, y que busca el poder injertándose en el cuerpo brazos y cabezas ajenas, incluida una cabeza de dragón en el brazo izquierdo.",
+          "Ese injerto marca su castillo: escudos y muros llenos de manchas y espinas, halcones de guerra con espadas cosidas a las garras, y caballeros que siguen jurándole lealtad aunque la gloria de su señor ya sea cosa del pasado. Fuera del castillo casi nadie lo respeta: otros personajes lo llaman débil, paleto con ínfulas o deshonra para un señor.",
+          "Tras vencerlo, su Gran Runa no sirve de nada hasta que se lleva a la Torre sagrada de Necrolimbo, al otro lado del gran puente del castillo."
+        ],
+        "en": [
+          "Godrick is the demigod who rules Stormveil Castle, high on the cliffs of Limgrave, and one of the shardbearers: he holds one of the Great Runes that came out of the Elden Ring when it broke. His is the rune at the centre of the ring, the one that held it together.",
+          "He presents himself as heir to the golden lineage of Godfrey, the first Elden Lord, and his armour and axe carry those emblems. The game's descriptions, though, paint him as a weak man who fled Leyndell, the capital, taking treasures and what was left of his army with him, and who seeks power by grafting other people's arms and heads onto his body, a dragon's head on his left arm among them.",
+          "That grafting marks his castle: shields and walls covered in blotches and thorns, warhawks with swords stitched to their talons, and knights still sworn to him even though their lord's glory belongs to the past. Outside the castle hardly anyone respects him: other characters call him feeble, a jumped-up bumpkin or a disgrace to the title of lord.",
+          "Once he is defeated, his Great Rune does nothing until it is taken to the Divine Tower of Limgrave, across the castle's great bridge."
+        ]
+      },
+      "sources": {
+        "items": [15040000, 21060000, 270135556, 270205556, 1073742015, 1073744774, 1073744864, 1073749972, 1073991824, 31010000, 1073978824],
+        "talk": [13000400, 301004020, 301022000, 321004030, 334002060, 302051010]
+      }
+    },
+    "rennala": {
+      "status": "draft",
+      "title": { "es": "Rennala, Reina de la Luna Llena", "en": "Rennala, Queen of the Full Moon" },
+      "body": {
+        "es": [
+          "Rennala es la reina de la familia real de los Caria y señora de la Academia de Raya Lucaria, en Liurnia. No es una semidiosa. De joven fue una campeona: conquistó la academia con la magia de la luna llena que había descubierto siendo niña, y luchó al frente de caballeros encantados y de trolls que le habían jurado lealtad.",
+          "Cuando Radagon llegó a Liurnia al frente de un ejército dorado, se enfrentó a ella, acabó casándose con ella y entró en la familia Caria. Tuvieron tres hijos: Radahn, Rykard y Ranni. Después Radagon la abandonó para volver a la capital y convertirse en el segundo esposo de la reina Márika. A Rennala le dejó un huevo de ámbar.",
+          "Esa pérdida la rompió. Según su propia ropa, cuando se fue Radagon se le fue también el corazón, y la academia comprendió que ya no era la campeona que había sido. Hoy pasa los días en la gran biblioteca abrazada al huevo, con el que hace renacer a gente nueva. Esos renacidos salen frágiles y de vida corta, y los jóvenes estudiantes que dependen de ello van perdiendo la memoria con cada renacer.",
+          "Su hermana menor, Rellana, renunció a su linaje para seguir a Messmer en la Tierra Sombría."
+        ],
+        "en": [
+          "Rennala is the queen of the Carian royal family and head of the Academy of Raya Lucaria, in Liurnia. She is not a demigod. In her youth she was a champion: she won the academy over with the full-moon magic she had found as a girl, and fought at the head of enchanted knights and of trolls sworn to her by oath.",
+          "When Radagon came to Liurnia leading a golden army he fought her, ended up marrying her and joined the Carian line. They had three children: Radahn, Rykard and Ranni. Radagon later left her to return to the capital and become Queen Marika's second husband. To Rennala he left an amber egg.",
+          "That loss broke her. Her own robes say that when Radagon left, her heart went with him, and the academy realised she was no longer the champion she had been. She now spends her days in the grand library holding the egg, which she uses to give people a new birth. Those reborn come out frail and short-lived, and the young scholars who come to depend on it lose more of their memory with each rebirth.",
+          "Her younger sister, Rellana, renounced her lineage to follow Messmer in the Land of Shadow."
+        ]
+      },
+      "sources": {
+        "items": [33090000, 268945456, 1073744783, 1073746184, 1073746126, 4110000, 3170000, 536873982, 1073742016, 1073742018, 1073751904, 1073750009, 269465456, 273695456, 269346456, 1073749986],
+        "talk": [330050020, 330050050, 330053000, 324026020, 330052010]
+      }
+    },
+    "ranni": {
+      "status": "draft",
+      "title": { "es": "Ranni la Bruja", "en": "Ranni the Witch" },
+      "body": {
+        "es": [
+          "Ranni es hija de Rennala y Radagon, princesa de los Caria y una de los tres Empíreos, los semidioses que los Dos Dedos eligieron como candidatos a suceder a la reina Márika como dios de la nueva era. Los otros dos son Miquella y Malenia.",
+          "Ranni rechazó ese destino. Robó un fragmento de la Runa de la Muerte, lo usó para forjar los cuchillos negros con los que se cometió el primer asesinato de un semidiós, y mató su propio cuerpo de Empírea para dejarlo atrás. Desde entonces su alma vive en una muñeca, inspirada en la vieja bruja de las nieves que la instruyó en secreto en la hechicería del frío. Los Dos Dedos y ella se maldicen mutuamente, y las Sombras Funestas que la persiguen son sus asesinos.",
+          "Su símbolo es una luna oscura y fría, la que de niña vio de la mano de su madre. Busca un camino oscuro que solo ella puede recorrer y que, en sus palabras, acabaría con todo lo anterior. La rodean leales que lo darían todo por ella: Blaidd, el medio lobo que los Dos Dedos crearon como su vasallo y que acabó jurándole fidelidad solo a ella; Iji, su consejero de guerra; Seluvis, su preceptor, que conspira a sus espaldas; y Adula, el dragón de cristal que, tras ser vencido por ella, juró lealtad a su luna.",
+          "Quien la conoce al principio del juego la encuentra con otro nombre, Renna. Su anillo de la Luna Negra está pensado para su consorte, que por ser ella Empírea se convertiría en señor."
+        ],
+        "en": [
+          "Ranni is the daughter of Rennala and Radagon, a Carian princess and one of the three Empyreans, the demigods the Two Fingers chose as candidates to succeed Queen Marika as the god of the coming age. The other two are Miquella and Malenia.",
+          "Ranni refused that fate. She stole a fragment of the Rune of Death, used it to forge the black knives behind the first killing of a demigod, and killed her own Empyrean body to leave it behind. Her soul has lived in a doll ever since, modelled on the old snow witch who secretly taught her cold sorcery. She and the Two Fingers curse each other, and the Baleful Shadows that hunt her are their assassins.",
+          "Her emblem is a cold, dark moon, the one she saw as a child holding her mother's hand. She seeks a dark path that only she can walk and that, in her words, would do away with everything that came before. Around her are loyal followers who would give anything for her: Blaidd, the half-wolf the Two Fingers made as her vassal who ended up swearing himself to her alone; Iji, her war counsellor; Seluvis, her preceptor, who schemes behind her back; and Adula, the glintstone dragon that swore itself to her moon after she defeated it.",
+          "Players who meet her early on know her by another name, Renna. Her Dark Moon Ring is meant for her consort, who, because she is an Empyrean, would become a lord."
+        ]
+      },
+      "sources": {
+        "items": [1073746185, 1073749945, 1073750015, 1073750023, 269445456, 1073746224, 1073746255, 4060000, 268605556, 1073749990, 1073743904, 536876932, 3090000],
+        "talk": [106030020, 106030030, 106030050, 106030080, 106101010, 106110020, 106110050, 106120060, 106120070, 106200040, 106210070]
+      }
+    },
+    "radahn": {
+      "status": "draft",
+      "title": { "es": "Radahn, Azote de las Estrellas", "en": "Starscourge Radahn" },
+      "body": {
+        "es": [
+          "Radahn es hijo de Rennala y Radagon y portador de esquirlas, el más fuerte de los semidioses según muchas de sus historias. Heredó el pelo rojo de su padre, del que estaba orgulloso, y desde niño admiró a Godfrey, el primer Señor del Círculo, y a su león: su armadura, sus escudos y su casco son leones dorados.",
+          "De joven aprendió magia de gravedad en Sellia, con un Señor de Alabastro, junto a su amigo y rival Gaius. El juego lo explica con humor: la aprendió para no tener que dejar a su caballo, querido pero escuálido. Con esa gravedad se enfrentó solo a las estrellas que caían y las detuvo, de ahí su título, y el destino de las estrellas quedó atado a él.",
+          "En el Quebrantamiento mandó el ejército de la Melena Roja, al que se unieron guerreros como Jerren y Freyja. Su última gran batalla fue en Caelid contra Malenia: quedó en tablas hasta que ella hizo florecer la putrefacción escarlata en Aeonia, y aquella flor arrasó la región. Sus soldados, ya derrotados, se quedaron como barrera contra la plaga y siguen combatiendo la podredumbre con fuego.",
+          "Su Gran Runa arde para resistir la putrefacción. Para despertarla hay que llevarla a la Torre sagrada de Caelid."
+        ],
+        "en": [
+          "Radahn is the son of Rennala and Radagon and a shardbearer, the strongest of the demigods by many accounts. He inherited his father's red hair, which he was proud of, and from childhood he admired Godfrey, the first Elden Lord, and his lion: his armour, shields and helm are golden lions.",
+          "As a young man he learnt gravity magic in Sellia from an Alabaster Lord, alongside his friend and rival Gaius. The game puts it with some humour: he learnt it so he would never have to give up his beloved but scrawny horse. With that gravity he faced the falling stars alone and stopped them, hence his title, and the fate of the stars became bound to him.",
+          "In the Shattering he led the Redmane army, joined by warriors such as Jerren and Freyja. His last great battle was in Caelid against Malenia: it was a standstill until she made the scarlet rot bloom in Aeonia, and that flower laid the region waste. His soldiers, already beaten, stayed behind as a barrier against the blight and still fight the rot with fire.",
+          "His Great Rune burns to resist the rot. To awaken it, take it to the Divine Tower of Caelid."
+        ]
+      },
+      "sources": {
+        "items": [4050000, 268905456, 268905556, 1073744775, 1073746544, 1073746545, 536871972, 1073742016, 1073749973, 1075746524, 269375556, 273555556, 270235556, 273705456, 1073750433, 3050000, 52190000],
+        "talk": [324021050, 324023010]
+      }
+    },
+    "malenia": {
+      "status": "draft",
+      "title": { "es": "Malenia, Espada de Miquella", "en": "Malenia, Blade of Miquella" },
+      "body": {
+        "es": [
+          "Malenia y Miquella son los hijos gemelos de la reina Márika y Radagon. Los dos son Empíreos, candidatos a dios, y los dos nacieron con una maldición: Miquella, una infancia eterna; Malenia, la putrefacción escarlata dentro del cuerpo. Su Gran Runa, que debería haber sido la más sagrada de todas, está medio podrida.",
+          "Miquella abandonó la fe de su padre porque no podía curar a su hermana, y buscó otros caminos, como el oro inmaculado. Malenia, por su parte, se convirtió en la espadachina invicta: le falta un brazo y lucha con una prótesis con una hoja, y sus Caballeros de la Putrefacción Limpia combatieron a su lado aun sabiendo que la podredumbre acabaría con su carne.",
+          "Su batalla contra Radahn en Caelid quedó en tablas hasta que dejó florecer la putrefacción escarlata en Aeonia, una flor que devastó la región. Cada vez que esa flor se abre, la putrefacción avanza dentro de ella: ya se ha abierto dos veces, y a la tercera se convertiría en una verdadera diosa de la putrefacción.",
+          "Ahora espera a Miquella al pie de su árbol, convencida de que él cumplirá su promesa. Su historia se cruza con la de Millicent, que tiene su sangre y trata de devolverle lo que la ayudó a resistir la llamada de la putrefacción."
+        ],
+        "en": [
+          "Malenia and Miquella are the twin children of Queen Marika and Radagon. Both are Empyreans, candidates for godhood, and both were born cursed: Miquella with eternal childhood, Malenia with the scarlet rot inside her body. Her Great Rune, which should have been the most sacred of all, is half-rotted.",
+          "Miquella turned away from his father's faith because it could not cure his sister, and looked for other ways, unalloyed gold among them. Malenia, for her part, became the undefeated swordswoman: she is missing an arm and fights with a bladed prosthesis, and her Cleanrot Knights fought beside her knowing the rot would eventually take their flesh.",
+          "Her battle against Radahn in Caelid was a standstill until she let the scarlet rot bloom in Aeonia, a flower that devastated the region. Each time that flower opens, the rot advances within her: it has opened twice already, and with the third she would become a true goddess of rot.",
+          "She now waits for Miquella at the foot of his tree, sure that he will keep his promise. Her story crosses Millicent's, who carries her blood and tries to give back to her what helped her resist the rot's call."
+        ]
+      },
+      "sources": {
+        "items": [9020000, 268775456, 269205456, 536872992, 1073742020, 1073744778, 1073748534, 1073749064, 1073749977, 1073750020, 1073750433, 273705456],
+        "talk": [106030020, 324021050, 324027020, 349051000, 349051050, 348061000]
+      }
+    }
+  }
+}

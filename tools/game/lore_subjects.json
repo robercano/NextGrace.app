@@ -1,0 +1,8 @@
+{
+  "_doc": "Subjects of the lore summaries (guide phase 5). aliases: English words that name the subject in the game's texts (matched as whole words, case-sensitive). tools/game/lore_sources.py gathers every text that mentions them.",
+  "godrick": {"en": "Godrick the Grafted", "es": "Godrick el Injertado", "aliases": ["Godrick", "Stormveil"], "speaker": ["^3010\\d{4}$"]},
+  "rennala": {"en": "Rennala, Queen of the Full Moon", "es": "Rennala, Reina de la Luna Llena", "aliases": ["Rennala", "Queen of the Full Moon", "Caria", "Carian royal"], "speaker": ["^3300\\d{4}$"]},
+  "ranni": {"en": "Ranni the Witch", "es": "Ranni la Bruja", "aliases": ["Ranni", "Lunar Princess", "Renna", "Snow Witch", "Age of Stars", "Dark Moon"], "speaker": ["^106\\d{6}$"]},
+  "radahn": {"en": "Starscourge Radahn", "es": "Radahn, Azote de las Estrellas", "aliases": ["Radahn", "Starscourge", "Redmane", "Leonard"]},
+  "malenia": {"en": "Malenia, Blade of Miquella", "es": "Malenia, Espada de Miquella", "aliases": ["Malenia", "Blade of Miquella", "Scarlet Rot", "Cleanrot", "Valkyrie"], "speaker": ["^348\\d{5}$", "^349\\d{5}$"]}
+}

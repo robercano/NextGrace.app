@@ -39,12 +39,16 @@ a{color:var(--gold-2)}
 .desc{white-space:pre-line;font-style:italic;color:var(--fg-2);margin:8px 0 0}
 .facts{padding-left:20px;margin:0}.facts li{margin:0 0 6px}
 .src{color:var(--muted);font-size:.8rem;margin-top:6px}
+.lorelist{display:flex;flex-wrap:wrap;gap:8px}.lorelist a{border:1px solid var(--line-2);padding:4px 10px;text-decoration:none;font-family:var(--display);font-size:.8rem;letter-spacing:.04em}
+.lore p{margin:0 0 10px}.lore h2+.lorelist{margin-bottom:8px}.lore p+h2{margin-top:14px}.tag{font-family:var(--display);font-size:.65rem;letter-spacing:.1em;color:var(--bad);border:1px solid var(--bad);padding:1px 6px;margin-left:8px;vertical-align:middle}
+.warn{color:var(--muted);font-size:.9rem;font-style:italic}
 </style>
 </head>
 <body>
 <main>
 <header><a class="btn" href="./" data-i18n="← Ficha">← Ficha</a><h1 data-i18n="Guía">Guía</h1><button class="btn lang" data-lang-toggle>EN</button></header>
 <div id="item"></div>
+<section id="loreBox" hidden><h2 data-i18n="Historia y personajes">Historia y personajes</h2><div class="lorelist" id="loreList"></div></section>
 <section id="search">
 <div class="bar">
 <input type="search" id="q" data-i18n-ph="Buscar objeto, arma, hechizo…" placeholder="Buscar objeto, arma, hechizo…" autocomplete="off">
@@ -64,6 +68,7 @@ a{color:var(--gold-2)}
 /* guide.html — own guide, phase 1: one page per item (owned or not) with the official name and description (gamedata/itemtext_<lang>.json),
  * where to get it (data/items.json loc, wiki text) and facts from the game data (gamedata/itemguide.json: shop prices, exact map spots,
  * handed out by an NPC or an event). Search over every item; #id=<items.json id> opens an item (save ids with level/affinity are accepted).
+ * Lore summaries (data/lore.json, own text CC BY-SA 4.0): #lore=<slug>; drafts only with ?draft=1.
  * Have/missing comes from the sheet through localStorage tl.last / tl.cur, like map.html. Game data files are optional: the page still works without them. */
 (async function () {
   I18N.apply();
@@ -71,7 +76,7 @@ a{color:var(--gold-2)}
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lang = I18N.lang === "en" ? "en" : "es";
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  const [DB, REQS, TXT, GUIDE] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json")]);
+  const [DB, REQS, TXT, GUIDE, LORE] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json")]);
   if (!DB) { $("#count").textContent = T("Los datos del juego no están disponibles ahora mismo."); return; }
   const txt = TXT || {}, guide = GUIDE || {};
   // categories (items.json "c") grouped for the filter
@@ -114,7 +119,8 @@ a{color:var(--gold-2)}
   const STAT = { str: "FUE", dex: "DES", int: "INT", fai: "FE", arc: "ARC" };
   const runes = n => n.toLocaleString(I18N.locale());
   function show() {
-    const id = new URLSearchParams(location.hash.slice(1)).get("id"), box = $("#item");
+    const H = new URLSearchParams(location.hash.slice(1)), id = H.get("id"), box = $("#item");
+    if (H.get("lore") && showLore(H.get("lore"), box)) return;
     const it = id && find(id); if (!it) { box.innerHTML = ""; document.title = T("Next Grace · Guía"); return; }
     const e = it.e, t = txt[it.id] || {}, gd = guide[it.id] || {}, R = REQS && ((REQS.weapons || {})[e.n] || (REQS.spells || {})[e.n]);
     document.title = it.name + " · Next Grace";
@@ -136,6 +142,20 @@ a{color:var(--gold-2)}
       + (e.loc ? `<p>${esc(e.loc.replace(/\s+([.,;])/g, "$1").replace(/\s{2,}/g, " "))}</p><div class="src">${esc(T("Texto: eldenring.wiki.gg (CC BY-SA 4.0)"))}${e.locd ? " · " + esc(T("(borrador generado por IA, sin verificar)")) : ""}</div>` : (facts.length ? "" : `<p class="muted">${esc(T("Sin datos todavía."))}</p>`))
       + `<p><a href="https://eldenring.wiki.gg/wiki/${encodeURIComponent(e.n.replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(T("Ver en la wiki"))}</a></p></section>`;
     box.scrollIntoView({ block: "start" });
+  }
+  // lore summaries (data/lore.json, own text, CC BY-SA 4.0): reviewed ones are public; drafts only with ?draft=1 (Rob's review)
+  const DRAFT = new URLSearchParams(location.search).get("draft") === "1";
+  const LE = Object.entries((LORE && LORE.entries) || {}).filter(([, l]) => l.status === "ok" || DRAFT);
+  if (LE.length) { $("#loreBox").hidden = false; $("#loreList").innerHTML = LE.map(([k, l]) => `<a href="#lore=${k}">${esc(l.title[lang] || l.title.en)}${l.status !== "ok" ? ` <span class="tag">${esc(T("borrador"))}</span>` : ""}</a>`).join(""); }
+  function showLore(k, box) {
+    const l = LE.find(([x]) => x === k); if (!l) return false; const L = l[1];
+    document.title = (L.title[lang] || L.title.en) + " · Next Grace";
+    const src = (L.sources && L.sources.items || []).map(id => find(id)).filter(Boolean);
+    box.innerHTML = `<section class="lore"><h2>${esc(L.title[lang] || L.title.en)}${L.status !== "ok" ? `<span class="tag">${esc(T("borrador"))}</span>` : ""}</h2><p class="warn">${esc(T("Contiene detalles de la historia del juego."))}</p>`
+      + (L.body[lang] || L.body.en).map(p => `<p>${esc(p)}</p>`).join("")
+      + (src.length ? `<h2>${esc(T("Lo cuentan estos objetos"))}</h2><div class="lorelist">${src.map(it => `<a href="#id=${it.id}">${esc(it.name)}</a>`).join("")}</div>` : "")
+      + `<div class="src">${esc(T("Resumen escrito por Next Grace a partir de los textos del juego. Licencia CC BY-SA 4.0."))}</div></section>`;
+    box.scrollIntoView({ block: "start" }); return true;
   }
   let tm = 0; $("#q").oninput = () => { clearTimeout(tm); tm = setTimeout(list, 120); };
   $("#cat").onchange = list; $("#missOnly").onchange = list;
