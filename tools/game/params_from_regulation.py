@@ -12,7 +12,7 @@ Default params: the ones the extraction plan uses. The CSVs are game data: keep 
 """
 import csv, dataclasses, ntpath, os, sys, tempfile
 
-DEFAULT = ["BonfireWarpParam", "ItemLotParam_map", "ItemLotParam_enemy", "EquipParamWeapon", "ReinforceParamWeapon", "CalcCorrectGraph",
+DEFAULT = ["BonfireWarpParam", "WorldMapLegacyConvParam", "ItemLotParam_map", "ItemLotParam_enemy", "EquipParamWeapon", "ReinforceParamWeapon", "CalcCorrectGraph",
            "AttackElementCorrectParam", "EquipParamProtector", "EquipParamAccessory", "Magic", "EquipMtrlSetParam", "EquipParamGem", "EquipParamGoods"]
 KEY = bytes([0x99, 0xBF, 0xFC, 0x36, 0x6A, 0x6B, 0xC8, 0xC6, 0xF5, 0x82, 0x7D, 0x09, 0x36, 0x02, 0xD6, 0x76,
              0xC4, 0x28, 0x92, 0xA0, 0x1C, 0x20, 0x7F, 0xB0, 0x24, 0xD3, 0xAF, 0x4E, 0x49, 0x3F, 0xEF, 0x99])  # Elden Ring regulation key (SoulsFormats)

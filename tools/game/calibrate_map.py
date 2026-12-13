@@ -6,7 +6,8 @@ the site's map images, and writes gamedata/graces_pos.json and gamedata/pickups_
 How: the wiki map already places some graces (data/places.json). Each game map frame (the overworld m60 tiles as one frame,
 the DLC m61 tiles as one frame, and every other map file — underground rivers, legacy dungeons — as its own frame) gets an
 affine fit  px = a·X + b·Z + c,  py = d·X + e·Z + f  from the graces that exist on both sides (≥ 3 anchors, least squares).
-Frames without enough anchors are reported and skipped (add anchors to data/overrides/map_anchors.json: name → {x, y, layer});
+Legacy dungeons with a WorldMapLegacyConvParam row are first moved into the overworld frame (how the game draws them on
+its own map), so they need no anchors of their own. Frames without enough anchors are reported and skipped (add anchors to data/overrides/map_anchors.json: name → {x, y, layer});
 their graces and treasures go to the wiki pin of the place's entrance when one of its graces has a pin ("entrance" in the output).
 
   python tools/game/calibrate_map.py            # prints the fit quality per frame and writes the outputs
@@ -24,11 +25,28 @@ def load(p, default=None):
     try: return json.load(open(os.path.join(base, p), encoding="utf-8"))
     except FileNotFoundError: return default
 
-def frame_of(map_id, x, z):
-    """(frame key, X, Z) in that frame's coordinates."""
+# WorldMapLegacyConvParam (gamedata/legacy_conv_world.json, from graces_from_param.py): how the game itself draws a legacy
+# dungeon (Leyndell, Farum Azula, Volcano Manor…) on the overworld map: a point srcPos of map src sits at dstPos of map dst.
+CONV = {}
+
+def load_conv(rows):
+    """rows of legacy_conv_world.json → {src map: (srcX, srcZ, dst map, dstX, dstZ)}; the base point row wins."""
+    out = {}
+    for r in rows or []:
+        if r["src"] in out and not r.get("base"): continue
+        out[r["src"]] = (r["sx"], r["sz"], r["dst"], r["dx"], r["dz"])
+    return out
+
+def frame_of(map_id, x, z, depth=0):
+    """(frame key, X, Z) in that frame's coordinates. A legacy dungeon that the game projects onto the overworld (or the DLC
+    map) goes into that frame, so the overworld fit places its graces and treasures; underground maps (m12) stay apart."""
     area, gx, gz = map_id[1:3], int(map_id[4:6]), int(map_id[7:9])
     if area in ("60", "61"):
         return "m" + area, gx * TILE + x, gz * TILE + z
+    c = CONV.get(map_id)
+    if c and area != "12" and depth < 5:
+        fr = frame_of(c[2], c[3] + (x - c[0]), c[4] + (z - c[1]), depth + 1)
+        if fr[0] in ("m60", "m61"): return fr
     return map_id, x, z
 
 def layer_of_frame(frame):
@@ -55,6 +73,9 @@ def lstsq3(rows, ys):
 
 def main():
     graces = load("gamedata/graces_world.json"); pickups = load("gamedata/pickups_world.json", [])
+    CONV.update(load_conv(load("gamedata/legacy_conv_world.json", [])))
+    print(f"{len(CONV)} legacy maps projected onto the overworld (WorldMapLegacyConvParam)" if CONV else
+          "no gamedata/legacy_conv_world.json: legacy dungeons need their own anchors (see graces_from_param.py)")
     if not graces: print("gamedata/graces_world.json missing: run graces_from_param.py first"); sys.exit(1)
     places = load("data/places.json")["places"]
     anchors = {}

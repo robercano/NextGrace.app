@@ -8,7 +8,7 @@ A virtual environment in the repo works well: `py -3.13 -m venv .venv`, `.venv\S
 Check with `python -m pip show soulstruct` (2.4 or later):
 
     python tools/game/params_from_regulation.py "…/ELDEN RING/Game/regulation.bin" /some/work/dir
-    python tools/game/graces_from_param.py /some/work/dir/BonfireWarpParam.csv
+    python tools/game/graces_from_param.py /some/work/dir/BonfireWarpParam.csv /some/work/dir/WorldMapLegacyConvParam.csv
     python tools/game/calibrate_map.py
     python tools/game/equip_from_params.py /some/work/dir
 
@@ -44,8 +44,10 @@ there (`functions/_icons.js`). Only `data/overrides/map_anchors.json` (hand-made
 4. `py tools\game\calibrate_map.py` again → `gamedata/pickups_pos.json`.
 5. Commit and push `gamedata/` in `nextgrace-assets`. The site then pins missing items at their exact spot and tells picked-up ones apart by their flag.
 
-Underground rivers and legacy dungeons are separate frames: each needs 3 graces (or anchors) that the wiki map places; the
-calibration report says which ones are still missing.
+Legacy dungeons (Leyndell, Farum Azula, Haligtree, Volcano Manor…) are placed the way the game draws them on its own map: pass
+`WorldMapLegacyConvParam.csv` as the second argument of `graces_from_param.py` (it writes `gamedata/legacy_conv_world.json`,
+never committed) and `calibrate_map.py` moves them into the overworld frame. Underground rivers are separate frames: each needs
+3 graces (or anchors) that the wiki map places; the calibration report says which ones are still missing.
 
 ## 3. Equipment numbers → attack-rating calculator (10 minutes)
 

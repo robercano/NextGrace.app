@@ -3,7 +3,8 @@
 graces_from_param.py — every site of grace with its world position, from the game's BonfireWarpParam (Smithbox → Param
 Editor → BonfireWarpParam → Export → CSV, all rows). Joined with data/flags.json (graces by event flag) for the names.
 
-  python tools/game/graces_from_param.py path/to/BonfireWarpParam.csv  →  gamedata/graces_world.json
+  python tools/game/graces_from_param.py path/to/BonfireWarpParam.csv [path/to/WorldMapLegacyConvParam.csv]
+      →  gamedata/graces_world.json (+ gamedata/legacy_conv_world.json, used by calibrate_map.py for legacy dungeons)
 
 Output: [{ "flag": 71000, "name": "Godrick the Grafted", "map": "m10_00_00_00", "x": 12.3, "y": 45.6, "z": -7.8 }]
 "map" is the game map that owns the grace (m60_gx_gz_00 overworld tiles, m61 for the DLC, m12_* underground, legacy
@@ -60,6 +61,14 @@ def main():
     json.dump(out, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     named = sum(1 for e in out if e["name"])
     print(f"{len(out)} graces in the param; {named} matched a name in flags.json, {unknown} unknown flags (DLC/unused) → {dst}")
+    if len(sys.argv) > 2:  # WorldMapLegacyConvParam.csv: where each legacy dungeon sits on the overworld map
+        conv = []
+        for r in read_param_csv(sys.argv[2]):
+            m = lambda p: f"m{int(num(get(r, p + 'AreaNo'))):02d}_{int(num(get(r, p + 'GridXNo'))):02d}_{int(num(get(r, p + 'GridZNo'))):02d}_00"
+            conv.append({"id": int(num(r.get("ID"))), "src": m("src"), "dst": m("dst"), "base": get(r, "isBasePoint") in ("1", "True", "true"),
+                         "sx": num(get(r, "srcPosX")), "sz": num(get(r, "srcPosZ")), "dx": num(get(r, "dstPosX")), "dz": num(get(r, "dstPosZ"))})
+        dst = os.path.join(OUT, "legacy_conv_world.json"); json.dump(conv, open(dst, "w", encoding="utf-8"), indent=0)
+        print(f"{len(conv)} legacy map conversions ({len({c['src'] for c in conv})} maps) → {dst}")
 
 if __name__ == "__main__":
     main()
