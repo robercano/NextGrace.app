@@ -30,11 +30,12 @@ def load(p, default=None):
 CONV = {}
 
 def load_conv(rows):
-    """rows of legacy_conv_world.json → {src map: (srcX, srcZ, dst map, dstX, dstZ)}; the base point row wins."""
+    """rows of legacy_conv_world.json → {src map: [(srcX, srcZ, dst map, dstX, dstZ), …]}, base-point rows first, in param order.
+    A map can have several base rows (Leyndell: the overworld tile, but also m34/m35/m19 sub-maps); frame_of tries them in order."""
     out = {}
-    for r in rows or []:
-        if r["src"] in out and not r.get("base"): continue
-        out[r["src"]] = (r["sx"], r["sz"], r["dst"], r["dx"], r["dz"])
+    for base in (True, False):
+        for r in rows or []:
+            if bool(r.get("base")) == base: out.setdefault(r["src"], []).append((r["sx"], r["sz"], r["dst"], r["dx"], r["dz"]))
     return out
 
 def frame_of(map_id, x, z, depth=0):
@@ -43,10 +44,10 @@ def frame_of(map_id, x, z, depth=0):
     area, gx, gz = map_id[1:3], int(map_id[4:6]), int(map_id[7:9])
     if area in ("60", "61"):
         return "m" + area, gx * TILE + x, gz * TILE + z
-    c = CONV.get(map_id)
-    if c and area != "12" and depth < 5:
-        fr = frame_of(c[2], c[3] + (x - c[0]), c[4] + (z - c[1]), depth + 1)
-        if fr[0] in ("m60", "m61"): return fr
+    if area != "12" and depth < 5:
+        for c in CONV.get(map_id, []):  # the first conversion that ends on the overworld (or the DLC map) wins
+            fr = frame_of(c[2], c[3] + (x - c[0]), c[4] + (z - c[1]), depth + 1)
+            if fr[0] in ("m60", "m61"): return fr
     return map_id, x, z
 
 def layer_of_frame(frame):
