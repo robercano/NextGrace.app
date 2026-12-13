@@ -53,6 +53,8 @@ qué falló (eso abre el arreglo).
 - [ ] **Nombre y descripción oficiales en el detalle de cada objeto** (`tl-v146`). Inventario o Equipo → toca varios
   objetos (un arma, un talismán, uno del DLC) con la web en ES y luego en EN: sale la descripción del juego en ese idioma, y en
   ES también el nombre oficial en español.
+- [ ] **Boc tras la Ashen Capital** (datos). No se bloquea: sigue en East Capital Rampart aunque no salga en el mapa; activa esa
+  gracia de la Ashen Capital y habla con él. El paso "Hablar con él en Leyndell" ya lo explica.
 - [ ] **Texto del paso de la puerta de Hyetta** (datos). Progreso → Hyetta → "Reunirte con ella ante la puerta": ahora dice
   Mohg, the Omen (Cathedral of the Forsaken) y el altar detrás del cofre, no Mohg, Lord of Blood.
 - [ ] **Bloqueos de misiones** (`tl-v153`). Progreso → misiones: Nepheli, Goldmask, Volcano Manor y Rya muestran "⛔ Bloqueo:" y
