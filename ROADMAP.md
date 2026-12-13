@@ -55,6 +55,9 @@ qué falló (eso abre el arreglo).
   ES también el nombre oficial en español.
 - [ ] **Boc tras la Ashen Capital** (datos). No se bloquea: sigue en East Capital Rampart aunque no salga en el mapa; activa esa
   gracia de la Ashen Capital y habla con él. El paso "Hablar con él en Leyndell" ya lo explica.
+- [ ] **Patches tras unirte al Volcano Manor** (datos). Scenic Isle pasa a opcional: si te unes al Manor antes, Patches se lo
+  salta. Recarga el save: Progreso → Patches debe pedir "Verlo en el Volcano Manor" (vestíbulo, cerca de Tanith). Habla con él,
+  descansa y búscalo en el pasillo ante la sala de Elemer (The Shaded Castle) para las Dancer's Castanets.
 - [ ] **Texto del paso de la puerta de Hyetta** (datos). Progreso → Hyetta → "Reunirte con ella ante la puerta": ahora dice
   Mohg, the Omen (Cathedral of the Forsaken) y el altar detrás del cofre, no Mohg, Lord of Blood.
 - [ ] **Bloqueos de misiones** (`tl-v153`). Progreso → misiones: Nepheli, Goldmask, Volcano Manor y Rya muestran "⛔ Bloqueo:" y
