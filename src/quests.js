@@ -27,6 +27,16 @@
       return { id: q.id, done, seen: steps.filter((s, i) => hit[i]).map(s => s.id), started: done.length > 0, complete, failed, next: next && !failed ? next.id : null };
     });
   }
+  // Locks and dependencies live in their own source of truth, gamedata/quest_locks.json (one entry per known fact, with its
+  // evidence and how sure we are). Merge it into the quest list: every `lock` with a `when` becomes part of the quest's fail
+  // condition (any of them), and the quest gets `locks` (lock + dep entries, for the texts). `none` entries are only records.
+  function withLocks(Q, L) {
+    if (!Q || !Array.isArray(Q.quests) || !L || !Array.isArray(L.locks)) return Q;
+    const by = new Map(); for (const l of L.locks) { if (l.kind === "none") continue; if (!by.has(l.quest)) by.set(l.quest, []); by.get(l.quest).push(l); }
+    return Object.assign({}, Q, { quests: Q.quests.map(q => { const ls = by.get(q.id); if (!ls) return q;
+      const conds = ls.filter(l => l.kind === "lock" && l.when != null).map(l => l.when).concat(q.fail != null ? [q.fail] : []);
+      return Object.assign({}, q, { locks: ls, fail: conds.length ? { any: conds } : q.fail }); }) });
+  }
   // A character kept from an earlier visit (localStorage tl.last) carries results computed with an older quests.json: a step added
   // since then is missing from `done` even when a later step is confirmed (Ranni's Astel step, 2026-12-13). The flags are gone, so
   // rebuild done / next / complete from the steps the save confirmed (`seen`) with the same "implied" rule as evaluate; `failed`
@@ -55,6 +65,6 @@
   // then the ones closest to the end (fraction of required steps done).
   function urgency(q, r) { const nx = q.steps.find(s => s.id === r.next), req = q.steps.filter(s => !s.opt);
     return (nx && nx.choice ? 100 : 0) + (q.warn ? 10 : 0) + req.filter(s => r.done.includes(s.id)).length / (req.length || 1); }
-  const api = { test, evaluate, reconcile, summarize, status, urgency };
+  const api = { test, evaluate, withLocks, reconcile, summarize, status, urgency };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Quests = api;
 })(typeof self !== "undefined" ? self : this);

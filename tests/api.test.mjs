@@ -269,6 +269,11 @@ test("quests: gamedata/quests.json is served, evaluated from flags/bosses/items,
   [q] = ev([], [], ["Dark Moon Ring"]); assert.deepEqual([...q.done], ["b", "c", "d"], "earlier required steps are implied, the optional one is not"); assert.deepEqual([...q.seen], ["d"]); assert.equal(q.next, "e");
   [q] = ev([1005]); assert.equal(q.started, false, "all: needs every flag");
   [q] = ev([1001, 1005, 1006]); assert.equal(q.complete, true); assert.equal(q.next, null);
+  const rl = await fetch(BASE + "/gamedata/quest_locks.json"); assert.equal(rl.status, 200, "quest locks are public"); const QL = Qs.withLocks(Q, await rl.json());
+  const dq = QL.quests.find(x => x.id === "demo"); assert.equal(dq.locks.map(l => l.id).join(), "demo-lock,demo-dep", "none entries are records only");
+  let [ql] = Qs.evaluate(QL, ctx([1002, 3001])).filter(r => r.id === "demo"); assert.equal(ql.failed, true, "a lock's when fails the quest");
+  [ql] = Qs.evaluate(QL, ctx([1002, 3002])).filter(r => r.id === "demo"); assert.equal(ql.failed, false, "a none entry never fails it");
+  assert.equal(Qs.evaluate(QL, ctx([2002, 2001])).find(r => r.id === "other").failed, true, "the quest's own fail still counts");
   const S = Qs.summarize(Q, ev([1002])); assert.equal(S[0].d, 1); assert.equal(S[0].t, 4); assert.equal(S[0].next, "Paso C");
   const put = await j("/api/characters", { method: "PUT", body: { characters: [{ char_key: CK, name: "Tester", level: 30, class: "Prophet", playtime: 3600, summary: summary(30, { quests: JSON.parse(JSON.stringify(S)) }) }] } }); assert.equal(put.status, 200);
   const c = await j("/api/advice/" + encodeURIComponent(CK) + "?ctx=1"); assert.match(c.body.context, /Misiones de NPC .*Demo NPC 1\/4 pasos, en curso — siguiente: Paso C/);
@@ -280,5 +285,8 @@ test("data: quests.json (nextgrace-assets, when checked out next to this repo) n
   let gpos = []; try { gpos = JSON.parse(readFileSync("../nextgrace-assets/gamedata/graces_pos.json", "utf8")).graces; } catch (e) {}
   const placeNames = new Set([...JSON.parse(readFileSync("data/places.json", "utf8")).places.filter(p => !p.region).map(p => p.name), ...gpos.map(g => g.name), ...bosses].map(n => n.toLowerCase())); // "at": what map.html can pin
   const walk = c => { if (typeof c === "number") return assert.ok(flags.bst[Math.floor(c / 1000)] !== undefined, "flag not in the save's table: " + c); if (c.any || c.all) return (c.any || c.all).forEach(walk); if (c.not != null) return walk(c.not); if (c.boss) return assert.ok(bosses.has(c.boss), "boss " + c.boss); if (c.item) return assert.ok(names.has(c.item), "item " + c.item); assert.fail("bad condition " + JSON.stringify(c)); };
+  let QL = { locks: [] }; try { QL = JSON.parse(readFileSync("../nextgrace-assets/gamedata/quest_locks.json", "utf8")); } catch (e) {}
+  const qids = new Set(Q.quests.map(q => q.id)), lids = QL.locks.map(l => l.id); assert.equal(new Set(lids).size, lids.length, "unique lock ids");
+  for (const l of QL.locks) { assert.ok(qids.has(l.quest), "lock " + l.id + " → quest " + l.quest); assert.ok(["lock", "dep", "none"].includes(l.kind), l.id); assert.ok(["game", "community", "rejected"].includes(l.status), l.id); assert.ok(l.t && l.t.es && l.t.en && Array.isArray(l.evidence) && l.evidence.length, l.id); if (l.when != null) walk(l.when); }
   for (const q of Q.quests) { const ids = q.steps.map(s => s.id); assert.equal(new Set(ids).size, ids.length, q.id); for (const s of q.steps) { walk(s.when); assert.ok(s.t.es && s.t.en, q.id + "/" + s.id); if (s.at) assert.ok(placeNames.has(s.at.toLowerCase()), "map place " + s.at); } if (q.fail) walk(q.fail); }
 });

@@ -168,7 +168,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   const wl = (name, text) => `<a href="${WIKI}${encodeURIComponent(name.replace(/ /g, "_"))}" target="_blank" rel="noopener">${text || esc(name)}</a>`;
   const W = 9645, H = 9119;
 
-  const [DB, P, F, MAPMETA, GPOS, PK, BPL, QD] = await Promise.all(["data/items.json", "data/places.json", "data/flags.json", "data/map.json", "gamedata/graces_pos.json", "gamedata/pickups_pos.json", "data/overrides/boss_places.json", "gamedata/quests.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)));
+  const [DB, P, F, MAPMETA, GPOS, PK, BPL, QD0, QLOCKS] = await Promise.all(["data/items.json", "data/places.json", "data/flags.json", "data/map.json", "gamedata/graces_pos.json", "gamedata/pickups_pos.json", "data/overrides/boss_places.json", "gamedata/quests.json", "gamedata/quest_locks.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)));
   const PICKUPS = PK && PK.pickups ? PK.pickups : null; // exact item spots extracted from the game (private assets repo → R2); null until the owner extracts them
   // items that have a game-extracted spot: the place-based markers (wiki location text) cover only the rest (boss drops, shops,
   // treasures in maps without calibration), so nothing disappears from the map once pickups_pos.json is published
@@ -181,6 +181,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   // ---- save data (written by index page) ---------------------------------
   let last = null; try { last = JSON.parse(localStorage.getItem("tl.last") || "null"); } catch (e) {}
   const chars = (last && last.chars || []).filter(c => !c.error);
+  const QD = self.Quests ? Quests.withLocks(QD0, QLOCKS) : QD0; // locks only matter to the sheet; kept in sync with it
   if (QD && self.Quests) for (const c of chars) if (c.quests) c.quests = Quests.reconcile(QD, c.quests); // results kept from an older quests.json
   const sel = $("#charSel");
   if (chars.length) { sel.innerHTML = chars.map((c, i) => `<option value="${i}">${esc(c.name)} · ${c.level}</option>`).join(""); } // kept hidden: the "who" chip drives it

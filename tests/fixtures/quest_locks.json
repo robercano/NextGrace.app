@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "note": "Test fixture: made-up flags, same shape as nextgrace-assets/gamedata/quest_locks.json.",
+  "locks": [
+    { "id": "demo-lock", "quest": "demo", "kind": "lock", "status": "game", "t": { "es": "Bloqueo demo", "en": "Demo lock" }, "when": 3001, "evidence": ["test"] },
+    { "id": "demo-dep", "quest": "demo", "kind": "dep", "status": "community", "t": { "es": "Depende demo", "en": "Demo dep" }, "evidence": ["test"] },
+    { "id": "demo-none", "quest": "demo", "kind": "none", "status": "rejected", "t": { "es": "No bloquea", "en": "Does not lock" }, "when": 3002, "evidence": ["test"] }
+  ]
+}

@@ -68,8 +68,9 @@ async function loadEngine() {
     localStorage: { getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k) } };
   sandbox.self = sandbox; sandbox.window = sandbox; vm.createContext(sandbox);
   for (const s of SCRIPTS) vm.runInContext(await get(s, "text"), sandbox, { filename: SITE + "/" + s });
-  const [DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS] = await Promise.all([get("data/items.json"), get("data/flags.json"), get("data/reqs.json", "optional"),
-    get("data/unobtainable.json", "optional"), get("gamedata/pickups_pos.json", "optional"), get("gamedata/quests.json", "optional")]);
+  const [DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS0, QLOCKS] = await Promise.all([get("data/items.json"), get("data/flags.json"), get("data/reqs.json", "optional"),
+    get("data/unobtainable.json", "optional"), get("gamedata/pickups_pos.json", "optional"), get("gamedata/quests.json", "optional"), get("gamedata/quest_locks.json", "optional")]);
+  const QUESTS = sandbox.Quests && sandbox.Quests.withLocks ? sandbox.Quests.withLocks(QUESTS0, QLOCKS) : QUESTS0; // locks → fail conditions, like the sheet
   const P = sandbox.Pipeline.create({ DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS, lang: "es" });
   P.publish(sandbox);
   if (sandbox.AR) await sandbox.AR.load().catch(() => false); // attack rating in the summary, as the sheet does before uploading

@@ -39,6 +39,11 @@ def main():
     ap.add_argument("--missing", action="store_true", help="only flags no script, lot or shop sets")
     a = ap.parse_args()
     quests = load(os.path.join(ASSETS, "gamedata", "quests.json"))["quests"]
+    # the conditions of gamedata/quest_locks.json are checked like steps (shown as "lock:<id>")
+    by_q = {q["id"]: q for q in quests}
+    for l in load(os.path.join(ASSETS, "gamedata", "quest_locks.json"), {"locks": []})["locks"]:
+        if l.get("when") is not None and l["quest"] in by_q:
+            by_q[l["quest"]]["steps"] = by_q[l["quest"]]["steps"] + [{"id": "lock:" + l["id"], "when": l["when"]}]
     talk = load(os.path.join(GAMESRC, "talk", "index.json"), {"scripts": {}, "flags": {}})
     ev = load(os.path.join(GAMESRC, "events", "index.json"), {"flags": {}, "lots": {}})
     lots = load(os.path.join(GAMESRC, "itemlots.json"), {})
