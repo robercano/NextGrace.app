@@ -58,6 +58,9 @@ qué falló (eso abre el arreglo).
 - [ ] **Patches tras unirte al Volcano Manor** (datos). Scenic Isle pasa a opcional: si te unes al Manor antes, Patches se lo
   salta. Recarga el save: Progreso → Patches debe pedir "Verlo en el Volcano Manor" (vestíbulo, cerca de Tanith). Habla con él,
   descansa y búscalo en el pasillo ante la sala de Elemer (The Shaded Castle) para las Dancer's Castanets.
+- [ ] **Gracias de mazmorras grandes en el mapa** (datos). 104 gracias nuevas (Leyndell, Capital Ceniza, Farum Azula, Haligtree,
+  Volcano Manor…) colocadas con WorldMapLegacyConvParam del juego: 376/396. Mira en el mapa East Capital Rampart (al sur-sureste de
+  Capital Rampart) y alguna de Farum Azula. Faltan 19 subterráneas (Siofra, Nokron, Deeproot, Ainsel) y la arena de Elden Beast.
 - [ ] **Texto del paso de la puerta de Hyetta** (datos). Progreso → Hyetta → "Reunirte con ella ante la puerta": ahora dice
   Mohg, the Omen (Cathedral of the Forsaken) y el altar detrás del cofre, no Mohg, Lord of Blood.
 - [ ] **Bloqueos de misiones** (`tl-v153`). Progreso → misiones: Nepheli, Goldmask, Volcano Manor y Rya muestran "⛔ Bloqueo:" y
