@@ -53,6 +53,9 @@ qué falló (eso abre el arreglo).
 - [ ] **Nombre y descripción oficiales en el detalle de cada objeto** (`tl-v146`). Inventario o Equipo → toca varios
   objetos (un arma, un talismán, uno del DLC) con la web en ES y luego en EN: sale la descripción del juego en ese idioma, y en
   ES también el nombre oficial en español.
+- [ ] **Bloqueo de Nepheli Loux** (datos, sin versión de la web). Progreso → misión de Nepheli: el aviso menciona el bloqueo al
+  quemar el Árbol Áureo y al vencer a Maliketh sin The Stormhawk King; en un personaje que la haya perdido así sale como
+  «fallida».
 - [ ] **Lore, borradores del piloto** (`tl-v151`). Abre https://nextgrace.app/guide.html?draft=1 → "Historia y personajes":
   Godrick, Rennala, Ranni, Radahn y Malenia, en ES y EN. Revisa que los hechos sean correctos (puedes contrastar con
   Grace Given) y el tono. Dime cuáles apruebas (pasan a públicos) y qué cambiarías.
@@ -237,6 +240,10 @@ from R2 under `/gamedata/`, like the icons):
    - [x] Five more NPCs (2026-12-11, `tl-v141`): Iron Fist Alexander, Nepheli Loux, Goldmask & Brother Corhyn (fails once
      Maliketh is dead without the revelation: `{not: cond}` added to the conditions), Dung Eater, Hyetta (the Frenzied
      Flame is an optional "choice" step, not needed to close her story).
+   - [x] Nepheli Loux lock (2026-12-13, Rob asked): confirmed in the game's common event 4239. She disappears (state 4223)
+     if the Erdtree is burned (flag 110, set at the Forge of the Giants) while she is still before the Omenkiller at the
+     Village of the Albinaurics (states 4225–4227), or if Maliketh is beaten (9116) in state 4228 without The Stormhawk
+     King (11109921). Added as her `fail` condition plus the warning text (quests.json, assets f031508).
    - [x] Batches 3 and 4 (2026-12-12, `tl-v142`): Irina & Edgar, Rya, Tanith & Volcano Manor (fails if Rykard dies
      before the third contract), Boc, Kenneth Haight, Roderika, Patches, Latenna, White Mask Varre, Yura, Rogier. Every
      flag checked with `tools/game/quest_check.py` against the game's talk scripts, events and item lots (gamesrc/):
