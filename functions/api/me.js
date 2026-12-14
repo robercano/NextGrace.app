@@ -1,6 +1,6 @@
 // GET    /api/me → current user (or null) + their characters.
 // DELETE /api/me → delete the account and everything linked to it (privacy.html describes exactly this):
-//   users, sessions, characters + history, routes, player profiles, marks, advice + advice_log, pending/rejected markers.
+//   users, sessions, characters + history + sheets, routes, player profiles, marks, advice + advice_log, pending/rejected markers.
 //   Approved markers stay on the community map, re-attributed to the placeholder user "deleted" (markers.author is NOT NULL).
 import { handler, getUser, requireUser, json, setCookie } from "../_lib.js";
 export const onRequestGet = handler(async context => {
@@ -26,7 +26,7 @@ export const onRequestDelete = handler(async context => {
     DB.prepare("DELETE FROM users WHERE steamid = ?").bind(u.steamid),
   );
   // history, routes and profiles are created lazily by the Worker; they may not exist yet
-  for (const t of ["history", "routes", "profiles"]) { try { for (const ck of keys) await DB.prepare(`DELETE FROM ${t} WHERE char_key = ?`).bind(ck).run(); } catch (e) { if (!/no such table/i.test(String(e && e.message))) throw e; } }
+  for (const t of ["history", "routes", "profiles", "sheets"]) { try { for (const ck of keys) await DB.prepare(`DELETE FROM ${t} WHERE char_key = ?`).bind(ck).run(); } catch (e) { if (!/no such table/i.test(String(e && e.message))) throw e; } }
   await DB.batch(stmts);
   return json({ ok: true, characters: keys.length }, 200, { "set-cookie": setCookie("tl_session", "", 0) });
 });

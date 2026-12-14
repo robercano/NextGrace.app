@@ -145,6 +145,12 @@ export async function bearerUser(context) {
   return { steamid: t.steamid, name: t.name, role: t.role === "admin" || (context.env.ADMIN_STEAMIDS || "").split(",").map(s => s.trim()).includes(t.steamid) ? "admin" : "user", advisor: t.advisor, scope: (t.scope || "read").split(" "), client_id: t.client_id };
 }
 
+/** Who may upload character data: the session (the sheet) or a Bearer token with the "sync" scope (the desktop companion). */
+export async function syncUser(context) {
+  const s = await getUser(context); if (s) return s;
+  const b = await bearerUser(context); return b && b.scope.includes("sync") ? b : null;
+}
+
 /** Connections listed in the account sheet, and revocation. */
 export async function listGrants(env, steamid) {
   await ensureOauth(env);

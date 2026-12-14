@@ -23,8 +23,9 @@ import http from "node:http";
 import vm from "node:vm";
 import crypto from "node:crypto";
 import { spawn } from "node:child_process";
+import zlib from "node:zlib";
 
-const VERSION = "0.1.0";
+const VERSION = "0.2.0";
 const args = process.argv.slice(2), flag = f => args.includes(f), opt = (f, d) => { const i = args.indexOf(f); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const SITE = opt("--site", process.env.NEXTGRACE_SITE || "https://nextgrace.app").replace(/\/+$/, "");
 const WIN = process.platform === "win32";
@@ -81,7 +82,9 @@ async function summarize(buf) {
   const save = S.ERSave.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
   P.prep(save);
   const chars = save.chars.filter(c => !c.error);
-  return { steamId: save.steamId, characters: chars.map(c => ({ char_key: S.Marks.charKey(c), name: c.name, level: c.level, class: c.className, playtime: c.playtimeSec, summary: S.Cloud.summarize(c) })) };
+  return { steamId: save.steamId, characters: chars.map(c => ({ char_key: S.Marks.charKey(c), name: c.name, level: c.level, class: c.className, playtime: c.playtimeSec, summary: S.Cloud.summarize(c) })),
+    // the sheet as the browser keeps it (Pipeline.slim), for the account's other devices (/api/sheet); older sites lack slim
+    sheets: P.slim ? chars.map(c => ({ char_key: S.Marks.charKey(c), playtime: c.playtimeSec | 0, gz: zlib.gzipSync(JSON.stringify(P.slim(c))) })) : [] };
 }
 
 // ---- sign-in (OAuth 2.1 + PKCE, loopback redirect) --------------------------------------------------------------------------
@@ -124,21 +127,33 @@ async function token(force) {
 
 // ---- upload ------------------------------------------------------------------------------------------------------------------
 let lastSent = "";
+const sheetSent = new Map(); // char_key → hash of the last sheet uploaded
+async function put(url, headers, body) {
+  let r;
+  for (const force of [false, true]) {
+    r = await fetch(SITE + url, { method: "PUT", headers: Object.assign({ authorization: "Bearer " + await token(force), "user-agent": "NextGrace-companion/" + VERSION }, headers), body });
+    if (r.status !== 401) break;
+  }
+  return r;
+}
 async function upload(file) {
   const buf = fs.readFileSync(file);
   const s = await summarize(buf);
   if (!s.characters.length) { log("No hay personajes legibles en " + file); return; }
   const body = JSON.stringify({ characters: s.characters }), hash = crypto.createHash("sha256").update(body).digest("hex");
   if (hash === lastSent) { log("Sin cambios en los personajes."); return; }
-  let r;
-  for (const force of [false, true]) {
-    r = await fetch(SITE + "/api/characters", { method: "PUT", headers: { authorization: "Bearer " + await token(force), "content-type": "application/json", "user-agent": "NextGrace-companion/" + VERSION }, body });
-    if (r.status !== 401) break;
-  }
+  const r = await put("/api/characters", { "content-type": "application/json" }, body);
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { log(`Error al subir (${r.status}): ${j.error || r.statusText}`); return; }
   lastSent = hash;
-  log(`Subido: ${s.characters.map(c => `${c.name} (nv ${c.level})`).join(", ")}` + (j.skipped ? ` · ${j.skipped} de otra cuenta de Steam, no se suben` : ""));
+  // the full sheet, so the phone shows the same as the PC (only the account's own characters; the server checks it too)
+  let sheets = 0;
+  for (const sh of s.sheets) {
+    const h = crypto.createHash("sha256").update(sh.gz).digest("hex"); if (sheetSent.get(sh.char_key) === h) continue;
+    const rs = await put("/api/sheet/" + encodeURIComponent(sh.char_key), { "content-type": "application/octet-stream", "x-playtime": String(sh.playtime) }, sh.gz);
+    if (rs.ok) { sheetSent.set(sh.char_key, h); sheets++; } else if (rs.status !== 403) log(`No se pudo subir la ficha de ${sh.char_key} (${rs.status}).`);
+  }
+  log(`Subido: ${s.characters.map(c => `${c.name} (nv ${c.level})`).join(", ")}` + (sheets ? ` · ${sheets} ficha(s) completa(s)` : "") + (j.skipped ? ` · ${j.skipped} de otra cuenta de Steam, no se suben` : ""));
 }
 
 // ---- Windows startup ------------------------------------------------------------------------------------------------------------
@@ -170,7 +185,8 @@ async function main() {
     const t0 = Date.now(), s = await summarize(fs.readFileSync(file));
     console.log(`SteamID ${s.steamId}, ${s.characters.length} personaje(s), ${Date.now() - t0} ms (AR ${ENGINE.S.AR && ENGINE.S.AR.ready ? "sí" : "no"}, misiones ${ENGINE.S.TL_QUESTS ? "sí" : "no"})`);
     for (const c of s.characters) { const S = c.summary, p = S.progress || {};
-      console.log(`- ${c.char_key} ${c.name} · nv ${c.level} · ${c.class} · ${Math.round(c.playtime / 3600)} h · jefes ${(p.bosses || []).length} · gracias ${(p.graces || []).length} · objetos ${S.itemCount} · armas ${(S.weapons || []).length} (con AR ${(S.weapons || []).filter(w => w.ar).length}) · misiones ${(S.quests || []).length || 0} · ${JSON.stringify(S).length} bytes`); }
+      const sh = s.sheets.find(x => x.char_key === c.char_key);
+      console.log(`- ${c.char_key} ${c.name} · nv ${c.level} · ${c.class} · ${Math.round(c.playtime / 3600)} h · jefes ${(p.bosses || []).length} · gracias ${(p.graces || []).length} · objetos ${S.itemCount} · armas ${(S.weapons || []).length} (con AR ${(S.weapons || []).filter(w => w.ar).length}) · misiones ${(S.quests || []).length || 0} · ${JSON.stringify(S).length} bytes` + (sh ? ` · ficha ${Math.round(sh.gz.length / 1024)} KB gzip` : "")); }
     return;
   }
   await token(false); // sign in first if needed, before the game is running

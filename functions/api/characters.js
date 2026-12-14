@@ -1,6 +1,6 @@
 // PUT /api/characters → upsert character summaries for the logged-in user. Body: { characters: [{ char_key, name, level, class, playtime, summary }] }
-import { handler, getUser, readJson, json, bad } from "../_lib.js";
-import { bearerUser } from "../_oauth.js";
+import { handler, readJson, json, bad } from "../_lib.js";
+import { syncUser } from "../_oauth.js";
 // The summary is built by the browser (Cloud.summarize) and cannot be verified against the save, so it is bounded here: a real
 // character never exceeds these sizes, and a fabricated one must not be able to inflate the advisor's prompt.
 // A finished character (Gabriell, level 220) has ~450 weapons, 150 talismans, 200 spells, 170 ashes, 230 key items, 2200 ids: 135 KB.
@@ -21,9 +21,8 @@ function sanitizeSummary(S) {
 }
 export const onRequestPut = handler(async context => {
   // the sheet (session cookie) or the desktop companion (Bearer token with the "sync" scope, companion/nextgrace-sync.mjs)
-  const s = await getUser(context), b = s ? null : await bearerUser(context);
-  const u = s || (b && b.scope.includes("sync") ? b : null);
-  if (!u) return json({ error: b ? "this token cannot upload characters (scope)" : "login required" }, b ? 403 : 401);
+  const u = await syncUser(context);
+  if (!u) return json({ error: /^Bearer /i.test(context.request.headers.get("authorization") || "") ? "this token cannot upload characters (scope)" : "login required" }, /^Bearer /i.test(context.request.headers.get("authorization") || "") ? 403 : 401);
   const body = await readJson(context.request, 2 * 1024 * 1024);
   const list = Array.isArray(body.characters) ? body.characters.slice(0, 10) : [];
   const stmts = []; let skipped = 0;

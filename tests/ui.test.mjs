@@ -25,6 +25,18 @@ test("sheet: the save loads, the characters appear in the drawer, the tabs rende
   assert.deepEqual(quiet(), []);
 });
 
+test("sheets: another device of the account (empty browser) shows the sheet uploaded when the save was opened", async () => {
+  if (!process.env.TEST_STEAMID) return; // the session must own the save's characters
+  await page.waitForTimeout(2000); // the first test opened the save: its sheets went to /api/sheet
+  const ctx2 = await browser.newContext({ viewport: { width: 420, height: 860 }, locale: "es-ES" }); await ctx2.addCookies([{ name: "tl_session", value: COOKIE, url: BASE }]);
+  const p2 = await ctx2.newPage(); const errs = []; p2.on("pageerror", e => errs.push(e.message));
+  await p2.goto(BASE + "/", { waitUntil: "networkidle" }); await p2.waitForSelector("#app:not([hidden])", { timeout: 20000 });
+  assert.match(await p2.textContent("#foot"), /Ficha de tu cuenta/);
+  assert.equal((await p2.textContent("#who")).trim(), (await page.textContent("#who")).trim(), "same character as on the first device");
+  for (const t of ["status", "equip", "inv", "progress"]) { await p2.click(`#tabs .tab[data-t="${t}"]`); await p2.waitForTimeout(300); }
+  assert.deepEqual(errs, []); await ctx2.close();
+});
+
 test("progress: the collection pane counts and jumps to the inventory", async () => {
   await page.click('#tabs .tab[data-t="progress"]'); await page.waitForTimeout(400);
   const rows = await page.$$eval(".coll .bar", bs => bs.map(b => b.textContent.replace(/\s+/g, " ").trim())); assert.ok(rows.length >= 8, "collection rows: " + rows.length); assert.match(rows[0], /\d+ \/ \d+/);
