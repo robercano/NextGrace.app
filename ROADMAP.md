@@ -64,6 +64,8 @@ qué falló (eso abre el arreglo).
 - [ ] **Final de Boc** (datos). Recarga el save: Progreso → Boc ahora pide "Darle la Gold Sewing Needle" (no las Golden Tailoring
   Tools, que era un error) y tiene los pasos opcionales "Dejar que te llame señor", "Oírle hablar de renacer" y "Decidir su final:
   Larval Tear o You're Beautiful".
+- [ ] **Final de Florissax** (datos). El último paso ("Volver con ella tras Bayle") ahora cuenta también el final sin brebaje
+  (Priestess Heart en el Grand Altar) y sus cenizas. Recarga el save: debe salir completada.
 - [ ] **Texto del paso de la puerta de Hyetta** (datos). Progreso → Hyetta → "Reunirte con ella ante la puerta": ahora dice
   Mohg, the Omen (Cathedral of the Forsaken) y el altar detrás del cofre, no Mohg, Lord of Blood.
 - [ ] **Bloqueos de misiones** (`tl-v153`). Progreso → misiones: Nepheli, Goldmask, Volcano Manor y Rya muestran "⛔ Bloqueo:" y
