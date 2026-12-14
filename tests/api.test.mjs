@@ -212,6 +212,15 @@ test("sheets: the account's copy of the sheet (gzip), newest playtime wins, owne
   assert.equal((await fetch(BASE + "/api/sheet/" + CK)).status, 401);
 });
 
+test("characters: an older save (less playtime) does not replace the account's summary nor add a negative diary row", async () => {
+  const CKO = ADMIN + ":5", put = (playtime, level, name = "Older") => j("/api/characters", { method: "PUT", body: { characters: [{ char_key: CKO, name, level, class: "Prophet", playtime, summary: summary(level, { playtime }) }] } });
+  assert.equal((await put(20000, 203)).status, 200);
+  const r = await put(12800, 201); assert.equal(r.status, 200); assert.equal(r.body.count, 0); assert.equal(r.body.stale[0].stored, 20000);
+  const me = await j("/api/me"); assert.equal(me.body.characters.find(c => c.char_key === CKO).level, 203, "the newer summary stays");
+  const h = await j("/api/history/" + CKO); assert.equal(h.body.history.length, 1);
+  const fresh = await put(100, 1, "New character"); assert.equal(fresh.body.count, 1, "a new character in the slot (another name) starts again from 0");
+});
+
 test("data: unobtainable rules name real items and bosses", () => {
   const items = JSON.parse(readFileSync("data/items.json", "utf8")).items, flags = JSON.parse(readFileSync("data/flags.json", "utf8")), rules = JSON.parse(readFileSync("data/unobtainable.json", "utf8")).rules;
   const names = new Set(Object.values(items).map(e => e.n)), bosses = new Set(flags.bosses.map(b => b.name));

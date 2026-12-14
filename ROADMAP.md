@@ -95,6 +95,9 @@ qué falló (eso abre el arreglo).
   (o ejecuta `node nextgrace-sync.mjs --once`). Juega, guarda, y abre nextgrace.app en el móvil con la sesión iniciada: la
   ficha pasa sola a lo último del PC y abajo pone "Ficha de tu cuenta, subida el …". Al volver a la pestaña tras otra
   partida, se actualiza sin recargar.
+- [ ] **Partida más antigua que la de la cuenta** (`tl-v156`). Abre en la web una copia vieja del .sl2 (la de Steam Cloud
+  antes de que se sincronice): sale en rojo "Esta partida es más antigua que la de tu cuenta…", el diario ya no muestra horas
+  ni niveles negativos, y al recargar vuelve la ficha de la cuenta.
 - [ ] **Ficha y progreso tras el cambio interno de lectura** (`tl-v150`). Abre el .sl2 en la web como siempre: la hoja,
   Progreso (jefes, gracias, misiones de NPC) y "No tengo" (objetos ya imposibles) salen igual que antes.
 
@@ -117,7 +120,7 @@ qué falló (eso abre el arreglo).
 
 ## Architecture
 
-- **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v154`).
+- **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v156`).
 - **Deployment**: Cloudflare **Worker with static assets** (not Pages): `wrangler.toml` + `worker/index.js`, which routes `/api/*` to the handlers in `functions/api/**` (written in the Pages Functions shape, in case it goes back to Pages) and serves the rest as files (`html_handling = "none"`, `/` → `index.html` in the worker). `.assetsignore` excludes code, tools and docs. Automatic deploy on every push to `main` (Workers Builds, `npx wrangler deploy`). Bindings live in `wrangler.toml`: D1 `DB` (`tarnished-ledger`), R2 `ICONS`, e-mail `EMAIL`. Secrets in the dashboard: `ANTHROPIC_API_KEY`, `STEAM_API_KEY`, `ADMIN_EMAIL`, `ADMIN_STEAMIDS`.
 - **Database (D1)**: `db/schema.sql` (+ `db/migrations/`). Tables: `users`, `sessions` (hashed token, cookie `tl_session` 30 days), `characters` (`char_key = <steamid>:<slot>`, JSON summary; never the .sl2), `marks` (manual marks per character), `markers` (community; `pending|approved|rejected`), `advice` and `advice_log` (advisor), `history` and `advice_jobs` (created lazily by the Worker).
 - **Auth**: Steam OpenID (public identity only; name and avatar from the public profile XML, no Web API key). A character can only be synced by the Steam account that owns the save.
@@ -420,6 +423,11 @@ from R2 under `/gamedata/`, like the icons):
       a save is opened and by the companion 0.2.0 on each game save. On load and when the tab becomes visible again, the
       sheet asks `GET /api/sheets` and downloads the characters whose stored playtime is ahead of the local copy; the foot
       says "Ficha de tu cuenta, subida el …". Also fixes `c.gone` being lost in `tl.last` (a Map became `{}`).
+    - [x] An older save never replaces a newer one (14 Dec, `tl-v156`): Rob loaded a Steam Cloud copy that had not caught
+      up with Frostbite's companion upload, and the diary showed −2 h, −2 levels. `PUT /api/characters` now skips a
+      character whose playtime is below the stored one (same name; a new character in the slot starts from 0) and answers
+      `stale`; the sheet says so ("Esta partida es más antigua que la de tu cuenta…") and the companion logs it; the sheet
+      copy follows the summary; `GET /api/history` hides rows whose playtime goes back (the one already stored).
     - [ ] The map page still reads only `tl.last`: it shows the account's sheet after the sheet page has fetched it.
   - [ ] Completion and achievements: % of items, bosses, graces and quests, with the Steam achievements linked to what is
     still missing.

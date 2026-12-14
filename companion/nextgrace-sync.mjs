@@ -25,7 +25,7 @@ import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 import zlib from "node:zlib";
 
-const VERSION = "0.2.0";
+const VERSION = "0.2.1";
 const args = process.argv.slice(2), flag = f => args.includes(f), opt = (f, d) => { const i = args.indexOf(f); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const SITE = opt("--site", process.env.NEXTGRACE_SITE || "https://nextgrace.app").replace(/\/+$/, "");
 const WIN = process.platform === "win32";
@@ -146,6 +146,7 @@ async function upload(file) {
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { log(`Error al subir (${r.status}): ${j.error || r.statusText}`); return; }
   lastSent = hash;
+  if (j.stale) log(`Esta partida es más antigua que la de tu cuenta (${j.stale.map(x => x.name).join(", ")}): no se guarda. ¿Otro PC con una partida más nueva?`);
   // the full sheet, so the phone shows the same as the PC (only the account's own characters; the server checks it too)
   let sheets = 0;
   for (const sh of s.sheets) {

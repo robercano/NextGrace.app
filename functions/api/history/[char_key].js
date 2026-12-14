@@ -7,5 +7,8 @@ export const onRequestGet = handler(async context => {
   const limit = Math.min(500, +(new URL(context.request.url).searchParams.get("limit") || 60));
   let results = [];
   try { ({ results } = await context.env.DB.prepare("SELECT id, playtime, snap, created_at FROM history WHERE char_key = ? ORDER BY id DESC LIMIT ?").bind(ck, limit).all()); } catch (e) { results = []; }
-  return json({ history: results.reverse().map(r => ({ id: r.id, at: r.created_at, ...JSON.parse(r.snap) })) });
+  // rows written before 14 Dec 2026 may hold an older save opened after a newer one (playtime going back): skip them so the
+  // diary never shows negative time, levels or items
+  let top = -1; const rows = results.reverse().filter(r => { if ((r.playtime | 0) < top) return false; top = r.playtime | 0; return true; });
+  return json({ history: rows.map(r => ({ id: r.id, at: r.created_at, ...JSON.parse(r.snap) })) });
 });

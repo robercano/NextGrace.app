@@ -28,7 +28,10 @@ export const onRequestPut = handler(async context => {
   if (buf.length < 18 || buf[0] !== 0x1f || buf[1] !== 0x8b) return bad("gzip expected");
   const playtime = Math.max(0, +(context.request.headers.get("x-playtime") || 0) | 0);
   await ensureSheets(context.env);
-  const r = await context.env.DB.prepare("INSERT INTO sheets (char_key, owner, playtime, data, size, updated_at) VALUES (?, ?, ?, ?, ?, datetime('now')) ON CONFLICT(char_key) DO UPDATE SET data = excluded.data, size = excluded.size, playtime = excluded.playtime, updated_at = datetime('now') WHERE sheets.owner = excluded.owner AND excluded.playtime >= COALESCE(sheets.playtime, 0)")
-    .bind(ck, u.steamid, playtime, buf, buf.length).run();
+  // the summary decides: when PUT /api/characters accepted this playtime (a new character in the slot starts again from 0) the sheet follows it
+  const cur = await context.env.DB.prepare("SELECT playtime FROM characters WHERE char_key = ? AND owner = ?").bind(ck, u.steamid).first();
+  const force = cur && (cur.playtime | 0) === playtime ? 1 : 0;
+  const r = await context.env.DB.prepare("INSERT INTO sheets (char_key, owner, playtime, data, size, updated_at) VALUES (?, ?, ?, ?, ?, datetime('now')) ON CONFLICT(char_key) DO UPDATE SET data = excluded.data, size = excluded.size, playtime = excluded.playtime, updated_at = datetime('now') WHERE sheets.owner = excluded.owner AND (excluded.playtime >= COALESCE(sheets.playtime, 0) OR ? = 1)")
+    .bind(ck, u.steamid, playtime, buf, buf.length, force).run();
   return json({ ok: true, stored: !!(r.meta && r.meta.changes) });
 });

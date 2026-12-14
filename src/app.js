@@ -691,7 +691,14 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     file.arrayBuffer().then(buf => {
       const save = ERSave.parse(buf);
       prep(save); AUTO.clear(); ADV.queue.length = 0; ADV.err = null; // a new file may trigger a new report
-      Cloud.pushCharacters(save.chars).then(r => { if (r && !r.error) { note(T("Resumen de personajes guardado en tu cuenta.")); DIARY.cache = {}; if (CUR) renderDiary(CUR); } else if (r && r.error) note(T("No se pudo guardar el resumen en tu cuenta: {0}", r.error)); });
+      Cloud.pushCharacters(save.chars).then(r => {
+        if (r && r.stale && r.stale.length) { // an older save than the account's (Steam Cloud behind the PC, another PC…): shown, not stored
+          const h = sec => (sec / 3600).toLocaleString(I18N.locale(), { maximumFractionDigits: 1 });
+          const st = r.stale[0], at = st.updated_at ? new Date(st.updated_at.replace(" ", "T") + "Z").toLocaleString(I18N.locale(), { dateStyle: "medium", timeStyle: "short" }) : "";
+          $("#msg").innerHTML = `<span class="err">${esc(T("Esta partida es más antigua que la de tu cuenta ({0}: {1} h aquí, {2} h en la cuenta, subida el {3}). Se muestra, pero no se guarda en la cuenta; recarga la página para volver a la de tu cuenta.", r.stale.map(x => x.name).join(", "), h(st.playtime), h(st.stored), at))}</span>`;
+          sheetsAt = 0; // the account's newer sheet wins on the next check
+        } else if (r && !r.error) note(T("Resumen de personajes guardado en tu cuenta."));
+        if (r && !r.error) { DIARY.cache = {}; if (CUR) renderDiary(CUR); } else if (r && r.error) note(T("No se pudo guardar el resumen en tu cuenta: {0}", r.error)); });
       const when = new Date().toLocaleString(I18N.locale(), { dateStyle: "medium", timeStyle: "short" });
       showSave(save, file.name, when);
       const kept = save.chars.map(P.slim);
