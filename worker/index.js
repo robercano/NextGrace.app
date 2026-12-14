@@ -22,6 +22,8 @@ import { handler } from "../functions/_lib.js";
 import { metadata, resourceMetadata, register, authorize, token } from "../functions/_oauth.js";
 import { mcp } from "../functions/mcp.js";
 import * as history from "../functions/api/history/[char_key].js";
+import * as sheet from "../functions/api/sheet/[char_key].js";
+import * as sheets from "../functions/api/sheets.js";
 
 // [pattern, module]; ":name" captures one path segment into context.params.name
 const ROUTES = [
@@ -45,6 +47,8 @@ const ROUTES = [
   ["/api/profile/:char_key", profile],
   ["/api/connections", connections],
   ["/api/history/:char_key", history],
+  ["/api/sheet/:char_key", sheet],
+  ["/api/sheets", sheets],
 ].map(([p, mod]) => ({ parts: p.split("/"), mod }));
 
 function match(pathname) {

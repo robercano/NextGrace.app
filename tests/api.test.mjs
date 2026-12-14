@@ -166,6 +166,9 @@ test("companion: sync-only token uploads summaries and nothing else; autosaves s
   const put = (playtime, level, t = tok.access_token) => fetch(BASE + "/api/characters", { method: "PUT", headers: { authorization: "Bearer " + t, "content-type": "application/json" }, body: JSON.stringify({ characters: [{ char_key: CKN, name: "Sync", level, class: "Prophet", playtime, summary: summary(level, { playtime }) }, { char_key: CK, name: "Not mine", level: 1, summary: summary(1) }] }) });
   const r1 = await put(7200, 30); assert.equal(r1.status, 200); const b1 = await r1.json(); assert.equal(b1.count, 1); assert.equal(b1.skipped, 1);
   assert.equal((await put(7500, 31)).status, 200); // the next autosave, minutes later: same play session
+  const { gzipSync } = await import("node:zlib");
+  const sh = await fetch(BASE + "/api/sheet/" + CKN, { method: "PUT", headers: { authorization: "Bearer " + tok.access_token, "x-playtime": "7500" }, body: gzipSync(JSON.stringify({ slot: 2, name: "Sync" })) });
+  assert.equal(sh.status, 200, "the companion uploads the full sheet with its sync token");
   const hist = await j("/api/history/" + CKN, {}, "test-nobody"); assert.equal(hist.status, 200);
   const rows = hist.body.snapshots || hist.body.history || hist.body; assert.equal(rows.length, 1, "one row per play session: " + JSON.stringify(hist.body).slice(0, 200));
   const mcp = await fetch(BASE + "/mcp", { method: "POST", headers: { authorization: "Bearer " + tok.access_token, "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "ping" }) });
@@ -186,8 +189,27 @@ test("companion: the site's scripts run outside the page (pipeline in a vm, as t
   const get = f => JSON.parse(readFileSync(f, "utf8"));
   const P = sb.Pipeline.create({ DB: get("data/items.json"), FLAGS: get("data/flags.json"), REQS: get("data/reqs.json"), UNOBT: get("data/unobtainable.json"), PICKUPS: null, QUESTS: null, lang: "es" });
   P.publish(sb); for (const k of ["TL_USE", "TL_WEIGHT", "TL_LOAD", "TL_AR"]) assert.equal(typeof sb[k], "function", k);
+  const c = { slot: 0, steamId: "1", playtimeSec: 10, gaMap: new Map(), eventFlags: new Uint8Array(4), gone: new Map([[123, "why"]]), enriched: { inventory: [{ id: 1, name: "A" }], keyItems: [], storage: [{ id: 2, name: "B" }], storageKeys: [], equipped: {} }, greatRuneHandle: 0 };
+  c.all = []; const kept = JSON.parse(JSON.stringify(P.slim(c)));
+  assert.equal(kept.gaMap, undefined); assert.equal(kept.eventFlags, undefined); assert.deepEqual(kept.gone, [[123, "why"]]);
+  P.restore(kept); assert.equal(kept.gone.get(123), "why"); assert.equal(kept.all.length, 2);
   assert.equal(typeof sb.ERSave.parse, "function"); assert.equal(typeof sb.Cloud.summarize, "function"); assert.equal(sb.Marks.charKey({ steamId: "1", slot: 2 }), "1:2");
   const r = await fetch(BASE + "/companion/nextgrace-sync.mjs"); assert.equal(r.status, 200, "the companion can be downloaded from the site");
+});
+
+test("sheets: the account's copy of the sheet (gzip), newest playtime wins, owner only", async () => {
+  const { gzipSync, gunzipSync } = await import("node:zlib");
+  const put = (ck, playtime, body, cookie = "test-admin") => fetch(BASE + "/api/sheet/" + ck, { method: "PUT", headers: { cookie: "tl_session=" + cookie, "x-playtime": String(playtime), "content-type": "application/octet-stream" }, body });
+  const sheet = lvl => gzipSync(JSON.stringify({ slot: 1, steamId: ADMIN, name: "Arcano", level: lvl, playtimeSec: 0, enriched: { inventory: [], keyItems: [], storage: [], storageKeys: [], equipped: {} } }));
+  assert.equal((await put(CK, 5000, sheet(70))).status, 200);
+  const older = await (await put(CK, 4000, sheet(60))).json(); assert.equal(older.stored, false, "an older playtime does not replace a newer sheet");
+  assert.equal((await put(CK, 4000, Buffer.from("not gzip, long enough to pass"))).status, 400);
+  assert.equal((await put(CK2, 5000, sheet(1))).status, 403, "not your character");
+  const list = await j("/api/sheets"); assert.equal(list.status, 200); const row = list.body.sheets.find(x => x.char_key === CK); assert.equal(row.playtime, 5000);
+  const g = await fetch(BASE + "/api/sheet/" + CK, { headers: { cookie: "tl_session=test-admin" } }); assert.equal(g.status, 200);
+  assert.equal(JSON.parse(gunzipSync(Buffer.from(await g.arrayBuffer()))).level, 70);
+  assert.equal((await fetch(BASE + "/api/sheet/" + CK, { headers: { cookie: "tl_session=test-user" } })).status, 404, "another account cannot read it");
+  assert.equal((await fetch(BASE + "/api/sheet/" + CK)).status, 401);
 });
 
 test("data: unobtainable rules name real items and bosses", () => {

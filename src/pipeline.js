@@ -7,6 +7,8 @@
  *   P.R                       → Rules.create(DB, REQS)
  *   P.computeGone(c, flag)    → Map id → why, items this playthrough can no longer obtain (data/unobtainable.json)
  *   P.publish(root)           → sets root.TL_USE/TL_WEIGHT/TL_LOAD/TL_QUESTS/TL_AR, read by Cloud.summarize (src/cloud.js)
+ *   P.slim(c)                 → what is kept of a prepared character (localStorage tl.last, and the account's copy of the
+ *                               sheet, /api/sheet): JSON-safe, without the raw save structures; P.restore(c) undoes it
  *
  * Needs ERSave (src/ersave.js) and Rules (src/rules.js); Quests (src/quests.js) and AR (src/ar.js) are optional.
  */
@@ -56,7 +58,24 @@
       r.TL_AR = (c, it) => { const AR = root.AR; if (!AR || !AR.ready) return null; const st = R.effStats(c), a1 = AR.compute(it.id, it.level, st, false); if (!a1) return null; const a2 = AR.compute(it.id, it.level, st, true); return { ar: a1.total, ar2: a2 && a2.total !== a1.total ? a2.total : undefined, sc: Object.fromEntries(Object.entries(a1.scaling).filter(([, v]) => v !== "-")) }; };
     }
 
-    return { R, prep, computeGone, publish };
+    // kept: the enriched character (inventory with quantities, equipment, spells…), stats, progress, gone, quests
+    const DROP = ["gaMap", "inventory", "storage", "equipHandles", "equipIndex", "equipIds", "weapons", "missing", "eventFlags", "all", "flagProbe"];
+    function slim(c) {
+      if (c.error) return c; const o = Object.assign({}, c); for (const k of DROP) delete o[k];
+      if (c.gone && !Array.isArray(c.gone) && typeof c.gone.entries === "function") o.gone = [...c.gone.entries()]; // a Map would turn into {} in JSON
+      return o;
+    }
+    function restore(c) {
+      if (c.error) return c;
+      // kept before tl-v132: its Great Rune came from event flags 9800–9807 (wrong); drop it until the save is opened again
+      if (c.greatRuneHandle === undefined && c.enriched && c.enriched.equipped) { c.enriched.equipped.greatRune = null; c.grStale = true; }
+      c.all = c.enriched.inventory.concat(c.enriched.keyItems, c.enriched.storage, c.enriched.storageKeys).filter(R.real);
+      c.gone = new Map(Array.isArray(c.gone) ? c.gone : []);
+      if (QUESTS && root.Quests && c.quests) c.quests = root.Quests.reconcile(QUESTS, c.quests); // results kept from an older quests.json
+      return c;
+    }
+
+    return { R, prep, computeGone, publish, slim, restore };
   }
   root.Pipeline = { create };
 })(typeof self !== "undefined" ? self : this);

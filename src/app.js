@@ -694,10 +694,11 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
       Cloud.pushCharacters(save.chars).then(r => { if (r && !r.error) { note(T("Resumen de personajes guardado en tu cuenta.")); DIARY.cache = {}; if (CUR) renderDiary(CUR); } else if (r && r.error) note(T("No se pudo guardar el resumen en tu cuenta: {0}", r.error)); });
       const when = new Date().toLocaleString(I18N.locale(), { dateStyle: "medium", timeStyle: "short" });
       showSave(save, file.name, when);
-      try { localStorage.setItem("tl.last", JSON.stringify({ name: file.name, when, chars: save.chars.map(slim) })); } catch (e) {}
+      const kept = save.chars.map(P.slim);
+      try { localStorage.setItem("tl.last", JSON.stringify({ name: file.name, when, chars: kept })); } catch (e) {}
+      Cloud.pushSheets(kept.filter(c => !c.error)); // the same sheet for the account's other devices (/api/sheet)
     }).catch(e => { $("#msg").innerHTML = `<span class="err">${esc(e.message || e)}</span>`; });
   }
-  function slim(c) { if (c.error) return c; const o = Object.assign({}, c); delete o.gaMap; delete o.inventory; delete o.storage; delete o.equipHandles; delete o.equipIndex; delete o.equipIds; delete o.weapons; delete o.missing; delete o.eventFlags; return o; }
 
   $("#file").addEventListener("change", e => { if (e.target.files[0]) loadFile(e.target.files[0]); });
 
@@ -1005,8 +1006,32 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     q.innerHTML = list.length ? list.map(m => `<div class="row"><div class="n"><b>${esc(m.item || m.kind || T("marcador"))}</b> <span class="help">· ${esc(m.layer)} (${Math.round(m.x)}, ${Math.round(m.y)}) · ${esc(m.by || m.author)}</span>${m.note ? `<div class="help">${esc(m.note)}</div>` : ""}</div><button class="btn" data-rev="approve|${m.id}">✓</button><button class="btn" data-rev="reject|${m.id}">✗</button></div>`).join("") : T("No hay propuestas pendientes.");
     q.onclick = async e => { const b = e.target.closest("[data-rev]"); if (!b) return; const [a, id] = b.dataset.rev.split("|"); b.disabled = true; await Cloud.review(+id, a); renderModQueue(); };
   }
+  // ---- the account's copy of the sheet (/api/sheet): what another device (the PC's browser or the desktop companion) uploaded.
+  // A character whose stored sheet has more playtime than the one on screen is downloaded and replaces it, here and in tl.last.
+  let sheetsAt = 0;
+  async function syncSheets() {
+    if (!Cloud.user() || Date.now() - sheetsAt < 30e3) return; sheetsAt = Date.now();
+    const list = await Cloud.sheets(); if (!list || list.error || !list.sheets || !list.sheets.length) return;
+    let last = null; try { last = JSON.parse(localStorage.getItem("tl.last") || "null"); } catch (e) {}
+    const mine = last && last.chars ? last.chars.filter(c => !c.error && c.steamId === Cloud.user().steamid) : [];
+    const have = new Map(mine.map(c => [Marks.charKey(c), c]));
+    const newer = list.sheets.filter(s => !have.has(s.char_key) || (s.playtime | 0) > (have.get(s.char_key).playtimeSec | 0));
+    if (!newer.length) return;
+    const got = (await Promise.all(newer.map(s => Cloud.sheet(s.char_key).catch(() => null)))).filter(c => c && c.enriched);
+    if (!got.length) return;
+    for (const c of got) have.set(Marks.charKey(c), c);
+    const chars = [...have.values()].sort((a, b) => a.slot - b.slot);
+    const at = newer.map(s => s.updated_at).sort().pop();
+    const when = at ? new Date(at.replace(" ", "T") + "Z").toLocaleString(I18N.locale(), { dateStyle: "medium", timeStyle: "short" }) : "";
+    try { localStorage.setItem("tl.last", JSON.stringify({ name: T("tu cuenta"), when, account: true, chars })); } catch (e) {}
+    for (const c of chars) P.restore(c);
+    showSave({ chars }, T("tu cuenta"), when);
+    $("#foot").textContent = T("Ficha de tu cuenta, subida el {0}", when);
+    note(T("Ficha actualizada con lo último subido a tu cuenta ({0}).", got.map(c => c.name).join(", ")), true);
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncSheets().catch(() => {}); });
   $("#acct").addEventListener("click", openAcct);
-  Cloud.init().then(() => { renderAcct(); driveAuto();
+  Cloud.init().then(() => { renderAcct(); driveAuto(); syncSheets().catch(() => {});
     if (Drive.state() && driveAllowed()) { if (Drive.hasToken()) { if (Drive.state().auto) driveSync({ quiet: true }); } else { const m = $("#msg"); m.innerHTML = `<button class="lnk" id="drvGo">${T("Sincronizar la partida desde Google Drive")}</button>`; $("#drvGo").onclick = () => { m.textContent = ""; driveSync({ force: false }); }; } } /* a token needs a tap (Google's popup) */ if (CUR) { cloudSync(CUR); renderDiary(CUR); autoAdvice(CUR); } if (CUR && TAB === "advice") renderAdvice(CUR); if (location.hash === "#status" && Cloud.user() && history.replaceState) { /* back from Steam login */ note(T("Sesión iniciada con Steam.")); } });
 
   // last file, if this browser kept it
@@ -1014,12 +1039,9 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   try {
     const last = JSON.parse(localStorage.getItem("tl.last") || "null");
     if (last && last.chars && last.chars.length) {
-      // kept before tl-v132: its Great Rune came from event flags 9800–9807 (wrong); drop it until the save is opened again
-      for (const c of last.chars) if (!c.error && c.greatRuneHandle === undefined) { c.enriched.equipped.greatRune = null; c.grStale = true; }
-      for (const c of last.chars) if (!c.error) c.all = c.enriched.inventory.concat(c.enriched.keyItems, c.enriched.storage, c.enriched.storageKeys).filter(real);
-      if (QUESTS && self.Quests) for (const c of last.chars) if (!c.error && c.quests) c.quests = Quests.reconcile(QUESTS, c.quests); // results kept from an older quests.json
+      for (const c of last.chars) P.restore(c);
       showSave({ chars: last.chars }, last.name, last.when);
-      $("#foot").textContent = `${last.name} · ${last.when} · ${T("última partida abierta en este navegador; usa \"Abrir otro .sl2\" para actualizar")}`;
+      $("#foot").textContent = last.account ? T("Ficha de tu cuenta, subida el {0}", last.when) : `${last.name} · ${last.when} · ${T("última partida abierta en este navegador; usa \"Abrir otro .sl2\" para actualizar")}`;
     }
   } catch (e) {}
 }

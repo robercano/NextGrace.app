@@ -88,6 +88,11 @@ qué falló (eso abre el arreglo).
   sesión de Windows, juega un rato y descansa en una gracia: en `%APPDATA%\NextGrace\companion.log` sale una línea
   "Subido" por cada guardado, y en el móvil el diario y el consejero reflejan lo último. Mira también que en Cuenta →
   Conexiones aparece "Next Grace companion (HOPPIE)" y que Revocar lo para.
+- [ ] **El móvil muestra lo que sube el PC** (`tl-v154`). En Hoppie vuelve a descargar el compañero (Cuenta → "Subida
+  automática desde el PC"; la versión 0.2.0 sube también la ficha completa) encima del anterior y reinicia sesión de Windows
+  (o ejecuta `node nextgrace-sync.mjs --once`). Juega, guarda, y abre nextgrace.app en el móvil con la sesión iniciada: la
+  ficha pasa sola a lo último del PC y abajo pone "Ficha de tu cuenta, subida el …". Al volver a la pestaña tras otra
+  partida, se actualiza sin recargar.
 - [ ] **Ficha y progreso tras el cambio interno de lectura** (`tl-v150`). Abre el .sl2 en la web como siempre: la hoja,
   Progreso (jefes, gracias, misiones de NPC) y "No tengo" (objetos ya imposibles) salen igual que antes.
 
@@ -110,7 +115,7 @@ qué falló (eso abre el arreglo).
 
 ## Architecture
 
-- **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v153`).
+- **Everything in the browser** to read the save: `src/ersave.js` (parser), `src/rules.js` (game rules, pure), `src/icons.js` (item pictures), `src/app.js` (sheet UI), `map.html` (map), `src/marks.js` (manual marks, localStorage), `src/cloud.js` (account layer), `src/glossary.js` (explanations + wiki links, `es`/`en`), `src/i18n.js` (translation: Spanish strings are the keys, `T("text", …args)` with `{0}`; in HTML `data-i18n`, `data-i18n-ph`, `data-i18n-title`; `I18N.apply()` on load, `I18N.locale()` for numbers and dates). PWA (`sw.js`; bump `VERSION` on every change; currently `tl-v154`).
 - **Deployment**: Cloudflare **Worker with static assets** (not Pages): `wrangler.toml` + `worker/index.js`, which routes `/api/*` to the handlers in `functions/api/**` (written in the Pages Functions shape, in case it goes back to Pages) and serves the rest as files (`html_handling = "none"`, `/` → `index.html` in the worker). `.assetsignore` excludes code, tools and docs. Automatic deploy on every push to `main` (Workers Builds, `npx wrangler deploy`). Bindings live in `wrangler.toml`: D1 `DB` (`tarnished-ledger`), R2 `ICONS`, e-mail `EMAIL`. Secrets in the dashboard: `ANTHROPIC_API_KEY`, `STEAM_API_KEY`, `ADMIN_EMAIL`, `ADMIN_STEAMIDS`.
 - **Database (D1)**: `db/schema.sql` (+ `db/migrations/`). Tables: `users`, `sessions` (hashed token, cookie `tl_session` 30 days), `characters` (`char_key = <steamid>:<slot>`, JSON summary; never the .sl2), `marks` (manual marks per character), `markers` (community; `pending|approved|rejected`), `advice` and `advice_log` (advisor), `history` and `advice_jobs` (created lazily by the Worker).
 - **Auth**: Steam OpenID (public identity only; name and avatar from the public profile XML, no Web API key). A character can only be synced by the Steam account that owns the save.
@@ -407,8 +412,13 @@ from R2 under `/gamedata/`, like the icons):
       so anyone can revoke it.
     - [x] Dry run on Hoppie with the real save (13 Dec): both characters read in 1.4 s, same counts as the sheet (154/135 bosses, 43 quests each), nothing uploaded.
     - [ ] Later: a packaged `.exe` (Node SEA) with a tray icon, so players do not need Node; signing to avoid SmartScreen.
-    - [ ] Related idea: the sheet on the phone still renders only a save opened on that device; showing the account's
-      latest summary there would make the upload visible on the phone too.
+    - [x] The phone shows what the PC uploads (14 Dec, `tl-v154`; Rob chose the full sheet over a reduced one built from the
+      summary): `Pipeline.slim` (what `tl.last` keeps) is also uploaded gzip-compressed per character to D1 `sheets`
+      (`PUT /api/sheet/:char_key`, session or sync token; an older playtime never replaces a newer one) by the sheet when
+      a save is opened and by the companion 0.2.0 on each game save. On load and when the tab becomes visible again, the
+      sheet asks `GET /api/sheets` and downloads the characters whose stored playtime is ahead of the local copy; the foot
+      says "Ficha de tu cuenta, subida el …". Also fixes `c.gone` being lost in `tl.last` (a Map became `{}`).
+    - [ ] The map page still reads only `tl.last`: it shows the account's sheet after the sheet page has fetched it.
   - [ ] Completion and achievements: % of items, bosses, graces and quests, with the Steam achievements linked to what is
     still missing.
   - [ ] Spoiler-free mode: hide bosses, places and lore the save has not discovered yet.

@@ -46,6 +46,26 @@
         quests: c.quests && root.Quests && root.TL_QUESTS ? root.Quests.summarize(root.TL_QUESTS, c.quests) : undefined };
     },
     pushed() { return pushP.catch(() => null); },
+    // The account's copy of each character sheet (Pipeline.slim, gzip JSON; /api/sheet): uploaded when a save is opened, read
+    // by the account's other devices. Needs CompressionStream (every current browser); without it nothing is uploaded.
+    async pushSheets(chars) {
+      if (!me || typeof CompressionStream === "undefined") return null;
+      const out = [];
+      for (const c of chars) {
+        try {
+          const gz = await new Response(new Blob([JSON.stringify(c)]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer();
+          const r = await fetch("/api/sheet/" + encodeURIComponent(Marks.charKey(c)), { method: "PUT", credentials: "same-origin", headers: { "content-type": "application/octet-stream", "x-playtime": String(c.playtimeSec | 0) }, body: gz });
+          out.push(r.ok);
+        } catch (e) { out.push(false); }
+      }
+      return out;
+    },
+    sheets() { return me ? api("/sheets") : Promise.resolve(null); },
+    async sheet(charKey) {
+      if (typeof DecompressionStream === "undefined") return null;
+      const r = await fetch("/api/sheet/" + encodeURIComponent(charKey), { credentials: "same-origin", cache: "no-store" }); if (!r.ok) return null;
+      return JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).text());
+    },
     pushCharacters(chars) {
       if (!me) return Promise.resolve(null);
       // ar.json first (when published) so the summary carries the weapons' attack rating; a missing file just leaves it out

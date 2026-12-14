@@ -1,6 +1,6 @@
 # Compañero de escritorio de Next Grace
 
-Un script pequeño para el PC donde juegas. Vigila tu partida (`ER0000.sl2`) y, cada vez que el juego guarda, la lee **en tu PC** y sube solo el resumen de tus personajes a tu cuenta de Next Grace, el mismo que se sube al abrir el `.sl2` en la web. Así el consejero, el diario de sesiones y el conector de Claude están al día sin arrastrar el archivo.
+Un script pequeño para el PC donde juegas. Vigila tu partida (`ER0000.sl2`) y, cada vez que el juego guarda, la lee **en tu PC** y sube solo el resumen de tus personajes a tu cuenta de Next Grace, el mismo que se sube al abrir el `.sl2` en la web, y la ficha ya leída (inventario, equipo, progreso). Así la web en el móvil, el consejero, el diario de sesiones y el conector de Claude están al día sin arrastrar el archivo.
 
 - La partida nunca sale de tu PC: solo el resumen (nivel, equipo, progreso).
 - No pide tu contraseña de Steam: entras con Steam en la web, como siempre, y autorizas un permiso que solo sirve para subir resúmenes. Puedes revocarlo en *Cuenta → Conexiones*.
