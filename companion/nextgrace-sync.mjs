@@ -31,7 +31,7 @@ const SITE = opt("--site", process.env.NEXTGRACE_SITE || "https://nextgrace.app"
 const WIN = process.platform === "win32";
 const CONF_DIR = WIN ? path.join(process.env.APPDATA || os.homedir(), "NextGrace") : path.join(os.homedir(), ".config", "nextgrace");
 const CONF = path.join(CONF_DIR, "companion.json");
-const POLL_MS = 5000, SETTLE_MS = 4000, CODE_TTL_MS = 6 * 3600e3;
+const POLL_MS = 5000, SETTLE_MS = 4000, CODE_TTL_MS = 15 * 60e3; // code and data (quests.json changes often) are re-downloaded at most every 15 minutes
 
 const log = (...a) => console.log(new Date().toLocaleTimeString(), ...a);
 const readConf = () => { try { return JSON.parse(fs.readFileSync(CONF, "utf8")); } catch (e) { return {}; } };
