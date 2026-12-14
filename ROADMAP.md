@@ -53,7 +53,7 @@ qué falló (eso abre el arreglo).
 - [ ] **Nombre y descripción oficiales en el detalle de cada objeto** (`tl-v146`). Inventario o Equipo → toca varios
   objetos (un arma, un talismán, uno del DLC) con la web en ES y luego en EN: sale la descripción del juego en ese idioma, y en
   ES también el nombre oficial en español.
-- [ ] **Boc tras la Ashen Capital** (datos). No se bloquea: sigue en East Capital Rampart aunque no salga en el mapa; activa esa
+- [x] **Boc tras la Ashen Capital** (datos; Rob lo confirmó en el juego el 14-12). No se bloquea: sigue en East Capital Rampart aunque no salga en el mapa; activa esa
   gracia de la Ashen Capital y habla con él. El paso "Hablar con él en Leyndell" ya lo explica.
 - [ ] **Patches tras unirte al Volcano Manor** (datos). Scenic Isle pasa a opcional: si te unes al Manor antes, Patches se lo
   salta. Recarga el save: Progreso → Patches debe pedir "Verlo en el Volcano Manor" (vestíbulo, cerca de Tanith). Habla con él,
