@@ -10,6 +10,13 @@
         { "id": "c", "when": { "boss": "Margit, the Fell Omen" }, "t": { "es": "Paso C", "en": "Step C" } },
         { "id": "d", "when": { "any": [1004, { "item": "Dark Moon Ring" }] }, "t": { "es": "Paso D", "en": "Step D" }, "h": { "es": "Donde D", "en": "Where D" } },
         { "id": "e", "when": { "all": [1005, 1006] }, "t": { "es": "Paso E", "en": "Step E" } }
+      ] },
+    { "id": "skip", "npc": "Skip NPC",
+      "steps": [
+        { "id": "s1", "when": 4001, "t": { "es": "S1", "en": "S1" } },
+        { "id": "s2", "when": 4002, "miss": 4009, "t": { "es": "S2", "en": "S2" } },
+        { "id": "s3", "when": 4003, "t": { "es": "S3", "en": "S3" } },
+        { "id": "s4", "opt": true, "when": 4004, "t": { "es": "S4", "en": "S4" } }
       ] }
   ]
 }

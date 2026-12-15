@@ -3,6 +3,9 @@
 // A step's `when` is a condition: a number = that event flag is set; {boss: name} = boss defeated; {item: name} = owned now;
 // {any: [...]} / {all: [...]} / {not: cond}. Flags only record what happened, and some steps can be skipped (e.g. never meeting Renna at the
 // church), so a required step also counts as done when a later required step is done ("implied").
+// A required step that the save never confirmed is "missed" (it can no longer be done, but it no longer blocks the quest either)
+// when a LATER OPTIONAL step has been done (e.g. D's brother got his armour: D is dead, so the Weathered Dagger can't be given),
+// or when its own `miss` condition holds. Missed steps count towards completion; they are listed apart from `done`.
 (function (root) {
   function test(cond, ctx) {
     if (cond == null) return false;
@@ -15,17 +18,21 @@
     return false;
   }
   // ctx: { flag(id) → true/false/null, boss(name) → bool, item(name) → bool }
-  // → [{ id, done: [stepId], seen: [stepId] (set by the save itself), started, complete, next: stepId|null }]
+  // → [{ id, done: [stepId], missed: [stepId] (can no longer be done), seen: [stepId] (set by the save itself), started, complete, failed, next: stepId|null }]
   function evaluate(Q, ctx) {
     if (!Q || !Array.isArray(Q.quests)) return [];
-    return Q.quests.map(q => {
-      const steps = q.steps || [], hit = steps.map(s => test(s.when, ctx));
-      let lastReq = -1; steps.forEach((s, i) => { if (hit[i] && !s.opt) lastReq = i; });
-      const done = steps.filter((s, i) => hit[i] || (!s.opt && i < lastReq)).map(s => s.id);
-      const req = steps.filter(s => !s.opt), next = req.find(s => !done.includes(s.id));
-      const complete = req.length > 0 && !next, failed = !complete && test(q.fail, ctx); // fail: optional quest-level condition (NPC dead, quest closed)
-      return { id: q.id, done, seen: steps.filter((s, i) => hit[i]).map(s => s.id), started: done.length > 0, complete, failed, next: next && !failed ? next.id : null };
-    });
+    return Q.quests.map(q => { const steps = q.steps || [];
+      return resolve(q, steps.map(s => test(s.when, ctx)), steps.map(s => s.miss != null && test(s.miss, ctx)), () => test(q.fail, ctx)); });
+  }
+  // hit[i]: the save confirms step i; miss[i]: its `miss` condition holds; failed(): the quest-level fail condition
+  function resolve(q, hit, miss, failed) {
+    const steps = q.steps || [];
+    let lastReq = -1, last = -1; steps.forEach((s, i) => { if (hit[i]) { last = i; if (!s.opt) lastReq = i; } });
+    const done = steps.filter((s, i) => hit[i] || (!s.opt && i < lastReq)).map(s => s.id);
+    const missed = steps.filter((s, i) => !done.includes(s.id) && (miss[i] || (!s.opt && i < last))).map(s => s.id);
+    const req = steps.filter(s => !s.opt), next = req.find(s => !done.includes(s.id) && !missed.includes(s.id));
+    const complete = req.length > 0 && !next, f = !complete && !!failed(); // fail: optional quest-level condition (NPC dead, quest closed)
+    return { id: q.id, done, missed, seen: steps.filter((s, i) => hit[i]).map(s => s.id), started: done.length > 0, complete, failed: f, next: next && !f ? next.id : null };
   }
   // Locks and dependencies live in their own source of truth, gamedata/quest_locks.json (one entry per known fact, with its
   // evidence and how sure we are). Merge it into the quest list: every `lock` with a `when` becomes part of the quest's fail
@@ -45,11 +52,8 @@
     if (!Q || !Array.isArray(Q.quests) || !Array.isArray(results)) return results;
     const byId = new Map(results.map(r => [r.id, r]));
     return Q.quests.map(q => {
-      const old = byId.get(q.id) || { seen: [], failed: false }, steps = q.steps || [], seen = new Set(old.seen || []), hit = steps.map(s => seen.has(s.id));
-      let lastReq = -1; steps.forEach((s, i) => { if (hit[i] && !s.opt) lastReq = i; });
-      const done = steps.filter((s, i) => hit[i] || (!s.opt && i < lastReq)).map(s => s.id);
-      const req = steps.filter(s => !s.opt), next = req.find(s => !done.includes(s.id)), complete = req.length > 0 && !next, failed = !complete && !!old.failed;
-      return { id: q.id, done, seen: steps.filter((s, i) => hit[i]).map(s => s.id), started: done.length > 0, complete, failed, next: next && !failed ? next.id : null };
+      const old = byId.get(q.id) || { seen: [], failed: false }, steps = q.steps || [], seen = new Set(old.seen || []), was = new Set(old.missed || []);
+      return resolve(q, steps.map(s => seen.has(s.id)), steps.map(s => s.miss != null && was.has(s.id)), () => old.failed); // a `miss` condition can't be re-tested without flags: keep what it said
     });
   }
   const cut = s => s.length > 80 ? s.slice(0, 79) + "…" : s; // the server keeps 80 characters per string (functions/api/characters.js)
@@ -57,14 +61,15 @@
   function summarize(Q, results) {
     const byId = new Map(((Q && Q.quests) || []).map(q => [q.id, q]));
     return results.map(r => { const q = byId.get(r.id); if (!q || (q.dlc && !r.started)) return null; /* unstarted DLC quests: noise for the advisor, and a base-game save cannot start them */ const req = q.steps.filter(s => !s.opt), nx = q.steps.find(s => s.id === r.next);
-      return { npc: q.npc, d: req.filter(s => r.done.includes(s.id)).length, t: req.length, st: r.complete ? "done" : r.failed ? "failed" : r.started ? "on" : "new", next: nx ? cut(nx.t.es) : undefined, where: nx && nx.h ? cut(nx.h.es) : undefined }; }).filter(Boolean);
+      const x = req.filter(s => (r.missed || []).includes(s.id)).length;
+      return { npc: q.npc, d: req.filter(s => r.done.includes(s.id)).length + x, x: x || undefined, t: req.length, st: r.complete ? "done" : r.failed ? "failed" : r.started ? "on" : "new", next: nx ? cut(nx.t.es) : undefined, where: nx && nx.h ? cut(nx.h.es) : undefined }; }).filter(Boolean);
   }
   // Status for the UI filters and the "right now" ordering: done / failed / on (in progress) / new (not started)
   const status = r => r.complete ? "done" : r.failed ? "failed" : r.started ? "on" : "new";
   // Urgency of an in-progress quest (higher first): the next step is a choice that closes paths, then quests with a warning,
   // then the ones closest to the end (fraction of required steps done).
   function urgency(q, r) { const nx = q.steps.find(s => s.id === r.next), req = q.steps.filter(s => !s.opt);
-    return (nx && nx.choice ? 100 : 0) + (q.warn ? 10 : 0) + req.filter(s => r.done.includes(s.id)).length / (req.length || 1); }
+    return (nx && nx.choice ? 100 : 0) + (q.warn ? 10 : 0) + req.filter(s => r.done.includes(s.id) || (r.missed || []).includes(s.id)).length / (req.length || 1); }
   const api = { test, evaluate, withLocks, reconcile, summarize, status, urgency };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Quests = api;
 })(typeof self !== "undefined" ? self : this);

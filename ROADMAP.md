@@ -29,6 +29,10 @@ qué falló (eso abre el arreglo).
   - Dung Eater, paso "celda": ¿se marca después de abrir su celda en la Ciudad Subterránea (flag 35008564)? Si no, hay
     que cambiar la condición.
   - Millicent, "Commander O'Neil": debe marcarse al matar al jefe, no al recibir la aguja reparada.
+- [ ] **Pasos de misión que ya no se pueden hacer** (`tl-v157`). Con el Profeta (Arcano): Progreso → Misiones de NPC →
+  D, Hunter of the Dead debe salir completada 3/3, con "Darle la Weathered Dagger" tachado, ✕ y la etiqueta "ya no se
+  puede". Mira si alguna otra misión pasa a completada o muestra un ✕ donde no toca (eso sería un paso opcional mal
+  ordenado en los datos).
 - [ ] **Capa "Misiones" del mapa** (`tl-v140`). `map.html` → activa la capa Misiones: cada misión activa tiene un pin donde
   está su siguiente paso, y el pin abre la misión correcta.
 - [ ] **Mapa a resolución completa** (teselas `20261212`). Abre el mapa y haz zoom máximo en Limgrave, Leyndell y el Reino
@@ -271,6 +275,11 @@ from R2 under `/gamedata/`, like the icons):
    - [x] Stale quest steps on a kept save (2026-12-13, Rob's report: Ranni's "Vencer a Astel" showed ○ although the quest was
      complete): `tl.last` keeps results computed with an older quests.json (the Astel step came later), so a step added since
      was missing. `Quests.reconcile` rebuilds done/next from the confirmed steps when a kept save is shown (sheet and map); tl-v152.
+   - [x] Missed quest steps (2026-12-15, Rob's report: D, Hunter of the Dead stayed "in progress" with the Weathered Dagger
+     pending although D is dead and his brother has the armour): a required step the save never confirmed is "missed" (✕,
+     "ya no se puede", counts towards completion) when a later optional step is done, or when the step's own `miss`
+     condition holds (D's dagger: brother flag or the Twinned set / D's Bell Bearing owned). `missed` in the results, `x`
+     in the summary, "(n ya imposibles)" in the advisor context (PROMPT_VERSION 10). tl-v157.
    - [x] Quest locks database (2026-12-13, Rob asked for a source of truth of quest dependencies): `gamedata/quest_locks.json`
      in nextgrace-assets, one entry per fact (kind lock / dep / none, status game / community / rejected, condition, evidence,
      date, who asked). The tracker merges it at load (`Quests.withLocks`) and shows the texts in each quest ("Bloqueo:",

@@ -300,6 +300,12 @@ test("quests: gamedata/quests.json is served, evaluated from flags/bosses/items,
   [q] = ev([], [], ["Dark Moon Ring"]); assert.deepEqual([...q.done], ["b", "c", "d"], "earlier required steps are implied, the optional one is not"); assert.deepEqual([...q.seen], ["d"]); assert.equal(q.next, "e");
   [q] = ev([1005]); assert.equal(q.started, false, "all: needs every flag");
   [q] = ev([1001, 1005, 1006]); assert.equal(q.complete, true); assert.equal(q.next, null);
+  const sk = (...a) => Qs.evaluate(Q, ctx(...a)).find(r => r.id === "skip");
+  q = sk([4001, 4004]); assert.deepEqual([...q.missed], ["s2", "s3"], "a later optional step done: the earlier required ones are missed"); assert.equal(q.complete, true); assert.equal(Qs.status(q), "done");
+  q = sk([4001, 4009]); assert.deepEqual([...q.missed], ["s2"], "a step's own miss condition"); assert.equal(q.next, "s3");
+  q = sk([4001, 4003]); assert.deepEqual([...q.done], ["s1", "s2", "s3"], "a later required step still implies done, not missed"); assert.deepEqual([...q.missed], []);
+  const rq = Qs.reconcile(Q, [sk([4001, 4009])]).find(r => r.id === "skip"); assert.deepEqual([...rq.missed], ["s2"], "reconcile keeps a miss it can't re-test");
+  const Sk = Qs.summarize(Q, [sk([4001, 4004])]); assert.equal(Sk[0].d, 3); assert.equal(Sk[0].x, 2);
   const rl = await fetch(BASE + "/gamedata/quest_locks.json"); assert.equal(rl.status, 200, "quest locks are public"); const QL = Qs.withLocks(Q, await rl.json());
   const dq = QL.quests.find(x => x.id === "demo"); assert.equal(dq.locks.map(l => l.id).join(), "demo-lock,demo-dep", "none entries are records only");
   let [ql] = Qs.evaluate(QL, ctx([1002, 3001])).filter(r => r.id === "demo"); assert.equal(ql.failed, true, "a lock's when fails the quest");
@@ -319,5 +325,5 @@ test("data: quests.json (nextgrace-assets, when checked out next to this repo) n
   let QL = { locks: [] }; try { QL = JSON.parse(readFileSync("../nextgrace-assets/gamedata/quest_locks.json", "utf8")); } catch (e) {}
   const qids = new Set(Q.quests.map(q => q.id)), lids = QL.locks.map(l => l.id); assert.equal(new Set(lids).size, lids.length, "unique lock ids");
   for (const l of QL.locks) { assert.ok(qids.has(l.quest), "lock " + l.id + " → quest " + l.quest); assert.ok(["lock", "dep", "none"].includes(l.kind), l.id); assert.ok(["game", "community", "rejected"].includes(l.status), l.id); assert.ok(l.t && l.t.es && l.t.en && Array.isArray(l.evidence) && l.evidence.length, l.id); if (l.when != null) walk(l.when); }
-  for (const q of Q.quests) { const ids = q.steps.map(s => s.id); assert.equal(new Set(ids).size, ids.length, q.id); for (const s of q.steps) { walk(s.when); assert.ok(s.t.es && s.t.en, q.id + "/" + s.id); if (s.at) assert.ok(placeNames.has(s.at.toLowerCase()), "map place " + s.at); } if (q.fail) walk(q.fail); }
+  for (const q of Q.quests) { const ids = q.steps.map(s => s.id); assert.equal(new Set(ids).size, ids.length, q.id); for (const s of q.steps) { walk(s.when); if (s.miss != null) walk(s.miss); assert.ok(s.t.es && s.t.en, q.id + "/" + s.id); if (s.at) assert.ok(placeNames.has(s.at.toLowerCase()), "map place " + s.at); } if (q.fail) walk(q.fail); }
 });
