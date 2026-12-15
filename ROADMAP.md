@@ -18,6 +18,16 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Misiones contrastadas con Fextralife y Let Me Guide You** (datos, 2026-12-15, sin versión de la web). Progreso →
+  Misiones de NPC: Gurranq tiene ahora 9 Deathroot (faltaba la sexta) con la recompensa de cada una; Hornsent marca el
+  Cross Map al hablar con él en Three-Path Cross; en Freyja ya no sale un "regalo" suelto (el escudo va con la carta).
+  Dudas donde las fuentes no coinciden y el juego no lo aclara del todo, por si lo has visto jugando:
+  - Fia: ¿te pidió el favor de la daga al llegar a Altus (Kat) o al empezar el festival de Radahn (Fextralife)?
+  - Blaidd: ¿acabó encerrado en el evergaol al darle la blade a Ranni (lo que tenemos) o nada más vencer a Radahn?
+  - Leda: ¿apareció en Highroad Cross nada más entrar en Scadu Altus o solo después de Rellana?
+  - Thiollier: tras beber el néctar de St. Trina, ¿te invadió él? Si es así añado ese paso.
+  - Nepheli: ¿hizo falta vencer a Morgott para que se sentara en el trono de Stormveil?
+
 - [ ] **Misiones de NPC del DLC** (`tl-v143`, `tl-v145`). Abre el .sl2 con el personaje que tiene el DLC → Progreso →
   "Misiones de NPC" → filtro DLC. Para Leda, Ansbach, Thiollier, Hornsent, Moore, Freyja, Igon, Ymir y Jolán, Florissax y
   Queelign, mira que los pasos en ✓ son los que ya hiciste y que "siguiente" es lo que te toca. Ojo con Queelign: ¿sus dos
@@ -316,6 +326,18 @@ from R2 under `/gamedata/`, like the icons):
      Florissax concoction branch, Moore's Kindred of Rot); minor NPCs (D's brother step, Thops key route, Jar-Bairn
      needs Alexander at the Fire Giant). New: Preceptor Seluvis (potion choice, secret room, Amber Draught) and Fire
      Knight Queelign (DLC: two invasions, Prayer Room, Iris choice). 43 quests, 327 flags, all with a game setter.
+   - [x] Second review pass, Fextralife wiki + Let Me Guide You (2026-12-15, Rob asked; facts only, own wording, data only,
+     no web version): 41 NPCs compared with both (Millicent, Gowry and D were being fixed in their own threads), conflicts
+     settled with the game's talk scripts / item lots. Fixed: Gurranq was missing the sixth Deathroot (400233, Stone of
+     Gurranq) and now lists each reward; Hornsent gives the Cross Map at Three-Path Cross on the second talk (t414 x42, lot
+     106100), Highroad Cross only re-gives it; Freyja's Golden Lion Shield comes with Ansbach's letter (t417 x53), not as an
+     early gift; Nepheli's move to Stormveil does not need Kenneth (common/4239 never checks his flags); Rya's spot in the
+     Boggart dependency (east of Scenic Isle, not Lake-Facing Cliffs). Warnings: Seluvis (Amber Draught to Ranni can be
+     undone with absolution; the blade turns him into a puppet), Sellen/Thops (attacking them → absolution), Ranni (festival
+     started → she is away until Radahn), Hyetta (Miquella's Needle), Moore (second Kindred → invasion), Leda/Hornsent/
+     Ansbach gold signs (Leda leaves Highroad Cross until Enir-Ilim, her quest does not end). New locks (community):
+     Latenna (left medallion half from Niall before showing her), Seluvis (blade before the Amber Draught), Moore (second
+     Kindred). 366 flags checked. Open doubts in "Por probar".
    - [ ] Rob: check the NPCs against real saves (he will review them all at the end) (a step that is wrong → fix its flag in `quests.json`).
    - [ ] Remaining: Melina (story, tied to endings), Dryleaf Dane and Hornsent Grandam (DLC, too few steps to track); fail states
      driven by NPC death flags (the guide's lock conditions are in the warnings for now).
