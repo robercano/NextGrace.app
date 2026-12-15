@@ -41,7 +41,8 @@ qué falló (eso abre el arreglo).
   - Millicent, "Commander O'Neil": debe marcarse al matar al jefe, no al recibir la aguja reparada.
   - Millicent y Gowry (datos, 15-12): Millicent tiene ahora 11 pasos como la guía (iglesia, aguja a Gowry, curarla, hablar
     con ella curada, cabaña de Gowry, prótesis…). Con Arcano, Gowry ya no debe mandarte a la cabaña a ver a Millicent:
-    su siguiente paso es "Contarle lo de la prótesis" (habla con Gowry en su cabaña). Dime si ese diálogo le sale.
+    con Arcano la misión de Gowry debe salir completada (Rob vio el 15-12 que Gowry ya solo se lamenta: los pasos de
+    la cabaña y la prótesis son opcionales desde assets 11815d0).
 - [ ] **Pasos de misión que ya no se pueden hacer** (`tl-v157`). Con el Profeta (Arcano): Progreso → Misiones de NPC →
   D, Hunter of the Dead debe salir completada 3/3, con "Darle la Weathered Dagger" tachado, ✕ y la etiqueta "ya no se
   puede". Mira si alguna otra misión pasa a completada o muestra un ✕ donde no toca (eso sería un paso opcional mal
@@ -358,7 +359,8 @@ from R2 under `/gamedata/`, like the icons):
      from her talk script (t348006000) and Gowry's (t349006000), in the guide's order: meet at the Church of the Plague
      (1050389256), needle to Gowry (1050389210/211), cure (1050389255), talk once cured (1050389257/258), talk at Gowry's
      Shack (1050389266), prosthesis (meet at Erdtree-Gazing Hill first). Gowry's "Millicent is cured" talk (1050389215/219)
-     only exists while she is at his shack → optional, so a save past that point gets "tell him about the prosthesis" next.
+     only exists while she is at his shack, and the prosthesis talk (1050389221) only until her story ends (then he only
+     laments, state 4168; Rob confirmed) → both optional (assets 11815d0).
    - [ ] Dung Eater step "cell" (flag 35008564): no talk script, event or item lot sets it; probably a door/object flag.
      Rob confirms on a save whether it marks after opening the cell; otherwise swap it for another condition.
    - [ ] Next NPCs: write their steps from `gamesrc` (dialogue + flags per talk script) and check with `quest_check.py`.
