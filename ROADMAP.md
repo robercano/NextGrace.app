@@ -115,6 +115,11 @@ qué falló (eso abre el arreglo).
   sesión de Windows, juega un rato y descansa en una gracia: en `%APPDATA%\NextGrace\companion.log` sale una línea
   "Subido" por cada guardado, y en el móvil el diario y el consejero reflejan lo último. Mira también que en Cuenta →
   Conexiones aparece "Next Grace companion (HOPPIE)" y que Revocar lo para.
+- [ ] **Companion sin bloqueo de Bitdefender** (companion 0.3.0, `tl-v158`). En Frostbite, descarga otra vez el compañero
+  (Cuenta → "Subida automática desde el PC") encima del anterior y ejecuta `node nextgrace-sync.mjs --install`: debe decir
+  "Quitado el arranque antiguo (NextGrace-sync.vbs)", "Instalado…" y "Arrancado ya en segundo plano". Quita las excepciones de
+  Bitdefender si las añadiste, reinicia sesión de Windows y comprueba que Bitdefender no avisa, que en el Administrador de
+  tareas hay un `node.exe` y que `%APPDATA%\NextGrace\companion.log` muestra "Vigilando la partida". Juega y guarda: sale "Subido".
 - [ ] **El móvil muestra lo que sube el PC** (`tl-v154`). En Hoppie vuelve a descargar el compañero (Cuenta → "Subida
   automática desde el PC"; la versión 0.2.0 sube también la ficha completa) encima del anterior y reinicia sesión de Windows
   (o ejecuta `node nextgrace-sync.mjs --once`). Juega, guarda, y abre nextgrace.app en el móvil con la sesión iniciada: la
@@ -464,6 +469,11 @@ from R2 under `/gamedata/`, like the icons):
       Download link and instructions in the account sheet (`companion/README.md`); Connections now shown to every user
       so anyone can revoke it.
     - [x] Dry run on Hoppie with the real save (13 Dec): both characters read in 1.4 s, same counts as the sheet (154/135 bosses, 43 quests each), nothing uploaded.
+    - [x] Antivirus-friendly start (16 Dec, companion 0.3.0, `tl-v158`): Bitdefender blocked the companion at every log-on;
+      the `.vbs` in the Startup folder running a hidden `.cmd` is a classic malware pattern. `--install` now registers a
+      scheduled task "NextGrace sync" (logon trigger for the current user, so no elevation; no time limit) that runs
+      `node.exe nextgrace-sync.mjs --background`, which starts a hidden detached copy with its output in `companion.log`
+      and exits; `--install`/`--uninstall` delete the old `.vbs` and `.cmd`.
     - [ ] Later: a packaged `.exe` (Node SEA) with a tray icon, so players do not need Node; signing to avoid SmartScreen.
     - [x] The phone shows what the PC uploads (14 Dec, `tl-v154`; Rob chose the full sheet over a reduced one built from the
       summary): `Pipeline.slim` (what `tl.last` keeps) is also uploaded gzip-compressed per character to D1 `sheets`

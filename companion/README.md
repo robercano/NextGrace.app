@@ -17,13 +17,15 @@ Un script pequeño para el PC donde juegas. Vigila tu partida (`ER0000.sl2`) y, 
    ```
 
    Se abre el navegador: entra con Steam y pulsa *Permitir*. Después lee la partida y sube el resumen.
-4. Para que arranque solo con Windows, sin ventana:
+4. Para que arranque solo al iniciar sesión en Windows, sin ventana:
 
    ```
    node nextgrace-sync.mjs --install
    ```
 
-   El registro queda en `%APPDATA%\NextGrace\companion.log`. Para quitarlo: `node nextgrace-sync.mjs --uninstall`.
+   Crea una tarea programada "NextGrace sync" (la ves en el Programador de tareas) y la arranca ya. El registro queda en `%APPDATA%\NextGrace\companion.log`. Para quitarlo: `node nextgrace-sync.mjs --uninstall`.
+
+   Si instalaste una versión anterior a la 0.3.0, vuelve a ejecutar `--install`: quita el antiguo `NextGrace-sync.vbs` de la carpeta Inicio, que algunos antivirus (Bitdefender) bloqueaban.
 
 ## Opciones
 
@@ -33,10 +35,10 @@ Un script pequeño para el PC donde juegas. Vigila tu partida (`ER0000.sl2`) y, 
 | `--once` | lee y sube una vez y termina |
 | `--save <ruta>` | otra partida (por defecto, la más reciente de `%APPDATA%\EldenRing\<steamid>\ER0000.sl2`) |
 | `--login` / `--logout` | volver a entrar / olvidar la sesión en este PC |
-| `--install` / `--uninstall` | arrancar con Windows / dejar de hacerlo |
+| `--install` / `--uninstall` | arrancar al iniciar sesión (tarea programada) / dejar de hacerlo |
 
 Solo se suben los personajes de la cuenta de Steam con la que entras (la de la partida).
 
 ## English
 
-A small Node script (no dependencies, Node 20+) that watches `ER0000.sl2`, reads it on your PC with the site's own scripts and uploads only the character summaries with an OAuth token whose scope (`sync`) can do nothing else. Run `node nextgrace-sync.mjs --once` to sign in and test, `--install` to start it hidden with Windows.
+A small Node script (no dependencies, Node 20+) that watches `ER0000.sl2`, reads it on your PC with the site's own scripts and uploads only the character summaries with an OAuth token whose scope (`sync`) can do nothing else. Run `node nextgrace-sync.mjs --once` to sign in and test, `--install` to start it hidden at Windows log-on (a scheduled task; 0.3.0 replaced the Startup-folder `.vbs` that Bitdefender blocked).

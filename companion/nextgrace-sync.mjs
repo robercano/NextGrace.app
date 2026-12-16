@@ -6,7 +6,7 @@
 //   node nextgrace-sync.mjs              watch the save and upload on every change (first run: sign in with Steam in the browser)
 //   node nextgrace-sync.mjs --once       read and upload once, then exit
 //   node nextgrace-sync.mjs --login      sign in again          --logout   forget the token on this PC
-//   node nextgrace-sync.mjs --install    start it hidden with Windows (a shortcut in the Startup folder)   --uninstall
+//   node nextgrace-sync.mjs --install    start it hidden when you log on to Windows (a scheduled task)   --uninstall
 //   node nextgrace-sync.mjs --dry-run    read the save and print what would be uploaded, without signing in or uploading
 //   options: --save <path to ER0000.sl2> (default: the newest %APPDATA%\EldenRing\<steamid>\ER0000.sl2), --site <url>,
 //            --local <checkout of NextGrace.app> (development: scripts and data/ from there, gamedata/ from a sibling
@@ -25,7 +25,7 @@ import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 import zlib from "node:zlib";
 
-const VERSION = "0.2.1";
+const VERSION = "0.3.0";
 const args = process.argv.slice(2), flag = f => args.includes(f), opt = (f, d) => { const i = args.indexOf(f); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const SITE = opt("--site", process.env.NEXTGRACE_SITE || "https://nextgrace.app").replace(/\/+$/, "");
 const WIN = process.platform === "win32";
@@ -158,17 +158,54 @@ async function upload(file) {
 }
 
 // ---- Windows startup ------------------------------------------------------------------------------------------------------------
-function startupFile() { return path.join(process.env.APPDATA || "", "Microsoft", "Windows", "Start Menu", "Programs", "Startup", "NextGrace-sync.vbs"); }
-function install() {
+// A scheduled task "at log on" that runs node.exe on this script with --background, which starts a hidden copy of itself
+// (output in companion.log) and exits. Before 0.3.0 this was a .vbs in the Startup folder running a hidden .cmd, which
+// antivirus heuristics (Bitdefender) block as malware; --install and --uninstall remove those leftovers.
+const TASK = "NextGrace sync";
+function legacyStartupFile() { return path.join(process.env.APPDATA || "", "Microsoft", "Windows", "Start Menu", "Programs", "Startup", "NextGrace-sync.vbs"); }
+function removeLegacy() { let n = 0; for (const f of [legacyStartupFile(), path.join(CONF_DIR, "companion.cmd")]) { try { fs.unlinkSync(f); n++; } catch (e) {} } return n; }
+const xml = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const schtasks = a => new Promise(res => { const p = spawn("schtasks.exe", a, { windowsHide: true, stdio: ["ignore", "pipe", "pipe"] }); let out = "";
+  p.stdout.on("data", d => out += d); p.stderr.on("data", d => out += d); p.on("error", e => res({ code: -1, out: e.message })); p.on("close", code => res({ code, out: out.trim() })); });
+async function install() {
   if (!WIN) { console.log("--install solo en Windows; en otros sistemas añádelo a tu arranque a mano."); return; }
-  const me = fileURLToPathSafe(import.meta.url), extra = args.filter(a => a !== "--install").map(a => ` "${a}"`).join("");
-  // a .cmd runs node with the output in companion.log; a .vbs in the Startup folder starts it without a console window
-  const cmd = path.join(CONF_DIR, "companion.cmd"), logf = path.join(CONF_DIR, "companion.log");
+  const me = fileURLToPathSafe(import.meta.url), extra = args.filter(a => a !== "--install" && a !== "--background").map(a => ` "${a}"`).join("");
+  const user = (process.env.USERDOMAIN ? process.env.USERDOMAIN + "\\" : "") + (process.env.USERNAME || os.userInfo().username);
+  // the logon trigger names this user, so a normal (not elevated) account can create it; no time limit, laptops on battery too
+  const task = `<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo><Description>Next Grace companion: uploads the Elden Ring character summaries when the game saves.</Description></RegistrationInfo>
+  <Triggers><LogonTrigger><Enabled>true</Enabled><UserId>${xml(user)}</UserId><Delay>PT30S</Delay></LogonTrigger></Triggers>
+  <Principals><Principal id="Author"><UserId>${xml(user)}</UserId><LogonType>InteractiveToken</LogonType><RunLevel>LeastPrivilege</RunLevel></Principal></Principals>
+  <Settings>
+    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
+    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries><StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
+    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit><StartWhenAvailable>true</StartWhenAvailable><Enabled>true</Enabled>
+  </Settings>
+  <Actions Context="Author"><Exec><Command>${xml(process.execPath)}</Command><Arguments>${xml(`"${me}" --background${extra}`)}</Arguments><WorkingDirectory>${xml(path.dirname(me))}</WorkingDirectory></Exec></Actions>
+</Task>
+`;
   fs.mkdirSync(CONF_DIR, { recursive: true });
-  fs.writeFileSync(cmd, `@"${process.execPath}" "${me}"${extra} >> "${logf}" 2>&1\r\n`);
-  fs.writeFileSync(startupFile(), `CreateObject("WScript.Shell").Run """${cmd}""", 0, False\r\n`);
-  console.log("Instalado: arrancará con Windows (" + startupFile() + "). Registro: " + logf);
-  console.log("Para arrancarlo ya sin reiniciar: doble clic en ese archivo .vbs, o ejecuta: wscript \"" + startupFile() + "\"");
+  const f = path.join(CONF_DIR, "task.xml");
+  fs.writeFileSync(f, Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(task.replace(/\n/g, "\r\n"), "utf16le")]));
+  const r = await schtasks(["/Create", "/F", "/TN", TASK, "/XML", f]);
+  try { fs.unlinkSync(f); } catch (e) {}
+  if (r.code !== 0) { console.error(`No se pudo crear la tarea programada (${r.out}).`); process.exit(1); }
+  if (removeLegacy()) console.log("Quitado el arranque antiguo (NextGrace-sync.vbs).");
+  console.log(`Instalado: la tarea programada "${TASK}" lo arranca al iniciar sesión en Windows. Registro: ${path.join(CONF_DIR, "companion.log")}`);
+  const run = await schtasks(["/Run", "/TN", TASK]);
+  console.log(run.code === 0 ? "Arrancado ya en segundo plano." : `Para arrancarlo ya sin reiniciar: schtasks /Run /TN "${TASK}"`);
+}
+async function uninstall() {
+  const r = WIN ? await schtasks(["/Delete", "/F", "/TN", TASK]) : { code: 1 }, old = removeLegacy();
+  console.log(r.code === 0 || old ? "Quitado del arranque (si está corriendo, se para al cerrar sesión o desde el Administrador de tareas: node.exe)." : "No estaba instalado.");
+}
+// started by the task: run a hidden, detached copy of this script with the output in companion.log, and exit
+function background() {
+  fs.mkdirSync(CONF_DIR, { recursive: true });
+  const out = fs.openSync(path.join(CONF_DIR, "companion.log"), "a");
+  const child = spawn(process.execPath, [fileURLToPathSafe(import.meta.url), ...args.filter(a => a !== "--background")], { detached: true, windowsHide: true, stdio: ["ignore", out, out] });
+  child.unref();
 }
 function fileURLToPathSafe(u) { return decodeURIComponent(new URL(u).pathname).replace(/^\/([A-Za-z]:)/, "$1").replace(/\//g, path.sep); }
 
@@ -176,8 +213,9 @@ function fileURLToPathSafe(u) { return decodeURIComponent(new URL(u).pathname).r
 async function main() {
   if (flag("--version")) { console.log(VERSION); return; }
   if (flag("--logout")) { try { fs.unlinkSync(CONF); } catch (e) {} console.log("Sesión olvidada en este PC (revócala también en Cuenta → Conexiones)."); return; }
-  if (flag("--uninstall")) { try { fs.unlinkSync(startupFile()); console.log("Quitado del arranque."); } catch (e) { console.log("No estaba instalado."); } return; }
-  if (flag("--install")) { if (!readConf().refresh) await login(); install(); return; }
+  if (flag("--uninstall")) { await uninstall(); return; }
+  if (flag("--install")) { if (!readConf().refresh) await login(); await install(); return; }
+  if (flag("--background")) { background(); return; }
   if (flag("--login")) { await login(); if (!flag("--once")) return; }
   const file = findSave();
   if (!file || !fs.existsSync(file)) { console.error("No encuentro ER0000.sl2 (¿has jugado en este PC?). Indícalo con --save <ruta>."); process.exit(1); }

@@ -78,7 +78,7 @@ Enable it:
 
 ## Desktop companion (automatic upload from the PC)
 
-`companion/nextgrace-sync.mjs` (Node 20+, no dependencies; instructions in [companion/README.md](companion/README.md)) watches `ER0000.sl2` on the PC where you play and, every time the game saves, reads it there with the site's own scripts and uploads only the character summaries. The save never leaves the PC. It signs in through the site's OAuth with the scope `sync`, which can only upload summaries; revoke it from Account → Connections. `node nextgrace-sync.mjs --once` to try it, `--install` to start it hidden with Windows.
+`companion/nextgrace-sync.mjs` (Node 20+, no dependencies; instructions in [companion/README.md](companion/README.md)) watches `ER0000.sl2` on the PC where you play and, every time the game saves, reads it there with the site's own scripts and uploads only the character summaries. The save never leaves the PC. It signs in through the site's OAuth with the scope `sync`, which can only upload summaries; revoke it from Account → Connections. `node nextgrace-sync.mjs --once` to try it, `--install` to start it hidden at Windows log-on (a scheduled task).
 
 ## Google Drive sync (optional, moderators only during the beta)
 
