@@ -18,6 +18,9 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Aliados de Leda tras Enir-Ilim** (datos, 2026-12-16, assets d346448). Tras releer el save, en Arcano deben salir
+  completas Freyja (su paso de Enir-Ilim cuenta también si la venciste: su espadón + Leda's Sword), Moore (nuevo paso final:
+  Moore's Bell Bearing; el Black Syrup pasa a opcional) y Leda (el combate final es ahora un paso obligatorio).
 - [ ] **Ymir y Jolán: pasos tras Metyr** (datos, 2026-12-16, assets 2e01cf7, sin versión de la web). Vuelve a leer el save
   (o deja que sincronice el companion). En Arcano, Count Ymir & Jolán debe marcar "Vencer a Metyr" hecho y pedir "Vencer a
   Jolán y a Ymir" (trono de Ymir → invasión de Jolán → Ymir); después "Elegir con Jolán" (descansa, está desplomada en su
