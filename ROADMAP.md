@@ -18,6 +18,9 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Ymir y Jolán: Metyr separada de la elección** (datos, 2026-12-16, assets 9407869, sin versión de la web). Vuelve a
+  leer el save (o deja que sincronice el companion) y en Progreso → Misiones de NPC, Count Ymir & Jolán de Arcano debe
+  marcar "Vencer a Metyr" como hecho y pedir "Elegir con Jolán". Si ya elegiste con Jolán y sigue pendiente, avísame.
 - [ ] **Misiones contrastadas con Fextralife y Let Me Guide You** (datos, 2026-12-15, sin versión de la web). Progreso →
   Misiones de NPC: Gurranq tiene ahora 9 Deathroot (faltaba la sexta) con la recompensa de cada una; Hornsent marca el
   Cross Map al hablar con él en Three-Path Cross; en Freyja ya no sale un "regalo" suelto (el escudo va con la carta).
