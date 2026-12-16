@@ -18,6 +18,10 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Nombre de región en el mapa** (`tl-v160`, 2026-12-16). Abre en el mapa un jefe de zona sin pin propio, p. ej.
+  Progreso → Crucible Knight Siluria → mapa: la ventana debe decir "Jefe · en Deeproot Depths · Región", no
+  "PlaceNameDeeproot".
+
 - [ ] **Lansseax y Necromancer Garris: flags alternativos** (`tl-v159`, 2026-12-16). Vuelve a leer el save (o deja que
   sincronice el companion). Si mataste a Lansseax en su primer sitio (Abandoned Coffin), en Arcano debe salir vencida, y
   Garris también si ya lo mataste. Si alguno sigue pendiente, abre
@@ -428,7 +432,11 @@ from R2 under `/gamedata/`, like the icons):
 - [ ] Map: boss pins (2 Dec 2026: 32 of 35 main bosses, 154 of 167 in all after dropping 6 duplicate bosses from flags.json and giving 4 field bosses their region; regions whose name differs from the wiki place via `_regions`; the DLC ones and the Ashen Capital at the grace of
   their area via `data/overrides/boss_places.json`, "near X" when it is not the arena; several bosses at one spot fanned out;
   route stops that name a boss are pinned too). Missing: Divine Beast Dancing Lion, Promised Consort Radahn, Midra (legacy
-  dungeons without calibration); per-item icons on community markers (done 2 Dec 2026: a marker that names an item shows its icon, `Icons` from src/icons.js); boss-type filter: done 2 Dec 2026 (selector next to the state one, shown while the boss layer is on; #t= still works).
+  dungeons without calibration). Since tl-v160 a boss is pinned most-precise-first (its own pin, its own `boss_places.json`
+  alias, its area's place, the region centre last; same order in `functions/_routes.js`) and a region pin says "Región"
+  instead of the wiki's group id (`PlaceNameDeeproot`). Crucible Knight Siluria is aliased to The Nameless Eternal City, which
+  only takes effect once the Deeproot frame (m12_03) has its 3 anchors; until then she sits at the Deeproot Depths centre.
+  Per-item icons on community markers (done 2 Dec 2026: a marker that names an item shows its icon, `Icons` from src/icons.js); boss-type filter: done 2 Dec 2026 (selector next to the state one, shown while the boss layer is on; #t= still works).
 - [x] Account management: a user can withdraw a marker of their own, approved ones included (2026-12-11, `tl-v134`): `DELETE /api/markers/:id` lets the author delete any status, `GET /api/markers` flags the caller's own with `mine`, the map popup shows "Withdraw my marker"; privacy page says so.
 - [x] Full-resolution map (11–12 Dec 2026, live). The backgrounds were one 4096 px image per layer for a 9645×9119 frame
   (blurry when zooming). Rob wants the art only from his own copy of the game, never downloaded from the wiki. Steps:

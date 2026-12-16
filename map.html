@@ -259,6 +259,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   const KIND_ES0 = { grace: "Gracias", church: "Iglesias", ruins: "Ruinas", cave: "Cuevas", catacombs: "Catacumbas", tunnel: "Túneles", dungeon: "Mazmorras", fort: "Fuertes", tower: "Torres", evergaol: "Evergaols", tree: "Árboles menores", stream: "Corrientes", mausoleum: "Mausoleos", well: "Pozos", village: "Aldeas", golem: "Gólems", pot: "Ollas", region: "Regiones", place: "Otros", item: "Mapas" };
   const KIND_EN = { grace: "Graces", church: "Churches", ruins: "Ruins", cave: "Caves", catacombs: "Catacombs", tunnel: "Tunnels", dungeon: "Dungeons", fort: "Forts", tower: "Towers", evergaol: "Evergaols", tree: "Minor Erdtrees", stream: "Rivers", mausoleum: "Mausoleums", well: "Wells", village: "Villages", golem: "Golems", pot: "Pots", region: "Regions", place: "Other", item: "Maps" };
   const KIND_ES = I18N.lang === "en" ? KIND_EN : KIND_ES0;
+  // label for one place in a popup: regions (wiki groups PlaceName*) say "Region"; unknown groups fall back to "Other"
+  const placeKind = p => p.region || /^PlaceName/.test(p.group || "") ? T("Región") : KIND_ES[GROUP_KIND[p.group]] || KIND_ES.place;
   let placeKinds = null; // null = all
   const glyph = (k, size) => `<svg viewBox="0 0 16 16" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">${G[k] || G.place}</svg>`;
   const pin = (cls, kind, label) => { const big = cls.includes("miss") || cls.includes("todo"); const s = big ? 26 : 18;
@@ -276,8 +278,14 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   // bosses without a wiki pin (mostly the DLC): pinned at the grace of their area (data/overrides/boss_places.json)
   const BOSS_AT = BPL || {};
   const REGION_AT = BOSS_AT._regions || {};
-  const bossAlias = b => (BOSS_AT[b.name] && BOSS_AT[b.name].at ? BOSS_AT[b.name] : null) || (REGION_AT[b.region] && REGION_AT[b.region].at ? REGION_AT[b.region] : null);
-  const bossPlace = b => findPlace(b.region) || findPlace(b.name) || (bossAlias(b) ? findPlace(bossAlias(b).at) : null);
+  // most precise first: the boss's own pin, its own alias (boss_places.json), then its area (a region pin is only its centre)
+  const bossLoc = b => { const own = BOSS_AT[b.name] && BOSS_AT[b.name].at ? BOSS_AT[b.name] : null, reg = REGION_AT[b.region] && REGION_AT[b.region].at ? REGION_AT[b.region] : null;
+    let p = findPlace(b.name); if (p) return { p, approx: false };
+    if (own && (p = findPlace(own.at))) return { p, approx: !!own.approx };
+    if ((p = findPlace(b.region)) && !p.region) return { p, approx: false };
+    if (reg && (p = findPlace(reg.at))) return { p, approx: !!reg.approx };
+    return p ? { p, approx: false } : null; };
+  const bossPlace = b => { const l = bossLoc(b); return l ? l.p : null; };
   const layerFromName = l => (l || "").includes("GUGR") ? "gugr" : (l || "").includes("SOTE") ? "sote" : "tlb";
   const layerOf = p => layerFromName(p.layer);
   const layerName = k => { const o = $("#layerSel").querySelector(`option[value="${k}"]`); return o ? o.textContent : k; };
@@ -311,13 +319,13 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     for (const b of F.bosses) { if (bossType === "main" && b.type !== "main") continue; if (bossType === "field" && b.type === "main") continue; if (bossType === "rem" && !b.rem) continue;
       const p = bossPlace(b); if (!p || layerOf(p) !== layer || !match(b.name)) continue;
       const k = p.x + "," + p.y, i = bossAt.get(k) || 0; bossAt.set(k, i + 1); // several bosses at one place: fan them out so none hides another
-      const pos = i ? [p.y + 14 * Math.sin(i * 2.1), p.x + 14 * Math.cos(i * 2.1)] : at(p), approx = !!(bossAlias(b) && bossAlias(b).approx) && !findPlace(b.region) && !findPlace(b.name); const done = bd.has(b.id) || manual.has("boss:" + b.id); if (state !== "all" && (state === "done") !== done) continue;
+      const pos = i ? [p.y + 14 * Math.sin(i * 2.1), p.x + 14 * Math.cos(i * 2.1)] : at(p), approx = bossLoc(b).approx; const done = bd.has(b.id) || manual.has("boss:" + b.id); if (state !== "all" && (state === "done") !== done) continue;
       L.marker(pos, { icon: pin("boss" + (done ? "" : " todo"), "boss") }).bindPopup(`<div class="popup"><h4>${wl(b.name)}</h4><div class="m">${T("Jefe")} · ${esc(b.region)}${approx ? " · " + T("cerca de {0}", esc(p.name)) : ""} · ${done ? T("vencido") : T("pendiente")}${b.rem ? " · " + T("remembranza") : ""}</div></div>`).addTo(layers.boss); }
     // places
     for (const p of P.places) { if (p.region || layerOf(p) !== layer || graceNames.has(p.name.toLowerCase()) || !match(p.name)) continue; const pk = GROUP_KIND[p.group] || "place"; if (placeKinds && !placeKinds.has(pk)) continue;
       const k = p.name.toLowerCase(), man = manual.has("place:" + p.id), st = seen.has(k) || man ? "seen" : known.has(k) && CUR ? "todo" : "";
       if (state === "done" && st !== "seen") continue; if (state === "todo" && st === "seen") continue;
-      L.marker(at(p), { icon: pin("place " + st, GROUP_KIND[p.group] || "place") }).bindPopup(`<div class="popup"><h4>${wl(p.article || p.name, esc(p.name))}</h4><div class="m">${esc(KIND_ES[GROUP_KIND[p.group]] || p.group)}${seen.has(k) ? " · " + T("visitado (según el save)") : man ? " · " + T("visitado (marcado a mano)") : st === "todo" ? " · " + T("pendiente") : ""}</div>${CUR ? `<button class="chip" data-mark="place|${p.id}" aria-pressed="${man}" style="margin-top:6px">${man ? T("✓ Visitado") : T("Marcar como visitado")}</button>` : ""}</div>`).addTo(layers.place); }
+      L.marker(at(p), { icon: pin("place " + st, GROUP_KIND[p.group] || "place") }).bindPopup(`<div class="popup"><h4>${wl(p.article || p.name, esc(p.name))}</h4><div class="m">${esc(placeKind(p))}${seen.has(k) ? " · " + T("visitado (según el save)") : man ? " · " + T("visitado (marcado a mano)") : st === "todo" ? " · " + T("pendiente") : ""}</div>${CUR ? `<button class="chip" data-mark="place|${p.id}" aria-pressed="${man}" style="margin-top:6px">${man ? T("✓ Visitado") : T("Marcar como visitado")}</button>` : ""}</div>`).addTo(layers.place); }
     // missing items grouped by place
     const kindOf = list => { const n = {}; for (const it of list) { const k = CAT_KIND[it.cat] || "item"; n[k] = (n[k] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1])[0][0]; };
     const missLi = it => `<li>${wl(it.name)} <button class="chip" data-mark="item|${it.id}" aria-pressed="false" style="font-size:.72rem;padding:1px 7px" title="${T("Marcar a mano que ya lo tienes (si el save no lo refleja)")}">✓ ${T("marcar conseguido")}</button></li>`;
@@ -452,7 +460,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     if (kind !== T("Lugar") && p.name.toLowerCase() !== name.toLowerCase() || kind === T("Objeto")) at0 = " · " + T("en {0}", wl(p.article || p.name, esc(p.name)));
     const lay = layerOf(p); if ($("#layerSel").value !== lay) { $("#layerSel").value = lay; setBg(lay); render(); }
     map.setView(at(p), 0, { animate: false });
-    L.popup({ offset: [0, -8] }).setLatLng(at(p)).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${kind}${at0} · ${esc(KIND_ES[GROUP_KIND[p.group]] || p.group || "")}</div></div>`).openOn(map);
+    L.popup({ offset: [0, -8] }).setLatLng(at(p)).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${kind}${at0} · ${esc(placeKind(p))}</div></div>`).openOn(map);
     return true;
   })() || (() => { // no focus asked: say why the map is empty (a focus popup from the advisor/report wins over these notes)
     if (CUR && !CUR.progress) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${T("Falta el progreso")}</h4><div class="m">${T('Esta copia de la partida se guardó con una versión anterior. Vuelve a abrir tu .sl2 en la <a href="./">ficha</a> para ver gracias y jefes visitados.')}</div></div>`).openOn(map); }

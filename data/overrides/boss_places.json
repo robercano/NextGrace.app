@@ -50,6 +50,10 @@
   "at": "Castle Front",
   "approx": true
  },
+ "Crucible Knight Siluria": {
+  "at": "The Nameless Eternal City",
+  "approx": true
+ },
  "_regions": {
   "_comment": "Boss regions (flags.json) whose name differs from the wiki place: region → {at, approx}.",
   "Carian Manor": {
