@@ -327,3 +327,10 @@ test("data: quests.json (nextgrace-assets, when checked out next to this repo) n
   for (const l of QL.locks) { assert.ok(qids.has(l.quest), "lock " + l.id + " → quest " + l.quest); assert.ok(["lock", "dep", "none"].includes(l.kind), l.id); assert.ok(["game", "community", "rejected"].includes(l.status), l.id); assert.ok(l.t && l.t.es && l.t.en && Array.isArray(l.evidence) && l.evidence.length, l.id); if (l.when != null) walk(l.when); }
   for (const q of Q.quests) { const ids = q.steps.map(s => s.id); assert.equal(new Set(ids).size, ids.length, q.id); for (const s of q.steps) { walk(s.when); if (s.miss != null) walk(s.miss); assert.ok(s.t.es && s.t.en, q.id + "/" + s.id); if (s.at) assert.ok(placeNames.has(s.at.toLowerCase()), "map place " + s.at); } if (q.fail) walk(q.fail); }
 });
+
+test("data: boss alt flags are well-formed (Lansseax's two spots, Garris)", () => {
+  const flags = JSON.parse(readFileSync("data/flags.json", "utf8")), by = new Map(flags.bosses.map(b => [b.name, b]));
+  for (const b of flags.bosses) if (b.alt) { assert.ok(Array.isArray(b.alt) && b.alt.every(Number.isInteger), b.name); assert.ok(!b.alt.includes(b.id), b.name); }
+  assert.deepEqual(by.get("Ancient Dragon Lansseax").alt, [1037510800]);
+  assert.deepEqual(by.get("Necromancer Garris").alt, [31190850]);
+});

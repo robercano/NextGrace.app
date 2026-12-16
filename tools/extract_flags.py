@@ -44,10 +44,15 @@ DUPLICATES |= {1051360800, 30010800, 30030800, 30100800, 30120800, 31030800, 310
                32050800, 11000850}
 FLAG_FIX = {1054560800: 1254560800}  # Borealis the Freezing Fog
 REGION_FIX = {18000850: "Stranded Graveyard", 1043330800: "Weeping Peninsula", 1050400800: "Greyoll's Dragonbarrow", 12030390: "Deeproot Depths"}
+# 16 Dec 2026: alternative "defeated" flags (any one set = defeated; src/pipeline.js bossDone). Lansseax sets 1037510800 if killed
+# at her first spot (Abandoned Coffin) and 1041520800 at Rampartside Path (SoulSplitter Boss.cs, er-save-manager event_flags.json).
+# Garris: the map's defeated flag 31190850 next to the 9249 boss flag, in case only one of them is set.
+ALT_FLAGS = {1041520800: [1037510800], 9249: [31190850]}
 bosses = [b for b in bosses if b["id"] not in DUPLICATES]
 for b in bosses:
     b["id"] = FLAG_FIX.get(b["id"], b["id"])
     if b["id"] in REGION_FIX and not b["region"]: b["region"] = REGION_FIX[b["id"]]
+    if b["id"] in ALT_FLAGS: b["alt"] = ALT_FLAGS[b["id"]]
 
 out = {"bst": bst, "graces": graces, "bosses": bosses}
 json.dump(out, open(os.path.join(ROOT, "data", "flags.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

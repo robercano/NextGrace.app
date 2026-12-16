@@ -18,6 +18,11 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Lansseax y Necromancer Garris: flags alternativos** (`tl-v159`, 2026-12-16). Vuelve a leer el save (o deja que
+  sincronice el companion). Si mataste a Lansseax en su primer sitio (Abandoned Coffin), en Arcano debe salir vencida, y
+  Garris también si ya lo mataste. Si alguno sigue pendiente, abre
+  `https://nextgrace.app/#flags=1037510800,1037510810,1041520800,1041520820,9249,31190850`, carga el .sl2 y pega la caja.
+
 - [ ] **Aliados de Leda tras Enir-Ilim** (datos, 2026-12-16, assets d346448). Tras releer el save, en Arcano deben salir
   completas Freyja (su paso de Enir-Ilim cuenta también si la venciste: su espadón + Leda's Sword), Moore (nuevo paso final:
   Moore's Bell Bearing; el Black Syrup pasa a opcional) y Leda (el combate final es ahora un paso obligatorio).
@@ -198,6 +203,10 @@ qué falló (eso abre el arreglo).
 18. DLC blessings on the sheet (11 Dec 2026, `tl-v133`, `PROMPT_VERSION` 8): Scadutree Blessing (PlayerGameData +0xF4, 0–20) and Revered Spirit Ash Blessing (+0xF5, 0–10), offsets from er-save-manager and fromsoftware-rs (right before the Rune Arc byte at +0xF7). Shown in the character box with glossary entries once the save has them or owns DLC items; in the summary as `blessings` and in the advisor/MCP context. Summaries already uploaded get them when the save is read again. Both levels confirmed against Rob's save on 12 Dec 2026.
 19. Advisor queue (11 Dec 2026, `tl-v135`): `advice_jobs` is now a D1 queue with owner, attempt id (`run_id`) and `attempts`. The POST still runs the job at once and streams it to the page; if that Worker dies (page closed mid-run, heartbeat silent for 40 s) the job stays queued and a Worker cron (`* * * * *`, `processQueue`) resumes it, up to 3 attempts, with the character's current summary. Only the attempt that owns the job may store the report. The page shows "interrupted, the server will resume it" while it waits.
 20. Maximums on the sheet (12 Dec 2026, `tl-v142`, asked by Rob): every counter with a known in-game cap shows it as "value (max)" (muted, tooltip "Maximum obtainable"): talisman slots (4), Great Runes held (the six shardbearer runes), total flask charges (14 = Golden Seeds), flask upgrade (+12 = Sacred Tears, read from the flask item's +N), memory slots (2 + Memory Stones, 10; spells show "memorized / slots"), Scadutree (20) and Revered Spirit Ash (10). HP/FP/SP and equip load keep "current / max". Status: shipped, pending Rob's check on a real save.
+21. Alternative boss flags (16 Dec 2026, `tl-v159`): a boss entry in `data/flags.json` can carry `alt` flags; any one set
+   counts as defeated (`bossDone` in `src/pipeline.js`, also used by quests and unobtainable rules). Lansseax: 1041520800
+   (killed at Rampartside Path) or 1037510800 (killed at her first spot, Abandoned Coffin); Necromancer Garris: 9249 or the
+   map's 31190850. Sources: SoulSplitter `Boss.cs`, er-save-manager `event_flags.json`. Rob reported both pending though done.
 
 ## Public beta: legal review and plan (1 Nov 2026)
 

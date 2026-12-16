@@ -18,10 +18,15 @@
     const ERSave = root.ERSave, R = root.Rules.create(DB, REQS);
     const BY_NAME = new Map(); for (const [id, e] of Object.entries(DB.items)) if (!BY_NAME.has(e.n)) BY_NAME.set(e.n, +id);
 
+    // A boss counts as defeated when its flag is set, or any of its alternative flags (b.alt): some fights set a different flag
+    // depending on where they end (Lansseax killed at Abandoned Coffin vs at Rampartside Path), or the 9xxx boss flag and the
+    // map's "defeated" flag can disagree. See tools/extract_flags.py (ALT_FLAGS).
+    function bossDone(b, flag) { return !!b && (flag(b.id) === true || (b.alt || []).some(f => flag(f) === true)); }
+
     function computeGone(c, flag) { // called while the save's event flags are still in memory (they are dropped after the progress is computed)
       const gone = new Map(); if (!UNOBT || !UNOBT.rules) return gone;
-      const bossByName = new Map(FLAGS.bosses.map(b => [b.name, b.id])), haveNames = new Set(c.all.map(i => i.name));
-      const holds = w => w.boss ? !!flag(bossByName.get(w.boss)) : w.owns ? haveNames.has(w.owns) : w.flag ? !!flag(w.flag) : false;
+      const bossByName = new Map(FLAGS.bosses.map(b => [b.name, b])), haveNames = new Set(c.all.map(i => i.name));
+      const holds = w => w.boss ? bossDone(bossByName.get(w.boss), flag) : w.owns ? haveNames.has(w.owns) : w.flag ? !!flag(w.flag) : false;
       for (const r of UNOBT.rules) if (holds(r.when || {})) for (const n of r.items) { const id = BY_NAME.get(n); if (id && !haveNames.has(n)) gone.set(id, r.why && (r.why[lang()] || r.why.es) || ""); }
       return gone;
     }
@@ -36,13 +41,13 @@
         c.all = c.enriched.inventory.concat(c.enriched.keyItems, c.enriched.storage, c.enriched.storageKeys).filter(R.real);
         if (c.eventFlags) {
           const flag = ERSave.makeFlagReader(FLAGS.bst, c.eventFlags);
-          c.progress = { graces: FLAGS.graces.filter(g => flag(g.id)).map(g => g.id), bosses: FLAGS.bosses.filter(b => flag(b.id)).map(b => b.id),
+          c.progress = { graces: FLAGS.graces.filter(g => flag(g.id)).map(g => g.id), bosses: FLAGS.bosses.filter(b => bossDone(b, flag)).map(b => b.id),
             picked: Object.entries(FLAGS.pickups || {}).filter(([, f]) => flag(f)).map(([id]) => +id), regions: Object.keys(FLAGS.mapRegions || {}).filter(k => flag(+k)).map(Number),
             // flags of the world pickups the game data knows (gamedata/pickups_pos.json): lets the map tell a looted spot from an untouched one
             pickedFlags: PICKUPS && PICKUPS.pickups ? [...new Set(PICKUPS.pickups.map(p => p.flag).filter(f => f && flag(f)))] : [] };
           c.gone = computeGone(c, flag);
-          if (QUESTS && root.Quests) { const bossByName = new Map(FLAGS.bosses.map(b => [b.name, b.id])), haveNames = new Set(c.all.map(i => i.name));
-            c.quests = root.Quests.evaluate(QUESTS, { flag, boss: n => bossByName.has(n) && flag(bossByName.get(n)) === true, item: n => haveNames.has(n) }); }
+          if (QUESTS && root.Quests) { const bossByName = new Map(FLAGS.bosses.map(b => [b.name, b])), haveNames = new Set(c.all.map(i => i.name));
+            c.quests = root.Quests.evaluate(QUESTS, { flag, boss: n => bossDone(bossByName.get(n), flag), item: n => haveNames.has(n) }); }
           if (opts.probe && opts.probe.length) c.flagProbe = { set: opts.probe.filter(i => flag(i) === true), unknown: opts.probe.filter(i => flag(i) === null) };
           delete c.eventFlags;
         }
