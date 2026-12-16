@@ -49,8 +49,12 @@ REGION_FIX = {18000850: "Stranded Graveyard", 1043330800: "Weeping Peninsula", 1
 # Garris: the map's defeated flag 31190850 next to the 9249 boss flag, in case only one of them is set.
 ALT_FLAGS = {1041520800: [1037510800], 9249: [31190850]}
 bosses = [b for b in bosses if b["id"] not in DUPLICATES]
+# 16 Dec 2026: ER-Save-Editor gives the Alabaster Lord the bare region "Evergaol"; flag 1036500800 is the Royal Grave Evergaol fight
+# (Liurnia). SoulSplitter and er-save-manager call it "Onyx Lord", but the wikis name that evergaol's boss Alabaster Lord.
+REGION_SET = {1036500800: "Royal Grave Evergaol"}
 for b in bosses:
     b["id"] = FLAG_FIX.get(b["id"], b["id"])
+    if b["id"] in REGION_SET: b["region"] = REGION_SET[b["id"]]
     if b["id"] in REGION_FIX and not b["region"]: b["region"] = REGION_FIX[b["id"]]
     if b["id"] in ALT_FLAGS: b["alt"] = ALT_FLAGS[b["id"]]
 
