@@ -18,6 +18,11 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Misiones en el mapa del móvil** (`tl-v169`, 2026-12-17). En el móvil, con la sesión de Steam iniciada y sin pasar
+  por la ficha, abre el mapa: debe salir tu personaje (el que subió el companion) y la capa "Misiones" con sus pines.
+  También vale la ventana de un jefe de región, p. ej. Progreso → Morgott, the Omen King → mapa: "Jefe · en Leyndell,
+  Royal Capital · Región".
+
 - [ ] **Objetos clave entregados cuentan como conseguidos** (`tl-v167`/`tl-v168`, 2026-12-17). Incluye bell bearings dadas
   a las Twin Maiden Husks y libros de oraciones y pergaminos dados a Corhyn, Miriel, Sellen o Seluvis. Deja que el companion suba el save de
   Arcano (o vuelve a abrirlo) → Inventario → "No tengo" → Clave: ya no salen Alexander's Innards, Dark Moon Ring,
@@ -68,8 +73,8 @@ qué falló (eso abre el arreglo).
   resto ya tenía un flag permanente de respaldo. Tras releer el save, mira esos dos pasos en Arcano.
 
 - [ ] **Nombre de región en el mapa** (`tl-v160`, 2026-12-16). Abre en el mapa un jefe de zona sin pin propio, p. ej.
-  Progreso → Crucible Knight Siluria → mapa: la ventana debe decir "Jefe · en Deeproot Depths · Región", no
-  "PlaceNameDeeproot".
+  Progreso → Morgott, the Omen King → mapa: la ventana debe decir "Jefe · en Leyndell, Royal Capital · Región", no
+  "PlaceNameLeyndell…". (Siluria ya no sirve de ejemplo: desde `tl-v160` se pinta en su gracia, no en la región.)
 
 - [ ] **Lansseax y Necromancer Garris: flags alternativos** (`tl-v159`, 2026-12-16). Vuelve a leer el save (o deja que
   sincronice el companion). Si mataste a Lansseax en su primer sitio (Abandoned Coffin), en Arcano debe salir vencida, y
@@ -603,7 +608,9 @@ from R2 under `/gamedata/`, like the icons):
       character whose playtime is below the stored one (same name; a new character in the slot starts from 0) and answers
       `stale`; the sheet says so ("Esta partida es más antigua que la de tu cuenta…") and the companion logs it; the sheet
       copy follows the summary; `GET /api/history` hides rows whose playtime goes back (the one already stored).
-    - [ ] The map page still reads only `tl.last`: it shows the account's sheet after the sheet page has fetched it.
+    - [x] The map fetches the account's sheet itself (17 Dec, `tl-v169`): signed in, `map.html` calls `Cloud.freshSheets`
+      (`/api/sheets`, shared with the sheet's `syncSheets`) before reading `tl.last`, so a phone that never opened the sheet
+      page sees the character, its quest pins and progress (waits at most 6 s, then falls back to `tl.last`).
   - [ ] Completion and achievements: % of items, bosses, graces and quests, with the Steam achievements linked to what is
     still missing.
   - [ ] Spoiler-free mode: hide bosses, places and lore the save has not discovered yet.

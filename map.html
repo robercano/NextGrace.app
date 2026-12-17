@@ -158,7 +158,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
  * Shows graces, bosses, places and the items you are missing (data/places.json links items to places by their location
  * text), community markers (Cloud.markers) and your own ones (localStorage). Hash filters: #l=grace|boss|place|miss|user|quest,
  * t=main|field|rem (boss type), s=all|todo|done, q=<text>, focus=<name>[&q=item] (centre and open a popup).
- * State comes from the sheet (index.html) through localStorage: tl.last (parsed save, slimmed) and tl.cur (character slot).
+ * State comes from the sheet (index.html) through localStorage: tl.last (parsed save, slimmed) and tl.cur (character slot); when
+ * signed in, the account's newer sheet (/api/sheets, Cloud.freshSheets) is fetched first and written to tl.last.
  */
 (async function () {
   const $ = s => document.querySelector(s);
@@ -180,6 +181,11 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 
   // ---- save data (written by index page) ---------------------------------
   let last = null; try { last = JSON.parse(localStorage.getItem("tl.last") || "null"); } catch (e) {}
+  // signed in: the account's sheet (uploaded by another device or the desktop companion) when it is newer than this browser's copy,
+  // so a phone that never opened the save or the sheet page still gets the character, its quests and progress (at most 6 s wait)
+  if (Cloud.user()) { try { const f = await Promise.race([Cloud.freshSheets(last), new Promise(r => setTimeout(r, 6000, null))]);
+    if (f) { const when = f.at ? new Date(f.at.replace(" ", "T") + "Z").toLocaleString(I18N.locale(), { dateStyle: "medium", timeStyle: "short" }) : "";
+      last = { name: T("tu cuenta"), when, account: true, chars: f.chars }; try { localStorage.setItem("tl.last", JSON.stringify(last)); } catch (e) {} } } catch (e) {} }
   const chars = (last && last.chars || []).filter(c => !c.error);
   const QD = self.Quests ? Quests.withLocks(QD0, QLOCKS) : QD0; // locks only matter to the sheet; kept in sync with it
   if (QD && self.Quests) for (const c of chars) if (c.quests) c.quests = Quests.reconcile(QD, c.quests); // results kept from an older quests.json

@@ -68,6 +68,21 @@
       const r = await fetch("/api/sheet/" + encodeURIComponent(charKey), { credentials: "same-origin", cache: "no-store" }); if (!r.ok) return null;
       return JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).text());
     },
+    // Account sheets newer than this browser's copy (localStorage tl.last, passed in as `last`): downloads those with more playtime
+    // (or not held here) and returns { chars, at, got } — the merged list for tl.last, the newest upload time (D1 "YYYY-MM-DD hh:mm:ss",
+    // UTC) and the characters downloaded — or null when nothing is newer. Shared by the sheet (index.html) and the map.
+    async freshSheets(last) {
+      if (!me) return null;
+      const list = await Cloud.sheets(); if (!list || list.error || !list.sheets || !list.sheets.length) return null;
+      const mine = last && last.chars ? last.chars.filter(c => !c.error && c.steamId === me.steamid) : [];
+      const have = new Map(mine.map(c => [Marks.charKey(c), c]));
+      const newer = list.sheets.filter(s => !have.has(s.char_key) || (s.playtime | 0) > (have.get(s.char_key).playtimeSec | 0));
+      if (!newer.length) return null;
+      const got = (await Promise.all(newer.map(s => Cloud.sheet(s.char_key).catch(() => null)))).filter(c => c && c.enriched);
+      if (!got.length) return null;
+      for (const c of got) have.set(Marks.charKey(c), c);
+      return { chars: [...have.values()].sort((a, b) => a.slot - b.slot), at: newer.map(s => s.updated_at).sort().pop(), got };
+    },
     pushCharacters(chars) {
       if (!me) return Promise.resolve(null);
       // ar.json first (when published) so the summary carries the weapons' attack rating; a missing file just leaves it out

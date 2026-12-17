@@ -1026,18 +1026,10 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   let sheetsAt = 0;
   async function syncSheets() {
     if (!Cloud.user() || busyView() || Date.now() - sheetsAt < 30e3) return; sheetsAt = Date.now();
-    const list = await Cloud.sheets(); if (!list || list.error || !list.sheets || !list.sheets.length) return;
     let last = null; try { last = JSON.parse(localStorage.getItem("tl.last") || "null"); } catch (e) {}
-    const mine = last && last.chars ? last.chars.filter(c => !c.error && c.steamId === Cloud.user().steamid) : [];
-    const have = new Map(mine.map(c => [Marks.charKey(c), c]));
-    const newer = list.sheets.filter(s => !have.has(s.char_key) || (s.playtime | 0) > (have.get(s.char_key).playtimeSec | 0));
-    if (!newer.length) return;
-    const got = (await Promise.all(newer.map(s => Cloud.sheet(s.char_key).catch(() => null)))).filter(c => c && c.enriched);
-    if (!got.length) return;
+    const f = await Cloud.freshSheets(last); if (!f) return;
     if (busyView()) { sheetsAt = 0; return; } // started typing meanwhile: try again on the next tick
-    for (const c of got) have.set(Marks.charKey(c), c);
-    const chars = [...have.values()].sort((a, b) => a.slot - b.slot);
-    const at = newer.map(s => s.updated_at).sort().pop();
+    const { chars, at, got } = f;
     const when = at ? new Date(at.replace(" ", "T") + "Z").toLocaleString(I18N.locale(), { dateStyle: "medium", timeStyle: "short" }) : "";
     try { localStorage.setItem("tl.last", JSON.stringify({ name: T("tu cuenta"), when, account: true, chars })); } catch (e) {}
     for (const c of chars) P.restore(c);
