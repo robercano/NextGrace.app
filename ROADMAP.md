@@ -18,6 +18,10 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Gideon tras Maliketh** (datos, assets 9493e60, 2026-12-17, sin versión de la web). Vuelve a leer el save de
+  Arcano (o deja que el companion lo suba) → Progreso → Misiones de NPC: Gideon sale en "Fallidas" con "⛔ Bloqueo: Al vencer
+  a Maliketh…", y en Nepheli el paso "Preguntar a Gideon por ella" sale tachado (✕) si no lo hiciste. Las pistas de Gideon
+  dicen ahora dónde está (Roundtable Hold, su sala de estudio, con Ensha en la puerta).
 - [ ] **La ficha se actualiza sola sin mover la vista** (`tl-v164`, 2026-12-17). Con la sesión de Steam iniciada, deja la
   ficha abierta en el portátil y juega en Frostbite hasta que el juego guarde (el companion sube el resumen). En un minuto
   como mucho debe salir "Ficha actualizada…" y cambiar los datos sin recargar: misma pestaña, mismo personaje, el filtro y
@@ -372,6 +376,10 @@ from R2 under `/gamedata/`, like the icons):
      Rykard) and Boggart (needs Rya's first talk, game; Rykard does not lock him, game). tools/game/quest_check.py also checks
      the lock flags (342 flags, 1 without setter: Dung Eater's cell). tl-v153. To add a fact: append an entry, run
      quest_check.py, push nextgrace-assets.
+   - [x] Gideon after Maliketh (2026-12-17, Rob's report on Arcano; assets 9493e60): common event 3979 (states 3965-3968,
+     dead 3963) sets 3968 when Maliketh (9116) is down and m11_10 event 11100791 removes him from the Roundtable Hold then
+     (he is the Ashen Capital boss, 9106). Lock gideon-maliketh {3968, 3963, 9116}; Nepheli's "gideon" step gets the same
+     `miss`; every Gideon hint names his study (Ensha at the door).
    - [x] Miriel's required step (2026-12-17, Rob asked; assets 1be6689): "About absolution" (1037469261) is only offered
      after atoning in the basin (t330016000 → 1037469289 → event 1037460719 → 1037469277), which needs a hostile NPC
      (1037469280-88). Now optional; new required step "dew" (Show Celestial Dew, persistent 1037469263, unlocks "About the
