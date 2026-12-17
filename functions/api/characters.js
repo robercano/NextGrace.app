@@ -5,7 +5,7 @@ import { syncUser } from "../_oauth.js";
 // character never exceeds these sizes, and a fabricated one must not be able to inflate the advisor's prompt.
 // A finished character (Gabriell, level 220) has ~450 weapons, 150 talismans, 200 spells, 170 ashes, 230 key items, 2200 ids: 135 KB.
 const SESSION_H = 3; // history: uploads closer than this to the last snapshot belong to the same play session
-const CAPS = { weapons: 900, talismans: 200, spells: 14, spellsOwned: 300, ashes: 450, keyItems: 400, armor: 800, haveKeys: 4000 }, STR = 80, MAX_BYTES = 320 * 1024;
+const CAPS = { weapons: 900, talismans: 200, spells: 14, spellsOwned: 300, ashes: 450, keyItems: 400, spentItems: 200, armor: 800, haveKeys: 4000 }, STR = 80, MAX_BYTES = 320 * 1024;
 function sanitizeSummary(S) {
   if (!S || typeof S !== "object" || Array.isArray(S)) return {};
   const str = v => typeof v === "string" ? v.slice(0, STR) : v;

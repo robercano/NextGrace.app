@@ -113,7 +113,7 @@ Signing in with Steam is free, so a session alone must not be enough to spend th
 | `progression.json` | curated progression table for the advisor (zones, levels, stones, bell bearings) | by hand |
 | (D1 `oauth_*`) | OAuth 2.1 server + MCP endpoint: `functions/_oauth.js` (register, authorize with Steam, token, bearer lookup, grants), `functions/mcp.js` (JSON-RPC, tools), routed in `worker/index.js` outside `/api` | — |
 | (D1 `routes`) | per-character route: `functions/_routes.js` (name resolution, `splitRouteBlock` for the advisor), `api/route/[char_key].js`, drawn by `map.html` (`drawRoute`) | advisor / user / MCP |
-| `unobtainable.json` | rules for items a playthrough can no longer obtain (`{boss}` closed after that boss, `{owns}` exclusive reward); the inventory's "No tengo" marks them (`computeGone` in `app.js`) | by hand, only documented cases |
+| `unobtainable.json` | rules for items a playthrough can no longer obtain (`{boss}` closed after that boss, `{owns}` exclusive reward); the inventory's "No tengo" marks them (`computeGone` in `pipeline.js`). `spent`: key items used up or handed to an NPC (quest hand-over flag, `{boss}`, `{item}`), counted as obtained (`computeSpent` → `c.spent`, summary `spentItems`) | by hand, only documented cases |
 | `user_markers.json` | legacy static community markers | by hand (superseded by D1 `markers`) |
 
 Everything taken from eldenring.wiki.gg is CC BY-SA 4.0 (see `about.html`). `tools/wikilib.py` is the shared MediaWiki client (rate-limited, batched, with title variants and wikitext helpers). Workflow logs are committed (`tools/*_log.txt`) because Actions logs are not readable from every environment.

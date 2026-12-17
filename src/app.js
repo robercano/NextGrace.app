@@ -60,11 +60,14 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   }
   CATALOG.sort((a, b) => a.cat.localeCompare(b.cat) || a.name.localeCompare(b.name));
   function missingFor(c) {
-    if (!c.missing) { const have = new Set(c.all.map(baseKey)); c.missing = CATALOG.filter(i => !have.has(baseKey(i))); }
+    if (!c.missing) { const have = new Set(c.all.map(baseKey)), sp = spentFor(c); c.missing = CATALOG.filter(i => !have.has(baseKey(i)) && !sp.has(i.id)); }
     return c.missing;
   }
   // Items this playthrough can no longer obtain (data/unobtainable.json: closed quests, exclusive choices): id → why
   const goneFor = c => c.gone || new Map(); // items this playthrough can no longer obtain (P.computeGone, data/unobtainable.json)
+  // Key items the character used up or handed to an NPC (P.computeSpent, unobtainable.json "spent"): obtained, though no longer in the save
+  const spentFor = c => c.spent || new Map();
+  const spentItems = c => { const sp = spentFor(c); return CATALOG.filter(i => sp.has(i.id)).map(i => Object.assign({}, i, { missing: false, spent: sp.get(i.id) })); };
   let hideGone = false; try { hideGone = localStorage.getItem("tl.hideGone") === "1"; } catch (e) {}
   const FOLD = new Set(["head", "chest", "arms", "legs", "key_items"]); // categories folded in "No tengo · Todo" until tapped
 
@@ -236,7 +239,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   }
   document.addEventListener("click", e => { const s = e.target.closest(".slot[data-item], .cell[data-item]"); if (!s) return; const d = JSON.parse(s.dataset.item); const box = s.classList.contains("slot") ? $("#eqDetail") : $("#invDetail");
     for (const x of s.parentElement.querySelectorAll(".sel")) x.classList.remove("sel"); s.classList.add("sel");
-    box.innerHTML = `${d.i ? `<img src="${d.i}" alt="">` : ""}<div><div class="t">${esc(d.n)}</div><div class="d">${esc(d.d || "")}</div>${d.r ? d.r.split("\n").map(l => `<div class="d" style="color:var(--gold-2)">${esc(l)}</div>`).join("") : ""}${d.g ? `<div class="d" style="color:var(--bad)">${esc(d.g)}</div>` : ""}${d.l ? `<div class="d">${esc(d.l)}</div>` : ""}<div class="lore" hidden></div>${d.id ? `<a class="wl" href="guide.html#id=${+d.id}">${T("Ver ficha en la guía")}</a> · ` : ""}<a class="wl" href="${WIKI}${encodeURIComponent(d.w.replace(/ /g, "_"))}" target="_blank" rel="noopener">${T("Ver en la wiki")}</a></div>`;
+    box.innerHTML = `${d.i ? `<img src="${d.i}" alt="">` : ""}<div><div class="t">${esc(d.n)}</div><div class="d">${esc(d.d || "")}</div>${d.r ? d.r.split("\n").map(l => `<div class="d" style="color:var(--gold-2)">${esc(l)}</div>`).join("") : ""}${d.g ? `<div class="d" style="color:var(--bad)">${esc(d.g)}</div>` : ""}${d.u ? `<div class="d" style="color:var(--gold-2)">${esc(d.u)}</div>` : ""}${d.l ? `<div class="d">${esc(d.l)}</div>` : ""}<div class="lore" hidden></div>${d.id ? `<a class="wl" href="guide.html#id=${+d.id}">${T("Ver ficha en la guía")}</a> · ` : ""}<a class="wl" href="${WIKI}${encodeURIComponent(d.w.replace(/ /g, "_"))}" target="_blank" rel="noopener">${T("Ver en la wiki")}</a></div>`;
     if (d.id) itemText(d.id).then(x => { const el = box.querySelector(".lore"); if (!x || !el || !s.classList.contains("sel")) return; // still the item on screen
       el.innerHTML = (x.n && x.n !== d.n ? `<div class="on">${esc(x.n)}</div>` : "") + (x.d ? `<div class="ld">${esc(x.d)}</div>` : ""); el.hidden = !el.innerHTML; }); });
   // Official name and description from the game (gamedata/itemtext_<lang>.json, served from the bucket; optional): loaded the
@@ -616,7 +619,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     const c = CUR; if (!c) return;
     const q = ($("#q").value || "").trim().toLowerCase();
     const cats = GROUPS.find(g => g[0] === group)[1];
-    const src = mode === "missing" ? missingFor(c) : c.all, gone = mode === "missing" ? goneFor(c) : new Map();
+    const src = mode === "missing" ? missingFor(c) : c.all.concat(spentItems(c)), gone = mode === "missing" ? goneFor(c) : new Map();
     let items = src.filter(i => (!cats || cats.includes(i.cat)) && (!q || i.name.toLowerCase().includes(q) || (i.aow || "").toLowerCase().includes(q)));
     const nGone = items.filter(i => gone.has(i.id)).length; if (hideGone) items = items.filter(i => !gone.has(i.id));
     const ORDER = ["melee_armaments", "ranged_and_catalysts", "shields", "arrows_and_bolts", "head", "chest", "arms", "legs", "talismans", "ashes_of_war", "ashes", "sorceries", "incantations", "tools", "crafting_materials", "bolstering_materials", "key_items", "info", "gestures"];
@@ -627,9 +630,9 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
       const gt = $("#goneToggle"); if (gt) gt.onclick = () => { hideGone = !hideGone; try { localStorage.setItem("tl.hideGone", hideGone ? "1" : "0"); } catch (e) {} renderInv(); }; }
     else $("#count").textContent = T("{0} objetos", items.length);
     const cell = i => { const img = iconUrl(i); const e = DB.items[i.id] || (i.kind === "weapon" ? DB.items[i.id - (i.id % 10000)] : null) || { loc: i.loc }; const u = canUse(c, i);
-      const meta = [CAT_ES[i.cat] || i.cat, subEs(i.sub), i.infusion && i.infusion !== "Standard" ? i.infusion : null, i.aow ? T("Ceniza: {0}", i.aow) : null, i.qty > 1 ? "×" + i.qty : null, i.stored ? T("en el cofre") : null, i.kind === "weapon" && i.maxLevel ? `+${i.level}/${i.maxLevel}` : null, useMeta(u)].filter(Boolean).join(" · ");
+      const meta = [CAT_ES[i.cat] || i.cat, subEs(i.sub), i.infusion && i.infusion !== "Standard" ? i.infusion : null, i.aow ? T("Ceniza: {0}", i.aow) : null, i.qty > 1 ? "×" + i.qty : null, i.stored ? T("en el cofre") : null, i.spent !== undefined ? T("usado o entregado") : null, i.kind === "weapon" && i.maxLevel ? `+${i.level}/${i.maxLevel}` : null, useMeta(u)].filter(Boolean).join(" · ");
       const g = gone.get(i.id);
-      return `<div class="cell${i.missing ? " miss" : ""}${g !== undefined ? " gone" : ""}${i.stored ? " stored" : ""}${useCls(u)}" data-item="${esc(JSON.stringify({ id: i.id, n: i.display, w: wikiName(i), d: meta, r: reqLine(u), g: g !== undefined ? T("Ya no se puede conseguir en esta partida.") + (g ? " " + g : "") : "", l: e && e.loc ? e.loc.replace(/\s+([.,;])/g, "$1").replace(/\s{2,}/g, " ") + (e.locd ? " " + T("(borrador generado por IA, sin verificar)") : "") : "", i: img || "" }))}" role="button" tabindex="0" title="${esc(i.display)}">${g !== undefined ? `<span class="gonetag">✕</span>` : ""}${img ? `<img src="${img}" alt="" loading="lazy">` : `<span class="nm">${esc(i.display)}</span>`}${i.qty > 1 ? `<span class="q">${i.qty}</span>` : ""}${i.kind === "weapon" && i.level ? `<span class="lv">+${i.level}</span>` : ""}</div>`; };
+      return `<div class="cell${i.missing ? " miss" : ""}${i.spent !== undefined ? " spent" : ""}${g !== undefined ? " gone" : ""}${i.stored ? " stored" : ""}${useCls(u)}" data-item="${esc(JSON.stringify({ id: i.id, n: i.display, w: wikiName(i), d: meta, r: reqLine(u), g: g !== undefined ? T("Ya no se puede conseguir en esta partida.") + (g ? " " + g : "") : "", u: i.spent !== undefined ? T("Ya no está en el inventario, pero lo conseguiste.") + (i.spent ? " " + i.spent : "") : "", l: e && e.loc ? e.loc.replace(/\s+([.,;])/g, "$1").replace(/\s{2,}/g, " ") + (e.locd ? " " + T("(borrador generado por IA, sin verificar)") : "") : "", i: img || "" }))}" role="button" tabindex="0" title="${esc(i.display)}">${g !== undefined ? `<span class="gonetag">✕</span>` : ""}${img ? `<img src="${img}" alt="" loading="lazy">` : `<span class="nm">${esc(i.display)}</span>`}${i.qty > 1 ? `<span class="q">${i.qty}</span>` : ""}${i.kind === "weapon" && i.level ? `<span class="lv">+${i.level}</span>` : ""}</div>`; };
     if (mode === "missing" && group === "Todo") {
       // "No tengo · Todo" is long (hundreds): one header per category with its count; the big armor groups start folded
       const byCat = new Map(); for (const i of items) (byCat.get(i.cat) || byCat.set(i.cat, []).get(i.cat)).push(i);

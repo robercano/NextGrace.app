@@ -18,6 +18,11 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Objetos clave entregados cuentan como conseguidos** (`tl-v167`, 2026-12-17). Deja que el companion suba el save de
+  Arcano (o vuelve a abrirlo) → Inventario → "No tengo" → Clave: ya no salen Alexander's Innards, Dark Moon Ring,
+  Fingerslayer Blade, Cursemark of Death, Valkyrie's Prosthesis, Weathered Dagger, Seedbed Curse, Deathroot, Shabriri
+  Grape… En "Tengo" → Clave salen atenuados con "usado o entregado" y el detalle dice a quién se lo diste. Si algún objeto
+  de la lista lo tienes de verdad en el inventario, o alguno que diste sigue en "No tengo", apúntalo aquí.
 - [ ] **Diallos tras Rykard** (datos, assets 8117c0c, 2026-12-17, sin versión de la web). Vuelve a leer el save de Arcano
   (o deja que el companion lo suba) → Progreso → Misiones de NPC: Diallos sale en "Fallidas" con "⛔ Bloqueo: Si vences a
   Rykard antes de que Diallos se mude al Volcano Manor…" y ya no te manda a Academy Gate Town. En Gabriell y en partidas
@@ -496,6 +501,13 @@ from R2 under `/gamedata/`, like the icons):
 - Collection / checklist (decided 2026-11-05, inspired by CyberGiant's Automatic Checklist; no new tab, no checkboxes — the save decides):
   - [x] Progress tab: "Colección" pane, one bar per collectible category (weapons, shields, armor, talismans, ashes of war, spirit ashes, sorceries, incantations) with owned / total, DLC counted apart once the save has the DLC; tapping a row opens the inventory in "No tengo" for that group.
   - [x] Inventory "No tengo": items that can no longer be obtained in this playthrough are marked ✕ (grey) with the reason in the detail and a link to hide/show them; rules in `data/unobtainable.json` (`{"boss": name}` = closed once that boss is dead, `{"owns": item}` = exclusive reward). Seeded with the documented cases (Volcano Manor contracts after Rykard, Seluvis's puppets after Astel, Bolt of Gransax after Maliketh, Millicent's choice, Alexander's shard); the Sellen/Jerren rewards were checked against a finished save and are NOT exclusive. Grow the table as cases are confirmed (DLC: Leda/Ansbach/Thiollier/Jolán choices).
+  - [x] Key items used up or handed to an NPC (2026-12-17, `tl-v167`): the save no longer holds them (Alexander's Innards given
+    to Jar-Bairn, Dark Moon Ring, Fingerslayer Blade, Cursemark of Death…), so "No tengo" listed them as missing. Rules in
+    `data/unobtainable.json` → `spent` (`when` = quest hand-over flag from gamedata/quests.json, `{boss}`, `{item}`);
+    `Pipeline.computeSpent` → `c.spent`; they count as obtained (out of "No tengo", dimmed "usado o entregado" in "Tengo"),
+    the summary carries `spentItems` (MCP `missing_items`/`owned_items`, advisor context, PROMPT_VERSION 11). Pending: bell
+    bearings given to the Twin Maiden Husks and prayerbooks/scrolls given to NPCs are consumed too; they need the shop
+    unlock flags from the game params (ShopLineupParam) to be marked the same way.
   - [x] Inventory "No tengo · Todo": one folding header per category with its count; armor and key items start folded. (Consumables were never in that list: the catalog only holds collectibles.)
 - [x] MCP server (2026-11-07): `/mcp` with OAuth 2.1 over the Steam login (`functions/_oauth.js`, `functions/mcp.js`); read tools + route-writing tools; connections listed/revoked in the account sheet; moderators only (`MCP_BETA` in `functions/_oauth.js`; `"advisor"` opens it to everyone with the advisor). Works as a remote connector from claude.ai, the Claude app and Claude Code; this replaced the old `/mcp/<token>` idea and the "OAuth of our own" item. Ideas: resources (the report as a resource), prompts ("plan my hour"), per-connection scopes chosen on the consent page.
 - [x] Routes on the map (2026-11-07): per-character ordered stops in D1 (`routes`), the advisor's report ends with a ```route block (PROMPT_VERSION 4) that becomes the route; map panel with numbered pins, dashed line, tick/delete, 30 s refresh; advisor tab links to it. The MCP server writes routes too (`set_route` / `add_stop` / `mark_stop` / `clear_route`).

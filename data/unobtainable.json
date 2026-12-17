@@ -89,5 +89,277 @@
         "en": "Alexander's quest was completed: this shard only drops if he is killed earlier."
       }
     }
+  ],
+  "_about_spent": "'spent': key items that leave the inventory once used or handed to an NPC, so a finished save no longer holds them although the character did get them. They count as obtained (not in 'No tengo'). 'when': event flag id (number), {any|all: [...]}, {boss: name}, {item: name} = owned now. Flags are the quest steps of gamedata/quests.json (nextgrace-assets) for that hand-over. Checked against Arcano (finished quests, 2026-12-17).",
+  "spent": [
+    {
+      "items": [
+        "Alexander's Innards"
+      ],
+      "when": {
+        "any": [
+          1039449289,
+          400460,
+          {
+            "item": "Companion Jar"
+          }
+        ]
+      },
+      "why": {
+        "es": "Se los diste a Jar-Bairn (te dio el Companion Jar).",
+        "en": "You gave them to Jar-Bairn (he gave you the Companion Jar)."
+      }
+    },
+    {
+      "items": [
+        "Fingerslayer Blade"
+      ],
+      "when": 400391,
+      "why": {
+        "es": "Se la entregaste a Ranni.",
+        "en": "You handed it to Ranni."
+      }
+    },
+    {
+      "items": [
+        "Carian Inverted Statue"
+      ],
+      "when": 34117500,
+      "why": {
+        "es": "La usaste en el Carian Study Hall para subir a la Divine Tower of Liurnia.",
+        "en": "You used it in the Carian Study Hall to reach the Divine Tower of Liurnia."
+      }
+    },
+    {
+      "items": [
+        "Dark Moon Ring"
+      ],
+      "when": 400393,
+      "why": {
+        "es": "Se lo pusiste a Ranni.",
+        "en": "You put it on Ranni's finger."
+      }
+    },
+    {
+      "items": [
+        "Cursemark of Death"
+      ],
+      "when": {
+        "any": [
+          400333,
+          12039161
+        ]
+      },
+      "why": {
+        "es": "Se la diste a Fia.",
+        "en": "You gave it to Fia."
+      }
+    },
+    {
+      "items": [
+        "Seluvis's Potion"
+      ],
+      "when": {
+        "any": [
+          1034509346,
+          1034509347
+        ]
+      },
+      "why": {
+        "es": "Se la diste a quien eligió Seluvis (Nepheli, Gideon o el Dung Eater).",
+        "en": "You gave it to Seluvis's target (Nepheli, Gideon or the Dung Eater)."
+      }
+    },
+    {
+      "items": [
+        "Amber Starlight"
+      ],
+      "when": 400145,
+      "why": {
+        "es": "Se la diste a Seluvis (a cambio del Amber Draught).",
+        "en": "You gave it to Seluvis (for the Amber Draught)."
+      }
+    },
+    {
+      "items": [
+        "Unalloyed Gold Needle"
+      ],
+      "when": 1050389255,
+      "why": {
+        "es": "Se la diste a Millicent para curarla.",
+        "en": "You gave it to Millicent to cure her."
+      }
+    },
+    {
+      "items": [
+        "Valkyrie's Prosthesis"
+      ],
+      "when": 1038519257,
+      "why": {
+        "es": "Se la diste a Millicent.",
+        "en": "You gave it to Millicent."
+      }
+    },
+    {
+      "items": [
+        "Weathered Dagger"
+      ],
+      "when": 11109625,
+      "why": {
+        "es": "Se la diste a D.",
+        "en": "You gave it to D."
+      }
+    },
+    {
+      "items": [
+        "Rya's Necklace"
+      ],
+      "when": 1037429210,
+      "why": {
+        "es": "Se lo devolviste a Rya.",
+        "en": "You returned it to Rya."
+      }
+    },
+    {
+      "items": [
+        "Shabriri Grape"
+      ],
+      "when": {
+        "any": [
+          1039409205,
+          1039409206
+        ]
+      },
+      "why": {
+        "es": "Se las diste a Hyetta.",
+        "en": "You gave them to Hyetta."
+      }
+    },
+    {
+      "items": [
+        "Fingerprint Grape"
+      ],
+      "when": 1036499206,
+      "why": {
+        "es": "Se la diste a Hyetta.",
+        "en": "You gave it to Hyetta."
+      }
+    },
+    {
+      "items": [
+        "Seedbed Curse"
+      ],
+      "when": 35009333,
+      "why": {
+        "es": "Las usaste en el cuerpo del Dung Eater.",
+        "en": "You used them on the Dung Eater's body."
+      }
+    },
+    {
+      "items": [
+        "Deathroot"
+      ],
+      "when": 400239,
+      "why": {
+        "es": "Se las diste a Gurranq.",
+        "en": "You gave them to Gurranq."
+      }
+    },
+    {
+      "items": [
+        "The Stormhawk King"
+      ],
+      "when": 11109921,
+      "why": {
+        "es": "Se la diste a Nepheli.",
+        "en": "You gave it to Nepheli."
+      }
+    },
+    {
+      "items": [
+        "Sellen's Primal Glintstone"
+      ],
+      "when": {
+        "any": [
+          1034509255,
+          1034509256
+        ]
+      },
+      "why": {
+        "es": "La usaste para darle un cuerpo nuevo a Sellen.",
+        "en": "You used it to give Sellen a new body."
+      }
+    },
+    {
+      "items": [
+        "Sewing Needle"
+      ],
+      "when": {
+        "any": [
+          31159202,
+          31159205
+        ]
+      },
+      "why": {
+        "es": "Se la devolviste a Boc.",
+        "en": "You returned it to Boc."
+      }
+    },
+    {
+      "items": [
+        "Gold Sewing Needle"
+      ],
+      "when": 60805,
+      "why": {
+        "es": "Se la diste a Boc.",
+        "en": "You gave it to Boc."
+      }
+    },
+    {
+      "items": [
+        "Secret Rite Scroll"
+      ],
+      "when": 400620,
+      "why": {
+        "es": "Se lo diste a Ansbach.",
+        "en": "You gave it to Ansbach."
+      }
+    },
+    {
+      "items": [
+        "Messmer's Kindling"
+      ],
+      "when": {
+        "any": [
+          20019255,
+          {
+            "boss": "Promised Consort Radahn"
+          }
+        ]
+      },
+      "why": {
+        "es": "La usaste para quemar el árbol sellado de Enir-Ilim.",
+        "en": "You used it to burn the sealing tree to Enir-Ilim."
+      }
+    },
+    {
+      "items": [
+        "Heart of Bayle"
+      ],
+      "when": {
+        "any": [
+          {
+            "item": "Bayle's Flame Lightning"
+          },
+          {
+            "item": "Bayle's Tyranny"
+          }
+        ]
+      },
+      "why": {
+        "es": "La cambiaste en el altar de comunión dracónica.",
+        "en": "You traded it at a Dragon Communion altar."
+      }
+    }
   ]
 }

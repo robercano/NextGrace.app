@@ -227,6 +227,29 @@ test("data: unobtainable rules name real items and bosses", () => {
   for (const r of rules) { for (const n of r.items) assert.ok(names.has(n), "item " + n); if (r.when.boss) assert.ok(bosses.has(r.when.boss), "boss " + r.when.boss); if (r.when.owns) assert.ok(names.has(r.when.owns), "owns " + r.when.owns); }
 });
 
+test("data: spent rules (key items used or handed over) name real catalogue key items, bosses and owned items", () => {
+  const items = JSON.parse(readFileSync("data/items.json", "utf8")).items, flags = JSON.parse(readFileSync("data/flags.json", "utf8")), spent = JSON.parse(readFileSync("data/unobtainable.json", "utf8")).spent;
+  const keyNames = new Set(Object.values(items).filter(e => !e.f && e.c === "key_items").map(e => e.n)), names = new Set(Object.values(items).map(e => e.n)), bosses = new Set(flags.bosses.map(b => b.name));
+  assert.ok(Array.isArray(spent) && spent.length > 10);
+  const walk = w => { if (typeof w === "number") return assert.ok(w > 0); if (w.any || w.all) return (w.any || w.all).forEach(walk); if (w.boss) return assert.ok(bosses.has(w.boss), "boss " + w.boss); assert.ok(w.item && names.has(w.item), "item " + JSON.stringify(w)); };
+  for (const r of spent) { for (const n of r.items) assert.ok(keyNames.has(n), "key item " + n); walk(r.when); assert.ok(r.why && r.why.es && r.why.en); }
+});
+
+test("pipeline: a key item handed to an NPC counts as obtained (Alexander's Innards → Jar-Bairn)", async () => {
+  const sb = { console, URL, TextDecoder, TextEncoder, localStorage: { getItem: () => null, setItem() {}, removeItem() {} } }; sb.self = sb; vm.createContext(sb);
+  for (const f of ["src/ersave.js", "src/rules.js", "src/pipeline.js"]) vm.runInContext(readFileSync(f, "utf8"), sb, { filename: f });
+  const get = f => JSON.parse(readFileSync(f, "utf8"));
+  const P = sb.Pipeline.create({ DB: get("data/items.json"), FLAGS: get("data/flags.json"), REQS: get("data/reqs.json"), UNOBT: get("data/unobtainable.json"), PICKUPS: null, QUESTS: null, lang: "es" });
+  const INNARDS = 0x4000201E, jar = { id: 0x200008A2, name: "Companion Jar" };
+  assert.equal(P.computeSpent({ all: [jar] }, () => false).get(INNARDS), "Se los diste a Jar-Bairn (te dio el Companion Jar).");
+  assert.ok(P.computeSpent({ all: [] }, id => id === 400460).has(INNARDS), "the quest flag alone is enough");
+  assert.equal(P.computeSpent({ all: [] }, () => false).size, 0, "nothing handed over: nothing spent");
+  assert.ok(!P.computeSpent({ all: [jar, { id: INNARDS, name: "Alexander's Innards" }] }, () => false).has(INNARDS), "still owned: not spent");
+  assert.ok(P.computeSpent({ all: [] }, id => id === 1037429210).has(0x40001FC8), "Rya's Necklace resolves to the catalogue id, not the hidden copy");
+  const kept = JSON.parse(JSON.stringify(P.slim({ enriched: { inventory: [], keyItems: [], storage: [], storageKeys: [], equipped: {} }, spent: new Map([[INNARDS, "x"]]) })));
+  P.restore(kept); assert.equal(kept.spent.get(INNARDS), "x");
+});
+
 test("data: boss_places.json names real bosses, regions and places", () => {
   const flags = JSON.parse(readFileSync("data/flags.json", "utf8")), places = JSON.parse(readFileSync("data/places.json", "utf8")).places;
   const BP = JSON.parse(readFileSync("data/overrides/boss_places.json", "utf8"));

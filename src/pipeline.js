@@ -3,10 +3,11 @@
  * both read a save the same way.
  *
  *   const P = Pipeline.create({ DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS, lang })   (data/*.json and gamedata/*.json, as loaded)
- *   P.prep(save, { probe })   → enriches every character in place: enriched, all, progress, gone, quests (event flags dropped)
+ *   P.prep(save, { probe })   → enriches every character in place: enriched, all, progress, gone, spent, quests (event flags dropped)
  *   P.R                       → Rules.create(DB, REQS)
  *   P.computeGone(c, flag)    → Map id → why, items this playthrough can no longer obtain (data/unobtainable.json)
- *   P.publish(root)           → sets root.TL_USE/TL_WEIGHT/TL_LOAD/TL_QUESTS/TL_AR, read by Cloud.summarize (src/cloud.js)
+ *   P.computeSpent(c, flag)   → Map id → why, key items the character had and used up or handed to an NPC (unobtainable.json "spent")
+ *   P.publish(root)           → sets root.TL_ITEM_NAME/TL_USE/TL_WEIGHT/TL_LOAD/TL_QUESTS/TL_AR, read by Cloud.summarize (src/cloud.js)
  *   P.slim(c)                 → what is kept of a prepared character (localStorage tl.last, and the account's copy of the
  *                               sheet, /api/sheet): JSON-safe, without the raw save structures; P.restore(c) undoes it
  *
@@ -17,6 +18,8 @@
     const { DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS } = o, lang = () => (typeof o.lang === "function" ? o.lang() : o.lang) || "es";
     const ERSave = root.ERSave, R = root.Rules.create(DB, REQS);
     const BY_NAME = new Map(); for (const [id, e] of Object.entries(DB.items)) if (!BY_NAME.has(e.n)) BY_NAME.set(e.n, +id);
+    // same, but the catalogue entry when a name has several ids (Rya's Necklace, Unalloyed Gold Needle: hidden `f` copies first)
+    const CAT_BY_NAME = new Map(); for (const [id, e] of Object.entries(DB.items)) if (!e.f && !CAT_BY_NAME.has(e.n)) CAT_BY_NAME.set(e.n, +id);
 
     // A boss counts as defeated when its flag is set, or any of its alternative flags (b.alt): some fights set a different flag
     // depending on where they end (Lansseax killed at Abandoned Coffin vs at Rampartside Path), or the 9xxx boss flag and the
@@ -29,6 +32,17 @@
       const holds = w => w.boss ? bossDone(bossByName.get(w.boss), flag) : w.owns ? haveNames.has(w.owns) : w.flag ? !!flag(w.flag) : false;
       for (const r of UNOBT.rules) if (holds(r.when || {})) for (const n of r.items) { const id = BY_NAME.get(n); if (id && !haveNames.has(n)) gone.set(id, r.why && (r.why[lang()] || r.why.es) || ""); }
       return gone;
+    }
+    // Key items that leave the inventory once used or handed over (Alexander's Innards to Jar-Bairn, the Dark Moon Ring to Ranni…):
+    // the save no longer holds them, but the character did get them. UNOBT.spent rules: { items, when, why }; `when` is a flag id,
+    // {any|all: [...]}, {boss: name}, {item: name} (owned now). Not owned + condition holds → spent (counts as obtained).
+    function computeSpent(c, flag) {
+      const spent = new Map(); if (!UNOBT || !Array.isArray(UNOBT.spent)) return spent;
+      const bossByName = new Map(FLAGS.bosses.map(b => [b.name, b])), haveNames = new Set(c.all.map(i => i.name));
+      const holds = w => w == null ? false : typeof w === "number" ? flag(w) === true : Array.isArray(w.any) ? w.any.some(holds) : Array.isArray(w.all) ? w.all.length > 0 && w.all.every(holds)
+        : w.boss ? bossDone(bossByName.get(w.boss), flag) : w.item ? haveNames.has(w.item) : false;
+      for (const r of UNOBT.spent) if (holds(r.when)) for (const n of r.items) { const id = CAT_BY_NAME.get(n); if (id && !haveNames.has(n)) spent.set(id, r.why && (r.why[lang()] || r.why.es) || ""); }
+      return spent;
     }
 
     // opts.probe: event-flag ids to report per character (diagnostics, index.html#flags=…) → c.flagProbe
@@ -46,6 +60,7 @@
             // flags of the world pickups the game data knows (gamedata/pickups_pos.json): lets the map tell a looted spot from an untouched one
             pickedFlags: PICKUPS && PICKUPS.pickups ? [...new Set(PICKUPS.pickups.map(p => p.flag).filter(f => f && flag(f)))] : [] };
           c.gone = computeGone(c, flag);
+          c.spent = computeSpent(c, flag);
           if (QUESTS && root.Quests) { const bossByName = new Map(FLAGS.bosses.map(b => [b.name, b])), haveNames = new Set(c.all.map(i => i.name));
             c.quests = root.Quests.evaluate(QUESTS, { flag, boss: n => bossDone(bossByName.get(n), flag), item: n => haveNames.has(n) }); }
           if (opts.probe && opts.probe.length) c.flagProbe = { set: opts.probe.filter(i => flag(i) === true), unknown: opts.probe.filter(i => flag(i) === null) };
@@ -57,7 +72,7 @@
 
     // what Cloud.summarize reads from the page (kept as globals so cloud.js stays independent of the sheet)
     function publish(r) {
-      r.TL_USE = (c, it) => R.canUse(c, it); r.TL_WEIGHT = it => R.weightOf(it); r.TL_LOAD = c => R.equipLoad(c); r.TL_QUESTS = QUESTS;
+      r.TL_ITEM_NAME = id => DB.items[id] ? DB.items[id].n : null; r.TL_USE = (c, it) => R.canUse(c, it); r.TL_WEIGHT = it => R.weightOf(it); r.TL_LOAD = c => R.equipLoad(c); r.TL_QUESTS = QUESTS;
       // attack rating from the game params (gamedata/ar.json) with the character's effective stats, one- and two-handed, and the
       // real scaling letters of this weapon and affinity; null until ar.json is loaded (or when it is not published)
       r.TL_AR = (c, it) => { const AR = root.AR; if (!AR || !AR.ready) return null; const st = R.effStats(c), a1 = AR.compute(it.id, it.level, st, false); if (!a1) return null; const a2 = AR.compute(it.id, it.level, st, true); return { ar: a1.total, ar2: a2 && a2.total !== a1.total ? a2.total : undefined, sc: Object.fromEntries(Object.entries(a1.scaling).filter(([, v]) => v !== "-")) }; };
@@ -68,6 +83,7 @@
     function slim(c) {
       if (c.error) return c; const o = Object.assign({}, c); for (const k of DROP) delete o[k];
       if (c.gone && !Array.isArray(c.gone) && typeof c.gone.entries === "function") o.gone = [...c.gone.entries()]; // a Map would turn into {} in JSON
+      if (c.spent && !Array.isArray(c.spent) && typeof c.spent.entries === "function") o.spent = [...c.spent.entries()];
       return o;
     }
     function restore(c) {
@@ -76,11 +92,12 @@
       if (c.greatRuneHandle === undefined && c.enriched && c.enriched.equipped) { c.enriched.equipped.greatRune = null; c.grStale = true; }
       c.all = c.enriched.inventory.concat(c.enriched.keyItems, c.enriched.storage, c.enriched.storageKeys).filter(R.real);
       c.gone = new Map(Array.isArray(c.gone) ? c.gone : []);
+      c.spent = new Map(Array.isArray(c.spent) ? c.spent : []); // sheets kept before tl-v167 have none until the save is read again
       if (QUESTS && root.Quests && c.quests) c.quests = root.Quests.reconcile(QUESTS, c.quests); // results kept from an older quests.json
       return c;
     }
 
-    return { R, prep, computeGone, publish, slim, restore };
+    return { R, prep, computeGone, computeSpent, publish, slim, restore };
   }
   root.Pipeline = { create };
 })(typeof self !== "undefined" ? self : this);

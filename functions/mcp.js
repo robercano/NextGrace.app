@@ -123,6 +123,7 @@ const tools = {
       const a2 = armorW.get(e.n); const extra = a2 ? (a2.w ? ", weight " + a2.w : "") + (a2.stored ? ", in the chest" : "") : "";
       out.push(`- ${name} (${CAT_LABEL[e.c]}${e.dlc ? ", DLC" : ""}${extra})`);
     }
+    for (const n of row.S.spentItems || []) { if (!catKeys.includes("key_items") || seen.has(n) || (q && !n.toLowerCase().includes(q))) continue; seen.add(n); out.push(`- ${n} (key item, already used or handed over)`); }
     if (!out.length) return "Nothing owned for that filter.";
     return `${out.length} owned${out.length > limit ? `, first ${limit}` : ""}:\n` + out.slice(0, limit).join("\n");
   },
@@ -130,6 +131,7 @@ const tools = {
     const row = await charRow(context, u, a.char_key); const DB = await asset(context, "/data/items.json");
     const have = new Set(); const nm = id => { const e = DB.items[id]; return e ? e.n.replace(/\s\+\d+$/, "").toLowerCase() : null; };
     for (const id of row.S.haveKeys || []) { const e = DB.items[id] || DB.items[Math.floor(id / 10000) * 10000]; if (e) have.add(e.n.replace(/\s\+\d+$/, "").toLowerCase()); }
+    for (const n of row.S.spentItems || []) have.add(String(n).toLowerCase()); // key items used up or handed to an NPC: obtained
     const cat = (a.category || "").toLowerCase(), q = (a.query || "").toLowerCase(), limit = Math.min(Math.max(a.limit | 0 || 40, 1), 200);
     const catKeys = Object.keys(CAT_LABEL).filter(k => !cat || CAT_LABEL[k].includes(cat) || k.includes(cat) || (cat === "armor" && ["head", "chest", "arms", "legs"].includes(k)));
     const out = [];
