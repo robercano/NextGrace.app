@@ -543,14 +543,18 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     // shown at goes on the second line with its own wiki link
     let p = findPlace(name), title = wl(p ? p.article || p.name : name, esc(p ? p.name : name)), kind = T("Lugar"), at0 = "";
     if (!p) { const b = F.bosses.find(x => x.name.toLowerCase() === name.toLowerCase()); if (b) { p = bossPlace(b); kind = T("Jefe"); title = wl(b.name); } }
-    if (!p) { const g = F.graces.find(x => x.name.toLowerCase() === name.toLowerCase()); if (g) { p = findPlace(g.name) || findPlace(g.region); kind = T("Gracia"); title = wl(g.name); } }
+    // a grace (from the progress list): its own pin when it has one, else its region; the popup reads like the grace marker's
+    const g = F.graces.find(x => x.name.toLowerCase() === name.toLowerCase()); let gnote = "";
+    if (g && kind !== T("Jefe")) { p = p || findPlace(g.region); kind = T("Gracia"); title = wl(g.name);
+      const CK = CUR ? Marks.charKey(CUR) : null, done = CUR && CUR.progress && CUR.progress.graces.includes(g.id) || CK && Marks.load(CK).has("grace:" + g.id);
+      gnote = ` · ${esc(g.region)}${CUR ? " · " + (done ? T("visitada") : T("pendiente")) : ""}`; }
     const item = h.get("q");
     if (item && DB && Object.values(DB.items).some(e => e.n === item)) { kind = T("Objeto"); title = wl(item); }
-    if (!p) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${T("No tengo coordenadas de este sitio todavía.")}</div></div>`).openOn(map); return true; }
+    if (!p) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${gnote ? T("Gracia") + gnote + "<br>" : ""}${T("No tengo coordenadas de este sitio todavía.")}</div></div>`).openOn(map); return true; }
     if (kind !== T("Lugar") && p.name.toLowerCase() !== name.toLowerCase() || kind === T("Objeto")) at0 = " · " + T("en {0}", wl(p.article || p.name, esc(p.name)));
     const lay = layerOf(p); if ($("#layerSel").value !== lay) { $("#layerSel").value = lay; setBg(lay); render(); }
     map.setView(at(p), 0, { animate: false });
-    L.popup({ offset: [0, -8] }).setLatLng(at(p)).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${kind}${at0} · ${esc(placeKind(p))}</div></div>`).openOn(map);
+    L.popup({ offset: [0, -8] }).setLatLng(at(p)).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${kind}${at0}${gnote || " · " + esc(placeKind(p))}</div></div>`).openOn(map);
     return true;
   })() || (() => { // no focus asked: say why the map is empty (a focus popup from the advisor/report wins over these notes)
     if (CUR && !CUR.progress) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${T("Falta el progreso")}</h4><div class="m">${T('Esta copia de la partida se guardó con una versión anterior. Vuelve a abrir tu .sl2 en la <a href="./">ficha</a> para ver gracias y jefes visitados.')}</div></div>`).openOn(map); }

@@ -18,6 +18,11 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Gracias de Progreso → mapa** (`tl-v191`, 2026-12-17). En la ficha → Progreso → Gracias, toca el nombre de una gracia:
+  ya no abre la wiki, abre el mapa centrado en ella con su popup ("Gracia · zona · visitada/pendiente"); el nombre del
+  popup es el que lleva a la wiki. Una gracia sin coordenadas cae en el pin de su zona; si tampoco hay, sale "No tengo
+  coordenadas" con el enlace a la wiki igualmente. Jefes y objetos siguen yendo a la wiki directamente.
+
 - [ ] **Gracias de Leyndell tras las cenizas** (`tl-v190`, 2026-12-17). Al arder Leyndell el juego borra las gracias de la
   Royal Capital y enciende las de la Ashen Capital; ahora, en cuanto hay una gracia de la Ashen Capital, las 9 de la Royal
   Capital cuentan como hechas (también las 4 que no tienen pareja en cenizas: ya no se pueden alcanzar y el save no dice cuáles

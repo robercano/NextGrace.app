@@ -507,7 +507,8 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     return { grace: g => at(gpos.get(g.id), g.region), boss: b => at(bpos.get(b.id), b.region), item: id => (itemPos.get(id) || []).some(pk => f.seen(pk.x, pk.y, pk.layer)) };
   }
   if (self.Spoilers) Spoilers.onChange(() => { if (CUR) renderProgress(CUR); });
-  // progress tab: tiles → tappable lists (pending / done / all) with a link to the map pre-filtered
+  // progress tab: tiles → tappable lists (pending / done / all) with a link to the map pre-filtered; a grace opens the map on it
+// (its popup there links to the wiki), the other rows go straight to the wiki
   // (spoiler-free mode: pending entries outside the fog are left out of the list and counted in a "🔒 N hidden" line; PL.reveal
   // holds the lists the user chose to show anyway, for this visit only)
   const PL = { view: null, state: "todo", q: "", reveal: new Set() };
@@ -539,7 +540,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
       const groups = new Map(); for (const x of rows) { const g = S.group(x); (groups.get(g) || groups.set(g, []).get(g)).push(x); }
       const row = x => { const done = !!S.done(x), nm = nameOf(x), fromSave = S.k === "boss" ? bd.has(x.id) : S.k === "grace" ? gv.has(x.id) : picked.has(x.id) || have.has(x.id);
         const it = S.k === "item" ? { id: x.id, name: x.e.n, kind: x.e.k } : { name: nm, kind: S.k };
-        return `<div class="row${done ? " done" : ""}"><div class="n">${S.k === "item" ? ic(it) : ""}${link(it, esc(nm))}${x.rem ? `<span class="tag">${T("remembranza")}</span>` : ""}</div><div class="q">${done ? (fromSave ? "✓" : T("✓ a mano")) : markBtn(S.k, x.id)}</div>${S.k === "item" && x.e.loc ? `<div class="m">${esc(x.e.loc)}${x.e.locd ? ` <span class="help">${T("(borrador generado por IA, sin verificar)")}</span>` : ""}</div>` : ""}</div>`; };
+        return `<div class="row${done ? " done" : ""}"><div class="n">${S.k === "item" ? ic(it) : ""}${S.k === "grace" ? `<a class="wl" href="map.html#focus=${encodeURIComponent(nm)}" title="${T("Ver en el mapa")}">${esc(nm)}</a>` : link(it, esc(nm))}${x.rem ? `<span class="tag">${T("remembranza")}</span>` : ""}</div><div class="q">${done ? (fromSave ? "✓" : T("✓ a mano")) : markBtn(S.k, x.id)}</div>${S.k === "item" && x.e.loc ? `<div class="m">${esc(x.e.loc)}${x.e.locd ? ` <span class="help">${T("(borrador generado por IA, sin verificar)")}</span>` : ""}</div>` : ""}</div>`; };
       const seg = (v, l) => `<button class="cat" data-pls="${v}" aria-pressed="${PL.state === v}">${l}</button>`;
       panel = `<div class="pane frame plist"><div class="plh"><h3>${S.title} <span class="muted">${rows.length}</span></h3><a class="btn" href="map.html#${S.map}&s=${PL.state}${PL.q ? "&q=" + encodeURIComponent(PL.q) : ""}">${T("Ver en el mapa")}</a></div>
         ${S.help ? `<p class="help">${S.help}</p>` : ""}
