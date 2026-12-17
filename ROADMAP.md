@@ -18,32 +18,32 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
-- [ ] **Todos los pasos de misión en el mapa** (`tl-v170`, 2026-12-17). Capa "Misiones" con el filtro "Todo": salen todos
+- [x] **Todos los pasos de misión en el mapa** (✓ Rob, 17 dic) (`tl-v170`, 2026-12-17). Capa "Misiones" con el filtro "Todo": salen todos
   los pasos con lugar (azul = pendiente, azul brillante = siguiente, verde ✓ = hecho, rojo ✕ = fallido o ya imposible).
   "Pendiente" deja solo los siguientes pasos y "Hecho" los hechos y fallidos. Elige una misión en el desplegable de debajo
   (o "Ver solo esta misión" en un popup): pines numerados, línea punteada en orden, y debajo los pasos sin lugar en ese
   mapa (los de otra capa se pueden pulsar). En Progreso, cada misión tiene "Ver los pasos en el mapa".
 
-- [ ] **Misiones en el mapa del móvil** (`tl-v169`, 2026-12-17). En el móvil, con la sesión de Steam iniciada y sin pasar
+- [x] **Misiones en el mapa del móvil** (✓ Rob, 17 dic) (`tl-v169`, 2026-12-17). En el móvil, con la sesión de Steam iniciada y sin pasar
   por la ficha, abre el mapa: debe salir tu personaje (el que subió el companion) y la capa "Misiones" con sus pines.
   También vale la ventana de un jefe de región, p. ej. Progreso → Morgott, the Omen King → mapa: "Jefe · en Leyndell,
   Royal Capital · Región".
 
-- [ ] **Objetos clave entregados cuentan como conseguidos** (`tl-v167`–`tl-v170`, 2026-12-17). También en Progreso → Objetos únicos → Pendientes, en el mapa y en la guía. Incluye bell bearings dadas
+- [x] **Objetos clave entregados cuentan como conseguidos** (✓ Rob, 17 dic) (`tl-v167`–`tl-v170`, 2026-12-17). También en Progreso → Objetos únicos → Pendientes, en el mapa y en la guía. Incluye bell bearings dadas
   a las Twin Maiden Husks y libros de oraciones y pergaminos dados a Corhyn, Miriel, Sellen o Seluvis. Deja que el companion suba el save de
   Arcano (o vuelve a abrirlo) → Inventario → "No tengo" → Clave: ya no salen Alexander's Innards, Dark Moon Ring,
   Fingerslayer Blade, Cursemark of Death, Valkyrie's Prosthesis, Weathered Dagger, Seedbed Curse, Deathroot, Shabriri
   Grape… En "Tengo" → Clave llevan borde y ↪ dorados (`tl-v171`, Rob eligió la etiqueta dorada) y el detalle muestra el chip "Entregado" y a quién se lo diste. Si algún objeto
   de la lista lo tienes de verdad en el inventario, o alguno que diste sigue en "No tengo", apúntalo aquí.
-- [ ] **Diallos tras Rykard** (datos, assets 8117c0c, 2026-12-17, sin versión de la web). Vuelve a leer el save de Arcano
+- [x] **Diallos tras Rykard** (✓ Rob, 17 dic) (datos, assets 8117c0c, 2026-12-17, sin versión de la web). Vuelve a leer el save de Arcano
   (o deja que el companion lo suba) → Progreso → Misiones de NPC: Diallos sale en "Fallidas" con "⛔ Bloqueo: Si vences a
   Rykard antes de que Diallos se mude al Volcano Manor…" y ya no te manda a Academy Gate Town. En Gabriell y en partidas
   nuevas la misión muestra el aviso "Hazla antes de vencer a Rykard".
-- [ ] **Gideon tras Maliketh** (datos, assets 9493e60, 2026-12-17, sin versión de la web). Vuelve a leer el save de
+- [x] **Gideon tras Maliketh** (✓ Rob, 17 dic) (datos, assets 9493e60, 2026-12-17, sin versión de la web). Vuelve a leer el save de
   Arcano (o deja que el companion lo suba) → Progreso → Misiones de NPC: Gideon sale en "Fallidas" con "⛔ Bloqueo: Al vencer
   a Maliketh…", y en Nepheli el paso "Preguntar a Gideon por ella" sale tachado (✕) si no lo hiciste. Las pistas de Gideon
   dicen ahora dónde está (Roundtable Hold, su sala de estudio, con Ensha en la puerta).
-- [ ] **La ficha se actualiza sola sin mover la vista** (`tl-v164`, 2026-12-17). Con la sesión de Steam iniciada, deja la
+- [x] **La ficha se actualiza sola sin mover la vista** (✓ Rob, 17 dic) (`tl-v164`, 2026-12-17). Con la sesión de Steam iniciada, deja la
   ficha abierta en el portátil y juega en Frostbite hasta que el juego guarde (el companion sube el resumen). En un minuto
   como mucho debe salir "Ficha actualizada…" y cambiar los datos sin recargar: misma pestaña, mismo personaje, el filtro y
   la búsqueda del inventario intactos, lo desplegado (misiones, armas al máximo, explicaciones del glosario) sigue abierto y
@@ -123,7 +123,7 @@ qué falló (eso abre el arreglo).
   D, Hunter of the Dead debe salir completada 3/3, con "Darle la Weathered Dagger" tachado, ✕ y la etiqueta "ya no se
   puede". Mira si alguna otra misión pasa a completada o muestra un ✕ donde no toca (eso sería un paso opcional mal
   ordenado en los datos).
-- [ ] **Capa "Misiones" del mapa** (`tl-v140`). `map.html` → activa la capa Misiones: cada misión activa tiene un pin donde
+- [x] **Capa "Misiones" del mapa** (✓ Rob, 17 dic) (`tl-v140`). `map.html` → activa la capa Misiones: cada misión activa tiene un pin donde
   está su siguiente paso, y el pin abre la misión correcta.
 - [ ] **Mapa a resolución completa** (teselas `20261212`). Abre el mapa y haz zoom máximo en Limgrave, Leyndell y el Reino
   de las Sombras, y luego en el subterráneo (Siofra, Raíz Profunda, Nokron, Mohgwyn): todo nítido, sin cuadros blancos,
