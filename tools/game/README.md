@@ -161,3 +161,12 @@ Who stands where, which talk script they run (the link the talk scripts of §5 l
    redoes the rest (shops, gifts, quest links, the Husks' unlock conditions, the `EXTRA` pages with no placed NPC: Melina,
    Florissax, Wandering Mausoleum).
 4. Commit and push `gamedata/npcguide.json` (and `gamesrc/itemlots.json`) in `nextgrace-assets`.
+
+## 7. DLC blessings: Scadutree Fragments and Revered Spirit Ashes (1 minute, cloud OK)
+
+No game files needed: `python tools/game/blessings_from_lots.py` reads what sections 2 and 5 left in the assets repo
+(`gamesrc/itemlots.json`, `gamesrc/events/common.json`, `gamedata/pickups_pos.json`, `bosses_pos.json`, `graces_pos.json`) and
+writes `gamedata/blessings_pos.json` (every source with its spot, nearest grace and how you get it) plus the `blessings` key of
+`data/flags.json`. It prints the totals (must be 50 and 25) and the spots it had to approximate (enemy drops and treasures the
+MSB reader did not place: m61 tile fit or the legacy dungeon's centroid). Rerun it after `pickups_from_msb.py` or
+`bosses_from_msb.py`; enemy positions from the MSB would turn the approximate spots into exact ones.

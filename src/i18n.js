@@ -241,6 +241,12 @@
     "Modo sin spoilers: este resumen cuenta detalles de la historia del juego. Se desactiva en el menú de la ficha o del mapa.": "Spoiler-free mode: this summary tells details of the game's story. Turn it off in the menu of the sheet or the map.",
     // place kinds (map)
     "Gracias": "Graces", "Iglesias": "Churches", "Catacumbas": "Catacombs", "Cuevas": "Caves", "Túneles": "Tunnels", "Mazmorras": "Dungeons", "Ruinas": "Ruins", "Fuertes": "Forts", "Torres": "Towers", "Evergaols": "Evergaols", "Pueblos": "Villages", "Puntos de interés": "Points of interest", "Mercaderes": "Merchants", "Cuerpos de agua": "Bodies of water", "Grietas": "Rifts", "Minas": "Mines",
+    // DLC blessings (Scadutree Fragments / Revered Spirit Ashes: progress tab and map layer)
+    "Bendiciones": "Blessings", "En el suelo": "On the ground", "Lo suelta un enemigo": "Dropped by an enemy", "Al vencer al jefe": "Defeating the boss", "cogido": "picked up",
+    "vuelve a abrir el .sl2 para saber si lo cogiste": "open the .sl2 again to know whether you picked it up", "✓ Cogido (a mano)": "✓ Picked up (by hand)", "Marcar como cogido": "Mark as picked up",
+    "Vuelve a abrir el .sl2 (o deja que el companion lo suba) para saber cuáles has cogido.": "Open the .sl2 again (or let the companion upload it) to know which ones you picked up.",
+    "Cada fila es un sitio donde hay uno (×2 si da dos); tócala para verlo en el mapa.": "Each row is a spot holding one (×2 if it gives two); tap it to see it on the map.",
+    "Bendición actual: {0}/{1}.": "Current blessing: {0}/{1}.", "Tienes {0} sin usar: se aplican en una gracia.": "You hold {0} unused: apply them at a site of grace.",
   };
   // ?lang= wins, then the choice remembered in localStorage, then the browser language: Spanish browsers get Spanish, everyone else English.
   let lang = "en";

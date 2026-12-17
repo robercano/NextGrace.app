@@ -66,5 +66,11 @@ for g in graces:
     if g["region"] == "Leyndell, Royal Capital": g["alt"] = ASHEN
 
 out = {"bst": bst, "graces": graces, "bosses": bosses}
+# keep the keys other scripts add (pickups, bolstering, mapRegions, blessings from tools/game/blessings_from_lots.py)
+try:
+    old = json.load(open(os.path.join(ROOT, "data", "flags.json"), encoding="utf-8"))
+    out = {**{k: v for k, v in old.items() if k not in out}, **out}
+except FileNotFoundError:
+    pass
 json.dump(out, open(os.path.join(ROOT, "data", "flags.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(len(bst), "bloques;", len(graces), "gracias;", len(bosses), "jefes")

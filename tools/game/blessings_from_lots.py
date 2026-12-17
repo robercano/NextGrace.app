@@ -1,0 +1,116 @@
+"""blessings_from_lots.py — every Scadutree Fragment and Revered Spirit Ash in the game, with its pickup flag and map spot.
+
+Runs anywhere (no game files needed): it reads what the other scripts already extracted into the private assets repo
+(../nextgrace-assets or NEXTGRACE_ASSETS):
+  gamesrc/itemlots.json       ItemLotParam_map / _enemy rows (getItemFlagId + items), from itemlots_from_params.py
+  gamesrc/events/common.json  the boss reward table (boss flag → reward lot → award flag)
+  gamedata/pickups_pos.json   treasures placed on the map (pickups_from_msb.py), calibrated like the graces
+  gamedata/bosses_pos.json    boss arenas (bosses_from_msb.py)
+  gamedata/graces_pos.json    graces (the nearest one names each spot)
+
+Writes
+  gamedata/blessings_pos.json (assets repo → R2, served like every *_pos.json): one entry per source
+      { item, n, flag, how: chest|ground|drop|boss, x, y, layer, approx, near, boss? }
+  data/flags.json "blessings" (public repo; only event flags, counts and grace names): { "<items.json id>": [[flag, n, near, how], …] }
+      read by src/pipeline.js (progress.bless = the flags set in the save) and the MCP server.
+
+Where a source has no placed treasure (an enemy drop, a treasure the MSB reader did not place), its spot is approximated:
+open-world map tiles (flag 20XXYY…: m61_XX_YY) by a straight-line fit of the placed treasures' tiles, legacy dungeons
+(m20_00 Belurat, m21_00 Shadow Keep…) by the centroid of that dungeon's placed treasures. Such entries carry approx: true.
+
+    python tools/game/blessings_from_lots.py [--assets ../nextgrace-assets]
+"""
+import argparse, json, math, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+GOODS = 0x40000000  # data/items.json ids = game id + category offset
+ITEMS = {2010000: "Scadutree Fragment", 2010100: "Revered Spirit Ash"}
+EXPECTED = {2010000: 50, 2010100: 25}  # what the game holds (the in-game blessing needs 50 / 25 at most)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--assets", default=os.environ.get("NEXTGRACE_ASSETS") or os.path.join(os.path.dirname(ROOT), "nextgrace-assets"))
+    a = ap.parse_args()
+    A = lambda *p: os.path.join(a.assets, *p)
+    lots = json.load(open(A("gamesrc", "itemlots.json"), encoding="utf-8"))
+    picks = json.load(open(A("gamedata", "pickups_pos.json"), encoding="utf-8"))["pickups"]
+    bosses = {b["flag"]: b for b in json.load(open(A("gamedata", "bosses_pos.json"), encoding="utf-8"))["bosses"]}
+    graces = [g for g in json.load(open(A("gamedata", "graces_pos.json"), encoding="utf-8"))["graces"] if g["layer"] == "Layer_SOTE"]
+    common = open(A("gamesrc", "events", "common.json"), encoding="utf-8").read()
+    # boss reward table in common.json: [boss flag, reward lot, 0, award flag]; the lot's next rows (lot+1…) share the award flag
+    award = {int(m.group(3)): int(m.group(1)) for m in re.finditer(r"\[(\d+),(\d+),0,(\d+)\]", common)}
+
+    sote = [p for p in picks if p["layer"] == "Layer_SOTE"]
+    # tile fit: m61 flags 20XXYY…… → pixel ≈ ax·XX + bx, ay·YY + by (least squares over the placed treasures)
+    def tile(flag):
+        s = str(flag)
+        return (int(s[2:4]), int(s[4:6])) if len(s) == 10 and s.startswith("20") else None
+    def fit(pairs):
+        n = len(pairs); mx = sum(p[0] for p in pairs) / n; my = sum(p[1] for p in pairs) / n
+        k = sum((p[0] - mx) * (p[1] - my) for p in pairs) / sum((p[0] - mx) ** 2 for p in pairs)
+        return k, my - k * mx
+    tiled = [(tile(p["flag"]), p) for p in sote if tile(p["flag"])]
+    fx = fit([(t[0] + .5, p["x"]) for t, p in tiled]); fy = fit([(t[1] + .5, p["y"]) for t, p in tiled])
+    # legacy dungeons: flags 2X0Y…… (8 digits) → centroid of that map's placed treasures
+    def legacy(flag):
+        s = str(flag)
+        return s[:4] if len(s) == 8 else None
+    cent = {}
+    for p in sote:
+        k = legacy(p["flag"])
+        if k: cent.setdefault(k, []).append(p)
+    def approx(flag):
+        t = tile(flag)
+        if t: return round(fx[0] * (t[0] + .5) + fx[1], 1), round(fy[0] * (t[1] + .5) + fy[1], 1)
+        k = legacy(flag)
+        if k in cent: ps = cent[k]; return round(sum(p["x"] for p in ps) / len(ps), 1), round(sum(p["y"] for p in ps) / len(ps), 1)
+        return None
+    def near(x, y):
+        g = min(graces, key=lambda g: (g["x"] - x) ** 2 + (g["y"] - y) ** 2)
+        return g["name"], math.hypot(g["x"] - x, g["y"] - y)
+
+    placed = {}
+    for p in picks:
+        for it in p["items"]:
+            if it["id"] in ITEMS: placed.setdefault(p["flag"], []).append(p)
+    out, seen = [], set()
+    for kind in ("map", "enemy"):
+        for lot, row in lots[kind].items():
+            for cat, iid, n, _ in row["items"]:
+                if cat != 1 or iid not in ITEMS: continue  # lotItemCategory 1 = goods (3 = armour: same id, other item)
+                flag = row["flag"]
+                if not flag or (flag, iid) in seen: continue
+                seen.add((flag, iid))
+                e = {"item": GOODS + iid, "name": ITEMS[iid], "n": n, "flag": flag}
+                if flag in placed:
+                    ps = placed[flag]
+                    e.update(how="chest" if any(p["chest"] for p in ps) else "ground", x=round(sum(p["x"] for p in ps) / len(ps), 1),
+                             y=round(sum(p["y"] for p in ps) / len(ps), 1), layer="Layer_SOTE", approx=False)
+                elif kind == "map" and flag in award and award[flag] in bosses:
+                    b = bosses[award[flag]]
+                    e.update(how="boss", boss=b["name"], x=b["x"], y=b["y"], layer=b["layer"], approx=False)
+                else:
+                    xy = approx(flag)
+                    e.update(how="drop" if kind == "enemy" else "ground", layer="Layer_SOTE", approx=True)
+                    if xy: e.update(x=xy[0], y=xy[1])
+                if "x" in e: e["near"] = near(e["x"], e["y"])[0]
+                out.append(e)
+    out.sort(key=lambda e: (e["item"], e.get("y", 0), e.get("x", 0)))
+    for iid, want in EXPECTED.items():
+        got = sum(e["n"] for e in out if e["item"] == GOODS + iid)
+        print(f"{ITEMS[iid]}: {got} in {sum(1 for e in out if e['item'] == GOODS + iid)} spots (game total {want})"
+              + ("" if got == want else "  <-- MISMATCH"), file=sys.stderr)
+    for e in out:
+        if e.get("approx") or "x" not in e: print(f"  approx: {e['name']} flag {e['flag']} {e['how']} → {e.get('near')}", file=sys.stderr)
+
+    json.dump({"_source": "ItemLotParam_map/_enemy getItemFlagId + map treasures, boss arenas and graces (tools/game/blessings_from_lots.py)",
+               "spots": out}, open(A("gamedata", "blessings_pos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    fp = os.path.join(ROOT, "data", "flags.json")
+    flags = json.load(open(fp, encoding="utf-8"))
+    flags["blessings"] = {str(GOODS + iid): [[e["flag"], e["n"], e.get("near", ""), e["how"]] for e in out if e["item"] == GOODS + iid] for iid in ITEMS}
+    json.dump(flags, open(fp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
+if __name__ == "__main__":
+    main()

@@ -141,6 +141,7 @@ test("oauth + mcp: registration, consent, PKCE, tools, revocation", async () => 
   const foreign = await rpc("tools/call", { name: "get_route", arguments: { char_key: CK2 } }); assert.equal(foreign.result.isError, true);
   const bosses = await rpc("tools/call", { name: "pending_bosses", arguments: { char_key: CK, region: "Limgrave" } }); assert.match(bosses.result.content[0].text, /Tree Sentinel|Agheel/);
   const miss = await rpc("tools/call", { name: "missing_items", arguments: { char_key: CK, category: "talisman", limit: 3 } }); assert.match(miss.result.content[0].text, /missing/);
+  const bl = await rpc("tools/call", { name: "missing_items", arguments: { char_key: CK, category: "scadutree fragment" } }); assert.match(bl.result.content[0].text, /predates blessing tracking|Scadutree Fragment: \d+\/50/);
   const own = await rpc("tools/call", { name: "owned_items", arguments: { char_key: CK, category: "armor" } }); const ot = own.result.content[0].text;
   assert.match(ot, /^2 owned/); assert.match(ot, /Iron Helmet \(helm, weight 3\.8\)/); assert.match(ot, /Kaiden Helm \(helm, weight 4\.6, in the chest\)/);
   const ownW = await rpc("tools/call", { name: "owned_items", arguments: { char_key: CK, category: "weapon" } }); assert.match(ownW.result.content[0].text, /Heavy Dagger \+25 \(weapon\)/);
@@ -245,6 +246,13 @@ test("data: Royal Capital graces count as visited once an Ashen Capital grace is
   const royal = F.graces.filter(g => g.region === "Leyndell, Royal Capital");
   assert.ok(ashen.length >= 6 && royal.length >= 9);
   for (const g of royal) assert.deepEqual([...(g.alt || [])].sort(), ashen, g.name);
+});
+
+test("data: every Scadutree Fragment (50) and Revered Spirit Ash (25) has a flag and a nearest grace", () => {
+  const F = JSON.parse(readFileSync("data/flags.json", "utf8")), names = new Set(F.graces.map(g => g.name));
+  for (const [id, total] of [[1075751824, 50], [1075751924, 25]]) { const xs = F.blessings[id];
+    assert.equal(xs.reduce((s, x) => s + x[1], 0), total, String(id)); assert.equal(new Set(xs.map(x => x[0])).size, xs.length, "unique flags");
+    for (const [flag, n, near, how] of xs) { assert.ok(flag > 0 && n >= 1); assert.ok(names.has(near), near); assert.match(how, /^(chest|ground|drop|boss)$/); } }
 });
 
 test("data: unobtainable rules name real items and bosses", () => {

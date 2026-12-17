@@ -18,6 +18,14 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Scadutree Fragments y Revered Spirit Ashes** (`tl-v193`, 2026-12-17). Deja que el companion suba el save (o vuelve a
+  abrirlo) → Progreso: dos casillas nuevas, "Scadutree Fragments X / 50" y "Revered Spirit Ashes Y / 25". Tócalas: lista de
+  los que faltan por zona, cada uno "Cofre / En el suelo / Lo suelta un enemigo · cerca de <gracia>", con tu bendición actual
+  y los que tienes sin usar. Toca una fila: abre el mapa del DLC con su popup. En el mapa, capa "Bendiciones": dorado =
+  pendiente, apagado = cogido; ×2 si da dos. 13 de los 69 sitios (drops de enemigos y algunos sueltos) están en posición
+  aproximada (lo dice el popup): dime si alguno cae lejos de donde está de verdad. Comprueba que el X / 50 cuadra con lo que
+  has gastado + lo que llevas. Desde Claude, `missing_items` con categoría "scadutree fragment" o "revered spirit ash".
+
 - [ ] **Consejero: llaves que no se gastan** (`tl-v192`, 2026-12-17). El consejero decía que faltaba abrir "el cofre de
   Rennala's Full Moon" porque Gabriell aún tiene la Discarded Palace Key. Ahora la línea de objetos clave dice qué abre cada
   llave que se queda en el inventario y si su recompensa ya está (Discarded Palace Key → Dark Moon Ring), y el prompt avisa de
@@ -340,6 +348,16 @@ qué falló (eso abre el arreglo).
    `quest_locks.json` locks whose `when` holds; `[]` = only the quest's own `fail`), `reconcile` keeps it. The quest pane shows
    it in red at the top of the expanded quest ("✕ Motivo del fallo:") and drops that lock from the "⛔ Bloqueo:" list. Results
    from before this version have no `why` and ask to re-read the save. Advisor summary unchanged. Status: done, Rob checked it 17 Dec.
+24. DLC blessings (17 Dec 2026, `tl-v193`, asked by Rob): `tools/game/blessings_from_lots.py` (runs in the cloud from the
+   assets repo) lists every Scadutree Fragment (50, 46 spots) and Revered Spirit Ash (25, 23 spots) from ItemLotParam_map/_enemy
+   `getItemFlagId`, placed from `pickups_pos.json`, the boss reward table (Golden Hippopotamus: 2 fragments) or, for enemy drops
+   and unplaced treasures, approximately (m61 tile fit / legacy-dungeon centroid; 13 spots, `approx`). Writes
+   `gamedata/blessings_pos.json` (assets → R2) and `data/flags.json` `blessings` (`[flag, count, nearest grace, how]`).
+   `prep` stores the picked flags in `progress.bless`; Progress has two tiles (sum of counts) with a list by region (rows open
+   `map.html#bless=<flag>`), the map a "Bendiciones" layer (`#b=frag|ash`), marks accept kind `bless`, MCP `missing_items`
+   answers category "scadutree fragment" / "revered spirit ash". Summaries read before this show "?" until the save is read
+   again. The old hand-made `bolstering` lists in flags.json are unused (12017460 there is an armour piece, not a fragment).
+   Status: shipped, pending Rob's check.
 
 ## Public beta: legal review and plan (1 Nov 2026)
 

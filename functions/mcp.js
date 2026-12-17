@@ -22,7 +22,7 @@ const TOOLS = [
   { name: "pending_bosses", description: "Bosses not yet defeated, grouped by region (main bosses, field bosses, remembrance holders). Optional region filter (substring, e.g. 'Caelid').", inputSchema: { type: "object", properties: { char_key: { type: "string" }, region: { type: "string" } }, required: ["char_key"] } },
   { name: "pending_graces", description: "Sites of grace not yet discovered, by region. Optional region filter (substring).", inputSchema: { type: "object", properties: { char_key: { type: "string" }, region: { type: "string" } }, required: ["char_key"] } },
   { name: "owned_items", description: "Items the character owns (inventory and chest), by category: weapons (with upgrade level), armor (helms, chest armor, gauntlets, greaves, with weight), talismans, ashes, spells, key items. Filter by category (weapon, shield, armor, helm, chest, gauntlets, greaves, talisman, ash of war, spirit ash, sorcery, incantation, key item), by a text query on the name, and limit (default 60). For armor this is the full list; get_character only names the equipped set.", inputSchema: { type: "object", properties: { char_key: { type: "string" }, category: { type: "string" }, query: { type: "string" }, limit: { type: "integer" } }, required: ["char_key"] } },
-  { name: "missing_items", description: "Collectible items the character does not own (weapons, armor, talismans, ashes, spells, key items) with where to find them. Filter by category (weapon, shield, armor, talisman, ash of war, spirit ash, sorcery, incantation, key item), by a text query on the name or location (e.g. a region or dungeon name), and limit (default 40).", inputSchema: { type: "object", properties: { char_key: { type: "string" }, category: { type: "string" }, query: { type: "string" }, limit: { type: "integer" } }, required: ["char_key"] } },
+  { name: "missing_items", description: "Collectible items the character does not own (weapons, armor, talismans, ashes, spells, key items) with where to find them. Filter by category (weapon, shield, armor, talisman, ash of war, spirit ash, sorcery, incantation, key item; or 'scadutree fragment' / 'revered spirit ash' for the DLC blessing items not yet picked up, each spot by its nearest grace), by a text query on the name or location (e.g. a region or dungeon name), and limit (default 40).", inputSchema: { type: "object", properties: { char_key: { type: "string" }, category: { type: "string" }, query: { type: "string" }, limit: { type: "integer" } }, required: ["char_key"] } },
   { name: "find_places", description: "Search the map's places, graces and bosses by name. Use it to get exact names for route stops. Returns name, kind and map layer (overworld / underground / DLC).", inputSchema: { type: "object", properties: { query: { type: "string" }, limit: { type: "integer" } }, required: ["query"] } },
   { name: "get_route", description: "The character's current route on the map (ordered stops, done flags, who wrote it).", inputSchema: { type: "object", properties: { char_key: { type: "string" } }, required: ["char_key"] } },
   { name: "set_route", description: "Replace the character's route on the map: an ordered list of 1–12 stops. Each stop needs the exact English name of a site of grace, boss or map place (use find_places) and a short 'why'. The user sees it on nextgrace.app → Map within 30 seconds.", inputSchema: { type: "object", properties: { char_key: { type: "string" }, title: { type: "string" }, stops: { type: "array", items: { type: "object", properties: { name: { type: "string" }, why: { type: "string" } }, required: ["name"] } } }, required: ["char_key", "stops"] } },
@@ -30,6 +30,21 @@ const TOOLS = [
   { name: "mark_stop", description: "Mark a route stop (0-based index) as done or not done.", inputSchema: { type: "object", properties: { char_key: { type: "string" }, index: { type: "integer" }, done: { type: "boolean" } }, required: ["char_key", "index"] } },
   { name: "clear_route", description: "Delete the character's route.", inputSchema: { type: "object", properties: { char_key: { type: "string" } }, required: ["char_key"] } },
 ];
+
+// DLC blessings: every Scadutree Fragment / Revered Spirit Ash source (flags.json "blessings": [flag, count, nearest grace, how])
+// minus the ones the save has picked up (summary progress.bless, since tl-v192)
+const BLESS = [[1075751824, "Scadutree Fragment", "scadutree", "scadutree", 20], [1075751924, "Revered Spirit Ash", "revered", "revered", 10]];
+const HOW_EN = { chest: "chest", ground: "on the ground", drop: "enemy drop", boss: "boss reward" };
+function blessingsMissing(row, F, filter) {
+  const P = row.S.progress || {}; if (!Array.isArray(P.bless)) return "This character's summary predates blessing tracking: ask the user to open the save again (or let the desktop companion upload it).";
+  const got = new Set(P.bless), region = new Map(F.graces.map(g => [g.name, g.region])), out = [];
+  const which = BLESS.filter(b => !/scadu|revered/.test(filter) || filter.includes(b[2]));
+  for (const [id, name, , lvlKey, max] of which) { const all = (F.blessings || {})[id] || [], left = all.filter(x => !got.has(x[0]));
+    const tot = all.reduce((s, x) => s + x[1], 0), miss = left.reduce((s, x) => s + x[1], 0), lvl = (row.S.blessings || {})[lvlKey];
+    out.push(`${name}: ${tot - miss}/${tot} picked up${typeof lvl === "number" ? `, blessing ${lvl}/${max}` : ""}. ${miss ? `${miss} left:` : "All found."}`);
+    for (const [, n, near, how] of left) out.push(`- ${n > 1 ? n + "× " : ""}${HOW_EN[how] || how} near the ${near} grace (${region.get(near) || "Land of Shadow"})`); }
+  return out.join("\n") + "\n(Use the grace names as route stops. Enemy drops sit at an approximate spot.)";
+}
 
 const rpc = (id, result) => ({ jsonrpc: "2.0", id, result });
 const rpcErr = (id, code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
@@ -133,6 +148,7 @@ const tools = {
     for (const id of row.S.haveKeys || []) { const e = DB.items[id] || DB.items[Math.floor(id / 10000) * 10000]; if (e) have.add(e.n.replace(/\s\+\d+$/, "").toLowerCase()); }
     for (const n of row.S.spentItems || []) have.add(String(n).toLowerCase()); // key items used up or handed to an NPC: obtained
     const cat = (a.category || "").toLowerCase(), q = (a.query || "").toLowerCase(), limit = Math.min(Math.max(a.limit | 0 || 40, 1), 200);
+    if (/scadu|revered|bless|fragment/.test(cat) || /scadu|revered|bless/.test(q)) return blessingsMissing(row, await asset(context, "/data/flags.json"), cat + " " + q);
     const catKeys = Object.keys(CAT_LABEL).filter(k => !cat || CAT_LABEL[k].includes(cat) || k.includes(cat) || (cat === "armor" && ["head", "chest", "arms", "legs"].includes(k)));
     const out = [];
     for (const [id, e] of Object.entries(DB.items)) {

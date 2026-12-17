@@ -452,7 +452,8 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   }
 
   function markBtn(k, id) { const on = CUR && Marks.has(Marks.charKey(CUR), k, id); return `<button class="btn mk" data-mark="${k}|${id}" aria-pressed="${!!on}" title="${T("Marcar a mano")}">${on ? T("✓ marcado") : T("marcar")}</button>`; }
-  function markName(e) { if (e.k === "boss") { const b = FLAGS.bosses.find(x => String(x.id) === e.id); return b ? b.name : e.id; } if (e.k === "grace") { const g = FLAGS.graces.find(x => String(x.id) === e.id); return g ? g.name : e.id; } if (e.k === "item") { const it = DB.items[e.id]; return it ? it.n : e.id; } return e.id; }
+  function markName(e) { if (e.k === "boss") { const b = FLAGS.bosses.find(x => String(x.id) === e.id); return b ? b.name : e.id; } if (e.k === "grace") { const g = FLAGS.graces.find(x => String(x.id) === e.id); return g ? g.name : e.id; } if (e.k === "item") { const it = DB.items[e.id]; return it ? it.n : e.id; }
+    if (e.k === "bless") for (const [id, xs] of Object.entries(FLAGS.blessings || {})) { const b = xs.find(x => String(x[0]) === e.id); if (b) return `${(DB.items[id] || {}).n || id} · ${b[2]}`; } return e.id; }
   document.addEventListener("click", e => { const b = e.target.closest("[data-mark]"); if (b && CUR) { const [k, id] = b.dataset.mark.split("|"); const on = Marks.toggle(Marks.charKey(CUR), k, id); cloudMark(Marks.charKey(CUR), k, id, on); renderProgress(CUR); return; }
     const u = e.target.closest("[data-unmark]"); if (u && CUR) { const [k, id] = u.dataset.unmark.split("|"); Marks.set(Marks.charKey(CUR), k, id, false); cloudMark(Marks.charKey(CUR), k, id, false); renderProgress(CUR); return; }
     if (e.target.id === "marksExport") { const txt = Marks.export(); navigator.clipboard.writeText(txt).then(() => { e.target.textContent = T("Copiado"); setTimeout(() => e.target.textContent = T("Exportar"), 1500); }).catch(() => { prompt(T("Copia este JSON:"), txt); }); } });
@@ -512,6 +513,26 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   // (spoiler-free mode: pending entries outside the fog are left out of the list and counted in a "🔒 N hidden" line; PL.reveal
   // holds the lists the user chose to show anyway, for this visit only)
   const PL = { view: null, state: "todo", q: "", reveal: new Set() };
+  // DLC blessings: every Scadutree Fragment / Revered Spirit Ash source (FLAGS.blessings: [flag, count, nearest grace, how], from
+  // tools/game/blessings_from_lots.py); picked up = its flag in progress.bless (sheets read before tl-v192 have none: "?").
+  // A row opens the map on the spot (map.html#bless=<flag>, gamedata/blessings_pos.json); counts add up the items (some give 2).
+  const FRAG = 1075751824, ASH = 1075751924, GRACE_BY_NAME = new Map(FLAGS.graces.map(g => [g.name, g]));
+  function blessSet(c, id, name, key, manual, fog) {
+    const got = new Set(c.progress.bless || []), known = Array.isArray(c.progress.bless);
+    const items = ((FLAGS.blessings || {})[id] || []).map(([f, n, near, how]) => ({ id: f, n, near, how, name: near, item: id }));
+    const lvl = id === FRAG ? c.scadutree : c.revered, inv = c.all.filter(i => i.id === id).reduce((a, i) => a + (i.qty || 1), 0);
+    return { title: name + "s", items, k: "bless", sum: true, known, got, map: "l=bless&b=" + key, done: x => got.has(x.id) || manual.has("bless:" + x.id),
+      group: x => ((GRACE_BY_NAME.get(x.near) || {}).region || T("Otros")).replace(/^Shadow of the Erdtree( \(DLC\))? — /, ""),
+      seen: fog && (x => { const g = GRACE_BY_NAME.get(x.near); return g ? fog.grace(g) : false; }),
+      help: (known ? "" : T("Vuelve a abrir el .sl2 (o deja que el companion lo suba) para saber cuáles has cogido.") + " ")
+        + T("Cada fila es un sitio donde hay uno (×2 si da dos); tócala para verlo en el mapa.")
+        + (lvl !== undefined ? " " + T("Bendición actual: {0}/{1}.", lvl, id === FRAG ? 20 : 10) : "") + (inv ? " " + T("Tienes {0} sin usar: se aplican en una gracia.", inv) : "") };
+  }
+  const HOW = { chest: "Cofre", ground: "En el suelo", drop: "Lo suelta un enemigo", boss: "Al vencer al jefe" };
+  function blessRow(S, x) {
+    const done = !!S.done(x), fromSave = S.got.has(x.id);
+    return `<div class="row${done ? " done" : ""}"><div class="n"><a class="wl" href="map.html#bless=${x.id}" title="${T("Ver en el mapa")}">${T(HOW[x.how] || "En el suelo")}${x.n > 1 ? " ×" + x.n : ""} · ${x.near ? T("cerca de {0}", esc(x.near)) : ""}</a></div><div class="q">${done ? (fromSave ? "✓" : T("✓ a mano")) : markBtn("bless", x.id)}</div></div>`;
+  }
   function renderProgress(c) {
     const el = $("#progress"); if (!c.progress) { el.innerHTML = `<p class="muted small">${T("Sin datos de progreso (vuelve a abrir el .sl2).")}</p>`; return; }
     const CK = Marks.charKey(c), manual = Marks.load(CK);
@@ -528,8 +549,10 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
       field: { title: T("Jefes de campo y mazmorras"), items: field, done: bossDone, group: b => b.region, k: "boss", map: "l=boss&t=field", seen: fog && fog.boss, help: T("Según el save; si uno está mal (opcional ya vencido que el juego no marca), márcalo a mano.") },
       rem: { title: T("Remembranzas"), items: rem, done: bossDone, group: b => b.region, k: "boss", map: "l=boss&t=rem", seen: fog && fog.boss, help: T("Jefes que dejan una remembranza al morir.") },
       world: { title: T("Objetos únicos del mundo"), items: world, done: worldDone, group: x => CAT_ES[x.e.c] || x.e.c || T("Otros"), k: "item", map: "l=miss", seen: fog && (x => fog.item(x.id)), help: T("Notas, mapas, cartas, lágrimas, recetarios, llaves… que existen una sola vez y aún no has cogido.") },
+      frag: blessSet(c, FRAG, "Scadutree Fragment", "frag", manual, fog), ash: blessSet(c, ASH, "Revered Spirit Ash", "ash", manual, fog),
     };
-    const cnt = key => { const S = SETS[key]; const d = S.items.filter(S.done).length; return `${d} / ${S.items.length}`; };
+    const cnt = key => { const S = SETS[key]; if (S.sum) return S.known ? `${S.items.filter(S.done).reduce((a, x) => a + x.n, 0)} / ${S.items.reduce((a, x) => a + x.n, 0)}` : `? / ${S.items.reduce((a, x) => a + x.n, 0)}`;
+      const d = S.items.filter(S.done).length; return `${d} / ${S.items.length}`; };
     const tile = (key, label) => `<button class="tile${PL.view === key ? " on" : ""}" data-pl="${key}"><b>${cnt(key)}</b><span>${label}</span></button>`;
     let panel = "";
     if (PL.view && SETS[PL.view]) {
@@ -538,7 +561,8 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
       const rows0 = S.items.filter(x => (PL.state === "all" || (PL.state === "done") === !!S.done(x)) && (!q || nameOf(x).toLowerCase().includes(q) || String(S.group(x)).toLowerCase().includes(q)));
       const hide = S.seen && !PL.reveal.has(PL.view) ? x => !S.done(x) && !S.seen(x) : null, rows = hide ? rows0.filter(x => !hide(x)) : rows0, nHidden = rows0.length - rows.length;
       const groups = new Map(); for (const x of rows) { const g = S.group(x); (groups.get(g) || groups.set(g, []).get(g)).push(x); }
-      const row = x => { const done = !!S.done(x), nm = nameOf(x), fromSave = S.k === "boss" ? bd.has(x.id) : S.k === "grace" ? gv.has(x.id) : picked.has(x.id) || have.has(x.id);
+      const row = x => { if (S.k === "bless") return blessRow(S, x);
+        const done = !!S.done(x), nm = nameOf(x), fromSave = S.k === "boss" ? bd.has(x.id) : S.k === "grace" ? gv.has(x.id) : picked.has(x.id) || have.has(x.id);
         const it = S.k === "item" ? { id: x.id, name: x.e.n, kind: x.e.k } : { name: nm, kind: S.k };
         return `<div class="row${done ? " done" : ""}"><div class="n">${S.k === "item" ? ic(it) : ""}${S.k === "grace" ? `<a class="wl" href="map.html#focus=${encodeURIComponent(nm)}" title="${T("Ver en el mapa")}">${esc(nm)}</a>` : link(it, esc(nm))}${x.rem ? `<span class="tag">${T("remembranza")}</span>` : ""}</div><div class="q">${done ? (fromSave ? "✓" : T("✓ a mano")) : markBtn(S.k, x.id)}</div>${S.k === "item" && x.e.loc ? `<div class="m">${esc(x.e.loc)}${x.e.locd ? ` <span class="help">${T("(borrador generado por IA, sin verificar)")}</span>` : ""}</div>` : ""}</div>`; };
       const seg = (v, l) => `<button class="cat" data-pls="${v}" aria-pressed="${PL.state === v}">${l}</button>`;
@@ -561,7 +585,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     const S2 = k => ({ done: SETS[k].items.filter(SETS[k].done).length, total: SETS[k].items.length });
     const parts = [{ label: T("Gracias"), ...S2("graces") }, { label: T("Jefes"), done: FLAGS.bosses.filter(bossDone).length, total: FLAGS.bosses.length }, { label: T("Objetos únicos"), ...S2("world") },
       { label: T("Zonas de mapa"), done: (c.progress.regions || []).length, total: Object.keys(FLAGS.mapRegions || {}).length }, { label: T("Misiones"), ...qs }, { label: T("Colección"), done: collXs.filter(i => haveKeys.has(baseKey(i))).length, total: collXs.length }];
-    el.innerHTML = `<div id="diary"></div>${completionPane(parts)}<div class="kv tiles">${tile("graces", T("Gracias"))}${tile("main", T("Jefes principales"))}${tile("field", T("Jefes de campo"))}${tile("rem", T("Remembranzas"))}${tile("world", T("Objetos únicos"))}<div><b>${(c.progress.regions || []).length} / ${Object.keys(FLAGS.mapRegions || {}).length}</b><span>${T("Zonas de mapa")}</span></div></div>
+    el.innerHTML = `<div id="diary"></div>${completionPane(parts)}<div class="kv tiles">${tile("graces", T("Gracias"))}${tile("main", T("Jefes principales"))}${tile("field", T("Jefes de campo"))}${tile("rem", T("Remembranzas"))}${tile("world", T("Objetos únicos"))}${hasDLC || (c.progress.bless || []).length ? tile("frag", "Scadutree Fragments") + tile("ash", "Revered Spirit Ashes") : ""}<div><b>${(c.progress.regions || []).length} / ${Object.keys(FLAGS.mapRegions || {}).length}</b><span>${T("Zonas de mapa")}</span></div></div>
       ${panel || `<p class="help">${T("Toca una casilla para ver la lista de pendientes y hechos.")}</p>`}
       ${questPane(c, hasDLC)}
       ${coll}
