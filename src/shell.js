@@ -1,6 +1,7 @@
 /*
  * shell.js — the header both pages share (styles in src/shell.css): title, Steam account indicator, menu button,
- * the Sheet/Map row with the character on screen, and the drawer (characters, save, language, legal links).
+ * the Sheet/Map row with the character on screen, and the drawer (characters, save, language, spoiler-free switch when
+ * src/spoilers.js is loaded, legal links).
  *
  *   Shell.mount({ current: "sheet" | "map", openFile: true | false, onPick(slot), onAccount() })
  *     Renders into <div id="shell"> (inside the page's sticky .top) and appends the drawer to <body> (a drawer inside a
@@ -41,6 +42,7 @@
     <button class="mitem" id="barDrive" hidden><b>Google Drive</b><span class="help" data-i18n="Sincronizar la partida desde tu Drive">Sincronizar la partida desde tu Drive</span></button>
   </div>
   <div class="menusec"><div class="menuh" data-i18n="Idioma">Idioma</div><button class="mitem" data-lang-toggle><b>English</b></button></div>
+  <div class="menusec" id="menuSpoil" hidden><div class="menuh">Spoilers</div><button class="mitem" id="spoilToggle" aria-pressed="false"><b><span data-i18n="Modo sin spoilers">Modo sin spoilers</span> <span id="spoilState"></span></b><span class="help" data-i18n="Oculta lo que tu partida aún no ha descubierto">Oculta lo que tu partida aún no ha descubierto</span></button></div>
   <div class="menusec"><a class="mitem" href="about.html"><b data-i18n="Créditos y licencias">Créditos y licencias</b></a><a class="mitem" href="privacy.html"><b data-i18n="Política de privacidad">Política de privacidad</b></a></div>
 </nav>`,
     };
@@ -62,6 +64,11 @@
     document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
     $("#barDrive").addEventListener("click", () => { menu(false); if (opts.onDrive) opts.onDrive(); });
     $("#acct").addEventListener("click", () => { if (!root.Cloud || !root.Cloud.user()) { if (root.Cloud) root.Cloud.login(); return; } if (opts.onAccount) opts.onAccount(); });
+    if (root.Spoilers) { // spoiler-free mode (src/spoilers.js): the page re-renders through Spoilers.onChange
+      const paint = () => { const v = root.Spoilers.on(); $("#spoilToggle").setAttribute("aria-pressed", v); $("#spoilState").textContent = v ? "· " + root.T("activado") : "· " + root.T("desactivado"); };
+      $("#menuSpoil").hidden = false; paint(); root.Spoilers.onChange(paint);
+      $("#spoilToggle").addEventListener("click", () => root.Spoilers.set(!root.Spoilers.on()));
+    }
     if (root.I18N) { root.I18N.apply(host); root.I18N.apply($("#menu")); }
   }
 

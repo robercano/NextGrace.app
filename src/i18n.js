@@ -232,6 +232,13 @@
     "Falta el progreso": "Progress missing", "Esta copia de la partida se guardó con una versión anterior. Vuelve a abrir tu .sl2 en la <a href=\"./\">ficha</a> para ver gracias y jefes visitados.": "This copy of the save was stored by an older version. Open your .sl2 again in the <a href=\"./\">sheet</a> to see visited graces and bosses.",
     "Sin partida cargada": "No save loaded", "Abre tu .sl2 en la <a href=\"./\">ficha</a> y vuelve: verás gracias, jefes y objetos pendientes.": "Open your .sl2 in the <a href=\"./\">sheet</a> and come back: you'll see pending graces, bosses and items.",
     "Capa": "Layer", "Marcadores del mapa interactivo de": "Markers from the interactive map of", "Mapa: idea de MapGenie, datos propios.": "",
+    // spoiler-free mode (src/spoilers.js)
+    "Modo sin spoilers": "Spoiler-free mode", "Oculta lo que tu partida aún no ha descubierto": "Hides what your save has not discovered yet", "activado": "on", "desactivado": "off",
+    "Mostrar": "Show", "Mostrar todo": "Show all", "Nada pendiente a la vista.": "Nothing pending in sight.",
+    "{0} pendientes ocultos: están en zonas que tu partida aún no ha descubierto (modo sin spoilers).": "{0} pending hidden: they are in areas your save has not discovered yet (spoiler-free mode).",
+    "{0} pasos más, ocultos por el modo sin spoilers.": "{0} more steps, hidden by spoiler-free mode.",
+    "Modo sin spoilers: {0} pendientes ocultos fuera de las zonas que has descubierto.": "Spoiler-free mode: {0} pending hidden outside the areas you have discovered.",
+    "Modo sin spoilers: este resumen cuenta detalles de la historia del juego. Se desactiva en el menú de la ficha o del mapa.": "Spoiler-free mode: this summary tells details of the game's story. Turn it off in the menu of the sheet or the map.",
     // place kinds (map)
     "Gracias": "Graces", "Iglesias": "Churches", "Catacumbas": "Catacombs", "Cuevas": "Caves", "Túneles": "Tunnels", "Mazmorras": "Dungeons", "Ruinas": "Ruins", "Fuertes": "Forts", "Torres": "Towers", "Evergaols": "Evergaols", "Pueblos": "Villages", "Puntos de interés": "Points of interest", "Mercaderes": "Merchants", "Cuerpos de agua": "Bodies of water", "Grietas": "Rifts", "Minas": "Mines",
   };

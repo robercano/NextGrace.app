@@ -231,6 +231,13 @@ qué falló (eso abre el arreglo).
 - [ ] **Ficha y progreso tras el cambio interno de lectura** (`tl-v150`). Abre el .sl2 en la web como siempre: la hoja,
   Progreso (jefes, gracias, misiones de NPC) y "No tengo" (objetos ya imposibles) salen igual que antes.
 
+- [ ] **Modo sin spoilers** (`tl-v188`, 2026-12-17). Menú (☰) → "Modo sin spoilers" → activado. En Progreso, abre Jefes
+  principales y Jefes de campo: los pendientes de zonas a las que aún no has llegado no deben salir (en su lugar "🔒 N
+  pendientes ocultos" con "Mostrar"); los de zonas donde ya has tocado una gracia sí. Lo mismo en Gracias y Objetos únicos.
+  En el mapa, los pines pendientes lejos de tus gracias desaparecen (barra "Modo sin spoilers: N ocultos" con "Mostrar
+  todo"). En Misiones de NPC, al desplegar una solo salen los pasos hechos y el siguiente. En la Guía, un resumen de lore
+  sale tapado hasta pulsar "Mostrar". Dime si el radio (lo que cuenta como "cerca" de una gracia) se queda corto o largo.
+
 ### Prioridad media
 
 - [ ] **Textos de ubicación que solo puedes dar tú** (hilo "Review unsure location texts"): dónde se consigue cada uno de
@@ -666,7 +673,13 @@ from R2 under `/gamedata/`, like the icons):
     global rates cached a day), pending ones linked to bosses via `data/achievements.json` (English names) and the
     "Legendary…" ones to the collection. Ideas: link the remaining achievements (endings, Great Rune, Roundtable Hold) to
     quests/items, show the achievement % on the map or in the MCP `get_character`.
-  - [ ] Spoiler-free mode: hide bosses, places and lore the save has not discovered yet.
+  - [x] Spoiler-free mode (2026-12-17, `tl-v188`): menu switch "Modo sin spoilers" (`src/spoilers.js`, `localStorage`
+    `tl.nospoil`). "Discovered" = a fog of war: within 600 map px of a grace touched or a boss beaten, same layer (positions
+    from `gamedata/graces_pos.json` / `bosses_pos.json`; graces/bosses without a position fall back to the regions visited,
+    unique items to `pickups_pos.json`). Hides pending bosses, graces and unique items outside it in Progress ("🔒 N
+    ocultos" + "Mostrar" per list), pending map pins outside it ("Mostrar todo" for the visit), future quest steps (only done
+    + next) and the guide's lore summaries (behind "Mostrar"). Done things, counters and % always show. Not yet: the advisor
+    and the MCP connector (they only avoid story spoilers by prompt); maybe hide pending Steam achievement names.
   - [ ] Sharing: a public link to a build or to the progress, without personal data.
   - [ ] NG+ and respec planner: what to do before finishing the playthrough (missable items, quest locks) and how many
     Larval Tears are left.

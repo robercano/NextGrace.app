@@ -125,6 +125,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   <button class="btn" id="addBtn" data-i18n="+ Añadir">+ Añadir</button>
 </div>
 <div class="tools sub" id="placeTypes" hidden></div>
+<div class="tools sub" id="spoilBar" hidden><span id="spoilNote" class="muted small"></span><button class="chip" id="spoilShow" data-i18n="Mostrar todo">Mostrar todo</button></div>
 <div class="tools sub" id="questBar" hidden><select id="questSel" aria-label="Misión"></select><span id="questNote" class="muted small"></span></div>
 <div class="wrap">
   <div id="map"></div>
@@ -156,6 +157,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 <script src="src/cloud.js"></script>
 <script src="src/icons.js"></script>
 <script src="src/quests.js"></script>
+<script src="src/spoilers.js"></script>
 <script src="src/shell.js"></script>
 <script>
 /*
@@ -248,7 +250,9 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   const routeLayer = L.layerGroup().addTo(map);
   const vis = { grace: true, boss: true, place: false, miss: true, user: true, quest: true };
   // filters from the URL hash (set by the progress tab): l=grace,boss,... s=todo|done|all t=main|field|rem q=text
-  let state = "all", bossType = null, hashQ = "", questId = null;
+  let state = "all", bossType = null, hashQ = "", questId = null, spoilReveal = false;
+  $("#spoilShow").onclick = () => { spoilReveal = true; render(); };
+  if (self.Spoilers) Spoilers.onChange(v => { spoilReveal = false; render(); });
   (function fromHash() {
     const h = new URLSearchParams(location.hash.slice(1)); if (!h.has("l") && !h.has("s") && !h.has("t") && !h.has("q") && !h.has("m")) return;
     if (h.get("l")) { const on = new Set(h.get("l").split(",")); for (const k in vis) vis[k] = on.has(k); }
@@ -355,23 +359,27 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     for (const g of F.graces) { const p = findPlace(g.name); if (!p) continue; known.add(p.name.toLowerCase()); if (gv.has(g.id)) seen.add(p.name.toLowerCase()); }
     for (const b of F.bosses) { const p = bossPlace(b); if (!p) continue; known.add(p.name.toLowerCase()); if (bd.has(b.id)) seen.add(p.name.toLowerCase()); }
     const match = s => !q || s.toLowerCase().includes(q);
+    // spoiler-free mode (src/spoilers.js): a pending pin shows only inside the fog of war (near a grace touched or a boss beaten);
+    // what is done always shows; "Mostrar todo" lifts it for this visit
+    const fog = self.Spoilers && Spoilers.on() && !spoilReveal && CUR && CUR.progress ? Spoilers.fog(CUR, { graces: GPOS && GPOS.graces, bosses: BPOS && BPOS.bosses }) : null;
+    let nHid = 0; const hid = p => { if (!fog || fog.seen(p.x, p.y, p.layer)) return false; nHid++; return true; };
 
     // graces: from flags DB, placed by wiki place of same name
     const graceNames = new Set();
     for (const g of F.graces) { const p = findPlace(g.name); if (!p || layerOf(p) !== layer) continue; graceNames.add(p.name.toLowerCase()); if (!match(g.name)) continue;
-      const done = gv.has(g.id) || manual.has("grace:" + g.id); if (state !== "all" && (state === "done") !== done) continue;
+      const done = gv.has(g.id) || manual.has("grace:" + g.id); if (state !== "all" && (state === "done") !== done) continue; if (!done && hid(p)) continue;
       L.marker(at(p), { icon: pin("grace" + (done ? "" : " todo"), "grace") }).bindPopup(`<div class="popup"><h4>${wl(g.name)}</h4><div class="m">${T("Gracia")} · ${esc(g.region)} · ${done ? T("visitada") : T("pendiente")}</div></div>`).addTo(layers.grace); }
     // bosses: placed by region/place name, or at their area's grace (boss_places.json); several at one spot are fanned out
     const bossAt = new Map();
     for (const b of F.bosses) { if (bossType === "main" && b.type !== "main") continue; if (bossType === "field" && b.type === "main") continue; if (bossType === "rem" && !b.rem) continue;
       const p = bossPlace(b); if (!p || layerOf(p) !== layer || !match(b.name)) continue;
       const k = p.x + "," + p.y, i = bossAt.get(k) || 0; bossAt.set(k, i + 1); // several bosses at one place: fan them out so none hides another
-      const pos = i ? [p.y + 14 * Math.sin(i * 2.1), p.x + 14 * Math.cos(i * 2.1)] : at(p), approx = bossLoc(b).approx; const done = bd.has(b.id) || manual.has("boss:" + b.id); if (state !== "all" && (state === "done") !== done) continue;
+      const pos = i ? [p.y + 14 * Math.sin(i * 2.1), p.x + 14 * Math.cos(i * 2.1)] : at(p), approx = bossLoc(b).approx; const done = bd.has(b.id) || manual.has("boss:" + b.id); if (state !== "all" && (state === "done") !== done) continue; if (!done && hid(p)) continue;
       L.marker(pos, { icon: pin("boss" + (done ? "" : " todo"), "boss") }).bindPopup(`<div class="popup"><h4>${wl(b.name)}</h4><div class="m">${T("Jefe")} · ${esc(b.region)}${approx ? " · " + T("cerca de {0}", esc(p.name)) : ""} · ${done ? T("vencido") : T("pendiente")}${b.rem ? " · " + T("remembranza") : ""}</div></div>`).addTo(layers.boss); }
     // places
     for (const p of P.places) { if (p.region || layerOf(p) !== layer || graceNames.has(p.name.toLowerCase()) || !match(p.name)) continue; const pk = GROUP_KIND[p.group] || "place"; if (placeKinds && !placeKinds.has(pk)) continue;
       const k = p.name.toLowerCase(), man = manual.has("place:" + p.id), st = seen.has(k) || man ? "seen" : known.has(k) && CUR ? "todo" : "";
-      if (state === "done" && st !== "seen") continue; if (state === "todo" && st === "seen") continue;
+      if (state === "done" && st !== "seen") continue; if (state === "todo" && st === "seen") continue; if (st !== "seen" && hid(p)) continue;
       L.marker(at(p), { icon: pin("place " + st, GROUP_KIND[p.group] || "place") }).bindPopup(`<div class="popup"><h4>${wl(p.article || p.name, esc(p.name))}</h4><div class="m">${esc(placeKind(p))}${seen.has(k) ? " · " + T("visitado (según el save)") : man ? " · " + T("visitado (marcado a mano)") : st === "todo" ? " · " + T("pendiente") : ""}</div>${CUR ? `<button class="chip" data-mark="place|${p.id}" aria-pressed="${man}" style="margin-top:6px">${man ? T("✓ Visitado") : T("Marcar como visitado")}</button>` : ""}</div>`).addTo(layers.place); }
     // missing items grouped by place
     const kindOf = list => { const n = {}; for (const it of list) { const k = CAT_KIND[it.cat] || "item"; n[k] = (n[k] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1])[0][0]; };
@@ -383,7 +391,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
       for (const pk of PICKUPS) {
         if (layerFromName(pk.layer) !== layer || (pk.flag && pickedFlags.has(pk.flag))) continue;
         const list = pk.items.map(x => catById.get(x.id)).filter(it => it && !have.has(baseKey({ name: it.name, kind: it.kind })) && !picked.has(it.id) && !manual.has("item:" + it.id) && (match(it.name) || !q));
-        if (!list.length) continue;
+        if (!list.length || hid(pk)) continue;
         // treasures inside a cave/catacomb/tower without its own calibration sit at the entrance pin: one marker per entrance
         if (pk.entrance) { const g = entr.get(pk.entrance) || entr.set(pk.entrance, { pk, list: [] }).get(pk.entrance); for (const it of list) if (!g.list.includes(it)) g.list.push(it); continue; }
         L.marker([pk.y, pk.x], { icon: pin("miss", kindOf(list), list.length), zIndexOffset: 500 }).bindPopup(`<div class="popup"><h4>${pk.chest ? T("Cofre") : T("Objeto en el suelo")}</h4><div class="m">${T("{0} objeto{1} que te faltan", list.length, list.length > 1 ? "s" : "")}${pk.provisional ? " · " + T("posición aproximada") : ""}</div><ul>${list.map(missLi).join("")}</ul></div>`, { maxWidth: 320 }).addTo(layers.miss);
@@ -395,7 +403,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
       const byPlace = new Map();
       for (const it of CATALOG) { if ((PICK_IDS && PICK_IDS.has(it.id)) || have.has(baseKey({ name: it.name, kind: it.kind })) || picked.has(it.id) || manual.has("item:" + it.id)) continue; const pls = P.items[it.id]; if (!pls) continue;
         for (const pi of pls) { const p = P.places[pi]; if (p.region || layerOf(p) !== layer) continue; if (!match(it.name) && !match(p.name)) continue; (byPlace.get(pi) || byPlace.set(pi, []).get(pi)).push(it); } }
-      for (const [pi, list] of byPlace) { const p = P.places[pi];
+      for (const [pi, list] of byPlace) { const p = P.places[pi]; if (hid(p)) continue;
         L.marker(at(p), { icon: pin("miss", (() => { const n = {}; for (const it of list) { const k = CAT_KIND[it.cat] || "item"; n[k] = (n[k] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1])[0][0]; })(), list.length), zIndexOffset: 500 }).bindPopup(`<div class="popup"><h4>${wl(p.article || p.name, esc(p.name))}</h4><div class="m">${T("{0} objeto{1} que te faltan", list.length, list.length > 1 ? "s" : "")}</div><ul>${list.map(it => `<li>${wl(it.name)} <button class="chip" data-mark="item|${it.id}" aria-pressed="false" style="font-size:.72rem;padding:1px 7px" title="${T("Marcar a mano que ya lo tienes (si el save no lo refleja)")}">✓ ${T("marcar conseguido")}</button><div class="m">${esc(it.loc.replace(/\s*\[\s*Map Link\s*\]\s*;?/g, ""))}</div></li>`).join("")}</ul></div>`, { maxWidth: 320 }).addTo(layers.miss); }
     }
     // user + community markers
@@ -413,6 +421,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
       for (const r of CUR.quests) { const qq = byId.get(r.id); if (!qq || !questShown(qq, r) || (questId && r.id !== questId)) continue;
         qq.steps.forEach((st, i) => { const k = stepState(r, st);
           if (state === "todo" && k !== "next" || state === "done" && k !== "done" && k !== "fail") return;
+          if (fog && k === "todo") { nHid++; return; } // future steps: only the done ones and the next
           const p = st.at ? resolveStop({ name: st.at }) : null;
           if (!p || layerOf(p) !== layer) { if (questId) qNote.push({ i, st, k, p }); return; }
           if (!match(qq.npc + " " + st.t[L0])) return;
@@ -426,6 +435,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
       const pts = seq.filter((p, i) => !i || p !== seq[i - 1]).map(at);
       if (pts.length > 1) layers.quest.addLayer(L.polyline(pts, { color: "#7fb0ff", weight: 2, opacity: .8, dashArray: "4 6", interactive: false }));
     }
+    $("#spoilBar").hidden = !nHid; $("#spoilNote").textContent = T("Modo sin spoilers: {0} pendientes ocultos fuera de las zonas que has descubierto.", nHid);
     $("#questBar").hidden = !vis.quest || !CUR || !CUR.quests || !QD;
     $("#questNote").innerHTML = qNote.length ? `${T("Sin lugar en este mapa:")} ` + qNote.map(({ i, st, k, p }) => { const L0 = I18N.lang === "en" ? "en" : "es", txt = `${i + 1}. ${esc(st.t[L0])}${k === "done" ? " ✓" : k === "fail" ? " ✕" : ""}`;
       return p ? `<button data-qgo="${i}">${txt} ${T("(en {0})", layerName(layerOf(p)))}</button>` : `<span>${txt}</span>`; }).join(" · ") : "";

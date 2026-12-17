@@ -71,6 +71,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
 <script src="src/i18n.js"></script>
 <script src="src/site.js"></script>
 <script src="src/icons.js"></script>
+<script src="src/spoilers.js"></script>
 <script>
 /* guide.html — own guide, phase 1: one page per item (owned or not) with the official name and description (gamedata/itemtext_<lang>.json),
  * where to get it (data/items.json loc, wiki text) and facts from the game data (gamedata/itemguide.json: shop prices, exact map spots,
@@ -164,8 +165,16 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   const DRAFT = new URLSearchParams(location.search).get("draft") === "1";
   const LE = Object.entries((LORE && LORE.entries) || {}).filter(([, l]) => l.status === "ok" || DRAFT);
   if (LE.length) { $("#loreBox").hidden = false; $("#loreList").innerHTML = LE.map(([k, l]) => `<a href="#lore=${k}">${esc(l.title[lang] || l.title.en)}${l.status !== "ok" ? ` <span class="tag">${esc(T("borrador"))}</span>` : ""}</a>`).join(""); }
+  // spoiler-free mode (src/spoilers.js, switched in the menu of the sheet or the map): the summary stays behind a button
+  const loreShown = new Set();
   function showLore(k, box) {
     const l = LE.find(([x]) => x === k); if (!l) return false; const L = l[1];
+    if (self.Spoilers && Spoilers.on() && !loreShown.has(k)) {
+      document.title = (L.title[lang] || L.title.en) + " · Next Grace";
+      box.innerHTML = `<section class="lore"><h2>${esc(L.title[lang] || L.title.en)}</h2><p class="warn">🔒 ${esc(T("Modo sin spoilers: este resumen cuenta detalles de la historia del juego. Se desactiva en el menú de la ficha o del mapa."))}</p><button class="btn" id="loreShow">${esc(T("Mostrar"))}</button></section>`;
+      $("#loreShow").onclick = () => { loreShown.add(k); showLore(k, box); };
+      box.scrollIntoView({ block: "start" }); return true;
+    }
     document.title = (L.title[lang] || L.title.en) + " · Next Grace";
     const src = (L.sources && L.sources.items || []).map(id => find(id)).filter(Boolean);
     box.innerHTML = `<section class="lore"><h2>${esc(L.title[lang] || L.title.en)}${L.status !== "ok" ? `<span class="tag">${esc(T("borrador"))}</span>` : ""}</h2><p class="warn">${esc(T("Contiene detalles de la historia del juego."))}</p>`

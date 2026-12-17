@@ -90,6 +90,8 @@ Enable it:
 
 `map.html` uses the markers of the [eldenring.wiki.gg](https://eldenring.wiki.gg) interactive map (`tools/fetch_map.py` → `data/map.json`, CC BY-SA 4.0) and places every item you are missing at the place named in its location text (`tools/build_places.py` → `data/places.json`). Markers you add are kept in your browser and, when signed in, sent to the community map (visible to everyone once a moderator approves them). The map backgrounds (`icons/map/*.webp`) are game art, served from R2 like the icons (never committed).
 
+**Spoiler-free mode** (menu → "Modo sin spoilers", `src/spoilers.js`): hides what the save has not discovered yet. A fog of war over the map (600 map px around each grace touched and boss beaten, per layer) decides what is "discovered": pending pins, bosses, graces and unique items outside it are left out of the map and the Progress lists (with a button to show them), NPC quests show only the steps done and the next one, and the guide's lore summaries stay behind a button. Done things and the counters always show.
+
 ## Game data from the wiki
 
 `data/reqs.json` (requirements, scaling, weights; requirements and scaling are taken from the game's own params in `gamedata/ar.json` whenever it is published, the wiki file is the fallback) and the item location texts (`data/locations.json` → `loc` in `data/items.json`) come from eldenring.wiki.gg through the `reqs` and `locations` workflows (Actions → *Run workflow*; `locations` also runs monthly). Each run fills gaps and updates texts but never deletes what the wiki no longer returns; manual corrections go in `data/overrides/` and always win. The run logs are committed to `tools/*_log.txt`.

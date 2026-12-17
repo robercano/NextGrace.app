@@ -492,8 +492,25 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     const bar = p => { const q = Math.round(100 * p.done / p.total); return `<div class="bar"><span>${p.label}</span><i><b style="width:${q}%;background:${q >= 100 ? "var(--gold)" : "var(--gold-dim, #8a7a3a)"}"></b></i><span class="num">${p.done} / ${p.total} · ${q}%</span></div>`; };
     return `<div class="pane frame coll compl"><h3>${T("Completado")} <b class="big">${pct}%</b></h3><div class="bars">${ok.map(bar).join("")}</div><p class="help">${T("Media de las categorías, todas con el mismo peso. Cuenta lo que dice el save más lo que has marcado a mano.")}</p></div>`;
   }
+  // spoiler-free mode (src/spoilers.js): positions of graces and bosses for the fog of war, loaded the first time the mode is on
+  // (until they arrive every pending entry counts as hidden; the tab renders again when they do)
+  let SPOS = null, SPOS_P = null;
+  function spoilFog(c) {
+    if (!self.Spoilers || !Spoilers.on() || !c || !c.progress) return null;
+    if (!SPOS && !SPOS_P) SPOS_P = Promise.all(["/gamedata/graces_pos.json", "/gamedata/bosses_pos.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)))
+      .then(([g, b]) => { SPOS = { graces: (g && g.graces) || [], bosses: (b && b.bosses) || [] }; if (CUR) renderProgress(CUR); });
+    const f = Spoilers.fog(c, SPOS || {}), gpos = new Map(((SPOS && SPOS.graces) || []).map(g => [g.flag, g])), bpos = new Map(((SPOS && SPOS.bosses) || []).map(b => [b.flag, b]));
+    // regions the save has been to: the fallback for a grace or boss with no position in the game data
+    const gv = new Set(c.progress.graces), bd = new Set(c.progress.bosses), regs = new Set(FLAGS.graces.filter(g => gv.has(g.id)).map(g => g.region).concat(FLAGS.bosses.filter(b => bd.has(b.id)).map(b => b.region)));
+    const itemPos = new Map(); for (const pk of PICKUPS && PICKUPS.pickups || []) for (const x of pk.items || []) (itemPos.get(x.id) || itemPos.set(x.id, []).get(x.id)).push(pk);
+    const at = (p, region) => p ? f.seen(p.x, p.y, p.layer) : regs.has(region);
+    return { grace: g => at(gpos.get(g.id), g.region), boss: b => at(bpos.get(b.id), b.region), item: id => (itemPos.get(id) || []).some(pk => f.seen(pk.x, pk.y, pk.layer)) };
+  }
+  if (self.Spoilers) Spoilers.onChange(() => { if (CUR) renderProgress(CUR); });
   // progress tab: tiles → tappable lists (pending / done / all) with a link to the map pre-filtered
-  const PL = { view: null, state: "todo", q: "" };
+  // (spoiler-free mode: pending entries outside the fog are left out of the list and counted in a "🔒 N hidden" line; PL.reveal
+  // holds the lists the user chose to show anyway, for this visit only)
+  const PL = { view: null, state: "todo", q: "", reveal: new Set() };
   function renderProgress(c) {
     const el = $("#progress"); if (!c.progress) { el.innerHTML = `<p class="muted small">${T("Sin datos de progreso (vuelve a abrir el .sl2).")}</p>`; return; }
     const CK = Marks.charKey(c), manual = Marks.load(CK);
@@ -501,14 +518,15 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     const graceDone = g => gv.has(g.id) || manual.has("grace:" + g.id), bossDone = b => bd.has(b.id) || manual.has("boss:" + b.id);
     const main = FLAGS.bosses.filter(b => b.type === "main"), field = FLAGS.bosses.filter(b => b.type !== "main"), rem = FLAGS.bosses.filter(b => b.rem);
     const picked = new Set(c.progress.picked || []), have = new Set(c.all.map(i => i.id).concat([...spentFor(c).keys()])); // spent: used up or handed over, obtained
+    const fog = spoilFog(c);
     const world = Object.keys(FLAGS.pickups || {}).map(Number).map(id => ({ id, e: DB.items[id] })).filter(x => x.e).sort((a, b) => (a.e.c || "").localeCompare(b.e.c || "") || a.e.n.localeCompare(b.e.n));
     const worldDone = x => picked.has(x.id) || have.has(x.id) || manual.has("item:" + x.id);
     const SETS = {
-      graces: { title: T("Gracias"), items: FLAGS.graces, done: graceDone, group: g => g.region, k: "grace", map: "l=grace" },
-      main: { title: T("Jefes principales"), items: main, done: bossDone, group: b => b.region, k: "boss", map: "l=boss&t=main", help: T("Jefes de mazmorras legado y de historia.") },
-      field: { title: T("Jefes de campo y mazmorras"), items: field, done: bossDone, group: b => b.region, k: "boss", map: "l=boss&t=field", help: T("Según el save; si uno está mal (opcional ya vencido que el juego no marca), márcalo a mano.") },
-      rem: { title: T("Remembranzas"), items: rem, done: bossDone, group: b => b.region, k: "boss", map: "l=boss&t=rem", help: T("Jefes que dejan una remembranza al morir.") },
-      world: { title: T("Objetos únicos del mundo"), items: world, done: worldDone, group: x => CAT_ES[x.e.c] || x.e.c || T("Otros"), k: "item", map: "l=miss", help: T("Notas, mapas, cartas, lágrimas, recetarios, llaves… que existen una sola vez y aún no has cogido.") },
+      graces: { title: T("Gracias"), items: FLAGS.graces, done: graceDone, group: g => g.region, k: "grace", map: "l=grace", seen: fog && fog.grace },
+      main: { title: T("Jefes principales"), items: main, done: bossDone, group: b => b.region, k: "boss", map: "l=boss&t=main", seen: fog && fog.boss, help: T("Jefes de mazmorras legado y de historia.") },
+      field: { title: T("Jefes de campo y mazmorras"), items: field, done: bossDone, group: b => b.region, k: "boss", map: "l=boss&t=field", seen: fog && fog.boss, help: T("Según el save; si uno está mal (opcional ya vencido que el juego no marca), márcalo a mano.") },
+      rem: { title: T("Remembranzas"), items: rem, done: bossDone, group: b => b.region, k: "boss", map: "l=boss&t=rem", seen: fog && fog.boss, help: T("Jefes que dejan una remembranza al morir.") },
+      world: { title: T("Objetos únicos del mundo"), items: world, done: worldDone, group: x => CAT_ES[x.e.c] || x.e.c || T("Otros"), k: "item", map: "l=miss", seen: fog && (x => fog.item(x.id)), help: T("Notas, mapas, cartas, lágrimas, recetarios, llaves… que existen una sola vez y aún no has cogido.") },
     };
     const cnt = key => { const S = SETS[key]; const d = S.items.filter(S.done).length; return `${d} / ${S.items.length}`; };
     const tile = (key, label) => `<button class="tile${PL.view === key ? " on" : ""}" data-pl="${key}"><b>${cnt(key)}</b><span>${label}</span></button>`;
@@ -516,7 +534,8 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     if (PL.view && SETS[PL.view]) {
       const S = SETS[PL.view], q = PL.q.toLowerCase();
       const nameOf = x => x.name || (x.e && x.e.n) || "";
-      const rows = S.items.filter(x => (PL.state === "all" || (PL.state === "done") === !!S.done(x)) && (!q || nameOf(x).toLowerCase().includes(q) || String(S.group(x)).toLowerCase().includes(q)));
+      const rows0 = S.items.filter(x => (PL.state === "all" || (PL.state === "done") === !!S.done(x)) && (!q || nameOf(x).toLowerCase().includes(q) || String(S.group(x)).toLowerCase().includes(q)));
+      const hide = S.seen && !PL.reveal.has(PL.view) ? x => !S.done(x) && !S.seen(x) : null, rows = hide ? rows0.filter(x => !hide(x)) : rows0, nHidden = rows0.length - rows.length;
       const groups = new Map(); for (const x of rows) { const g = S.group(x); (groups.get(g) || groups.set(g, []).get(g)).push(x); }
       const row = x => { const done = !!S.done(x), nm = nameOf(x), fromSave = S.k === "boss" ? bd.has(x.id) : S.k === "grace" ? gv.has(x.id) : picked.has(x.id) || have.has(x.id);
         const it = S.k === "item" ? { id: x.id, name: x.e.n, kind: x.e.k } : { name: nm, kind: S.k };
@@ -525,7 +544,8 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
       panel = `<div class="pane frame plist"><div class="plh"><h3>${S.title} <span class="muted">${rows.length}</span></h3><a class="btn" href="map.html#${S.map}&s=${PL.state}${PL.q ? "&q=" + encodeURIComponent(PL.q) : ""}">${T("Ver en el mapa")}</a></div>
         ${S.help ? `<p class="help">${S.help}</p>` : ""}
         <div class="plf">${seg("todo", T("Pendientes"))}${seg("done", T("Hechos"))}${seg("all", T("Todos"))}<input id="plq" type="search" placeholder="${T("Filtrar…")}" value="${esc(PL.q)}" autocomplete="off"></div>
-        <div class="list">${[...groups].map(([g, xs]) => `<div class="grp"><div class="gh">${esc(g)} <span class="muted">${xs.length}</span></div>${xs.map(row).join("")}</div>`).join("") || `<p class="help">${PL.state === "todo" ? T("Nada pendiente.") : T("Nada todavía.")}</p>`}</div></div>`;
+        ${nHidden ? `<p class="help spoil">🔒 ${T("{0} pendientes ocultos: están en zonas que tu partida aún no ha descubierto (modo sin spoilers).", nHidden)} <button class="btn" data-spoilshow="${PL.view}">${T("Mostrar")}</button></p>` : ""}
+        <div class="list">${[...groups].map(([g, xs]) => `<div class="grp"><div class="gh">${esc(g)} <span class="muted">${xs.length}</span></div>${xs.map(row).join("")}</div>`).join("") || `<p class="help">${PL.state === "todo" ? (nHidden ? T("Nada pendiente a la vista.") : T("Nada pendiente.")) : T("Nada todavía.")}</p>`}</div></div>`;
     }
     // Collection: how much of each collectible category this character owns (the catalog behind "No tengo" in the inventory)
     const haveKeys = new Set(c.all.map(baseKey)), hasDLC = c.all.some(i => i.dlc && i.cat !== "info") || (c.progress.regions || []).some(k => (FLAGS.mapRegions[k] || {}).name === "Gravesite Plain"); // "About New Inventory Features" is given to everyone; Shadow Keep's map flag shows up on base-game saves
@@ -573,8 +593,13 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
       return `<p class="help qfail">✕ <b>${T("Motivo del fallo:")}</b> ${txt}</p>`; };
     const warnLine = ({ q, r }) => (q.warn ? `<p class="help">⚠ ${esc(q.warn[L])}</p>` : "") + (q.locks || []).filter(l => !(r.complete && l.kind === "lock") && !(r.failed && (r.why || []).includes(l.id))).map(l => `<p class="help">${l.kind === "lock" ? `⛔ <b>${T("Bloqueo:")}</b>` : `<b>${T("Depende de:")}</b>`} ${esc(l.t[L])}${l.status === "community" ? ` <small class="muted">${T("(según guías; sin confirmar en los datos del juego)")}</small>` : ""}</p>`).join("");
     const step = r => s => { const ok = r.done.includes(s.id), miss = !ok && (r.missed || []).includes(s.id); return `<div class="row${ok ? " done" : miss ? " missed" : ""}"><div class="n">${esc(s.t[L])}${s.opt ? `<span class="tag">${T("opcional")}</span>` : ""}${s.choice ? `<span class="tag">${T("elección")}</span>` : ""}${miss ? `<span class="tag">${T("ya no se puede")}</span>` : ""}</div><div class="q">${ok ? (r.seen.includes(s.id) ? "✓" : `<span title="${T("Deducido: un paso posterior ya está hecho")}">✓*</span>`) : miss ? `<span title="${T("Ya no se puede hacer: la misión siguió adelante sin él. Cuenta como cerrado.")}">✕</span>` : "○"}</div>${s.h ? `<div class="m">${esc(s.h[L])}</div>` : ""}</div>`; };
+    // spoiler-free mode: only the steps already done (or closed) and the next one; the rest stays folded behind a count
+    const nospoil = self.Spoilers && Spoilers.on();
+    const stepList = x => { if (!nospoil) return `<p class="help muted">${T("Todos los pasos (contiene spoilers):")}</p><div class="list">${x.q.steps.map(step(x.r)).join("")}</div>`;
+      const shown = x.q.steps.filter(s => s.id === x.r.next || x.r.done.includes(s.id) || (x.r.missed || []).includes(s.id)), rest = x.q.steps.length - shown.length;
+      return `<div class="list">${shown.map(step(x.r)).join("")}</div>${rest ? `<p class="help muted">🔒 ${T("{0} pasos más, ocultos por el modo sin spoilers.", rest)}</p>` : ""}`; };
     const row = x => `<details class="qrow" data-q="${esc(x.q.id)}"${QF.open.has(x.q.id) ? " open" : ""}><summary class="bar"><span><b class="qi ${x.st}" title="${LBL[x.st]}">${ICON[x.st]}</b> ${esc(x.q.npc)}${x.q.dlc ? ` <small class="muted">${T("DLC")}</small>` : ""}</span>${bar(x)}</summary>
-      <div class="qbody">${failLine(x)}${nextLine(x)}${warnLine(x)}<p class="help muted">${T("Todos los pasos (contiene spoilers):")}</p><div class="list">${x.q.steps.map(step(x.r)).join("")}</div>${x.q.steps.some(s => s.at) ? `<p class="help"><a class="btn" href="map.html#l=quest&amp;m=${encodeURIComponent(x.q.id)}">${T("Ver los pasos en el mapa")}</a></p>` : ""}${x.q.guide ? `<p class="help"><a href="${esc(x.q.guide)}" target="_blank" rel="noopener">${T("Guía detallada en Let Me Guide You (de Kat)")}</a></p>` : ""}</div></details>`;
+      <div class="qbody">${failLine(x)}${nextLine(x)}${warnLine(x)}${stepList(x)}${x.q.steps.some(s => s.at) ? `<p class="help"><a class="btn" href="map.html#l=quest&amp;m=${encodeURIComponent(x.q.id)}">${T("Ver los pasos en el mapa")}</a></p>` : ""}${x.q.guide ? `<p class="help"><a href="${esc(x.q.guide)}" target="_blank" rel="noopener">${T("Guía detallada en Let Me Guide You (de Kat)")}</a></p>` : ""}</div></details>`;
     // right now
     const now = all.filter(x => x.st === "on" && x.r.next).sort((a, b) => Quests.urgency(b.q, b.r) - Quests.urgency(a.q, a.r)).slice(0, 5);
     const card = x => `<div class="qnow"><div class="bar"><span>${esc(x.q.npc)}</span>${bar(x)}</div>${nextLine(x)}${warnLine(x)}</div>`;
@@ -622,7 +647,8 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   document.addEventListener("click", e => {
     const cr = e.target.closest("[data-coll]"); if (cr && CUR) { group = cr.dataset.coll; mode = "missing"; useFilter = "all"; limit = 250; $("#q").value = ""; chips(); modeChips(); showTab("inv"); renderInv(); window.scrollTo(0, 0); return; }
     const t = e.target.closest("[data-pl]"); if (t && CUR) { PL.view = PL.view === t.dataset.pl ? null : t.dataset.pl; PL.q = ""; renderProgress(CUR); return; }
-    const s = e.target.closest("[data-pls]"); if (s && CUR) { PL.state = s.dataset.pls; renderProgress(CUR); }
+    const s = e.target.closest("[data-pls]"); if (s && CUR) { PL.state = s.dataset.pls; renderProgress(CUR); return; }
+    const sp = e.target.closest("[data-spoilshow]"); if (sp && CUR) { PL.reveal.add(sp.dataset.spoilshow); renderProgress(CUR); }
   });
 
   function planUpdate(init) {

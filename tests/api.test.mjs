@@ -281,6 +281,21 @@ test("data: boss_places.json names real bosses, regions and places", () => {
   for (const [k, v] of Object.entries(BP._regions || {})) { if (k.startsWith("_")) continue; assert.ok(regions.has(k), "region " + k); assert.ok(targets.has(v.at.toLowerCase()), k + " → " + v.at); }
 });
 
+test("spoilers: the fog of war reveals what is near a grace touched or a boss beaten, on the same layer, and the switch persists", async () => {
+  const store = {}, sb = { localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } } }; sb.self = sb; vm.createContext(sb);
+  const r = await fetch(BASE + "/src/spoilers.js"); assert.equal(r.status, 200, "served"); vm.runInContext(await r.text(), sb, { filename: "src/spoilers.js" });
+  const S = sb.Spoilers, G = JSON.parse(readFileSync("tests/fixtures/graces_pos.json", "utf8")).graces, B = JSON.parse(readFileSync("tests/fixtures/bosses_pos.json", "utf8")).bosses;
+  assert.equal(S.on(), false); let heard = null; S.onChange(v => { heard = v; }); S.set(true); assert.equal(S.on(), true); assert.equal(heard, true); S.set(false); assert.equal(S.on(), false);
+  const none = S.fog({ progress: { graces: [], bosses: [] } }, { graces: G, bosses: B });
+  assert.equal(none.seen(3300, 6900, "Layer_TLB"), false, "nothing touched: everything is fog");
+  const c = { progress: { graces: [G[0].flag], bosses: [B[0].flag] } }, f = S.fog(c, { graces: G, bosses: B });
+  assert.equal(f.seen(G[0].x + 100, G[0].y - 100, "Layer_TLB"), true, "near a touched grace");
+  assert.equal(f.seen(G[0].x + 100, G[0].y - 100, "gugr"), false, "same spot, other layer");
+  assert.equal(f.seen(G[0].x + S.RADIUS + 50, G[0].y, "tlb"), false, "beyond the radius");
+  assert.equal(f.seen(B[0].x, B[0].y + 10, "Layer_SOTE"), true, "near a beaten boss");
+  assert.equal(f.seen(null, null, "tlb"), false, "no position: not revealed by the fog");
+});
+
 test("i18n: every Spanish key used in the pages has an English translation", () => {
   // run src/i18n.js in a sandbox as an English browser: T(key) returns the key itself when there is no translation
   const sandbox = { localStorage: { getItem: k => (k === "tl.lang" ? "en" : null), setItem() {} }, location: { href: "http://x/", search: "" }, navigator: { language: "en-GB" }, document: { documentElement: {} }, console };
