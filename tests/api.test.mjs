@@ -246,6 +246,8 @@ test("pipeline: a key item handed to an NPC counts as obtained (Alexander's Inna
   assert.equal(P.computeSpent({ all: [] }, () => false).size, 0, "nothing handed over: nothing spent");
   assert.ok(!P.computeSpent({ all: [jar, { id: INNARDS, name: "Alexander's Innards" }] }, () => false).has(INNARDS), "still owned: not spent");
   assert.ok(P.computeSpent({ all: [] }, id => id === 1037429210).has(0x40001FC8), "Rya's Necklace resolves to the catalogue id, not the hidden copy");
+  assert.ok(P.computeSpent({ all: [] }, id => id === 11109720).has(0x40000000 + 8920), "Kalé's Bell Bearing given to the Twin Maiden Husks");
+  assert.ok(P.computeSpent({ all: [] }, id => id === 1037469306).has(0x40000000 + 8856), "Giant's Prayerbook given to Miriel");
   const kept = JSON.parse(JSON.stringify(P.slim({ enriched: { inventory: [], keyItems: [], storage: [], storageKeys: [], equipped: {} }, spent: new Map([[INNARDS, "x"]]) })));
   P.restore(kept); assert.equal(kept.spent.get(INNARDS), "x");
 });

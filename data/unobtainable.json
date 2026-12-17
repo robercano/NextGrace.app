@@ -90,7 +90,7 @@
       }
     }
   ],
-  "_about_spent": "'spent': key items that leave the inventory once used or handed to an NPC, so a finished save no longer holds them although the character did get them. They count as obtained (not in 'No tengo'). 'when': event flag id (number), {any|all: [...]}, {boss: name}, {item: name} = owned now. Flags are the quest steps of gamedata/quests.json (nextgrace-assets) for that hand-over. Checked against Arcano (finished quests, 2026-12-17).",
+  "_about_spent": "'spent': key items that leave the inventory once used or handed to an NPC, so a finished save no longer holds them although the character did get them. They count as obtained (not in 'No tengo'). 'when': event flag id (number), {any|all: [...]}, {boss: name}, {item: name} = owned now. Flags: bell bearings 11109700+(goods id-8900) and DLC 11109790+(id-2008900) (Twin Maiden Husks talk, shop release flags); prayerbooks Corhyn 11109874+(id-8855) / Miriel 1037469305+(id-8855); scrolls Sellen 104436924x / Seluvis 103450945x / Miriel 103746930x (ShopLineupParam eventFlag_forRelease, gamesrc/itemlots.json). Other flags are the quest steps of gamedata/quests.json (nextgrace-assets) for that hand-over. Checked against Arcano (finished quests, 2026-12-17).",
   "spent": [
     {
       "items": [
@@ -359,6 +359,809 @@
       "why": {
         "es": "La cambiaste en el altar de comunión dracónica.",
         "en": "You traded it at a Dragon Communion altar."
+      }
+    },
+    {
+      "items": [
+        "Pidia's Bell Bearing"
+      ],
+      "when": 11109710,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Seluvis's Bell Bearing"
+      ],
+      "when": 11109711,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Patches' Bell Bearing"
+      ],
+      "when": 11109712,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Sellen's Bell Bearing"
+      ],
+      "when": 11109713,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "D's Bell Bearing"
+      ],
+      "when": 11109715,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Bernahl's Bell Bearing"
+      ],
+      "when": 11109716,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Miriel's Bell Bearing"
+      ],
+      "when": 11109717,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Gostoc's Bell Bearing"
+      ],
+      "when": 11109718,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Thops's Bell Bearing"
+      ],
+      "when": 11109719,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Kalé's Bell Bearing"
+      ],
+      "when": 11109720,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Nomadic Merchant's Bell Bearing [1]"
+      ],
+      "when": 11109721,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Nomadic Merchant's Bell Bearing [2]"
+      ],
+      "when": 11109722,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Nomadic Merchant's Bell Bearing [3]"
+      ],
+      "when": 11109723,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Nomadic Merchant's Bell Bearing [4]"
+      ],
+      "when": 11109724,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Nomadic Merchant's Bell Bearing [5]"
+      ],
+      "when": 11109725,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Isolated Merchant's Bell Bearing [1]"
+      ],
+      "when": 11109726,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Isolated Merchant's Bell Bearing [2]"
+      ],
+      "when": 11109727,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Nomadic Merchant's Bell Bearing [6]"
+      ],
+      "when": 11109728,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Hermit Merchant's Bell Bearing [1]"
+      ],
+      "when": 11109729,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Nomadic Merchant's Bell Bearing [7]"
+      ],
+      "when": 11109730,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Nomadic Merchant's Bell Bearing [8]"
+      ],
+      "when": 11109731,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Nomadic Merchant's Bell Bearing [9]"
+      ],
+      "when": 11109732,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Nomadic Merchant's Bell Bearing [10]"
+      ],
+      "when": 11109733,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Isolated Merchant's Bell Bearing [3]"
+      ],
+      "when": 11109735,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Hermit Merchant's Bell Bearing [2]"
+      ],
+      "when": 11109736,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Abandoned Merchant's Bell Bearing"
+      ],
+      "when": 11109737,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Hermit Merchant's Bell Bearing [3]"
+      ],
+      "when": 11109738,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Imprisoned Merchant's Bell Bearing"
+      ],
+      "when": 11109739,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Iji's Bell Bearing"
+      ],
+      "when": 11109740,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Rogier's Bell Bearing"
+      ],
+      "when": 11109741,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Blackguard's Bell Bearing"
+      ],
+      "when": 11109742,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Corhyn's Bell Bearing"
+      ],
+      "when": 11109743,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Gowry's Bell Bearing"
+      ],
+      "when": 11109744,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Bone Peddler's Bell Bearing"
+      ],
+      "when": 11109745,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Meat Peddler's Bell Bearing"
+      ],
+      "when": 11109746,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Medicine Peddler's Bell Bearing"
+      ],
+      "when": 11109747,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Gravity Stone Peddler's Bell Bearing"
+      ],
+      "when": 11109748,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Smithing-Stone Miner's Bell Bearing [1]"
+      ],
+      "when": 11109751,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Smithing-Stone Miner's Bell Bearing [2]"
+      ],
+      "when": 11109752,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Smithing-Stone Miner's Bell Bearing [3]"
+      ],
+      "when": 11109753,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Smithing-Stone Miner's Bell Bearing [4]"
+      ],
+      "when": 11109754,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Somberstone Miner's Bell Bearing [1]"
+      ],
+      "when": 11109755,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Somberstone Miner's Bell Bearing [2]"
+      ],
+      "when": 11109756,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Somberstone Miner's Bell Bearing [3]"
+      ],
+      "when": 11109757,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Somberstone Miner's Bell Bearing [4]"
+      ],
+      "when": 11109758,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Somberstone Miner's Bell Bearing [5]"
+      ],
+      "when": 11109759,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Glovewort Picker's Bell Bearing [1]"
+      ],
+      "when": 11109760,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Glovewort Picker's Bell Bearing [2]"
+      ],
+      "when": 11109761,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Glovewort Picker's Bell Bearing [3]"
+      ],
+      "when": 11109762,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Ghost-Glovewort Picker's Bell Bearing [1]"
+      ],
+      "when": 11109763,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Ghost-Glovewort Picker's Bell Bearing [2]"
+      ],
+      "when": 11109764,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Ghost-Glovewort Picker's Bell Bearing [3]"
+      ],
+      "when": 11109765,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Moore's Bell Bearing"
+      ],
+      "when": 11109790,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Ymir's Bell Bearing"
+      ],
+      "when": 11109791,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Herbalist's Bell Bearing"
+      ],
+      "when": 11109792,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Mushroom-Seller's Bell Bearing [1]"
+      ],
+      "when": 11109793,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Mushroom-Seller's Bell Bearing [2]"
+      ],
+      "when": 11109794,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Greasemonger's Bell Bearing"
+      ],
+      "when": 11109795,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Moldmonger's Bell Bearing"
+      ],
+      "when": 11109796,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Igon's Bell Bearing"
+      ],
+      "when": 11109797,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Spellmachinist's Bell Bearing"
+      ],
+      "when": 11109798,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "String-Seller's Bell Bearing"
+      ],
+      "when": 11109799,
+      "why": {
+        "es": "Se la diste a las Twin Maiden Husks (su tienda ya la vende).",
+        "en": "You gave it to the Twin Maiden Husks (their shop sells its stock now)."
+      }
+    },
+    {
+      "items": [
+        "Fire Monks' Prayerbook"
+      ],
+      "when": {
+        "any": [
+          11109874,
+          1037469305
+        ]
+      },
+      "why": {
+        "es": "Se lo diste a Brother Corhyn o a Miriel (enseñan sus encantamientos).",
+        "en": "You gave it to Brother Corhyn or Miriel (they teach its incantations)."
+      }
+    },
+    {
+      "items": [
+        "Giant's Prayerbook"
+      ],
+      "when": {
+        "any": [
+          11109875,
+          1037469306
+        ]
+      },
+      "why": {
+        "es": "Se lo diste a Brother Corhyn o a Miriel (enseñan sus encantamientos).",
+        "en": "You gave it to Brother Corhyn or Miriel (they teach its incantations)."
+      }
+    },
+    {
+      "items": [
+        "Godskin Prayerbook"
+      ],
+      "when": {
+        "any": [
+          11109876,
+          1037469307
+        ]
+      },
+      "why": {
+        "es": "Se lo diste a Brother Corhyn o a Miriel (enseñan sus encantamientos).",
+        "en": "You gave it to Brother Corhyn or Miriel (they teach its incantations)."
+      }
+    },
+    {
+      "items": [
+        "Two Fingers' Prayerbook"
+      ],
+      "when": {
+        "any": [
+          11109877,
+          1037469308
+        ]
+      },
+      "why": {
+        "es": "Se lo diste a Brother Corhyn o a Miriel (enseñan sus encantamientos).",
+        "en": "You gave it to Brother Corhyn or Miriel (they teach its incantations)."
+      }
+    },
+    {
+      "items": [
+        "Assassin's Prayerbook"
+      ],
+      "when": {
+        "any": [
+          11109878,
+          1037469309
+        ]
+      },
+      "why": {
+        "es": "Se lo diste a Brother Corhyn o a Miriel (enseñan sus encantamientos).",
+        "en": "You gave it to Brother Corhyn or Miriel (they teach its incantations)."
+      }
+    },
+    {
+      "items": [
+        "Erdtree Prayerbook"
+      ],
+      "when": {
+        "any": [
+          11109879,
+          1037469310
+        ]
+      },
+      "why": {
+        "es": "Se lo diste a Brother Corhyn o a Miriel (enseñan sus encantamientos).",
+        "en": "You gave it to Brother Corhyn or Miriel (they teach its incantations)."
+      }
+    },
+    {
+      "items": [
+        "Golden Order Principia"
+      ],
+      "when": {
+        "any": [
+          11109881,
+          1037469312
+        ]
+      },
+      "why": {
+        "es": "Se lo diste a Brother Corhyn o a Miriel (enseñan sus encantamientos).",
+        "en": "You gave it to Brother Corhyn or Miriel (they teach its incantations)."
+      }
+    },
+    {
+      "items": [
+        "Dragon Cult Prayerbook"
+      ],
+      "when": {
+        "any": [
+          11109883,
+          1037469314
+        ]
+      },
+      "why": {
+        "es": "Se lo diste a Brother Corhyn o a Miriel (enseñan sus encantamientos).",
+        "en": "You gave it to Brother Corhyn or Miriel (they teach its incantations)."
+      }
+    },
+    {
+      "items": [
+        "Ancient Dragon Prayerbook"
+      ],
+      "when": {
+        "any": [
+          11109884,
+          1037469315
+        ]
+      },
+      "why": {
+        "es": "Se lo diste a Brother Corhyn o a Miriel (enseñan sus encantamientos).",
+        "en": "You gave it to Brother Corhyn or Miriel (they teach its incantations)."
+      }
+    },
+    {
+      "items": [
+        "Conspectus Scroll"
+      ],
+      "when": {
+        "any": [
+          1044369244,
+          1034509450,
+          1037469300
+        ]
+      },
+      "why": {
+        "es": "Se lo diste a Sellen, Seluvis o Miriel (enseñan sus hechizos).",
+        "en": "You gave it to Sellen, Seluvis or Miriel (they teach its sorceries)."
+      }
+    },
+    {
+      "items": [
+        "Royal House Scroll"
+      ],
+      "when": {
+        "any": [
+          1044369245,
+          1034509451,
+          1037469301
+        ]
+      },
+      "why": {
+        "es": "Se lo diste a Sellen, Seluvis o Miriel (enseñan sus hechizos).",
+        "en": "You gave it to Sellen, Seluvis or Miriel (they teach its sorceries)."
+      }
+    },
+    {
+      "items": [
+        "Academy Scroll"
+      ],
+      "when": {
+        "any": [
+          1044369250,
+          1034509455,
+          1037469316
+        ]
+      },
+      "why": {
+        "es": "Se lo diste a Sellen, Seluvis o Miriel (enseñan sus hechizos).",
+        "en": "You gave it to Sellen, Seluvis or Miriel (they teach its sorceries)."
       }
     }
   ]
