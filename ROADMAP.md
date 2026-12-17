@@ -33,6 +33,11 @@ qué falló (eso abre el arreglo).
   (lleva el nombre de la gracia más cercana) y algún NPC con misión (Sellen, Patches: enlace a Progreso y a los pasos en el
   mapa). En la ficha de un objeto que se compra (p. ej. Furlcalling Finger Remedy) debe salir "Lo vende: …" con enlaces.
   Dime si falta algún comerciante o algún precio no cuadra.
+- [ ] **Guía: huecos de tiendas y personajes cerrados** (`tl-v189`, 2026-12-17). En https://nextgrace.app/guide.html →
+  "Tiendas y personajes": Twin Maiden Husks, cada fila suya dice qué la desbloquea ("al darles la Smithing-Stone Miner's
+  Bell Bearing [1]", "cuando ya tengas el tuyo", "si no lo conseguiste en su sitio"); comprueba que cuadra con lo que ves
+  en la Roundtable. Nuevas páginas: Melina (Spectral Steed Whistle), Ancient Dragon Florissax (pin en el Grand Altar of
+  Dragon Communion, enlace a su misión) y Mausoleo errante (duplicar recuerdos; aún sin sitio en el mapa).
 
 - [ ] **Jefes en su arena** (`tl-v186`, 2026-12-17). Los 154 jefes salen ahora en el sitio donde los pone el juego (leído
   de sus mapas), no en la gracia o el centro de la región. Mira en el mapa, capa Jefes: Divine Beast Dancing Lion junto a
@@ -548,9 +553,18 @@ from R2 under `/gamedata/`, like the icons):
     currency (runes, dragon hearts, starlight shards, lost ashes, Heart of Bayle, or an exchange such as Enia's
     remembrances), stock count and "after beating X" from the release flag; the Twin Maiden Husks also list each NPC's
     stock they sell once given their Bell Bearing; items their talk scripts hand out). Item pages: "Lo vende: X (price)"
-    and "Te lo da: X". Generic merchants get one page each, named by the nearest grace. Known gaps: a few shop scripts
-    have no placed NPC (unnamed merchants, t800xxx/t603xxx: rows 123000+, 600401+, 102700+) and are left out; Melina and
-    Florissax have no talk part in the map files. Pending Rob's check.
+    and "Te lo da: X". Generic merchants get one page each, named by the nearest grace. Gaps closed in `tl-v189`
+    (`npcguide_from_gamesrc.py --patch` runs in the cloud: it keeps names, talk ids and spots of the current file and redoes
+    the rest): the Twin Maiden Husks' own rows name what unlocks them (the Bell Bearing given to them, from common event
+    60701 and checked row by row; "once you have your own" for the four Roundtable restocks; "if you missed it" for the
+    safety-net items: Spirit Calling Bell, Lone Wolf Ashes, Flask of Wondrous Physick, Crafting Kit, Whetstone Knife,
+    Talisman Pouch); new pages Melina (gives the Spectral Steed Whistle, note, no fixed spot), Ancient Dragon Florissax
+    (quest link, pin at the Grand Altar, gifts) and Wandering Mausoleum (the seven t603 scripts: remembrance duplication,
+    two without demigods); overlapping ranges list a row once (Seluvis had 3 duplicates). The other shop scripts with no
+    placed NPC (rows 123000+, 600401+, 600501+, 122050+, 129050+) have no rows in ShopLineupParam (cut content) and
+    t000001000's 111000+ is "Alter garment" at graces, not a shop. Still open: Glintstone Scrap and Reverse-Bladed Sword at
+    the Husks stay "after a condition" (no event sets their flags); the mausoleums' positions need the map files (Hoppie).
+    Pending Rob's check.
   - [x] 3. Quests: 43 NPCs in `quests.json` (ROADMAP item 9, tl-v139–tl-v145).
   - [ ] 4. Boss and place pages (enemies and bosses with positions, ROADMAP item 8).
   - [~] 5. Lore summaries by character and region. Started 2026-12-13 (Rob asked): `tools/game/lore_sources.py` +

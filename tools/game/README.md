@@ -157,4 +157,7 @@ Who stands where, which talk script they run (the link the talk scripts of §5 l
    "after beating X" from the release flag), the Twin Maiden Husks' stock per Bell Bearing (a shop range opened by several
    talk scripts belongs to the NPC with the fewest ranges), the items their talk scripts hand out and the quest id from
    `gamedata/quests.json`. Served as `/gamedata/npcguide.json`; `guide.html#npc=<slug>` shows it.
+   Without `npcs_world.json` (the cloud), `--patch` keeps the names, talk ids and spots of the current `npcguide.json` and
+   redoes the rest (shops, gifts, quest links, the Husks' unlock conditions, the `EXTRA` pages with no placed NPC: Melina,
+   Florissax, Wandering Mausoleum).
 4. Commit and push `gamedata/npcguide.json` (and `gamesrc/itemlots.json`) in `nextgrace-assets`.

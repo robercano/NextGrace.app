@@ -203,8 +203,18 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   }
   function shopList(rows) {
     return `<ul class="shop">${rows.map(x => { const it = find(x[0]); if (!it) return ""; const h = has(it);
-      const cond = [x[3] > 1 ? T("{0} unidades", x[3]) : x[3] < 0 ? T("sin límite") : "", x[4] === 1 ? T("tras una condición") : x[4] ? T("tras vencer a {0}", x[4]) : ""].filter(Boolean).join(" · ");
-      return `<li>${icon(it) || '<span class="noico"></span>'}<a href="#id=${it.id}">${esc(it.name)}</a>${h === true ? ` <span class="have" title="${esc(T("Lo tienes"))}">✓</span>` : ""}<span class="p">${price(x)}${cond ? `<span class="c">${esc(cond)}</span>` : ""}</span></li>`; }).join("")}</ul>`;
+      const cond = [x[3] > 1 ? esc(T("{0} unidades", x[3])) : x[3] < 0 ? esc(T("sin límite")) : "", after(x[4])].filter(Boolean).join(" · ");
+      return `<li>${icon(it) || '<span class="noico"></span>'}<a href="#id=${it.id}">${esc(it.name)}</a>${h === true ? ` <span class="have" title="${esc(T("Lo tienes"))}">✓</span>` : ""}<span class="p">${price(x)}${cond ? `<span class="c">${cond}</span>` : ""}</span></li>`; }).join("")}</ul>`;
+  }
+  // when a row unlocks (HTML): a boss name, a Bell Bearing given to the Twin Maiden Husks ("bb:<id>"), "got" (sold again once
+  // you have the original), "miss" (sold if you skipped it where it is found), 1 (another condition) or 0
+  function after(a) {
+    if (!a) return "";
+    if (a === 1) return esc(T("tras una condición"));
+    if (a === "got") return esc(T("cuando ya tengas el tuyo"));
+    if (a === "miss") return esc(T("si no lo conseguiste en su sitio"));
+    if (String(a).startsWith("bb:")) { const m = find(a.slice(3)); return T("al darles la {0}", m ? `<a href="#id=${m.id}">${esc(m.name)}</a>` : "?"); }
+    return esc(T("tras vencer a {0}", a));
   }
   function showNpc(k, box) {
     const n = NG && NG.npcs[k]; if (!n) return false;
@@ -217,6 +227,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
       + `<ul class="facts" style="margin-top:8px">`
       + (spots ? `<li>${esc(n.spots.length > 1 ? T("Aparece en {0} sitios a lo largo del juego:", n.spots.length) : T("Dónde está:"))} ${spots}${n.near ? ` <span class="muted">(${esc(T("cerca de {0}", n.near))})</span>` : ""}</li>` : "")
       + (q ? `<li>${esc(T("Tiene misión."))} <a href="./#progress">${esc(T("Ver en Progreso → Misiones de NPC"))}</a>${q.steps && q.steps.some(s => s.at) ? ` · <a href="map.html#l=quest&amp;m=${encodeURIComponent(q.id)}">${esc(T("Ver los pasos en el mapa"))}</a>` : ""}${q.guide ? ` · <a href="${esc(q.guide)}" target="_blank" rel="noopener">${esc(T("Guía detallada en Let Me Guide You (de Kat)"))}</a>` : ""}</li>` : "")
+      + (n.note ? `<li>${esc(n.note[lang] || n.note.en)}</li>` : "")
       + `</ul></section>`
       + (n.shop ? `<section><h2>${esc(T("Vende"))} (${n.shop.length})</h2>${shopList(n.shop)}<div class="src">${esc(T("Precios y existencias: datos del juego (ShopLineupParam), versión actual."))}</div></section>` : "")
       + (n.bell ? `<section><h2>${esc(T("Con las campanas de otros comerciantes"))}</h2><p class="muted">${esc(T("Al entregarles la Campana de un comerciante o personaje (al morir o al acabar su historia), venden lo mismo que él."))}</p>${n.bell.map(([o, rows]) => `<details class="bell"><summary>${NG.npcs[o] ? npcLabel(NG.npcs[o]) : esc(o)} (${rows.length})</summary>${shopList(rows)}</details>`).join("")}</section>` : "")

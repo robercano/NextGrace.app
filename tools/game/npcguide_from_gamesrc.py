@@ -6,7 +6,9 @@ link to their quest. Facts only, no game text but the official NPC names. Runs a
 itemlots_from_params.py (with costType/mtrlId) and calibrate_map.py (map_calibration.json); reads and writes the private
 assets repo.
 
-  python tools/game/npcguide_from_gamesrc.py
+  python tools/game/npcguide_from_gamesrc.py           # full run (needs gamedata/npcs_world.json, on the game PC)
+  python tools/game/npcguide_from_gamesrc.py --patch   # anywhere: keep the names, talk ids and map spots of the current
+                                                       # npcguide.json and redo everything else (shops, gifts, quests, extras)
 
 Inputs: <assets>/gamedata/npcs_world.json (MSB placements: map, position, NpcParam row, name id, talk script),
 gamesrc/talk/index.json (shop ranges, item lots per talk script), gamesrc/itemlots.json (shop rows, lots),
@@ -19,7 +21,10 @@ Output: <assets>/gamedata/npcguide.json (served as /gamedata/npcguide.json, see 
    "sold": {"<item>": ["<slug>"…]}}
 item = data/items.json id; currency: "r" runes, "dh" dragon hearts, "ss" starlight shards, "la" lost ashes of war,
 "bh" Heart of Bayle, or an exchange "x:<item id>[*n]"; quantity -1 = unlimited; after = boss name, or 1 (another
-condition), or 0.
+condition), or 0; the Twin Maiden Husks' own rows say what unlocks them: "bb:<item>" (that Bell Bearing given to them), "got"
+(sold again once you got the original) or "miss" (sold if you skipped it where it is found).
+EXTRA: pages with no placed NPC in the map files (Melina, Florissax, the Wandering Mausoleums' remembrance duplication), with
+a short note of our own ("note": {"es", "en"}) and the spots we can take from other game data.
 NPC ↔ shop: a shop range belongs to the NPC whose talk scripts open it; a range opened by several NPCs (template code in a
 talk script, or the Twin Maiden Husks selling a dead NPC's stock once given their Bell Bearing) goes to the NPC with the
 fewest ranges, and the Husks list it under "bell".
@@ -51,24 +56,78 @@ def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", norm(s)).strip("-")
 
 
-def main():
+def lot_items(lots, lot_ids, key):
+    """data/items.json ids of everything the given item lots (map or enemy) hold."""
+    out = set()
+    for lid in lot_ids:
+        for c, i, *_ in (lots.get("map", {}).get(str(lid)) or lots.get("enemy", {}).get(str(lid)) or {}).get("items", []):
+            k = key(LOT_CAT[c] + i) if c in LOT_CAT else None
+            if k: out.add(k)
+    return out
+
+
+# Pages with no placed NPC (no talk part in the map files): name ids from NpcName, or our own name; talk scripts, item lots
+# and spots from other data. Notes are our own words (CC BY-SA, like the rest of the guide's text).
+EXTRA = {
+    "melina": {"name_id": 110000, "lots": [100000],  # Spectral Steed Whistle (lot 100000, flag 60100)
+               "note": {"es": "No tiene un sitio fijo: aparece al descansar en ciertos sitios de gracia, la primera vez en "
+                              "Limgrave. Desde ese momento subes de nivel en las gracias y puedes llamar a Torrent.",
+                        "en": "She has no fixed spot: she shows up when you rest at certain sites of grace, first in Limgrave. "
+                              "From then on you level up at sites of grace and can summon Torrent."}},
+    "ancient-dragon-florissax": {"name_id": 140601, "talk": [406006100], "spots_of": "grand-altar-of-dragon-communion",
+                                 "lots": [106300],  # Priestess Heart: what she leaves if she is gone after Bayle
+                                 "note": {"es": "Está junto al Grand Altar of Dragon Communion, al lado de Charo's Hidden Grave.",
+                                          "en": "She is by the Grand Altar of Dragon Communion, next to Charo's Hidden Grave."}},
+    "wandering-mausoleum": {"n": {"en": "Wandering Mausoleum", "es": "Mausoleo errante"},
+                            "talk": [603006000, 603016000, 603026000, 603036000, 603206000, 603216000, 603001203],
+                            "note": {"es": "Los mausoleos errantes (los que caminan por el mapa y alguno quieto) duplican un "
+                                           "recuerdo de jefe que tengas: eliges uno y te dan una copia, una vez por mausoleo. "
+                                           "Dos de ellos no duplican los de los semidioses. Sin coste: el precio es 0. Su "
+                                           "posición no está todavía en el mapa de Next Grace.",
+                                     "en": "Wandering Mausoleums (the ones that walk around the map, and a still one) duplicate a "
+                                           "boss remembrance you own: pick one and get a copy, once per mausoleum. Two of them "
+                                           "do not duplicate demigod remembrances. Free: the price is 0. Their position is not on "
+                                           "the Next Grace map yet."}},
+}
+
+
+def extras(J, names, npcs):
+    out = {}
+    for slug, x in EXTRA.items():
+        n = {"n": x.get("n") or {l: names[l].get(str(x["name_id"])) or names["en"][str(x["name_id"])] for l in ("en", "es")},
+             "talk": x.get("talk", []), "spots": list((npcs.get(x.get("spots_of")) or {}).get("spots", [])),
+             "note": x["note"], "extra": 1, "_lots": x.get("lots", [])}
+        out[slug] = n
+    return out
+
+
+def husk_conditions():
+    """Release flags of the Twin Maiden Husks' own stock → what unlocks each row: "bb:<goods id>" (that Bell Bearing),
+    "got" (sold again once you have the original) or "miss" (sold if you skipped it where it is found). From the
+    Roundtable Hold events (m11_10_00_00) and common event 60701, which turns on 111097NN per Bell Bearing; the Bell
+    Bearing of each flag follows the goods ids (111097NN ↔ 89NN, 1110979N ↔ 200890N in the DLC), checked by hand against
+    what each row sells (smithing stones ↔ Smithing-Stone Miner's, Rada Fruit ↔ Herbalist's, String ↔ String-Seller's…)."""
     J = lambda *p: json.load(open(os.path.join(*p), encoding="utf-8"))
+    ev = J(GAMESRC, "events", "common.json")["events"]
+    rt = J(GAMESRC, "events", "m11_10_00_00.json")["events"]
+    cond = {f: 0x40000000 + (2008810 + f - 11109700 if f >= 11109790 else 8900 + f - 11109700)
+            for f in list(range(11109745, 11109766)) + list(range(11109790, 11109800))}
+    seen = {ins[2][2][0] for ins in ev.get("50", {}).get("instrs", [])  # InitializeEvent(slot, 60701, [shop flag, …])
+            if ins[0] == 2000 and len(ins[2]) > 2 and ins[2][1] == 60701}
+    assert seen <= set(cond), sorted(seen - set(cond))  # every flag the event turns on follows the rule
+    for ins in rt.get("0", {}).get("instrs", []):   # InitializeEvent(slot, 11100791, [original's pickup flag, shop flag])
+        if ins[0] == 2000 and len(ins[2]) > 2 and ins[2][1] == 11100791: cond[ins[2][2][1]] = "got"
+    for eid in ("11100796", "11100797"):            # "if the original's flag is off, sell it" (physick, kit, whetstone, pouch)
+        for ins in rt.get(eid, {}).get("instrs", []):
+            if ins[0] == 2003 and ins[1] == 66 and 11109770 <= ins[2][1] < 11109785 and ins[2][2] == 1: cond[ins[2][1]] = "miss"
+    cond[1042369416] = "miss"  # Spirit Calling Bell + Lone Wolf Ashes: set by common event 3759 (Renna's) if you skipped her
+    return cond
+
+
+def placed_npcs(J, names, graces):
+    """Stage 1 (game PC only): one skeleton per NPC from the MSB placements: names, talk scripts, map spots."""
     world = J(ASSETS, "gamedata", "npcs_world.json")
-    scripts = J(GAMESRC, "talk", "index.json")["scripts"]
-    lots = J(GAMESRC, "itemlots.json")
-    names = {l: J(GAMESRC, "text", l, "NpcName.json") for l in ("en", "es")}
-    mtrl = J(ASSETS, "gamedata", "equip.json").get("EquipMtrlSetParam", {})
-    quests = J(ASSETS, "gamedata", "quests.json")["quests"]
-    items = J(ROOT, "data", "items.json")["items"]
-    boss_flag = {b["id"]: b["name"] for b in J(ROOT, "data", "flags.json")["bosses"]}
-    graces = (J(ASSETS, "gamedata", "graces_pos.json") or {}).get("graces", [])
     gworld = J(ASSETS, "gamedata", "graces_world.json")
-
-    def key(gid):
-        for k in (gid, gid - gid % 100, gid - gid % 10000) if gid < 0x10000000 else (gid,):
-            if str(k) in items: return int(k)
-        return None
-
     # --- positions: the same projection as calibrate_map.py; an uncalibrated frame (a cave) takes a grace of the same map
     cm.CONV.update(cm.load_conv(cm.load("gamedata/legacy_conv_world.json", [])))
     fits = cm.load("gamedata/map_calibration.json", {})
@@ -103,7 +162,7 @@ def main():
     groups = collections.defaultdict(list)
     for e in world: groups[find(("t", e["talk"]) if MERCHANT.search(e["name"]) else ("n", e["name_id"]))].append(e)
 
-    npcs, range_users = {}, collections.defaultdict(set)
+    npcs = {}
     for g in groups.values():
         cnt = collections.Counter(e["name_id"] for e in g)
         main_id = min(cnt, key=lambda i: (-cnt[i], i))  # most placements, then the lowest name id (Miriel before her basin)
@@ -120,16 +179,46 @@ def main():
         n = {"n": {"en": en, "es": es}, "talk": talks, "spots": spots}
         if aka: n["aka"] = aka
         if MERCHANT.search(en) and spots: n["near"] = nearest_grace(spots[0])
-        ranges = set()
-        for t in talks:
-            s = scripts.get(f"t{t:09d}", {})
-            ranges |= {tuple(r) for r in s.get("shops", [])}
-            gives = [key(LOT_CAT[c] + i) for lid in s.get("lots", []) for c, i, *_ in
-                     ((lots.get("map", {}).get(str(lid)) or lots.get("enemy", {}).get(str(lid)) or {}).get("items", [])) if c in LOT_CAT]
-            n.setdefault("gives", set()).update(k for k in gives if k)
+        npcs[slug] = n
+    return npcs
+
+
+
+def main():
+    J = lambda *p: json.load(open(os.path.join(*p), encoding="utf-8"))
+    patch = "--patch" in sys.argv[1:]
+    scripts = J(GAMESRC, "talk", "index.json")["scripts"]
+    lots = J(GAMESRC, "itemlots.json")
+    names = {l: J(GAMESRC, "text", l, "NpcName.json") for l in ("en", "es")}
+    mtrl = J(ASSETS, "gamedata", "equip.json").get("EquipMtrlSetParam", {})
+    quests = J(ASSETS, "gamedata", "quests.json")["quests"]
+    items = J(ROOT, "data", "items.json")["items"]
+    boss_flag = {b["id"]: b["name"] for b in J(ROOT, "data", "flags.json")["bosses"]}
+    graces = (J(ASSETS, "gamedata", "graces_pos.json") or {}).get("graces", [])
+
+    def key(gid):
+        for k in (gid, gid - gid % 100, gid - gid % 10000) if gid < 0x10000000 else (gid,):
+            if str(k) in items: return int(k)
+        return None
+
+    if patch:  # stage 1 from the current file: only what came from the map files
+        old = J(ASSETS, "gamedata", "npcguide.json")["npcs"]
+        npcs = {k: {f: v[f] for f in ("n", "talk", "spots", "aka", "near") if f in v} for k, v in old.items() if not v.get("extra")}
+    else:
+        npcs = placed_npcs(J, names, graces)
+    npcs.update(extras(J, names, npcs))
+
+    # --- what each talk script opens and hands out
+    range_users = collections.defaultdict(set)
+    for slug, n in npcs.items():
+        ranges = {tuple(r) for r in n.pop("_ranges", [])}
+        for t in n["talk"]:
+            sc = scripts.get(f"t{t:09d}", {})
+            ranges |= {tuple(r) for r in sc.get("shops", [])}
+            n.setdefault("gives", set()).update(lot_items(lots, sc.get("lots", []), key))
+        n.setdefault("gives", set()).update(lot_items(lots, n.pop("_lots", []), key))
         n["_ranges"] = ranges
         for r in ranges: range_users[r].add(slug)
-        npcs[slug] = n
 
     # --- quest link: the quest whose NPC name (each part of "A & B") shares its first non-title word with one of the names
     def link(q, word):
@@ -148,6 +237,15 @@ def main():
 
     # --- shops
     shop = lots.get("shop", {})
+    hc = husk_conditions()
+    def after(release):
+        if not release: return 0
+        if release in boss_flag: return boss_flag[release]
+        c = hc.get(release)
+        if isinstance(c, int):  # a Bell Bearing: only if the id is one and its name says so
+            k = key(c)
+            return f"bb:{k}" if k and "Bell Bearing" in items[str(k)]["n"] else 1
+        return c or 1
     def row(rid):
         r = shop.get(str(rid))
         if not r: return None
@@ -160,7 +258,7 @@ def main():
         if m and m.get("materialId01", -1) > 0 and m.get("materialCate01") in MTRL_CAT:
             x = key(MTRL_CAT[m["materialCate01"]] + m["materialId01"])
             if x: cur = f"x:{x}" + (f"*{m['itemNum01']}" if m.get("itemNum01", 1) > 1 else "")
-        return [it, max(price, 0), cur, qty, boss_flag.get(release) or (1 if release else 0)]
+        return [it, max(price, 0), cur, qty, after(release)]
     nranges = {s: len(n["_ranges"]) for s, n in npcs.items()}
     def owner(r):
         users = [s for s in range_users[r] if npcs[s]["n"]["en"] != HUSKS]
@@ -168,10 +266,11 @@ def main():
     sold = collections.defaultdict(set)
     for slug, n in npcs.items():
         husks = n["n"]["en"] == HUSKS
-        out, bell = [], []
+        out, bell, done = [], [], set()
         for r in sorted(n.pop("_ranges")):
             o = owner(r)
-            rows = [x for x in (row(i) for i in range(r[0], r[1] + 1)) if x]
+            rows = [x for x in (row(i) for i in range(r[0], r[1] + 1) if i not in done) if x]
+            done.update(range(r[0], r[1] + 1))  # overlapping ranges (Seluvis, the mausoleums) list a row once
             if husks and o: bell.append([o, rows]); continue
             if o and o != slug: continue  # someone else's stock (template code in this talk script)
             out += rows
