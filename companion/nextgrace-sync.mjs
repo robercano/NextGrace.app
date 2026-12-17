@@ -25,7 +25,7 @@ import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 import zlib from "node:zlib";
 
-const VERSION = "0.3.1";
+const VERSION = "0.3.2";
 const args = process.argv.slice(2), flag = f => args.includes(f), opt = (f, d) => { const i = args.indexOf(f); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const SITE = opt("--site", process.env.NEXTGRACE_SITE || "https://nextgrace.app").replace(/\/+$/, "");
 const WIN = process.platform === "win32";
@@ -203,7 +203,11 @@ async function uninstall() {
 // started by the task: run a hidden, detached copy of this script with the output in companion.log, and exit
 function background() {
   fs.mkdirSync(CONF_DIR, { recursive: true });
-  const out = fs.openSync(path.join(CONF_DIR, "companion.log"), "a");
+  // UTF-8 with a BOM, so PowerShell's Get-Content and Notepad show "·", "ñ"… right (an old log without one gets it prepended)
+  const lf = path.join(CONF_DIR, "companion.log"), BOM = Buffer.from([0xef, 0xbb, 0xbf]);
+  let old = null; try { old = fs.readFileSync(lf); } catch (e) {}
+  if (!old || !old.subarray(0, 3).equals(BOM)) fs.writeFileSync(lf, Buffer.concat([BOM, old || Buffer.alloc(0)]));
+  const out = fs.openSync(lf, "a");
   const child = spawn(process.execPath, [fileURLToPathSafe(import.meta.url), ...args.filter(a => a !== "--background")], { detached: true, windowsHide: true, stdio: ["ignore", out, out], env: Object.assign({}, process.env, { NEXTGRACE_BACKGROUND: "1" }) });
   child.unref();
 }

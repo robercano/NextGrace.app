@@ -534,6 +534,8 @@ from R2 under `/gamedata/`, like the icons):
       and exits; `--install`/`--uninstall` delete the old `.vbs` and `.cmd`.
       0.3.1 (`tl-v162`): the copy started by the task logs "Vigilando la partida en segundo plano (tarea programada)"
       instead of the hint to use `--install` (env `NEXTGRACE_BACKGROUND`).
+      0.3.2 (`tl-v163`): `companion.log` is UTF-8 with a BOM (prepended to an old log), so PowerShell `Get-Content`
+      shows "·" instead of "Â·".
     - [ ] Later: a packaged `.exe` (Node SEA) with a tray icon, so players do not need Node; signing to avoid SmartScreen.
     - [x] The phone shows what the PC uploads (14 Dec, `tl-v154`; Rob chose the full sheet over a reduced one built from the
       summary): `Pipeline.slim` (what `tl.last` keeps) is also uploaded gzip-compressed per character to D1 `sheets`
