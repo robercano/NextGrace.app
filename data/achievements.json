@@ -1,0 +1,41 @@
+{
+  "_doc": "Our own links from Elden Ring's Steam achievements (keyed by their English name, as Steam's schema gives it) to what the save tracks: boss ids from data/flags.json. src/app.js shows, for a pending achievement, whether this character has already done it and where. Names not listed here get no link.",
+  "bosses": {
+    "Shardbearer Godrick": [9101],
+    "Shardbearer Radahn": [9130],
+    "Shardbearer Morgott": [9104],
+    "Shardbearer Rykard": [9122],
+    "Shardbearer Malenia": [9120],
+    "Shardbearer Mohg": [9112],
+    "Maliketh the Black Blade": [9116],
+    "Hoarah Loux the Warrior": [9107],
+    "Dragonlord Placidusax": [9115],
+    "Rennala, Queen of the Full Moon": [9118],
+    "Lichdragon Fortissax": [9111],
+    "Godskin Duo": [9114],
+    "Fire Giant": [9131],
+    "Dragonkin Soldier of Nokstella": [9109],
+    "Regal Ancestor Spirit": [9133],
+    "Valiant Gargoyle": [9110],
+    "Margit, the Fell Omen": [9100],
+    "Red Wolf of Radagon": [9117],
+    "Godskin Noble": [9121],
+    "Magma Wyrm Makar": [9126],
+    "Godfrey the First Lord": [9105],
+    "Mohg the Omen": [9125],
+    "Mimic Tear": [9134],
+    "Loretta, Knight of the Haligtree": [9119],
+    "Astel, Naturalborn of the Void": [9108],
+    "Leonine Misbegotten": [9180],
+    "Royal Knight Loretta": [9181],
+    "Elemer of the Briar": [9182],
+    "Ancestor Spirit": [9132],
+    "Commander Niall": [9184]
+  },
+  "collection": {
+    "Legendary Armaments": "Armas",
+    "Legendary Ashen Remains": "Cenizas",
+    "Legendary Talismans": "Talismanes",
+    "Legendary Sorceries and Incantations": "Magia"
+  }
+}

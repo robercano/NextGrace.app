@@ -294,7 +294,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   // where to get an item: the location text plus a map link when places.json knows its place
   function bldWhere(name) {
     const id = Object.keys(DB.items).find(k => DB.items[k].n === name), e = id && DB.items[id];
-    const pl = BLD.places && id && BLD.places.items[id] ? BLD.places.places[BLD.places.items[id][0]] : null;
+    const pl = BLD.places && BLD.places.items && id && BLD.places.items[id] ? BLD.places.places[BLD.places.items[id][0]] : null;
     return `${e && e.loc ? `<div class="muted small">${esc(e.loc)}</div>` : ""}${pl ? `<a class="btn" href="map.html#focus=${encodeURIComponent(pl.name)}&q=${encodeURIComponent(name)}">${T("Ver en el mapa")}</a>` : ""}`;
   }
   function renderBuild(c) {
@@ -457,6 +457,41 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     const u = e.target.closest("[data-unmark]"); if (u && CUR) { const [k, id] = u.dataset.unmark.split("|"); Marks.set(Marks.charKey(CUR), k, id, false); cloudMark(Marks.charKey(CUR), k, id, false); renderProgress(CUR); return; }
     if (e.target.id === "marksExport") { const txt = Marks.export(); navigator.clipboard.writeText(txt).then(() => { e.target.textContent = T("Copiado"); setTimeout(() => e.target.textContent = T("Exportar"), 1500); }).catch(() => { prompt(T("Copia este JSON:"), txt); }); } });
   document.addEventListener("change", async e => { if (e.target.id === "marksImport" && e.target.files[0]) { try { Marks.import(await e.target.files[0].text()); if (CUR) renderProgress(CUR); } catch (err) { alert(T("JSON no válido")); } } });
+  // Steam achievements (account-wide, GET /api/achievements, never stored) + our links to bosses (data/achievements.json)
+  const ACH = { res: null, links: null, busy: false };
+  function loadAch() {
+    if (ACH.busy || ACH.res || !Cloud.user()) return; ACH.busy = true;
+    Promise.all([Cloud.achievements().catch(() => null), fetch("data/achievements.json").then(r => r.ok ? r.json() : null).catch(() => null)])
+      .then(([r, l]) => { ACH.res = r || { state: "error" }; ACH.links = l || {}; if (CUR) renderProgress(CUR); });
+  }
+  function achPane(c, bossDone) {
+    if (!Cloud.user()) return `<div class="pane frame coll ach"><h3>${T("Logros de Steam")}</h3><p class="help">${T("Entra con Steam (botón de cuenta arriba) para ver tus logros y cuáles te faltan.")}</p></div>`;
+    loadAch(); const r = ACH.res;
+    if (!r) return `<div class="pane frame coll ach"><h3>${T("Logros de Steam")}</h3><p class="help">${T("Cargando tus logros de Steam…")}</p></div>`;
+    if (r.state !== "ok") { const why = { private: T("Steam no los muestra: los detalles de juego de tu perfil son privados. En Steam → Perfil → Editar perfil → Privacidad, pon \"Detalles de juego\" en Público y recarga."), nostats: T("Steam no tiene logros de Elden Ring para esta cuenta."), unavailable: T("La consulta de logros no está disponible ahora mismo.") }[r.state] || T("Steam no respondió; prueba más tarde.");
+      return `<div class="pane frame coll ach"><h3>${T("Logros de Steam")}</h3><p class="help">${why}</p></div>`; }
+    const L = ACH.links || {}, BL = L.bosses || {}, CL = L.collection || {};
+    const bossById = new Map(FLAGS.bosses.map(b => [b.id, b]));
+    const extra = a => { const ids = BL[a.name_en]; if (ids) { const bs = ids.map(id => bossById.get(id)).filter(Boolean); if (!bs.length) return "";
+        const did = bs.some(bossDone);
+        return `<div class="m">${did ? T("Este personaje ya lo ha vencido, pero Steam no tiene el logro (¿lo venciste sin conexión a Steam?).") : T("Pendiente también en este personaje")} · <a href="map.html#focus=${encodeURIComponent(bs[0].name)}">${T("Ver en el mapa")}</a></div>`; }
+      const grp = CL[a.name_en]; return grp ? `<div class="m"><button class="btn" data-coll="${esc(grp)}">${T("Ver los que faltan en Inventario")}</button></div>` : ""; };
+    const when = a => a.at ? new Date(a.at).toLocaleDateString(I18N.lang === "en" ? "en-GB" : "es-ES") : "";
+    const rate = a => a.global != null ? ` <small class="muted" title="${T("Jugadores de Steam que lo tienen")}">${a.global}%</small>` : "";
+    const row = a => `<div class="row${a.done ? " done" : ""}"><div class="n">${esc(a.name)}${rate(a)}</div><div class="q">${a.done ? "✓ " + when(a) : "○"}</div>${a.desc ? `<div class="m">${esc(a.desc)}</div>` : ""}${a.done ? "" : extra(a)}</div>`;
+    const todo = r.list.filter(a => !a.done).sort((a, b) => (b.global || 0) - (a.global || 0)), shown = todo.filter(a => !a.hidden), hid = todo.filter(a => a.hidden), got = r.list.filter(a => a.done).sort((a, b) => (b.at || "").localeCompare(a.at || ""));
+    return `<div class="pane frame coll ach"><h3>${T("Logros de Steam")}</h3><div class="bars"><div class="bar"><span>${T("Desbloqueados")}</span><i><b style="width:${r.pct}%;background:${r.pct >= 100 ? "var(--gold)" : "var(--gold-dim, #8a7a3a)"}"></b></i><span class="num">${r.done} / ${r.total} · ${r.pct}%</span></div></div>
+      <p class="help">${T("De tu cuenta de Steam (todas tus partidas), no solo de este personaje. Los pendientes van de más a menos comunes.")}</p>
+      ${todo.length ? "" : `<p class="help">${T("¡Todos! Platino.")}</p>`}<div class="list">${shown.map(row).join("")}</div>
+      ${hid.length ? `<details class="qgrp"><summary>${T("{0} logros ocultos pendientes (contienen spoilers)", hid.length)}</summary><div class="list">${hid.map(row).join("")}</div></details>` : ""}
+      ${got.length ? `<details class="qgrp"><summary>${T("Desbloqueados")} <span class="muted">${got.length}</span></summary><div class="list">${got.map(row).join("")}</div></details>` : ""}</div>`;
+  }
+  // overall completion of this character: every category weighs the same (so ~1,500 catalogue items do not drown 40 quests)
+  function completionPane(parts) {
+    const ok = parts.filter(p => p.total > 0), pct = ok.length ? Math.round(ok.reduce((s, p) => s + p.done / p.total, 0) / ok.length * 1000) / 10 : 0;
+    const bar = p => { const q = Math.round(100 * p.done / p.total); return `<div class="bar"><span>${p.label}</span><i><b style="width:${q}%;background:${q >= 100 ? "var(--gold)" : "var(--gold-dim, #8a7a3a)"}"></b></i><span class="num">${p.done} / ${p.total} · ${q}%</span></div>`; };
+    return `<div class="pane frame coll compl"><h3>${T("Completado")} <b class="big">${pct}%</b></h3><div class="bars">${ok.map(bar).join("")}</div><p class="help">${T("Media de las categorías, todas con el mismo peso. Cuenta lo que dice el save más lo que has marcado a mano.")}</p></div>`;
+  }
   // progress tab: tiles → tappable lists (pending / done / all) with a link to the map pre-filtered
   const PL = { view: null, state: "todo", q: "" };
   function renderProgress(c) {
@@ -500,10 +535,16 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
       const nb = base.filter(i => haveKeys.has(baseKey(i))).length, nd = dlc.filter(i => haveKeys.has(baseKey(i))).length; const pct = base.length ? Math.round(100 * nb / base.length) : 0;
       return `<div class="bar g" data-coll="${esc(grp)}" title="${T("Ver los que faltan en Inventario")}"><span>${T(label)}</span><i><b style="width:${pct}%;background:${pct >= 100 ? "var(--gold)" : "var(--gold-dim, #8a7a3a)"}"></b></i><span class="num">${nb} / ${base.length}${hasDLC && dlc.length ? ` <small class="muted">+ ${T("DLC")} ${nd} / ${dlc.length}</small>` : ""}</span></div>`; };
     const coll = `<div class="pane frame coll"><h3>${T("Colección")}</h3><div class="bars">${COLL.map(collRow).join("")}</div><p class="help">${T("Objetos únicos que existen en el juego y cuántos tiene este personaje (inventario y cofre, cualquier nivel de mejora). Toca una fila para ver los que faltan y dónde se consiguen.")}${hasDLC ? "" : " " + T("El DLC se cuenta aparte cuando la partida lo tiene.")}</p></div>`;
-    el.innerHTML = `<div id="diary"></div><div class="kv tiles">${tile("graces", T("Gracias"))}${tile("main", T("Jefes principales"))}${tile("field", T("Jefes de campo"))}${tile("rem", T("Remembranzas"))}${tile("world", T("Objetos únicos"))}<div><b>${(c.progress.regions || []).length} / ${Object.keys(FLAGS.mapRegions || {}).length}</b><span>${T("Zonas de mapa")}</span></div></div>
+    const qs = QUESTS && c.quests ? (() => { const byId = new Map(QUESTS.quests.map(q => [q.id, q])); let d = 0, t = 0; for (const r of c.quests) { const q = byId.get(r.id); if (!q || (!hasDLC && q.dlc)) continue; const req = q.steps.filter(s => !s.opt); t += req.length; d += req.filter(s => r.done.includes(s.id) || (r.missed || []).includes(s.id)).length; } return { done: d, total: t }; })() : { done: 0, total: 0 };
+    const collCats = COLL.flatMap(x => x[1]), collXs = CATALOG.filter(i => collCats.includes(i.cat) && (hasDLC || !i.dlc));
+    const S2 = k => ({ done: SETS[k].items.filter(SETS[k].done).length, total: SETS[k].items.length });
+    const parts = [{ label: T("Gracias"), ...S2("graces") }, { label: T("Jefes"), done: FLAGS.bosses.filter(bossDone).length, total: FLAGS.bosses.length }, { label: T("Objetos únicos"), ...S2("world") },
+      { label: T("Zonas de mapa"), done: (c.progress.regions || []).length, total: Object.keys(FLAGS.mapRegions || {}).length }, { label: T("Misiones"), ...qs }, { label: T("Colección"), done: collXs.filter(i => haveKeys.has(baseKey(i))).length, total: collXs.length }];
+    el.innerHTML = `<div id="diary"></div>${completionPane(parts)}<div class="kv tiles">${tile("graces", T("Gracias"))}${tile("main", T("Jefes principales"))}${tile("field", T("Jefes de campo"))}${tile("rem", T("Remembranzas"))}${tile("world", T("Objetos únicos"))}<div><b>${(c.progress.regions || []).length} / ${Object.keys(FLAGS.mapRegions || {}).length}</b><span>${T("Zonas de mapa")}</span></div></div>
       ${panel || `<p class="help">${T("Toca una casilla para ver la lista de pendientes y hechos.")}</p>`}
       ${questPane(c, hasDLC)}
       ${coll}
+      ${achPane(c, bossDone)}
       <details><summary>${T("Marcas manuales ({0})", Marks.all(CK).length)}</summary><p class="help">${T("Lo que has marcado a mano para este personaje (lugares en el mapa, jefes, gracias, objetos). Se guarda en este navegador{0}. \"Exportar\" copia el JSON.", Cloud.user() ? T(" y en tu cuenta (sincronizado con Steam)") : T("; si entras con Steam (botón de cuenta arriba) se sincroniza entre dispositivos"))}</p><div class="list">${Marks.all(CK).map(e => `<div class="row"><div class="n">${esc(e.k)} · ${esc(markName(e))}</div><div class="q">${e.at} <button class="btn" data-unmark="${esc(e.k)}|${esc(e.id)}">${T("quitar")}</button></div></div>`).join("") || `<p class="help">${T("Ninguna todavía.")}</p>`}</div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="marksExport">${T("Exportar")}</button><label class="btn" for="marksImport">${T("Importar")}</label><input id="marksImport" type="file" accept=".json" hidden></div></details>`;
     renderDiary(c);
     const pq = $("#plq"); if (pq) pq.oninput = () => { PL.q = pq.value; const pos = pq.selectionStart; renderProgress(c); const n = $("#plq"); if (n) { n.focus(); n.setSelectionRange(pos, pos); } };

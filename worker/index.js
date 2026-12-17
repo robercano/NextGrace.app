@@ -24,6 +24,7 @@ import { mcp } from "../functions/mcp.js";
 import * as history from "../functions/api/history/[char_key].js";
 import * as sheet from "../functions/api/sheet/[char_key].js";
 import * as sheets from "../functions/api/sheets.js";
+import * as achievements from "../functions/api/achievements.js";
 
 // [pattern, module]; ":name" captures one path segment into context.params.name
 const ROUTES = [
@@ -49,6 +50,7 @@ const ROUTES = [
   ["/api/history/:char_key", history],
   ["/api/sheet/:char_key", sheet],
   ["/api/sheets", sheets],
+  ["/api/achievements", achievements],
 ].map(([p, mod]) => ({ parts: p.split("/"), mod }));
 
 function match(pathname) {

@@ -18,6 +18,14 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **% de completado y logros de Steam** (`tl-v187`, 2026-12-17). Con la sesión de Steam iniciada, abre la ficha →
+  Progreso. Arriba, "Completado": un % global del personaje (media de gracias, jefes, objetos únicos, zonas de mapa,
+  misiones y colección, todas con el mismo peso) con su desglose. Abajo del todo, "Logros de Steam": X / 42 y el %, los
+  pendientes de más a menos comunes (con el % de jugadores de Steam que lo tienen), los ocultos plegados (spoilers) y los
+  desbloqueados con su fecha. En un logro de jefe pendiente debe decir si este personaje ya lo venció y enlazar al mapa; los
+  "Legendary…" llevan a lo que falta en Inventario. Comprueba que el número cuadra con tu perfil de Steam. Si sale "los
+  detalles de juego de tu perfil son privados", es la privacidad de Steam (Perfil → Editar → Privacidad).
+
 - [ ] **Guía: tiendas y personajes** (`tl-v185`, 2026-12-17). Abre https://nextgrace.app/guide.html → "Tiendas y personajes":
   busca "Kalé" → su página: sitio en el mapa (el pin debe caer en la Church of Elleh), lo que vende con precio y cuántas
   unidades. Prueba también Twin Maiden Husks (abajo, "Con las campanas de otros comerciantes": lo que venden con la campana
@@ -652,8 +660,12 @@ from R2 under `/gamedata/`, like the icons):
     - [x] The map fetches the account's sheet itself (17 Dec, `tl-v169`): signed in, `map.html` calls `Cloud.freshSheets`
       (`/api/sheets`, shared with the sheet's `syncSheets`) before reading `tl.last`, so a phone that never opened the sheet
       page sees the character, its quest pins and progress (waits at most 6 s, then falls back to `tl.last`).
-  - [ ] Completion and achievements: % of items, bosses, graces and quests, with the Steam achievements linked to what is
-    still missing.
+  - [x] Completion and achievements (17 Dec, `tl-v187`): progress tab, "Completado" = mean of graces, bosses, unique world
+    items, map areas, quest steps and collection (equal weights; DLC collection/quests only when the save has the DLC);
+    "Logros de Steam" from `GET /api/achievements` (Steam Web API `GetPlayerAchievements`, live, never stored; schema +
+    global rates cached a day), pending ones linked to bosses via `data/achievements.json` (English names) and the
+    "Legendary…" ones to the collection. Ideas: link the remaining achievements (endings, Great Rune, Roundtable Hold) to
+    quests/items, show the achievement % on the map or in the MCP `get_character`.
   - [ ] Spoiler-free mode: hide bosses, places and lore the save has not discovered yet.
   - [ ] Sharing: a public link to a build or to the progress, without personal data.
   - [ ] NG+ and respec planner: what to do before finishing the playthrough (missable items, quest locks) and how many

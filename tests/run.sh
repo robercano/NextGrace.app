@@ -28,7 +28,7 @@ $WR r2 object put nextgrace-assets/gamedata/itemguide.json --file tests/fixtures
 $WR r2 object put nextgrace-assets/gamedata/npcguide.json --file tests/fixtures/npcguide.json --local --persist-to "$STATE" >/dev/null # synthetic shop/NPC page (tools/game/npcguide_from_gamesrc.py makes the real one)
 $WR r2 object put nextgrace-assets/gamedata/quests.json --file tests/fixtures/quests.json --local --persist-to "$STATE" >/dev/null # NPC quests (made-up flags; the real file is in nextgrace-assets)
 $WR r2 object put nextgrace-assets/gamedata/quest_locks.json --file tests/fixtures/quest_locks.json --local --persist-to "$STATE" >/dev/null # quest locks (made-up flags; the real file is in nextgrace-assets)
-$WR dev --local --test-scheduled --port "$PORT" --persist-to "$STATE" --var ADVICE_MOCK:1 --var ADMIN_STEAMIDS:76561198000000001,${TEST_STEAMID:-0} --var ADVISOR_MODE:closed >"$STATE/wrangler.log" 2>&1 &
+$WR dev --local --test-scheduled --port "$PORT" --persist-to "$STATE" --var ADVICE_MOCK:1 --var STEAM_MOCK:1 --var ADMIN_STEAMIDS:76561198000000001,${TEST_STEAMID:-0} --var ADVISOR_MODE:closed >"$STATE/wrangler.log" 2>&1 &
 WPID=$!
 trap 'kill $WPID 2>/dev/null; pkill -P $WPID 2>/dev/null || true' EXIT
 for i in $(seq 1 90); do curl -sf -m 2 -o /dev/null "http://127.0.0.1:$PORT/api/health" && break; sleep 1; done

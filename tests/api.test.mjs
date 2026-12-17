@@ -223,6 +223,23 @@ test("characters: an older save (less playtime) does not replace the account's s
   const fresh = await put(100, 1, "New character"); assert.equal(fresh.body.count, 1, "a new character in the slot (another name) starts again from 0");
 });
 
+test("achievements: Steam achievements of the signed-in account (STEAM_MOCK), with English names for the boss links", async () => {
+  assert.equal((await j("/api/achievements", {}, "nope")).status, 401);
+  const r = await j("/api/achievements?lang=es"); assert.equal(r.status, 200, JSON.stringify(r.body));
+  assert.equal(r.body.state, "ok"); assert.equal(r.body.total, 4); assert.equal(r.body.done, 2); assert.equal(r.body.pct, 50);
+  const a = Object.fromEntries(r.body.list.map(x => [x.id, x]));
+  assert.equal(a.ACH_A.name, "Logro de prueba A"); assert.equal(a.ACH_A.name_en, "Test achievement A"); assert.equal(a.ACH_A.global, 80.5); assert.ok(a.ACH_A.at);
+  assert.equal(a.ACH_C.hidden, true); assert.equal(a.ACH_C.done, false); assert.equal(a.ACH_C.at, null); assert.equal(a.ACH_C.name_en, "Shardbearer Godrick");
+  const en = await j("/api/achievements?lang=en"); assert.equal(en.body.list.find(x => x.id === "ACH_B").name, "Test achievement B");
+});
+
+test("data: achievements.json links name real bosses", () => {
+  const L = JSON.parse(readFileSync(new URL("../data/achievements.json", import.meta.url))), F = JSON.parse(readFileSync(new URL("../data/flags.json", import.meta.url)));
+  const ids = new Set(F.bosses.map(b => b.id));
+  for (const [name, bs] of Object.entries(L.bosses)) for (const id of bs) assert.ok(ids.has(id), name + " → " + id);
+  assert.ok(Object.keys(L.bosses).length >= 30);
+});
+
 test("data: unobtainable rules name real items and bosses", () => {
   const items = JSON.parse(readFileSync("data/items.json", "utf8")).items, flags = JSON.parse(readFileSync("data/flags.json", "utf8")), rules = JSON.parse(readFileSync("data/unobtainable.json", "utf8")).rules;
   const names = new Set(Object.values(items).map(e => e.n)), bosses = new Set(flags.bosses.map(b => b.name));

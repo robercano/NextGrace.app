@@ -109,6 +109,7 @@
     // Advisor (server-side report cached in the account)
     async advice(charKey) { return api("/advice/" + encodeURIComponent(charKey) + "?lang=" + (root.I18N ? root.I18N.lang : "es")); },
     // OAuth connections (MCP clients such as claude.ai): list and revoke
+    async achievements() { if (!me) return null; return api("/achievements?lang=" + (root.I18N ? root.I18N.lang : "es")); },
     async connections() { return api("/connections"); },
     async connectionRevoke(client_id) { return api("/connections", { method: "POST", body: { action: "revoke", client_id } }); },
     // Route (ordered stops for the map): written by the advisor, the user or an agent; see functions/_routes.js
