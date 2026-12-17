@@ -25,7 +25,7 @@ import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 import zlib from "node:zlib";
 
-const VERSION = "0.3.0";
+const VERSION = "0.3.1";
 const args = process.argv.slice(2), flag = f => args.includes(f), opt = (f, d) => { const i = args.indexOf(f); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const SITE = opt("--site", process.env.NEXTGRACE_SITE || "https://nextgrace.app").replace(/\/+$/, "");
 const WIN = process.platform === "win32";
@@ -204,7 +204,7 @@ async function uninstall() {
 function background() {
   fs.mkdirSync(CONF_DIR, { recursive: true });
   const out = fs.openSync(path.join(CONF_DIR, "companion.log"), "a");
-  const child = spawn(process.execPath, [fileURLToPathSafe(import.meta.url), ...args.filter(a => a !== "--background")], { detached: true, windowsHide: true, stdio: ["ignore", out, out] });
+  const child = spawn(process.execPath, [fileURLToPathSafe(import.meta.url), ...args.filter(a => a !== "--background")], { detached: true, windowsHide: true, stdio: ["ignore", out, out], env: Object.assign({}, process.env, { NEXTGRACE_BACKGROUND: "1" }) });
   child.unref();
 }
 function fileURLToPathSafe(u) { return decodeURIComponent(new URL(u).pathname).replace(/^\/([A-Za-z]:)/, "$1").replace(/\//g, path.sep); }
@@ -234,7 +234,7 @@ async function main() {
   const sig = () => { try { const st = fs.statSync(file); return st.mtimeMs + ":" + st.size; } catch (e) { return null; } };
   const run = async (retry) => { try { await upload(file); } catch (e) { log("Error: " + (e && e.message || e)); if (!retry) pending = setTimeout(() => run(true), 15000); } }; // a half-written file: try again once
   seen = sig(); await run();
-  log("Vigilando la partida. Deja esta ventana abierta (o usa --install para que arranque solo).");
+  log(process.env.NEXTGRACE_BACKGROUND ? "Vigilando la partida en segundo plano (tarea programada)." : "Vigilando la partida. Deja esta ventana abierta (o usa --install para que arranque solo).");
   setInterval(() => {
     const s = sig(); if (!s || s === seen) return; seen = s;
     clearTimeout(pending); pending = setTimeout(run, SETTLE_MS); // the game writes the file in several steps: wait until it is quiet

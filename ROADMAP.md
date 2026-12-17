@@ -149,7 +149,8 @@ qué falló (eso abre el arreglo).
   (Cuenta → "Subida automática desde el PC") encima del anterior y ejecuta `node nextgrace-sync.mjs --install`: debe decir
   "Quitado el arranque antiguo (NextGrace-sync.vbs)", "Instalado…" y "Arrancado ya en segundo plano". Quita las excepciones de
   Bitdefender si las añadiste, reinicia sesión de Windows y comprueba que Bitdefender no avisa, que en el Administrador de
-  tareas hay un `node.exe` y que `%APPDATA%\NextGrace\companion.log` muestra "Vigilando la partida". Juega y guarda: sale "Subido".
+  tareas hay un `node.exe` y que `%APPDATA%\NextGrace\companion.log` muestra "Vigilando la partida en segundo plano (tarea programada)" (0.3.1;
+  `schtasks /Query /TN "NextGrace sync"` confirma que la tarea existe). Juega y guarda: sale "Subido".
 - [ ] **El móvil muestra lo que sube el PC** (`tl-v154`). En Hoppie vuelve a descargar el compañero (Cuenta → "Subida
   automática desde el PC"; la versión 0.2.0 sube también la ficha completa) encima del anterior y reinicia sesión de Windows
   (o ejecuta `node nextgrace-sync.mjs --once`). Juega, guarda, y abre nextgrace.app en el móvil con la sesión iniciada: la
@@ -526,6 +527,8 @@ from R2 under `/gamedata/`, like the icons):
       scheduled task "NextGrace sync" (logon trigger for the current user, so no elevation; no time limit) that runs
       `node.exe nextgrace-sync.mjs --background`, which starts a hidden detached copy with its output in `companion.log`
       and exits; `--install`/`--uninstall` delete the old `.vbs` and `.cmd`.
+      0.3.1 (`tl-v162`): the copy started by the task logs "Vigilando la partida en segundo plano (tarea programada)"
+      instead of the hint to use `--install` (env `NEXTGRACE_BACKGROUND`).
     - [ ] Later: a packaged `.exe` (Node SEA) with a tray icon, so players do not need Node; signing to avoid SmartScreen.
     - [x] The phone shows what the PC uploads (14 Dec, `tl-v154`; Rob chose the full sheet over a reduced one built from the
       summary): `Pipeline.slim` (what `tl.last` keeps) is also uploaded gzip-compressed per character to D1 `sheets`
