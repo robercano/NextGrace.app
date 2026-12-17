@@ -57,7 +57,11 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 .pin.place.seen{background:#2f5a3b;color:#cfe8c9}
 .pin.place.todo{background:#8a6d1f;color:#fff}
 .pin.miss{background:#b8322a;color:#fff;box-shadow:0 0 0 1px #fff6,0 0 8px #b8322a88;border-radius:6px}
-.pin.quest{background:#3a6fd8;color:#fff;border-radius:50%;box-shadow:0 0 0 1px #fff6,0 0 8px #3a6fd888}
+.pin.quest{background:#2f5aa8;color:#fff;border-radius:50%}.pin.quest.todo{background:#3a6fd8;box-shadow:0 0 0 1px #fff6,0 0 8px #3a6fd888}
+.pin.quest.qdone{background:#3f7a3b;color:#cfe8c9}.pin.quest.qfail{background:#9b2c25;color:#fff}
+.pin.qn{width:auto!important;min-width:22px;height:22px!important;border-radius:11px;padding:0 5px;font:700 11px/1 var(--body);white-space:nowrap}
+#questBar{flex-wrap:wrap}#questBar select{min-width:0;max-width:100%;flex:0 1 auto}#questNote{flex-basis:100%}#questNote button{background:none;border:0;color:var(--accent);cursor:pointer;padding:0;font:inherit;text-align:left}
+.popup li.qdone{color:var(--muted)}.popup li .tag{font-size:.72rem;margin-left:4px;color:var(--muted)}
 .pin.user{background:var(--user);color:#fff}.pin.user.todo{opacity:.75;outline:1px dashed #fff8}
 .pin.boss{background:#4d4259;color:#c9bfd6;border-radius:4px}.pin.boss.todo{background:#e0294f;color:#fff;box-shadow:0 0 0 1px #fff6,0 0 10px #e0294f99;border-radius:4px}
 .popup h4{margin:0 0 4px;font-family:var(--display);font-size:.95rem}
@@ -121,6 +125,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   <button class="btn" id="addBtn" data-i18n="+ Añadir">+ Añadir</button>
 </div>
 <div class="tools sub" id="placeTypes" hidden></div>
+<div class="tools sub" id="questBar" hidden><select id="questSel" aria-label="Misión"></select><span id="questNote" class="muted small"></span></div>
 <div class="wrap">
   <div id="map"></div>
   <div class="hint" id="hint" hidden data-i18n="Toca el mapa donde está el objeto.">Toca el mapa donde está el objeto</div>
@@ -157,7 +162,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
  * map.html — the interactive map (Leaflet over the wiki's map tiles in icons/map/, coordinates from data/map.json).
  * Shows graces, bosses, places and the items you are missing (data/places.json links items to places by their location
  * text), community markers (Cloud.markers) and your own ones (localStorage). Hash filters: #l=grace|boss|place|miss|user|quest,
- * t=main|field|rem (boss type), s=all|todo|done, q=<text>, focus=<name>[&q=item] (centre and open a popup).
+ * t=main|field|rem (boss type), s=all|todo|done, q=<text>, m=<quest id> (one NPC quest, numbered steps), focus=<name>[&q=item]
+ * (centre and open a popup).
  * State comes from the sheet (index.html) through localStorage: tl.last (parsed save, slimmed) and tl.cur (character slot); when
  * signed in, the account's newer sheet (/api/sheets, Cloud.freshSheets) is fetched first and written to tl.last.
  */
@@ -240,13 +246,14 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   const routeLayer = L.layerGroup().addTo(map);
   const vis = { grace: true, boss: true, place: false, miss: true, user: true, quest: true };
   // filters from the URL hash (set by the progress tab): l=grace,boss,... s=todo|done|all t=main|field|rem q=text
-  let state = "all", bossType = null, hashQ = "";
+  let state = "all", bossType = null, hashQ = "", questId = null;
   (function fromHash() {
-    const h = new URLSearchParams(location.hash.slice(1)); if (!h.has("l") && !h.has("s") && !h.has("t") && !h.has("q")) return;
+    const h = new URLSearchParams(location.hash.slice(1)); if (!h.has("l") && !h.has("s") && !h.has("t") && !h.has("q") && !h.has("m")) return;
     if (h.get("l")) { const on = new Set(h.get("l").split(",")); for (const k in vis) vis[k] = on.has(k); }
     if (/^(todo|done|all)$/.test(h.get("s") || "")) state = h.get("s");
     if (/^(main|field|rem)$/.test(h.get("t") || "")) bossType = h.get("t");
     if (h.get("q")) hashQ = h.get("q").toLowerCase();
+    if (h.get("m")) questId = h.get("m");
   })();
   // Own glyphs (16x16). Keys = marker kinds.
   const G = {
@@ -257,7 +264,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     fort: '<path d="M2 15V5h2V3h2v2h4V3h2v2h2v10zM7 15v-4h2v4"/>', tower: '<path d="M5 15V4l3-2 3 2v11zM6 6h4M6 9h4"/>', evergaol: '<circle cx="8" cy="8" r="6"/><path d="M8 2v12M2 8h12"/>',
     tree: '<path d="M8 15V9M3 9l5-7 5 7z"/>', stream: '<path d="M4 2c4 3-4 5 0 8s-4 5 0 6M10 2c4 3-4 5 0 8s-4 5 0 6"/>', mausoleum: '<path d="M3 15V7l5-4 5 4v8zM6 15v-5h4v5"/>',
     well: '<path d="M3 7h10M4 7v8h8V7M8 3v4M6 3h4"/>', village: '<path d="M1 15V9l3-3 3 3v6M9 15V8l3-3 3 3v7"/>', golem: '<path d="M5 15V8l3-5 3 5v7M6 10h4"/>', pot: '<path d="M5 15h6l1-7H4zM6 8V5h4v3"/>',
-    quest: '<path d="M8 2.5v7.5"/><circle cx="8" cy="13" r="1" fill="currentColor"/>',
+    quest: '<path d="M8 2.5v7.5"/><circle cx="8" cy="13" r="1" fill="currentColor"/>', qdone: '<path d="M3 8.5l3 3 7-7"/>', qfail: '<path d="M4 4l8 8M12 4l-8 8"/>',
     region: '<circle cx="8" cy="8" r="2" fill="currentColor"/>', place: '<circle cx="8" cy="8" r="3"/>',
     weapon: '<path d="M3 13l8-8M9 3l4 4M3 13l-1 1M5 11l-2 2"/>', armor: '<path d="M4 3h8l1 4-2 7H5L3 7z"/>', talisman: '<circle cx="8" cy="9" r="4"/><path d="M8 2v3"/>', aow: '<path d="M8 2l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z"/>', spell: '<path d="M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"/>', key: '<circle cx="5" cy="8" r="3"/><path d="M8 8h6M12 8v3M14 8v2"/>', item: '<path d="M3 5h10v9H3zM3 5l2-3h6l2 3M8 2v3"/>',
     user: '<path d="M8 15s-5-4-5-8a5 5 0 0 1 10 0c0 4-5 8-5 8z"/><circle cx="8" cy="7" r="2"/>',
@@ -302,6 +309,33 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   let userMarkers = []; try { userMarkers = JSON.parse(localStorage.getItem("tl.markers") || "[]"); } catch (e) {}
   const saveUser = () => { try { localStorage.setItem("tl.markers", JSON.stringify(userMarkers)); } catch (e) {} };
 
+  // NPC quest helpers for the "Misiones" layer: a step's state for this character, which quests to list (Shadow of the Erdtree ones
+  // only when the save has the DLC, as on the sheet) and the quest selector (one quest: numbered steps)
+  const stepState = (r, st) => r.done.includes(st.id) ? "done" : (r.missed || []).includes(st.id) || r.failed ? "fail" : r.next === st.id ? "next" : "todo";
+  const hasDLC = c => !!(c && ((c.quests || []).some(r => r.started && QD && QD.quests.some(x => x.id === r.id && x.dlc)) || (c.progress && c.progress.regions || []).some(k => (F.mapRegions && F.mapRegions[k] || {}).name === "Gravesite Plain")));
+  const questShown = (qq, r) => !qq.dlc || r.started || hasDLC(CUR);
+  function fillQuestSel() {
+    const box = $("#questSel"); if (!QD || !QD.quests || !CUR || !CUR.quests) { box.innerHTML = ""; questId = null; return; }
+    const byId = new Map(QD.quests.map(x => [x.id, x])), ORD = { on: 0, new: 1, done: 2, failed: 3 }, ICON = { on: "◐", new: "○", done: "✓", failed: "✕" };
+    const st = r => r.complete ? "done" : r.failed ? "failed" : r.started ? "on" : "new";
+    const list = CUR.quests.map(r => ({ r, qq: byId.get(r.id) })).filter(x => x.qq && questShown(x.qq, x.r)).sort((a, b) => ORD[st(a.r)] - ORD[st(b.r)] || a.qq.npc.localeCompare(b.qq.npc));
+    if (questId && !list.some(x => x.r.id === questId)) questId = null;
+    box.innerHTML = `<option value="">${T("Todas las misiones")}</option>` + list.map(x => `<option value="${esc(x.r.id)}">${ICON[st(x.r)]} ${esc(x.qq.npc)}</option>`).join("");
+    box.value = questId || "";
+  }
+  // choose one quest (or all): keep it in the hash, then frame its steps (switching to the layer that holds them if this one has none)
+  function pickQuest(id) {
+    questId = id || null; $("#questSel").value = questId || "";
+    const h = new URLSearchParams(location.hash.slice(1)); if (questId) h.set("m", questId); else h.delete("m");
+    history.replaceState(null, "", h.toString() ? "#" + h.toString() : location.pathname + location.search);
+    if (questId && !vis.quest) { vis.quest = true; const c = document.querySelector('.chip[data-l="quest"]'); if (c) c.setAttribute("aria-pressed", "true"); }
+    const qq = questId && QD ? QD.quests.find(x => x.id === questId) : null;
+    const ps = qq ? qq.steps.map(st => st.at ? resolveStop({ name: st.at }) : null).filter(Boolean) : [];
+    if (ps.length && !ps.some(p => layerOf(p) === $("#layerSel").value)) { const lay = layerOf(ps[0]); $("#layerSel").value = lay; setBg(lay); drawRoute(); }
+    render(); map.closePopup();
+    const here = ps.filter(p => layerOf(p) === $("#layerSel").value).map(at);
+    if (here.length === 1) map.setView(here[0], 0); else if (here.length) { const rb = $("#route"), ph = rb.hidden ? 0 : rb.getBoundingClientRect().height; map.fitBounds(L.latLngBounds(here).pad(0.2), { maxZoom: 0, paddingTopLeft: [20, 20], paddingBottomRight: [20, ph + 20] }); } // keep the pins clear of the route panel
+  }
   let q = hashQ;
   function render() {
     Shell.setChars(chars.map(c => ({ slot: c.slot, name: c.name, level: c.level, className: c.className })), CUR ? CUR.slot : null);
@@ -364,12 +398,33 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     for (const m of community.concat(userMarkers.filter(m => !(m.remoteId && remoteIds.has(m.remoteId))))) { if ((m.layer || "tlb") !== layer || !match(m.item || "") && !match(m.note || "")) continue; const own = have ? have.has((m.item || "").toLowerCase().replace(/\s*\+\d+$/, "")) : false;
       const st = m.status === "pending" ? T(" · pendiente de revisión") : m.status === "rejected" ? T(" · rechazado") : m.remote ? "" : m.remoteId ? T(" · enviado") : T(" · solo en este navegador");
       L.marker([m.y, m.x], { icon: itemPin(m, "user" + (m.status === "pending" ? " todo" : "")) || pin("user" + (m.status === "pending" ? " todo" : ""), "user") }).bindPopup(`<div class="popup"><h4>${m.item ? wl(m.item) : T("Marcador")}</h4><div class="m">${esc(m.note || "")}${own ? " · " + T("ya lo tienes") : ""}${m.by ? " · " + T("por {0}", esc(m.by)) : ""}${st}</div>${m.remote && (Cloud.isAdmin() || m.mine || m.status === "pending") ? `<button class="chip" data-mdel="${m.id}" data-mine="${m.mine ? 1 : ""}" style="margin-top:6px">${T(m.mine && !Cloud.isAdmin() ? "Retirar mi marcador" : "Borrar marcador")}</button>` : ""}</div>`).addTo(layers.user); }
-    // NPC quests: one pin at the next step of each quest in progress (gamedata/quests.json, steps evaluated by the sheet: CUR.quests)
-    if (QD && QD.quests && CUR && CUR.quests) { const L0 = I18N.lang === "en" ? "en" : "es", byId = new Map(QD.quests.map(x => [x.id, x]));
-      const spots = new Map(); // several quests can wait at the same place: one pin, all of them in the popup
-      for (const r of CUR.quests) { if (!r.started || r.complete || r.failed || !r.next) continue; const qq = byId.get(r.id), st = qq && qq.steps.find(s => s.id === r.next); if (!st || !st.at) continue;
-        const p = resolveStop({ name: st.at }); if (!p || layerOf(p) !== layer || !match(qq.npc + " " + st.t[L0])) continue; (spots.get(p) || spots.set(p, []).get(p)).push({ qq, st }); }
-      for (const [p, list] of spots) L.marker(at(p), { icon: pin("quest", "quest", list.length > 1 ? list.length : ""), zIndexOffset: 800 }).bindPopup(`<div class="popup"><h4>${wl(p.article || p.name, esc(p.name))}</h4><ul>${list.map(({ qq, st }) => `<li><b>${esc(qq.npc)}</b>: ${esc(st.t[L0])}${st.h ? `<div class="m">${esc(st.h[L0])}</div>` : ""}</li>`).join("")}</ul></div>`, { maxWidth: 320 }).addTo(layers.quest); }
+    // NPC quests (gamedata/quests.json; results evaluated by the sheet: CUR.quests). Every step with a place (`at`), by state:
+    // next step of a quest in progress (bright blue, big), pending (blue), done (green ✓), failed or no longer possible (red ✕).
+    // The state filter applies: "Pendiente" = only the next steps, "Hecho" = done and closed ones. With one quest chosen
+    // (#questSel, hash m=) its pins carry the step numbers, a dotted line joins them in order, and the steps without a place on
+    // this layer are listed under the selector (#questNote).
+    const qNote = []; if (QD && QD.quests && CUR && CUR.quests) { const L0 = I18N.lang === "en" ? "en" : "es", byId = new Map(QD.quests.map(x => [x.id, x]));
+      const RANK = { next: 3, todo: 2, fail: 1, done: 0 }, spots = new Map(), seq = [];
+      for (const r of CUR.quests) { const qq = byId.get(r.id); if (!qq || !questShown(qq, r) || (questId && r.id !== questId)) continue;
+        qq.steps.forEach((st, i) => { const k = stepState(r, st);
+          if (state === "todo" && k !== "next" || state === "done" && k !== "done" && k !== "fail") return;
+          const p = st.at ? resolveStop({ name: st.at }) : null;
+          if (!p || layerOf(p) !== layer) { if (questId) qNote.push({ i, st, k, p }); return; }
+          if (!match(qq.npc + " " + st.t[L0])) return;
+          (spots.get(p) || spots.set(p, []).get(p)).push({ qq, st, i, k }); if (questId) seq.push(p); }); }
+      const TAG = { next: T("siguiente"), done: "✓ " + T("hecho"), fail: "✕ " + T("ya no se puede"), todo: "" };
+      for (const [p, list] of spots) { list.sort((a, b) => a.qq.npc.localeCompare(b.qq.npc) || a.i - b.i);
+        const top = list.reduce((a, x) => RANK[x.k] > RANK[a] ? x.k : a, "done"), cls = "quest" + (top === "next" ? " todo" : top === "done" ? " qdone" : top === "fail" ? " qfail" : "");
+        const icon = questId ? L.divIcon({ className: "", html: `<div class="pin qn ${cls}">${list.map(x => x.i + 1).join("·")}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] })
+          : pin(cls, top === "done" ? "qdone" : top === "fail" ? "qfail" : "quest", list.length > 1 ? list.length : "");
+        L.marker(at(p), { icon, zIndexOffset: 800 + RANK[top] * 10 }).bindPopup(`<div class="popup"><h4>${wl(p.article || p.name, esc(p.name))}</h4><ul>${list.map(({ qq, st, i, k }) => `<li class="q${k}"><b>${esc(qq.npc)}</b> · ${T("paso {0}", i + 1)}: ${esc(st.t[L0])}${TAG[k] ? `<span class="tag">${TAG[k]}</span>` : ""}${st.h ? `<div class="m">${esc(st.h[L0])}</div>` : ""}${questId ? "" : `<button class="chip" data-qsel="${esc(qq.id)}" style="font-size:.68rem;padding:1px 7px;margin-top:3px">${T("Ver solo esta misión")}</button>`}</li>`).join("")}</ul></div>`, { maxWidth: 320 }).addTo(layers.quest); }
+      const pts = seq.filter((p, i) => !i || p !== seq[i - 1]).map(at);
+      if (pts.length > 1) layers.quest.addLayer(L.polyline(pts, { color: "#7fb0ff", weight: 2, opacity: .8, dashArray: "4 6", interactive: false }));
+    }
+    $("#questBar").hidden = !vis.quest || !CUR || !CUR.quests || !QD;
+    $("#questNote").innerHTML = qNote.length ? `${T("Sin lugar en este mapa:")} ` + qNote.map(({ i, st, k, p }) => { const L0 = I18N.lang === "en" ? "en" : "es", txt = `${i + 1}. ${esc(st.t[L0])}${k === "done" ? " ✓" : k === "fail" ? " ✕" : ""}`;
+      return p ? `<button data-qgo="${i}">${txt} ${T("(en {0})", layerName(layerOf(p)))}</button>` : `<span>${txt}</span>`; }).join(" · ") : "";
+    $("#questNote").onclick = e => { const b = e.target.closest("[data-qgo]"); if (!b) return; const n = qNote.find(x => x.i === +b.dataset.qgo); if (!n || !n.p) return; const lay = layerOf(n.p); $("#layerSel").value = lay; setBg(lay); render(); drawRoute(); map.setView(at(n.p), 0, { animate: true }); };
     for (const k in layers) { if (vis[k]) map.addLayer(layers[k]); else map.removeLayer(layers[k]); }
   }
   // ---- Route: ordered stops from the account (advisor / user / agent), pinned by name and listed in a panel (functions/_routes.js)
@@ -418,8 +473,10 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   })();
   document.addEventListener("click", e => { const b = e.target.closest("[data-mark]"); if (!b || !CUR) return; const [k, id] = b.dataset.mark.split("|"); const on = Marks.toggle(Marks.charKey(CUR), k, id); if (Cloud.user()) (on ? Cloud.syncMarks(Marks.charKey(CUR)) : Cloud.removeMark(Marks.charKey(CUR), k, id)); map.closePopup(); render(); });
   for (const b of document.querySelectorAll(".chip[data-l]")) b.onclick = () => { const k = b.dataset.l; vis[k] = !vis[k]; b.setAttribute("aria-pressed", vis[k]); if (k === "user" && vis[k]) openUser(); if (k === "place") $("#placeTypes").hidden = !vis[k]; if (k === "boss") $("#bossSel").hidden = !vis[k]; render(); };
+  $("#questSel").onchange = e => pickQuest(e.target.value);
+  document.addEventListener("click", e => { const b = e.target.closest("[data-qsel]"); if (b) pickQuest(b.dataset.qsel); });
   $("#q").oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
-  sel.onchange = () => { CUR = chars[+sel.value]; try { localStorage.setItem("tl.cur", String(CUR.slot)); } catch (e) {} render(); syncMarks(); loadRoute(false); };
+  sel.onchange = () => { CUR = chars[+sel.value]; try { localStorage.setItem("tl.cur", String(CUR.slot)); } catch (e) {} fillQuestSel(); render(); syncMarks(); loadRoute(false); };
 
   // ---- editor --------------------------------------------------------------
   $("#items").innerHTML = CATALOG.map(i => `<option value="${esc(i.name)}">`).join("");
@@ -449,8 +506,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   for (const b of document.querySelectorAll(".chip[data-l]")) b.setAttribute("aria-pressed", !!vis[b.dataset.l]);
   if (vis.place) $("#placeTypes").hidden = false;
   if (q) $("#q").value = q;
-  $("#legend").innerHTML = [["grace todo", "grace", "gracia pendiente"], ["grace", "grace", "visitada"], ["boss todo", "boss", "jefe pendiente"], ["boss", "boss", "vencido"], ["miss", "weapon", "objetos que te faltan"], ["place seen", "cave", "lugar visitado"], ["place todo", "cave", "lugar pendiente"], ["place", "cave", "lugar sin datos"], ["user", "user", "añadido"], ["quest", "quest", "siguiente paso de una misión"]].map(([c, k, t0]) => [c, k, T(t0)]).map(([c, k, t]) => `<span><span class="pin ${c}" style="display:inline-flex;width:16px;height:16px;vertical-align:middle;margin-right:5px">${glyph(k, 10)}</span>${t}</span>`).join("");
-  render();
+  $("#legend").innerHTML = [["grace todo", "grace", "gracia pendiente"], ["grace", "grace", "visitada"], ["boss todo", "boss", "jefe pendiente"], ["boss", "boss", "vencido"], ["miss", "weapon", "objetos que te faltan"], ["place seen", "cave", "lugar visitado"], ["place todo", "cave", "lugar pendiente"], ["place", "cave", "lugar sin datos"], ["user", "user", "añadido"], ["quest todo", "quest", "siguiente paso de una misión"], ["quest", "quest", "paso de misión pendiente"], ["quest qdone", "qdone", "paso de misión hecho"], ["quest qfail", "qfail", "paso de misión fallido"]].map(([c, k, t0]) => [c, k, T(t0)]).map(([c, k, t]) => `<span><span class="pin ${c}" style="display:inline-flex;width:16px;height:16px;vertical-align:middle;margin-right:5px">${glyph(k, 10)}</span>${t}</span>`).join("");
+  fillQuestSel(); if (questId) pickQuest(questId); else render();
   if (self.Icons) Icons.load().then(() => { if (Icons.size()) render(); }); // item icons for the markers (site icons + browser pack)
   syncMarks();
   loadRoute(new URLSearchParams(location.hash.slice(1)).get("route") === "1"); // #route=1 (from the report): open on the route

@@ -18,6 +18,12 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Todos los pasos de misión en el mapa** (`tl-v170`, 2026-12-17). Capa "Misiones" con el filtro "Todo": salen todos
+  los pasos con lugar (azul = pendiente, azul brillante = siguiente, verde ✓ = hecho, rojo ✕ = fallido o ya imposible).
+  "Pendiente" deja solo los siguientes pasos y "Hecho" los hechos y fallidos. Elige una misión en el desplegable de debajo
+  (o "Ver solo esta misión" en un popup): pines numerados, línea punteada en orden, y debajo los pasos sin lugar en ese
+  mapa (los de otra capa se pueden pulsar). En Progreso, cada misión tiene "Ver los pasos en el mapa".
+
 - [ ] **Misiones en el mapa del móvil** (`tl-v169`, 2026-12-17). En el móvil, con la sesión de Steam iniciada y sin pasar
   por la ficha, abre el mapa: debe salir tu personaje (el que subió el companion) y la capa "Misiones" con sus pines.
   También vale la ventana de un jefe de región, p. ej. Progreso → Morgott, the Omen King → mapa: "Jefe · en Leyndell,
