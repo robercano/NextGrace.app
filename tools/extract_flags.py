@@ -58,6 +58,13 @@ for b in bosses:
     if b["id"] in REGION_FIX and not b["region"]: b["region"] = REGION_FIX[b["id"]]
     if b["id"] in ALT_FLAGS: b["alt"] = ALT_FLAGS[b["id"]]
 
+# 17 Dec 2026: when Leyndell turns to ash the game clears the Royal Capital grace flags (71100-71109) and the Ashen Capital ones
+# (71120-71125) take over; a save past that point showed none of the royal ones. Every royal grace counts as visited once any
+# ashen grace is lit (src/pipeline.js graceDone): they can no longer be reached, and the save no longer says which were.
+ASHEN = [g["id"] for g in graces if g["region"] == "Leyndell, Ashen Capital"]
+for g in graces:
+    if g["region"] == "Leyndell, Royal Capital": g["alt"] = ASHEN
+
 out = {"bst": bst, "graces": graces, "bosses": bosses}
 json.dump(out, open(os.path.join(ROOT, "data", "flags.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(len(bst), "bloques;", len(graces), "gracias;", len(bosses), "jefes")

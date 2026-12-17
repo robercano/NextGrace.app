@@ -18,6 +18,12 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Gracias de Leyndell tras las cenizas** (`tl-v190`, 2026-12-17). Al arder Leyndell el juego borra las gracias de la
+  Royal Capital y enciende las de la Ashen Capital; ahora, en cuanto hay una gracia de la Ashen Capital, las 9 de la Royal
+  Capital cuentan como hechas (también las 4 que no tienen pareja en cenizas: ya no se pueden alcanzar y el save no dice cuáles
+  visitaste). Se aplica al volver a leer el save (el companion lo hace solo en cuanto el juego guarda). Mira Progreso →
+  Gracias → Pendientes: no debe quedar ninguna de "Leyndell, Royal Capital".
+
 - [ ] **% de completado y logros de Steam** (`tl-v187`, 2026-12-17). Con la sesión de Steam iniciada, abre la ficha →
   Progreso. Arriba, "Completado": un % global del personaje (media de gracias, jefes, objetos únicos, zonas de mapa,
   misiones y colección, todas con el mismo peso) con su desglose. Abajo del todo, "Logros de Steam": X / 42 y el %, los

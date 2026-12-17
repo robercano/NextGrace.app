@@ -25,6 +25,9 @@
     // depending on where they end (Lansseax killed at Abandoned Coffin vs at Rampartside Path), or the 9xxx boss flag and the
     // map's "defeated" flag can disagree. See tools/extract_flags.py (ALT_FLAGS).
     function bossDone(b, flag) { return !!b && (flag(b.id) === true || (b.alt || []).some(f => flag(f) === true)); }
+    // Graces work the same way: the Royal Capital ones carry the Ashen Capital flags as `alt` (the game clears the royal flags when
+    // Leyndell burns, so any ashen grace lit means they were all passed). See tools/extract_flags.py.
+    function graceDone(g, flag) { return flag(g.id) === true || (g.alt || []).some(f => flag(f) === true); }
 
     function computeGone(c, flag) { // called while the save's event flags are still in memory (they are dropped after the progress is computed)
       const gone = new Map(); if (!UNOBT || !UNOBT.rules) return gone;
@@ -55,7 +58,7 @@
         c.all = c.enriched.inventory.concat(c.enriched.keyItems, c.enriched.storage, c.enriched.storageKeys).filter(R.real);
         if (c.eventFlags) {
           const flag = ERSave.makeFlagReader(FLAGS.bst, c.eventFlags);
-          c.progress = { graces: FLAGS.graces.filter(g => flag(g.id)).map(g => g.id), bosses: FLAGS.bosses.filter(b => bossDone(b, flag)).map(b => b.id),
+          c.progress = { graces: FLAGS.graces.filter(g => graceDone(g, flag)).map(g => g.id), bosses: FLAGS.bosses.filter(b => bossDone(b, flag)).map(b => b.id),
             picked: Object.entries(FLAGS.pickups || {}).filter(([, f]) => flag(f)).map(([id]) => +id), regions: Object.keys(FLAGS.mapRegions || {}).filter(k => flag(+k)).map(Number),
             // flags of the world pickups the game data knows (gamedata/pickups_pos.json): lets the map tell a looted spot from an untouched one
             pickedFlags: PICKUPS && PICKUPS.pickups ? [...new Set(PICKUPS.pickups.map(p => p.flag).filter(f => f && flag(f)))] : [] };

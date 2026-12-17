@@ -240,6 +240,13 @@ test("data: achievements.json links name real bosses", () => {
   assert.ok(Object.keys(L.bosses).length >= 30);
 });
 
+test("data: Royal Capital graces count as visited once an Ashen Capital grace is lit (alt flags)", () => {
+  const F = JSON.parse(readFileSync("data/flags.json", "utf8")), ashen = F.graces.filter(g => g.region === "Leyndell, Ashen Capital").map(g => g.id).sort();
+  const royal = F.graces.filter(g => g.region === "Leyndell, Royal Capital");
+  assert.ok(ashen.length >= 6 && royal.length >= 9);
+  for (const g of royal) assert.deepEqual([...(g.alt || [])].sort(), ashen, g.name);
+});
+
 test("data: unobtainable rules name real items and bosses", () => {
   const items = JSON.parse(readFileSync("data/items.json", "utf8")).items, flags = JSON.parse(readFileSync("data/flags.json", "utf8")), rules = JSON.parse(readFileSync("data/unobtainable.json", "utf8")).rules;
   const names = new Set(Object.values(items).map(e => e.n)), bosses = new Set(flags.bosses.map(b => b.name));
