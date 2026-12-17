@@ -137,7 +137,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     $("#misc").innerHTML = kvr(T("Carga de equipo"), `${load.toFixed(1)} / ${maxLoad.toFixed(1)}`, loadNote, "load") + kvr(T("Frasco carmesí"), c.crimsonFlasks, null, "crimson") + kvr(T("Frasco cerúleo"), c.ceruleanFlasks, null, "cerulean") + kvr(T("Cargas de frasco (total)"), cap(c.crimsonFlasks + c.ceruleanFlasks, 14), null, "flaskcharges") + kvr(T("Mejora de frasco"), cap("+" + flaskLvl, "+12"), null, "flasklevel") + kvr(T("Huecos de memoria"), cap(memSlots, 10), null, "memslots") + kvr(T("Hechizos memorizados"), c.enriched.spells.length + " / " + memSlots, null, "spells");
 
     renderUnused(c);
-    PLAN.add = {}; renderPlanner(c);
+    if (!c.soft) PLAN.add = {}; renderPlanner(c); // a live refresh (refreshInPlace) keeps the points you were planning
     renderEquip(c);
     renderProgress(c);
     renderForge(c);
@@ -1017,7 +1017,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   // A character whose stored sheet has more playtime than the one on screen is downloaded and replaces it, here and in tl.last.
   let sheetsAt = 0;
   async function syncSheets() {
-    if (!Cloud.user() || Date.now() - sheetsAt < 30e3) return; sheetsAt = Date.now();
+    if (!Cloud.user() || busyView() || Date.now() - sheetsAt < 30e3) return; sheetsAt = Date.now();
     const list = await Cloud.sheets(); if (!list || list.error || !list.sheets || !list.sheets.length) return;
     let last = null; try { last = JSON.parse(localStorage.getItem("tl.last") || "null"); } catch (e) {}
     const mine = last && last.chars ? last.chars.filter(c => !c.error && c.steamId === Cloud.user().steamid) : [];
@@ -1026,17 +1026,48 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     if (!newer.length) return;
     const got = (await Promise.all(newer.map(s => Cloud.sheet(s.char_key).catch(() => null)))).filter(c => c && c.enriched);
     if (!got.length) return;
+    if (busyView()) { sheetsAt = 0; return; } // started typing meanwhile: try again on the next tick
     for (const c of got) have.set(Marks.charKey(c), c);
     const chars = [...have.values()].sort((a, b) => a.slot - b.slot);
     const at = newer.map(s => s.updated_at).sort().pop();
     const when = at ? new Date(at.replace(" ", "T") + "Z").toLocaleString(I18N.locale(), { dateStyle: "medium", timeStyle: "short" }) : "";
     try { localStorage.setItem("tl.last", JSON.stringify({ name: T("tu cuenta"), when, account: true, chars })); } catch (e) {}
     for (const c of chars) P.restore(c);
-    showSave({ chars }, T("tu cuenta"), when);
+    if (CUR && SAVE && !$("#app").hidden) refreshInPlace(chars); else showSave({ chars }, T("tu cuenta"), when);
     $("#foot").textContent = T("Ficha de tu cuenta, subida el {0}", when);
     note(T("Ficha actualizada con lo último subido a tu cuenta ({0}).", got.map(c => c.name).join(", ")), true);
   }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncSheets().catch(() => {}); });
+  // live refresh: while the tab is on screen, look for a newer upload (the companion pushes one on every game save) once a minute
+  setInterval(() => { if (document.visibilityState === "visible") syncSheets().catch(() => {}); }, 60e3);
+  // the user is typing in a field or has the account/Drive sheet open: a refresh now would get in the way, so it waits
+  function busyView() {
+    const a = document.activeElement; if (a && a !== document.body && a.matches("input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select")) return true;
+    const sh = $("#sheet"); return !!(sh && !sh.hidden);
+  }
+  // Re-paints the open sheet with fresher data without moving the view: same tab and character, inventory filter and search
+  // untouched, every <details> and glossary tip that was open stays open, and the scroll stays where it was.
+  function refreshInPlace(chars) {
+    const root = $("#app"), y = window.scrollY;
+    const owner = el => { const a = el.parentElement && el.parentElement.closest("[id]"); return a ? a.id : ""; };
+    const keyed = (els, f) => { const n = {}; return els.map(el => { const k = f(el); n[k] = (n[k] || 0) + 1; return [k + "#" + n[k], el]; }); };
+    const dKey = d => owner(d) + "|" + (d.querySelector(":scope > summary") || d).textContent.replace(/[\d.,]+/g, "#").trim();
+    const tKey = r => owner(r) + "|" + r.dataset.g;
+    const opened = new Map(keyed([...root.querySelectorAll("details:not([data-q])")], dKey).map(([k, d]) => [k, d.open]));
+    const tips = new Set(keyed([...root.querySelectorAll(".kvr.g, .bar.g")], tKey).filter(([, r]) => r.classList.contains("open")).map(([k]) => k));
+    const inner = [...root.querySelectorAll("[id]")].filter(el => el.scrollTop > 0).map(el => [el.id, el.scrollTop]);
+    SAVE = { chars }; const live = chars.filter(c => !c.error);
+    const c = live.find(x => x.slot === CUR.slot) || live[0];
+    $("#charSel").innerHTML = live.map(x => `<option value="${x.slot}">${esc(x.name || "Slot " + (x.slot + 1))} · ${x.level}</option>`).join(""); $("#charSel").value = c.slot;
+    Shell.setChars(live.map(x => ({ slot: x.slot, name: x.name, level: x.level, className: x.className })), c.slot);
+    DIARY.cache = {}; // the diary shows the session that just arrived
+    c.soft = true; try { renderChar(c); } finally { delete c.soft; }
+    for (const [k, d] of keyed([...root.querySelectorAll("details:not([data-q])")], dKey)) if (opened.has(k) && d.open !== opened.get(k)) d.open = opened.get(k);
+    for (const [k, r] of keyed([...root.querySelectorAll(".kvr.g, .bar.g")], tKey)) if (tips.has(k) && !r.classList.contains("open")) r.click();
+    for (const [id, top] of inner) { const el = document.getElementById(id); if (el) el.scrollTop = top; }
+    window.scrollTo(0, y);
+    autoAdvice(c);
+  }
   $("#acct").addEventListener("click", openAcct);
   Cloud.init().then(() => { renderAcct(); driveAuto(); syncSheets().catch(() => {});
     if (Drive.state() && driveAllowed()) { if (Drive.hasToken()) { if (Drive.state().auto) driveSync({ quiet: true }); } else { const m = $("#msg"); m.innerHTML = `<button class="lnk" id="drvGo">${T("Sincronizar la partida desde Google Drive")}</button>`; $("#drvGo").onclick = () => { m.textContent = ""; driveSync({ force: false }); }; } } /* a token needs a tap (Google's popup) */ if (CUR) { cloudSync(CUR); renderDiary(CUR); autoAdvice(CUR); } if (CUR && TAB === "advice") renderAdvice(CUR); if (location.hash === "#status" && Cloud.user() && history.replaceState) { /* back from Steam login */ note(T("Sesión iniciada con Steam.")); } });

@@ -18,6 +18,12 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **La ficha se actualiza sola sin mover la vista** (`tl-v164`, 2026-12-17). Con la sesión de Steam iniciada, deja la
+  ficha abierta en el portátil y juega en Frostbite hasta que el juego guarde (el companion sube el resumen). En un minuto
+  como mucho debe salir "Ficha actualizada…" y cambiar los datos sin recargar: misma pestaña, mismo personaje, el filtro y
+  la búsqueda del inventario intactos, lo desplegado (misiones, armas al máximo, explicaciones del glosario) sigue abierto y
+  el scroll no se mueve. Si estás escribiendo en un campo o tienes abierto el panel de cuenta, espera a que termines.
+
 - [ ] **Kenneth y Gostoc dependen de Nepheli** (datos, 2026-12-17, assets 46c45a4, sin versión de la web). Vuelve a leer el
   save (o deja que sincronice el companion). En Arcano, Nepheli, Kenneth Haight y Gatekeeper Gostoc deben salir como
   fallidas con "⛔ Bloqueo:". Sacado de los scripts del juego: Kenneth (evento 3599) y Gostoc (3279) solo se mudan al trono
@@ -238,6 +244,11 @@ qué falló (eso abre el arreglo).
    counts as defeated (`bossDone` in `src/pipeline.js`, also used by quests and unobtainable rules). Lansseax: 1041520800
    (killed at Rampartside Path) or 1037510800 (killed at her first spot, Abandoned Coffin); Necromancer Garris: 9249 or the
    map's 31190850. Sources: SoulSplitter `Boss.cs`, er-save-manager `event_flags.json`. Rob reported both pending though done.
+22. Live sheet refresh (17 Dec 2026, `tl-v164`, asked by Rob): while the tab is visible the sheet checks `/api/sheets` once a
+   minute (plus on returning to the tab) and, when the companion has uploaded a newer sheet, re-paints it in place
+   (`refreshInPlace` in `src/app.js`): keeps tab, character, inventory filter/search, planner points, open `<details>` and
+   glossary tips, inner scrolls and the page scroll. Waits while a field is focused or the account/Drive sheet is open.
+   Status: shipped, pending Rob's check.
 
 ## Public beta: legal review and plan (1 Nov 2026)
 
