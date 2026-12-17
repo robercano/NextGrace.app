@@ -29,6 +29,11 @@ qué falló (eso abre el arreglo).
   Prawn; descansa lejos de él y debería aparecer en el foso exterior de Leyndell (Capital Outskirts). Si no se muda, dímelo.
   El final con el Dung Eater ya no puede pasar (venciste su invasión): sale como ✕ perdido.
 
+- [ ] **Miriel: rocío celestial en vez de absolución** (datos, 2026-12-17, assets 1be6689, sin versión de la web). Vuelve a
+  leer el save (o deja que sincronice el companion). En Arcano, Miriel debe pedir (o marcar hecho) "Enseñarle el rocío
+  celestial" y la absolución sale como opcional. Según su script, "Acerca de la absolución" solo aparece después de redimirte
+  en el estanque, y eso solo se puede con algún NPC hostil; lo que se desbloquea con el rocío es "Acerca del milagro".
+
 - [ ] **Thops: paso de la llave** (datos, 2026-12-17, assets 2eca863, sin versión de la web). Vuelve a leer el save (o deja
   que sincronice el companion). En Arcano, Thops debe marcar "Darle la segunda Academy Glintstone Key" hecho y pedir
   "Encontrarlo en la Academia" (cadáver junto a Schoolhouse Classroom: Thops's Barrier). Antes usaba un flag temporal del
@@ -343,6 +348,10 @@ from R2 under `/gamedata/`, like the icons):
      Rykard) and Boggart (needs Rya's first talk, game; Rykard does not lock him, game). tools/game/quest_check.py also checks
      the lock flags (342 flags, 1 without setter: Dung Eater's cell). tl-v153. To add a fact: append an entry, run
      quest_check.py, push nextgrace-assets.
+   - [x] Miriel's required step (2026-12-17, Rob asked; assets 1be6689): "About absolution" (1037469261) is only offered
+     after atoning in the basin (t330016000 → 1037469289 → event 1037460719 → 1037469277), which needs a hostile NPC
+     (1037469280-88). Now optional; new required step "dew" (Show Celestial Dew, persistent 1037469263, unlocks "About the
+     miracle").
    - [x] Boggart doesn't need Rya (2026-12-17, Rob asked; assets c5da9a8): talk script t331006000 sets 1036439210 on
      any purchase and 1036439213 on a purchase in the next shop visit; common/4159 moves him to Leyndell (4146) with
      1036439213 + Altus reached (3063) + the Dung Eater's moat invasion not pending (35009316 off or its defeated flag
