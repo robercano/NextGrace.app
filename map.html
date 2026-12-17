@@ -175,7 +175,9 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   // treasures in maps without calibration), so nothing disappears from the map once pickups_pos.json is published
   const PICK_IDS = PICKUPS ? new Set(PICKUPS.flatMap(p => p.items.map(x => x.id))) : null;
   // graces placed from the game's own data (tools/game/calibrate_map.py) take precedence over the wiki's handful: add them as places
-  if (GPOS && GPOS.graces) { const have = new Set(P.places.map(p => p.name.toLowerCase())); for (const g of GPOS.graces) { const k = g.name.toLowerCase(); const p = P.places.find(p => p.name.toLowerCase() === k && !p.region); if (p) { p.x = g.x; p.y = g.y; p.layer = g.layer; } else if (!have.has(k)) { P.places.push({ id: 100000 + g.flag, name: g.name, x: g.x, y: g.y, layer: g.layer, group: "SiteofGrace", article: g.name, region: false }); have.add(k); } } }
+  if (GPOS && GPOS.graces) { // a grace named like a region label (Deeproot Depths, Altus Plateau, Consecrated Snowfield) gets its own pin; the region label stays a label
+    const have = new Set(P.places.filter(p => !p.region).map(p => p.name.toLowerCase())), regions = new Set(P.places.filter(p => p.region).map(p => p.name.toLowerCase()));
+    for (const g of GPOS.graces) { const k = g.name.toLowerCase(); const p = P.places.find(p => p.name.toLowerCase() === k && !p.region); if (p) { p.x = g.x; p.y = g.y; p.layer = g.layer; } else if (!have.has(k)) { P.places.push({ id: 100000 + g.flag, name: g.name, x: g.x, y: g.y, layer: g.layer, group: "SiteofGrace", article: g.name, region: false, asRegion: regions.has(k) }); have.add(k); } } }
   let community = []; try { community = await fetch("data/user_markers.json").then(r => r.ok ? r.json() : []); } catch (e) {}
   await Cloud.init();
 
@@ -288,7 +290,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   const bossLoc = b => { const own = BOSS_AT[b.name] && BOSS_AT[b.name].at ? BOSS_AT[b.name] : null, reg = REGION_AT[b.region] && REGION_AT[b.region].at ? REGION_AT[b.region] : null;
     let p = findPlace(b.name); if (p) return { p, approx: false };
     if (own && (p = findPlace(own.at))) return { p, approx: !!own.approx };
-    if ((p = findPlace(b.region)) && !p.region) return { p, approx: false };
+    if ((p = findPlace(b.region)) && !p.region) return { p, approx: !!p.asRegion }; // a grace that only shares the region's name: "near"
     if (reg && (p = findPlace(reg.at))) return { p, approx: !!reg.approx };
     return p ? { p, approx: false } : null; };
   const bossPlace = b => { const l = bossLoc(b); return l ? l.p : null; };

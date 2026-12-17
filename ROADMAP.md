@@ -149,8 +149,9 @@ qué falló (eso abre el arreglo).
 - [ ] **Gracias subterráneas en el mapa** (datos). Las 19 que faltaban (Siofra, Nokron, Deeproot, Mohgwyn, Astel) y Fractured
   Marika ya tienen pin: 396/396. Capa subterránea: mira Deeproot (Siluria debe salir junto a The Nameless Eternal City, una ruta
   a ella ya pinta el pin), Siofra y Mohgwyn; las de Ainsel/Nokstella se han movido a su sitio. Los tesoros de Siofra y Nokron
-  salen en su punto exacto en vez de agrupados en la entrada. Elden Beast se pinta en el Elden Throne. Si alguna cae lejos de
-  lo dibujado (sobre todo Deeproot), dime cuál.
+  salen en su punto exacto en vez de agrupados en la entrada. Elden Beast se pinta en el Elden Throne. Desde `tl-v169` la gracia
+  Deeproot Depths (y Altus Plateau, Consecrated Snowfield) ya no queda tapada por la etiqueta de región del mismo nombre: en
+  Deeproot deben salir 6 gracias sobre lo dibujado. Si alguna cae lejos, dime cuál.
 - [ ] **Gracias de mazmorras grandes en el mapa** (datos). 104 gracias nuevas (Leyndell, Capital Ceniza, Farum Azula, Haligtree,
   Volcano Manor…) colocadas con WorldMapLegacyConvParam del juego: 376/396. Mira en el mapa East Capital Rampart (al sur-sureste de
   Capital Rampart) y alguna de Farum Azula. Faltan 19 subterráneas (Siofra, Nokron, Deeproot, Ainsel) y la arena de Elden Beast.
