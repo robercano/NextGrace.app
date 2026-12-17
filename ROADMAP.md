@@ -18,6 +18,10 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Diallos tras Rykard** (datos, assets 8117c0c, 2026-12-17, sin versión de la web). Vuelve a leer el save de Arcano
+  (o deja que el companion lo suba) → Progreso → Misiones de NPC: Diallos sale en "Fallidas" con "⛔ Bloqueo: Si vences a
+  Rykard antes de que Diallos se mude al Volcano Manor…" y ya no te manda a Academy Gate Town. En Gabriell y en partidas
+  nuevas la misión muestra el aviso "Hazla antes de vencer a Rykard".
 - [ ] **Gideon tras Maliketh** (datos, assets 9493e60, 2026-12-17, sin versión de la web). Vuelve a leer el save de
   Arcano (o deja que el companion lo suba) → Progreso → Misiones de NPC: Gideon sale en "Fallidas" con "⛔ Bloqueo: Al vencer
   a Maliketh…", y en Nepheli el paso "Preguntar a Gideon por ella" sale tachado (✕) si no lo hiciste. Las pistas de Gideon
@@ -380,6 +384,10 @@ from R2 under `/gamedata/`, like the icons):
      dead 3963) sets 3968 when Maliketh (9116) is down and m11_10 event 11100791 removes him from the Roundtable Hold then
      (he is the Ashen Capital boss, 9106). Lock gideon-maliketh {3968, 3963, 9116}; Nepheli's "gideon" step gets the same
      `miss`; every Gideon hint names his study (Ensha at the door).
+   - [x] Diallos after Rykard (2026-12-17, Rob's report on Arcano; assets 8117c0c): common event 3459 (states 3440-3444,
+     sub-states 3445-3457) sets 3457 + 3443 (dead) when Rykard (9122) is down while Diallos is still at 3445-3447
+     (Roundtable / Academy Gate Town, before the Roundtable talk 11109430); Academy Gate Town and Roundtable events then
+     disable him. Lock diallos-rykard {3457 or (9122 and not 11109430)} + quest warning.
    - [x] Miriel's required step (2026-12-17, Rob asked; assets 1be6689): "About absolution" (1037469261) is only offered
      after atoning in the basin (t330016000 → 1037469289 → event 1037460719 → 1037469277), which needs a hostile NPC
      (1037469280-88). Now optional; new required step "dew" (Show Celestial Dew, persistent 1037469263, unlocks "About the
