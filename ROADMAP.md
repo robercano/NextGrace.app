@@ -23,6 +23,12 @@ qué falló (eso abre el arreglo).
   fallidas con "⛔ Bloqueo:". Sacado de los scripts del juego: Kenneth (evento 3599) y Gostoc (3279) solo se mudan al trono
   cuando Nepheli está sentada en él. Kenneth además exige hablar con él en Fort Haight (ese paso ya no es opcional).
 
+- [ ] **Boggart sin Rya** (datos, 2026-12-17, assets c5da9a8, sin versión de la web). Vuelve a leer el save (o deja que
+  sincronice el companion). En Arcano, Boggart debe pedir "Comprarle gambas y descansar" (el collar de Rya ahora es
+  opcional). En el juego: en Boilprawn Shack cómprale cualquier cosa, sal del diálogo, vuelve a hablarle y cómprale Boiled
+  Prawn; descansa lejos de él y debería aparecer en el foso exterior de Leyndell (Capital Outskirts). Si no se muda, dímelo.
+  El final con el Dung Eater ya no puede pasar (venciste su invasión): sale como ✕ perdido.
+
 - [ ] **Thops: paso de la llave** (datos, 2026-12-17, assets 2eca863, sin versión de la web). Vuelve a leer el save (o deja
   que sincronice el companion). En Arcano, Thops debe marcar "Darle la segunda Academy Glintstone Key" hecho y pedir
   "Encontrarlo en la Academia" (cadáver junto a Schoolhouse Classroom: Thops's Barrier). Antes usaba un flag temporal del
@@ -337,6 +343,12 @@ from R2 under `/gamedata/`, like the icons):
      Rykard) and Boggart (needs Rya's first talk, game; Rykard does not lock him, game). tools/game/quest_check.py also checks
      the lock flags (342 flags, 1 without setter: Dung Eater's cell). tl-v153. To add a fact: append an entry, run
      quest_check.py, push nextgrace-assets.
+   - [x] Boggart doesn't need Rya (2026-12-17, Rob asked; assets c5da9a8): talk script t331006000 sets 1036439210 on
+     any purchase and 1036439213 on a purchase in the next shop visit; common/4159 moves him to Leyndell (4146) with
+     1036439213 + Altus reached (3063) + the Dung Eater's moat invasion not pending (35009316 off or its defeated flag
+     1045520180 on). Rya's necklace (400300) is now optional; new required step "prawn". The Dung Eater ambush ending
+     needs him in 4247 (freed, invasion not beaten): `miss` on 4248/4249/4251. Lock entry boggart-dung-eater = rejected
+     (it only delays him); boggart-rya narrowed to the necklace.
    - [x] Kenneth/Gostoc depend on Nepheli (2026-12-17, Rob asked; assets 46c45a4): common events 3599 (Kenneth, states
      3580-3587) and 3279 (Gostoc, 3260-3270) move them to the throne only when Nepheli is in 4229, so 4223 before their throne
      state = lock. Death locks 3583 / 3263. Kenneth's Fort Haight talk (1046369205) is required; "accept" is 1045389222 only.
