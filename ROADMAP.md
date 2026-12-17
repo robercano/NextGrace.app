@@ -32,16 +32,10 @@ qué falló (eso abre el arreglo).
   Además, nuevos avisos "Depende de:" sacados del juego en Rya, Jar-Bairn, Diallos, Gowry, Leda, Sellen, Hyetta e
   Irina & Edgar: mira que el texto tenga sentido con lo que viviste en tu partida.
 
-- [ ] **Boggart sin Rya** (datos, 2026-12-17, assets c5da9a8, sin versión de la web). Vuelve a leer el save (o deja que
-  sincronice el companion). En Arcano, Boggart debe pedir "Comprarle gambas y descansar" (el collar de Rya ahora es
-  opcional). En el juego: en Boilprawn Shack cómprale cualquier cosa, sal del diálogo, vuelve a hablarle y cómprale Boiled
-  Prawn; descansa lejos de él y debería aparecer en el foso exterior de Leyndell (Capital Outskirts). Si no se muda, dímelo.
-  El final con el Dung Eater ya no puede pasar (venciste su invasión): sale como ✕ perdido.
-
-- [ ] **Miriel: rocío celestial en vez de absolución** (datos, 2026-12-17, assets 1be6689, sin versión de la web). Vuelve a
-  leer el save (o deja que sincronice el companion). En Arcano, Miriel debe pedir (o marcar hecho) "Enseñarle el rocío
-  celestial" y la absolución sale como opcional. Según su script, "Acerca de la absolución" solo aparece después de redimirte
-  en el estanque, y eso solo se puede con algún NPC hostil; lo que se desbloquea con el rocío es "Acerca del milagro".
+- [ ] **Boggart bloqueado por Rya** (datos, 2026-12-17, assets bd5c85c, sin versión de la web). Vuelve a leer el save (o
+  deja que sincronice el companion). En Arcano, Boggart debe salir **fallida** con "⛔ Bloqueo:" (no hablaste con Rya en
+  Liurnia antes de que se fuera al Volcano Manor; sin eso Boggart solo ofrece "Leave"). Con otro personaje que sí hablara
+  con Rya, Boggart debe pedir "Pedirle el collar de Rya" y luego las gambas.
 
 - [ ] **Thops: paso de la llave** (datos, 2026-12-17, assets 2eca863, sin versión de la web). Vuelve a leer el save (o deja
   que sincronice el companion). En Arcano, Thops debe marcar "Darle la segunda Academy Glintstone Key" hecho y pedir
@@ -372,12 +366,12 @@ from R2 under `/gamedata/`, like the icons):
      after atoning in the basin (t330016000 → 1037469289 → event 1037460719 → 1037469277), which needs a hostile NPC
      (1037469280-88). Now optional; new required step "dew" (Show Celestial Dew, persistent 1037469263, unlocks "About the
      miracle").
-   - [x] Boggart doesn't need Rya (2026-12-17, Rob asked; assets c5da9a8): talk script t331006000 sets 1036439210 on
-     any purchase and 1036439213 on a purchase in the next shop visit; common/4159 moves him to Leyndell (4146) with
-     1036439213 + Altus reached (3063) + the Dung Eater's moat invasion not pending (35009316 off or its defeated flag
-     1045520180 on). Rya's necklace (400300) is now optional; new required step "prawn". The Dung Eater ambush ending
-     needs him in 4247 (freed, invasion not beaten): `miss` on 4248/4249/4251. Lock entry boggart-dung-eater = rejected
-     (it only delays him); boggart-rya narrowed to the necklace.
+   - [x] Boggart and Rya (2026-12-17, Rob asked; assets c5da9a8 then bd5c85c): first fix (necklace optional) was wrong;
+     Rob saw only "Leave". t331006000 runs x45 until 1036439205, whose choices are "Give me the necklace" (needs Rya's
+     1037429209) and "Leave"; the shop opens only after that choice. New required step `ask`; lock boggart-rya when
+     1037429209 is off and Rya is in 3427-3431 (moved to Volcano Manor). Move to Leyndell (common/4159): 1036439213
+     (purchase after the 1036439209 "piss off" talk unlocks Boiled Prawn, shop row 100160) + Altus (3063) + Dung Eater
+     moat invasion not pending. Ambush ending `miss` on Dung Eater 4248/4249/4251.
    - [x] Kenneth/Gostoc depend on Nepheli (2026-12-17, Rob asked; assets 46c45a4): common events 3599 (Kenneth, states
      3580-3587) and 3279 (Gostoc, 3260-3270) move them to the throne only when Nepheli is in 4229, so 4223 before their throne
      state = lock. Death locks 3583 / 3263. Kenneth's Fort Haight talk (1046369205) is required; "accept" is 1045389222 only.
