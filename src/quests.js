@@ -18,11 +18,13 @@
     return false;
   }
   // ctx: { flag(id) → true/false/null, boss(name) → bool, item(name) → bool }
-  // → [{ id, done: [stepId], missed: [stepId] (can no longer be done), seen: [stepId] (set by the save itself), started, complete, failed, next: stepId|null }]
+  // → [{ id, done: [stepId], missed: [stepId] (can no longer be done), seen: [stepId] (set by the save itself), started, complete, failed, why: [lockId] (only when failed), next: stepId|null }]
   function evaluate(Q, ctx) {
     if (!Q || !Array.isArray(Q.quests)) return [];
     return Q.quests.map(q => { const steps = q.steps || [];
-      return resolve(q, steps.map(s => test(s.when, ctx)), steps.map(s => s.miss != null && test(s.miss, ctx)), () => test(q.fail, ctx)); });
+      const r = resolve(q, steps.map(s => test(s.when, ctx)), steps.map(s => s.miss != null && test(s.miss, ctx)), () => test(q.fail, ctx));
+      if (r.failed) r.why = (q.locks || []).filter(l => l.kind === "lock" && l.when != null && test(l.when, ctx)).map(l => l.id); // which locks failed it (texts in quest_locks.json); [] = only the quest's own `fail`
+      return r; });
   }
   // hit[i]: the save confirms step i; miss[i]: its `miss` condition holds; failed(): the quest-level fail condition
   function resolve(q, hit, miss, failed) {
@@ -47,13 +49,15 @@
   // A character kept from an earlier visit (localStorage tl.last) carries results computed with an older quests.json: a step added
   // since then is missing from `done` even when a later step is confirmed (Ranni's Astel step, 2026-12-13). The flags are gone, so
   // rebuild done / next / complete from the steps the save confirmed (`seen`) with the same "implied" rule as evaluate; `failed`
-  // is kept as it was. Quests that did not exist then come back as not started.
+  // and its `why` are kept as they were. Quests that did not exist then come back as not started.
   function reconcile(Q, results) {
     if (!Q || !Array.isArray(Q.quests) || !Array.isArray(results)) return results;
     const byId = new Map(results.map(r => [r.id, r]));
     return Q.quests.map(q => {
       const old = byId.get(q.id) || { seen: [], failed: false }, steps = q.steps || [], seen = new Set(old.seen || []), was = new Set(old.missed || []);
-      return resolve(q, steps.map(s => seen.has(s.id)), steps.map(s => s.miss != null && was.has(s.id)), () => old.failed); // a `miss` condition can't be re-tested without flags: keep what it said
+      const r = resolve(q, steps.map(s => seen.has(s.id)), steps.map(s => s.miss != null && was.has(s.id)), () => old.failed); // a `miss` condition can't be re-tested without flags: keep what it said
+      if (r.failed && Array.isArray(old.why)) r.why = old.why; // results from before tl-v166 have no `why`: the UI asks to re-read the save
+      return r;
     });
   }
   const cut = s => s.length > 80 ? s.slice(0, 79) + "…" : s; // the server keeps 80 characters per string (functions/api/characters.js)

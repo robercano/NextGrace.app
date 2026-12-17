@@ -308,9 +308,10 @@ test("quests: gamedata/quests.json is served, evaluated from flags/bosses/items,
   const Sk = Qs.summarize(Q, [sk([4001, 4004])]); assert.equal(Sk[0].d, 3); assert.equal(Sk[0].x, 2);
   const rl = await fetch(BASE + "/gamedata/quest_locks.json"); assert.equal(rl.status, 200, "quest locks are public"); const QL = Qs.withLocks(Q, await rl.json());
   const dq = QL.quests.find(x => x.id === "demo"); assert.equal(dq.locks.map(l => l.id).join(), "demo-lock,demo-dep", "none entries are records only");
-  let [ql] = Qs.evaluate(QL, ctx([1002, 3001])).filter(r => r.id === "demo"); assert.equal(ql.failed, true, "a lock's when fails the quest");
+  let [ql] = Qs.evaluate(QL, ctx([1002, 3001])).filter(r => r.id === "demo"); assert.equal(ql.failed, true, "a lock's when fails the quest"); assert.deepEqual([...ql.why], ["demo-lock"], "a failed quest says which lock failed it");
+  assert.deepEqual([...Qs.reconcile(QL, [ql]).find(r => r.id === "demo").why], ["demo-lock"], "reconcile keeps the reason");
   [ql] = Qs.evaluate(QL, ctx([1002, 3002])).filter(r => r.id === "demo"); assert.equal(ql.failed, false, "a none entry never fails it");
-  assert.equal(Qs.evaluate(QL, ctx([2002, 2001])).find(r => r.id === "other").failed, true, "the quest's own fail still counts");
+  { const o = Qs.evaluate(QL, ctx([2002, 2001])).find(r => r.id === "other"); assert.equal(o.failed, true, "the quest's own fail still counts"); assert.deepEqual([...o.why], [], "own fail: no lock to name"); }
   const S = Qs.summarize(Q, ev([1002])); assert.equal(S[0].d, 1); assert.equal(S[0].t, 4); assert.equal(S[0].next, "Paso C");
   const put = await j("/api/characters", { method: "PUT", body: { characters: [{ char_key: CK, name: "Tester", level: 30, class: "Prophet", playtime: 3600, summary: summary(30, { quests: JSON.parse(JSON.stringify(S)) }) }] } }); assert.equal(put.status, 200);
   const c = await j("/api/advice/" + encodeURIComponent(CK) + "?ctx=1"); assert.match(c.body.context, /Misiones de NPC .*Demo NPC 1\/4 pasos, en curso — siguiente: Paso C/);

@@ -25,6 +25,12 @@ qué falló (eso abre el arreglo).
   el scroll no se mueve. Si estás escribiendo en un campo o tienes abierto el panel de cuenta, espera a que termines.
   Antes de probar, recarga una vez la web para coger la versión nueva (https://nextgrace.app/sw.js debe decir `tl-v164`).
 
+- [ ] **Motivo del fallo en las misiones fallidas** (`tl-v165`, 2026-12-17). Recarga la web (sw.js debe decir `tl-v165`) y
+  vuelve a leer el save (o deja que sincronice el companion; coge el código nuevo en 15 min como mucho). En Arcano, despliega
+  una misión del grupo "Fallidas" (Nepheli, Kenneth, Boggart…): arriba del todo debe salir en rojo "✕ Motivo del fallo:" con
+  el bloqueo que se cumplió en tu partida, y ese bloqueo ya no se repite abajo como "⛔ Bloqueo:". Si sale "Vuelve a leer la
+  partida para ver el motivo", es que la ficha viene de antes de esta versión.
+
 - [ ] **Kenneth y Gostoc dependen de Nepheli** (datos, 2026-12-17, assets 46c45a4, sin versión de la web). Vuelve a leer el
   save (o deja que sincronice el companion). En Arcano, Nepheli, Kenneth Haight y Gatekeeper Gostoc deben salir como
   fallidas con "⛔ Bloqueo:". Sacado de los scripts del juego: Kenneth (evento 3599) y Gostoc (3279) solo se mudan al trono
@@ -246,6 +252,10 @@ qué falló (eso abre el arreglo).
    (`refreshInPlace` in `src/app.js`): keeps tab, character, inventory filter/search, planner points, open `<details>` and
    glossary tips, inner scrolls and the page scroll. Waits while a field is focused or the account/Drive sheet is open.
    Status: shipped, pending Rob's check.
+23. Why a quest failed (17 Dec 2026, `tl-v165`, asked by Rob): `Quests.evaluate` adds `why` to a failed quest (ids of the
+   `quest_locks.json` locks whose `when` holds; `[]` = only the quest's own `fail`), `reconcile` keeps it. The quest pane shows
+   it in red at the top of the expanded quest ("✕ Motivo del fallo:") and drops that lock from the "⛔ Bloqueo:" list. Results
+   from before this version have no `why` and ask to re-read the save. Advisor summary unchanged. Status: shipped, pending Rob's check.
 
 ## Public beta: legal review and plan (1 Nov 2026)
 
