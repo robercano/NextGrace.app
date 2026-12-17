@@ -1058,21 +1058,6 @@
     },
     {
       "items": [
-        "Erdtree Prayerbook"
-      ],
-      "when": {
-        "any": [
-          11109879,
-          1037469310
-        ]
-      },
-      "why": {
-        "es": "Se lo diste a Brother Corhyn o a Miriel (enseñan sus encantamientos).",
-        "en": "You gave it to Brother Corhyn or Miriel (they teach its incantations)."
-      }
-    },
-    {
-      "items": [
         "Golden Order Principia"
       ],
       "when": {
