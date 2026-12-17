@@ -134,7 +134,7 @@ Everything taken from eldenring.wiki.gg is CC BY-SA 4.0 (see `about.html`). `too
 
 **Add a player-profile option.** An entry in `PROFILES` (`functions/_profile.js`: id, `es`/`en` labels, `g` = what it tells the model, in Spanish like the rest of the context) and bump `PROMPT_VERSION`. The UI lists whatever the API returns.
 
-**Add something to the advisor's context.** `Cloud.summarize` (what the browser uploads) → `buildContext` in `functions/api/advice/[char_key].js` (what the model sees) → bump `PROMPT_VERSION` so cached reports are regenerated.
+**Add something to the advisor's context.** `Cloud.summarize` (what the browser uploads) → `buildContext` in `functions/api/advice/[char_key].js` (what the model sees) → bump `PROMPT_VERSION` so cached reports are regenerated. Keys that stay in the inventory after use go in `KEY_USES` (same file: what they open and what it gives); the context then says whether that reward is already obtained, so the model doesn't read "still has the key" as "chest not opened".
 
 **Refresh data from the wiki.** Actions → `reqs` / `locations` / `map` → *Run workflow* (with the repo private while it writes game art). To correct a single item, edit `data/overrides/*.json` and run `python tools/apply_locations.py` or `python tools/fetch_reqs.py --apply-only`.
 

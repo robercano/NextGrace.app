@@ -18,6 +18,12 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Consejero: llaves que no se gastan** (`tl-v192`, 2026-12-17). El consejero decía que faltaba abrir "el cofre de
+  Rennala's Full Moon" porque Gabriell aún tiene la Discarded Palace Key. Ahora la línea de objetos clave dice qué abre cada
+  llave que se queda en el inventario y si su recompensa ya está (Discarded Palace Key → Dark Moon Ring), y el prompt avisa de
+  que las recompensas de los recuerdos solo salen de Enia (si tienes el Carian Regal Scepter, elegiste eso en vez de Rennala's
+  Full Moon). Pide un informe nuevo de Gabriell (*Otra opinión* o al abrir el save): no debe mandarte a ese cofre.
+
 - [ ] **Gracias de Progreso → mapa** (`tl-v191`, 2026-12-17). En la ficha → Progreso → Gracias, toca el nombre de una gracia:
   ya no abre la wiki, abre el mapa centrado en ella con su popup ("Gracia · zona · visitada/pendiente"); el nombre del
   popup es el que lleva a la wiki. Una gracia sin coordenadas cae en el pin de su zona; si tampoco hay, sale "No tengo
