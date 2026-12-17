@@ -33,7 +33,7 @@ qué falló (eso abre el arreglo).
   a las Twin Maiden Husks y libros de oraciones y pergaminos dados a Corhyn, Miriel, Sellen o Seluvis. Deja que el companion suba el save de
   Arcano (o vuelve a abrirlo) → Inventario → "No tengo" → Clave: ya no salen Alexander's Innards, Dark Moon Ring,
   Fingerslayer Blade, Cursemark of Death, Valkyrie's Prosthesis, Weathered Dagger, Seedbed Curse, Deathroot, Shabriri
-  Grape… En "Tengo" → Clave salen atenuados con "usado o entregado" y el detalle dice a quién se lo diste. Si algún objeto
+  Grape… En "Tengo" → Clave llevan borde y ↪ dorados (`tl-v171`, Rob eligió la etiqueta dorada) y el detalle muestra el chip "Entregado" y a quién se lo diste. Si algún objeto
   de la lista lo tienes de verdad en el inventario, o alguno que diste sigue en "No tengo", apúntalo aquí.
 - [ ] **Diallos tras Rykard** (datos, assets 8117c0c, 2026-12-17, sin versión de la web). Vuelve a leer el save de Arcano
   (o deja que el companion lo suba) → Progreso → Misiones de NPC: Diallos sale en "Fallidas" con "⛔ Bloqueo: Si vences a
