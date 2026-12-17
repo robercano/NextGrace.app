@@ -1,0 +1,1 @@
+{"_source": "test fixture: made-up position (tools/game/bosses_from_msb.py + calibrate_map.py make the real one)", "bosses": [{"flag": 9156, "name": "Midra, Lord of Frenzied Flame", "x": 1000, "y": 1000, "layer": "Layer_SOTE"}]}

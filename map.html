@@ -175,7 +175,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   const wl = (name, text) => `<a href="${WIKI}${encodeURIComponent(name.replace(/ /g, "_"))}" target="_blank" rel="noopener">${text || esc(name)}</a>`;
   const W = 9645, H = 9119;
 
-  const [DB, P, F, MAPMETA, GPOS, PK, BPL, QD0, QLOCKS] = await Promise.all(["data/items.json", "data/places.json", "data/flags.json", "data/map.json", "gamedata/graces_pos.json", "gamedata/pickups_pos.json", "data/overrides/boss_places.json", "gamedata/quests.json", "gamedata/quest_locks.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)));
+  const [DB, P, F, MAPMETA, GPOS, PK, BPL, QD0, QLOCKS, BPOS] = await Promise.all(["data/items.json", "data/places.json", "data/flags.json", "data/map.json", "gamedata/graces_pos.json", "gamedata/pickups_pos.json", "data/overrides/boss_places.json", "gamedata/quests.json", "gamedata/quest_locks.json", "gamedata/bosses_pos.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)));
   const PICKUPS = PK && PK.pickups ? PK.pickups : null; // exact item spots extracted from the game (private assets repo → R2); null until the owner extracts them
   // items that have a game-extracted spot: the place-based markers (wiki location text) cover only the rest (boss drops, shops,
   // treasures in maps without calibration), so nothing disappears from the map once pickups_pos.json is published
@@ -277,7 +277,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   const KIND_EN = { grace: "Graces", church: "Churches", ruins: "Ruins", cave: "Caves", catacombs: "Catacombs", tunnel: "Tunnels", dungeon: "Dungeons", fort: "Forts", tower: "Towers", evergaol: "Evergaols", colosseum: "Colosseums", tree: "Minor Erdtrees", stream: "Rivers", mausoleum: "Mausoleums", well: "Wells", village: "Villages", golem: "Golems", pot: "Pots", region: "Regions", place: "Other", item: "Maps" };
   const KIND_ES = I18N.lang === "en" ? KIND_EN : KIND_ES0;
   // label for one place in a popup: regions (wiki groups PlaceName*) say "Region"; unknown groups fall back to "Other"
-  const placeKind = p => p.region || /^PlaceName/.test(p.group || "") ? T("Región") : KIND_ES[GROUP_KIND[p.group]] || KIND_ES.place;
+  const placeKind = p => p.group === "Boss" ? p.where || T("Jefe") : p.region || /^PlaceName/.test(p.group || "") ? T("Región") : KIND_ES[GROUP_KIND[p.group]] || KIND_ES.place;
   let placeKinds = null; // null = all
   const glyph = (k, size) => `<svg viewBox="0 0 16 16" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">${G[k] || G.place}</svg>`;
   const pin = (cls, kind, label) => { const big = cls.includes("miss") || cls.includes("todo"); const s = big ? 26 : 18;
@@ -295,8 +295,11 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   // bosses without a wiki pin (mostly the DLC): pinned at the grace of their area (data/overrides/boss_places.json)
   const BOSS_AT = BPL || {};
   const REGION_AT = BOSS_AT._regions || {};
-  // most precise first: the boss's own pin, its own alias (boss_places.json), then its area (a region pin is only its centre)
-  const bossLoc = b => { const own = BOSS_AT[b.name] && BOSS_AT[b.name].at ? BOSS_AT[b.name] : null, reg = REGION_AT[b.region] && REGION_AT[b.region].at ? REGION_AT[b.region] : null;
+  // where the boss itself stands, read from the game's map files (tools/game/bosses_from_msb.py → gamedata/bosses_pos.json)
+  const BOSS_REGION = new Map(F.bosses.map(b => [b.id, b.region]));
+  const BOSS_POS = new Map(((BPOS && BPOS.bosses) || []).map(e => [e.flag, { name: e.name, x: e.x, y: e.y, layer: e.layer, group: "Boss", article: e.name, where: BOSS_REGION.get(e.flag) || "" }]));
+  // most precise first: the game's own position, the boss's wiki pin, its own alias (boss_places.json), then its area (a region pin is only its centre)
+  const bossLoc = b => { if (BOSS_POS.has(b.id)) return { p: BOSS_POS.get(b.id), approx: false }; const own = BOSS_AT[b.name] && BOSS_AT[b.name].at ? BOSS_AT[b.name] : null, reg = REGION_AT[b.region] && REGION_AT[b.region].at ? REGION_AT[b.region] : null;
     let p = findPlace(b.name); if (p) return { p, approx: false };
     if (own && (p = findPlace(own.at))) return { p, approx: !!own.approx };
     if ((p = findPlace(b.region)) && !p.region) return { p, approx: !!p.asRegion }; // a grace that only shares the region's name: "near"

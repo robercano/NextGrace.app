@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-calibrate_map.py — turns the game's world positions (gamedata/graces_world.json, gamedata/pickups_world.json) into pixels of
-the site's map images, and writes gamedata/graces_pos.json and gamedata/pickups_pos.json.
+calibrate_map.py — turns the game's world positions (gamedata/graces_world.json, gamedata/pickups_world.json,
+gamedata/bosses_world.json) into pixels of
+the site's map images, and writes gamedata/graces_pos.json, gamedata/pickups_pos.json and gamedata/bosses_pos.json.
 
 How: the wiki map already places some graces (data/places.json). Each game map frame (the overworld m60 tiles as one frame,
 the DLC m61 tiles as one frame, and every other map file — underground rivers, legacy dungeons — as its own frame) gets an
@@ -29,6 +30,10 @@ def load(p, default=None):
 # dungeon (Leyndell, Farum Azula, Volcano Manor…) on the overworld map: a point srcPos of map src sits at dstPos of map dst.
 CONV = {}
 
+# bosses whose arena is a map of its own outside the world: pinned at this grace (the Elden Beast fights in m19, which the game
+# draws as Fractured Marika at the Elden Throne, see SAME_AS)
+BOSS_AT_GRACE = {"Elden Beast": "Fractured Marika"}
+
 def load_conv(rows):
     """rows of legacy_conv_world.json → {src map: [(srcX, srcZ, dst map, dstX, dstZ), …]}, base-point rows first, in param order.
     A map can have several base rows (Leyndell: the overworld tile, but also m34/m35/m19 sub-maps); frame_of tries them in order.
@@ -48,7 +53,13 @@ def load_conv(rows):
 def _project(map_id, x, z, seen):
     area, gx, gz = map_id[1:3], int(map_id[4:6]), int(map_id[7:9])
     if area in ("60", "61"):
-        return "m" + area, gx * TILE + x, gz * TILE + z
+        # m60_gx_gz_vL: L = 0 small tiles (256 m), 1 medium (512 m), 2 large (1024 m; Radahn, Borealis, the Night's Cavalry duo
+        # stand only in large tiles). Each tile's local origin is its centre, so a bigger tile's centre sits (size - 256) / 2
+        # further than the centre of the first small tile it covers.
+        # (the tens digit is a variant of the same tile, m60_43_36_10 or m61_…_12; 99 is a test map: level 0)
+        lvl = int(map_id[11]) if len(map_id) > 11 and map_id[11] in "012" else 0
+        size = TILE * (1 << lvl)
+        return "m" + area, gx * size + (size - TILE) / 2 + x, gz * size + (size - TILE) / 2 + z
     if len(seen) < 6:
         for c in CONV.get(map_id, []):  # the first conversion that ends on the overworld (or the DLC map) wins
             if c[2] in seen: continue
@@ -93,7 +104,7 @@ def lstsq3(rows, ys):
     return [m[i][3] / m[i][i] for i in range(3)]
 
 def main():
-    graces = load("gamedata/graces_world.json"); pickups = load("gamedata/pickups_world.json", [])
+    graces = load("gamedata/graces_world.json"); pickups = load("gamedata/pickups_world.json", []); bosses = load("gamedata/bosses_world.json", [])
     CONV.update(load_conv(load("gamedata/legacy_conv_world.json", [])))
     print(f"{len(CONV)} legacy maps projected onto the overworld (WorldMapLegacyConvParam)" if CONV else
           "no gamedata/legacy_conv_world.json: legacy dungeons need their own anchors (see graces_from_param.py)")
@@ -194,6 +205,21 @@ def main():
             pout.append(e)
         json.dump({"_source": "map files of the game (treasures) + ItemLotParam_map, calibrated like the graces", "pickups": pout}, open(os.path.join(OUT, "pickups_pos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
         print(f"pickups: {len(pout)} placed ({at_ent} at the entrance pin of their cave/catacomb/tower), {pmiss} in frames without calibration → gamedata/pickups_pos.json")
+
+    if bosses:
+        bout, bmiss = [], []
+        gpos = {g["name"]: g for g in gout}
+        for b in bosses:
+            g = gpos.get(BOSS_AT_GRACE.get(b["name"]))
+            if g:  # an arena outside the world (the Elden Beast's void): drawn where the game's map shows it
+                bout.append({"flag": b["flag"], "name": b["name"], "x": g["x"], "y": g["y"], "layer": g["layer"]}); continue
+            r = to_px(b["map"], b["x"], b["z"])
+            if not r: bmiss.append(b["name"]); continue
+            e = {"flag": b["flag"], "name": b["name"], "x": r[0], "y": r[1], "layer": r[2]}
+            if r[3]: e["provisional"] = True
+            bout.append(e)
+        json.dump({"_source": "map files of the game (boss enemies, tools/game/bosses_from_msb.py), calibrated like the graces", "bosses": bout}, open(os.path.join(OUT, "bosses_pos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+        print(f"bosses: {len(bout)} placed, {len(bmiss)} in frames without calibration{': ' + ', '.join(bmiss) if bmiss else ''} → gamedata/bosses_pos.json")
 
 if __name__ == "__main__":
     main()

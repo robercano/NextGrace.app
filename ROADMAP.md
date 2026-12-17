@@ -26,7 +26,7 @@ qué falló (eso abre el arreglo).
   mapa). En la ficha de un objeto que se compra (p. ej. Furlcalling Finger Remedy) debe salir "Lo vende: …" con enlaces.
   Dime si falta algún comerciante o algún precio no cuadra.
 
-- [ ] **Jefes en su arena** (`tl-v184`, 2026-12-17). Los 154 jefes salen ahora en el sitio donde los pone el juego (leído
+- [ ] **Jefes en su arena** (`tl-v186`, 2026-12-17). Los 154 jefes salen ahora en el sitio donde los pone el juego (leído
   de sus mapas), no en la gracia o el centro de la región. Mira en el mapa, capa Jefes: Divine Beast Dancing Lion junto a
   Theatre of the Divine Beast, Promised Consort Radahn en lo alto de Enir-Ilim, Midra junto a Discussion Chamber (DLC);
   los dos Death Knight (Fogrift y Scorpion River Catacombs), Glintstone Dragon Smarag y Death Rite Bird en Liurnia, y
@@ -385,7 +385,11 @@ from R2 under `/gamedata/`, like the icons):
      (47.8k en / 47.3k es entries, not synced, not served).
    - [ ] Decide with Rob how the site uses it (official Spanish names, lore in item details, advisor context…), then copy
      what is needed to `gamedata/` and add it to `GAMEDATA_PUBLIC`.
-8. [ ] **Bosses and enemies with positions** (`.msb`), DLC Scadutree / Revered Spirit Ash fragment positions.
+8. [ ] **Bosses and enemies with positions** (`.msb`), DLC Scadutree / Revered Spirit Ash fragment positions. Bosses done
+   (17 Dec 2026, `tl-v186`): `tools/game/bosses_from_msb.py` ties each boss flag of flags.json to its enemy in the map files
+   (field bosses: entity id = flag; the rest through the map event that sets the flag, also via common_func calls) →
+   `gamedata/bosses_world.json` (never committed); `calibrate_map.py` → `gamedata/bosses_pos.json` (154/154). Other enemies
+   and the fragments: pending.
 9. [ ] **NPC quests** (`.esd` talk scripts + `.emevd` events, decompiled): per-NPC state chains from flag checks, labelled by
    hand with the dialogue text → a real quest tracker. A project of its own; after 1–3.
    - [x] Pilot (2026-12-11, `tl-v139`, `PROMPT_VERSION` 9): Ranni, Blaidd, Millicent, Sellen and Fia. Milestone steps written
@@ -567,8 +571,9 @@ from R2 under `/gamedata/`, like the icons):
 - [ ] Advisor: wiki tool (check scaling/requirements before recommending weapons); maybe "what to do today in 1 hour".
 - [ ] Map: boss pins (2 Dec 2026: 32 of 35 main bosses, 154 of 167 in all after dropping 6 duplicate bosses from flags.json and giving 4 field bosses their region; regions whose name differs from the wiki place via `_regions`; the DLC ones and the Ashen Capital at the grace of
   their area via `data/overrides/boss_places.json`, "near X" when it is not the arena; several bosses at one spot fanned out;
-  route stops that name a boss are pinned too). Missing: Divine Beast Dancing Lion, Promised Consort Radahn, Midra (legacy
-  dungeons without calibration). Since tl-v160 a boss is pinned most-precise-first (its own pin, its own `boss_places.json`
+  route stops that name a boss are pinned too). Since 17 Dec 2026 (`tl-v186`) every boss (154/154) is first pinned where
+  the game itself places it (`gamedata/bosses_pos.json`, item 8 of the game-files list; map, routes and MCP): Dancing Lion,
+  Promised Consort Radahn and Midra included; the rest below is the fallback when that file is missing. Since tl-v160 a boss is pinned most-precise-first (its own pin, its own `boss_places.json`
   alias, its area's place, the region centre last; same order in `functions/_routes.js`) and a region pin says "Región"
   instead of the wiki's group id (`PlaceNameDeeproot`). Crucible Knight Siluria is aliased to The Nameless Eternal City (placed since 17 Dec 2026 with
   the underground conversion); Elden Beast at Fractured Marika (drawn at the Elden Throne), Gideon and Hoarah Loux at the Elden Throne.

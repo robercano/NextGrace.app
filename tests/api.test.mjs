@@ -135,6 +135,7 @@ test("oauth + mcp: registration, consent, PKCE, tools, revocation", async () => 
   const tools = await rpc("tools/list", {}); const names = tools.result.tools.map(t => t.name); for (const n of ["list_characters", "get_character", "owned_items", "missing_items", "find_places", "set_route"]) assert.ok(names.includes(n), n);
   const list = await rpc("tools/call", { name: "list_characters", arguments: {} }); assert.match(list.result.content[0].text, /Arcano/);
   const fp = await rpc("tools/call", { name: "find_places", arguments: { query: "altus highway" } }); assert.match(fp.result.content[0].text, /Altus Highway Junction \(grace, overworld, pinned\)/, "game-placed grace is pinned");
+  const fm = await rpc("tools/call", { name: "find_places", arguments: { query: "midra" } }); assert.match(fm.result.content[0].text, /Midra, Lord of Frenzied Flame \(boss, DLC, pinned\)/, "boss placed from the game's map files is pinned");
   const set = await rpc("tools/call", { name: "set_route", arguments: { char_key: CK, title: "MCP", stops: [{ name: "Altus Highway Junction", why: "x" }, { name: "Margit, the Fell Omen", why: "y" }] } }); assert.match(set.result.content[0].text, /Route saved with 2 stops/);
   const gr = await rpc("tools/call", { name: "get_route", arguments: { char_key: CK } }); assert.match(gr.result.content[0].text, /by mcp/);
   const foreign = await rpc("tools/call", { name: "get_route", arguments: { char_key: CK2 } }); assert.equal(foreign.result.isError, true);

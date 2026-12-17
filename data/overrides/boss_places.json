@@ -1,5 +1,5 @@
 {
- "_comment": "Bosses the wiki map has no pin for: boss name (as in flags.json) → place or site of grace to pin them at (graces come from gamedata/graces_pos.json). approx: the pin is the area's grace, not the arena itself. Added 2 Dec 2026; the legacy dungeons (Ashen Capital, Belurat, Enir-Ilim, Midra's Manse) need WorldMapLegacyConvParam.",
+ "_comment": "Bosses the wiki map has no pin for: boss name (as in flags.json) → place or site of grace to pin them at (graces come from gamedata/graces_pos.json). approx: the pin is the area's grace, not the arena itself. Added 2 Dec 2026. Since 17 Dec 2026 the map pins every boss at its position from the game's map files first (gamedata/bosses_pos.json, tools/game/bosses_from_msb.py); these aliases are the fallback when that file is missing.",
  "Sir Gideon Ofnir, the All-Knowing": {
   "at": "Elden Throne",
   "approx": true

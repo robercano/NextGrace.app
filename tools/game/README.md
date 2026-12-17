@@ -44,6 +44,11 @@ there (`functions/_icons.js`). Only `data/overrides/map_anchors.json` (hand-made
 4. `py tools\game\calibrate_map.py` again → `gamedata/pickups_pos.json`.
 5. Commit and push `gamedata/` in `nextgrace-assets`. The site then pins missing items at their exact spot and tells picked-up ones apart by their flag.
 
+Bosses: `py tools\game\bosses_from_msb.py "C:\...\ELDEN RING\Game\map\mapstudio"` (after `events_from_emevd.py`, whose
+index ties the 9xxx boss flags to the enemy of their map) → `gamedata/bosses_world.json`; `calibrate_map.py` then writes
+`gamedata/bosses_pos.json`, which the map pins before any wiki pin or `data/overrides/boss_places.json` alias. Overworld
+enemies can sit in medium/large tiles (`m60_13_09_02`: Radahn, Borealis): `calibrate_map.py` scales those by the tile size.
+
 Legacy dungeons (Leyndell, Farum Azula, Haligtree, Volcano Manor…) are placed the way the game draws them on its own map: pass
 `WorldMapLegacyConvParam.csv` as the second argument of `graces_from_param.py` (it writes `gamedata/legacy_conv_world.json`,
 never committed) and `calibrate_map.py` moves them into the overworld frame. The underground (m12: Ainsel, Siofra, Deeproot,
