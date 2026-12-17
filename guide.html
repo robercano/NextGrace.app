@@ -42,12 +42,19 @@ a{color:var(--gold-2)}
 .lorelist{display:flex;flex-wrap:wrap;gap:8px}.lorelist a{border:1px solid var(--line-2);padding:4px 10px;text-decoration:none;font-family:var(--display);font-size:.8rem;letter-spacing:.04em}
 .lore p{margin:0 0 10px}.lore h2+.lorelist{margin-bottom:8px}.lore p+h2{margin-top:14px}.tag{font-family:var(--display);font-size:.65rem;letter-spacing:.1em;color:var(--bad);border:1px solid var(--bad);padding:1px 6px;margin-left:8px;vertical-align:middle}
 .warn{color:var(--muted);font-size:.9rem;font-style:italic}
+.npcs input{background:#0f0e0d;border:1px solid var(--line-2);color:var(--fg);font:inherit;padding:5px 10px;width:100%;margin-bottom:8px}
+.npcs .lorelist a small{color:var(--muted);font-family:var(--body);letter-spacing:0;margin-left:4px}
+.shop{list-style:none;padding:0;margin:0}.shop li{display:flex;align-items:center;gap:10px;padding:4px 2px;border-bottom:1px solid #2a2620}
+.shop .ico{width:32px;height:32px;object-fit:contain;flex:none}.shop .noico{width:32px;flex:none}
+.shop .p{margin-left:auto;text-align:right;color:var(--fg-2);font-size:.9rem;white-space:nowrap}.shop .c{display:block;color:var(--muted);font-size:.8rem;white-space:normal}
+details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2)}
 </style>
 </head>
 <body>
 <main>
 <header><a class="btn" href="./" data-i18n="← Ficha">← Ficha</a><h1 data-i18n="Guía">Guía</h1><button class="btn lang" data-lang-toggle>EN</button></header>
 <div id="item"></div>
+<section id="npcBox" class="npcs" hidden><h2 data-i18n="Tiendas y personajes">Tiendas y personajes</h2><input type="search" id="npcQ" data-i18n-ph="Buscar personaje o tienda…" placeholder="Buscar personaje o tienda…" autocomplete="off"><div class="lorelist" id="npcList"></div></section>
 <section id="loreBox" hidden><h2 data-i18n="Historia y personajes">Historia y personajes</h2><div class="lorelist" id="loreList"></div></section>
 <section id="search">
 <div class="bar">
@@ -69,6 +76,9 @@ a{color:var(--gold-2)}
  * where to get it (data/items.json loc, wiki text) and facts from the game data (gamedata/itemguide.json: shop prices, exact map spots,
  * handed out by an NPC or an event). Search over every item; #id=<items.json id> opens an item (save ids with level/affinity are accepted).
  * Lore summaries (data/lore.json, own text CC BY-SA 4.0): #lore=<slug>; drafts only with ?draft=1.
+ * Shops and NPCs (phase 2, gamedata/npcguide.json from tools/game/npcguide_from_gamesrc.py): #npc=<slug> with where they stand (map
+ * link), what they sell (price, currency, stock, from when), what the Twin Maiden Husks sell per Bell Bearing, what they hand out and
+ * the link to their quest (gamedata/quests.json); item pages say who sells them.
  * Have/missing comes from the sheet through localStorage tl.last / tl.cur, like map.html. Game data files are optional: the page still works without them. */
 (async function () {
   I18N.apply();
@@ -76,7 +86,7 @@ a{color:var(--gold-2)}
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lang = I18N.lang === "en" ? "en" : "es";
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  const [DB, REQS, TXT, GUIDE, LORE] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json")]);
+  const [DB, REQS, TXT, GUIDE, LORE, NG, QD] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json"), get("/gamedata/npcguide.json"), get("/gamedata/quests.json")]);
   if (!DB) { $("#count").textContent = T("Los datos del juego no están disponibles ahora mismo."); return; }
   const txt = TXT || {}, guide = GUIDE || {};
   // categories (items.json "c") grouped for the filter
@@ -123,6 +133,7 @@ a{color:var(--gold-2)}
   function show() {
     const H = new URLSearchParams(location.hash.slice(1)), id = H.get("id"), box = $("#item");
     if (H.get("lore") && showLore(H.get("lore"), box)) return;
+    if (H.get("npc") && showNpc(H.get("npc"), box)) return;
     const it = id && find(id); if (!it) { box.innerHTML = ""; document.title = T("Next Grace · Guía"); return; }
     const e = it.e, t = txt[it.id] || {}, gd = guide[it.id] || {}, R = REQS && ((REQS.weapons || {})[e.n] || (REQS.spells || {})[e.n]);
     document.title = it.name + " · Next Grace";
@@ -130,9 +141,13 @@ a{color:var(--gold-2)}
     const req = R && R.req ? Object.entries(R.req).filter(([, v]) => v).map(([k, v]) => `${T(STAT[k])} ${v}`).join(" · ") : "";
     const scale = R && R.scale ? Object.entries(R.scale).map(([k, v]) => `${T(STAT[k])} ${v}`).join(" · ") : "";
     const facts = [];
-    if (gd.shop) facts.push(gd.shop.length === 1 ? T("Se vende en una tienda por {0} runas.", runes(gd.shop[0])) : T("Se vende en {0} tiendas, desde {1} runas.", gd.shop.length, runes(Math.min(...gd.shop))));
+    const sellers = ((NG && NG.sold) || {})[it.id] || [];
+    if (sellers.length) facts.push(T("Lo vende: {0}.", sellers.map(k => { const x = (NG.npcs[k].shop || []).find(r => String(r[0]) === it.id); return npcLink(k) + (x ? ` (${price(x)})` : ""); }).join(", ")));
+    else if (gd.shop) facts.push(gd.shop.length === 1 ? T("Se vende en una tienda por {0} runas.", runes(gd.shop[0])) : T("Se vende en {0} tiendas, desde {1} runas.", gd.shop.length, runes(Math.min(...gd.shop))));
     if (gd.spots) facts.push(T("Está tirado en {0} sitio(s) exacto(s) del mapa.", gd.spots) + ` <a href="map.html#l=miss&amp;q=${encodeURIComponent(e.n)}">${esc(T("Ver en el mapa"))}</a>`);
-    if (gd.npc) facts.push(T("Te lo entrega un personaje al hablar con él (o como recompensa de su misión)."));
+    const givers = NPCS.filter(([, n]) => (n.gives || []).includes(+it.id));
+    if (givers.length) facts.push(T("Te lo da: {0}.", givers.map(([k]) => npcLink(k)).join(", ")));
+    else if (gd.npc) facts.push(T("Te lo entrega un personaje al hablar con él (o como recompensa de su misión)."));
     if (gd.event) facts.push(T("Lo da un evento del juego: un jefe, un cofre o una misión."));
     const h = has(it);
     box.innerHTML = `<section class="item"><div class="top">${icon(it)}<div><h2 class="name">${esc(it.name)}</h2>${it.name !== e.n ? `<div class="sub">${esc(e.n)}</div>` : ""}<div class="sub">${esc(sub)}</div>`
@@ -157,6 +172,46 @@ a{color:var(--gold-2)}
       + (L.body[lang] || L.body.en).map(p => `<p>${esc(p)}</p>`).join("")
       + (src.length ? `<h2>${esc(T("Lo cuentan estos objetos"))}</h2><div class="lorelist">${src.map(it => `<a href="#id=${it.id}">${esc(it.name)}</a>`).join("")}</div>` : "")
       + `<div class="src">${esc(T("Resumen escrito por Next Grace a partir de los textos del juego. Licencia CC BY-SA 4.0."))}</div></section>`;
+    box.scrollIntoView({ block: "start" }); return true;
+  }
+  // shops and NPCs (gamedata/npcguide.json): official names, map spots, stock, Bell Bearings, gifts, quest link
+  const NPCS = Object.entries((NG && NG.npcs) || {}).sort((a, b) => npcName(a[1]).localeCompare(npcName(b[1]), I18N.locale()));
+  function npcName(n) { return n.n[lang] || n.n.en; }
+  function npcLabel(n) { return esc(npcName(n)) + (n.near ? ` <small>· ${esc(n.near)}</small>` : ""); }
+  function npcLink(k) { const n = NG.npcs[k]; return n ? `<a href="#npc=${encodeURIComponent(k)}">${npcLabel(n)}</a>` : esc(k); }
+  const QUEST = new Map(((QD && QD.quests) || []).map(q => [q.id, q]));
+  function npcList() {
+    const q = $("#npcQ").value.trim().toLowerCase();
+    $("#npcList").innerHTML = NPCS.filter(([, n]) => !q || [n.n.en, n.n.es, n.near || ""].concat(n.aka || []).join("\n").toLowerCase().includes(q))
+      .map(([k, n]) => `<a href="#npc=${encodeURIComponent(k)}">${npcLabel(n)}${n.shop || n.bell ? " ⚖" : ""}</a>`).join("") || `<span class="muted">${esc(T("Nada con ese nombre."))}</span>`;
+  }
+  if (NPCS.length) { $("#npcBox").hidden = false; npcList(); $("#npcQ").oninput = npcList; }
+  const CUR_NAME = { r: "runas", dh: "corazón(es) de dragón", ss: "fragmento(s) de luz estelar", la: "ceniza(s) de guerra perdida(s)", bh: "corazón de Bayle" };
+  function price(x) {
+    const [, p, c] = x;
+    if (c && c.startsWith("x:")) { const [id, n] = c.slice(2).split("*"), m = find(id); return T("a cambio de {0}", (n ? n + "× " : "") + (m ? `<a href="#id=${m.id}">${esc(m.name)}</a>` : "?")); }
+    return c === "r" || !c ? T("{0} runas", runes(p)) : `${p} ${esc(T(CUR_NAME[c] || ""))}`;
+  }
+  function shopList(rows) {
+    return `<ul class="shop">${rows.map(x => { const it = find(x[0]); if (!it) return ""; const h = has(it);
+      const cond = [x[3] > 1 ? T("{0} unidades", x[3]) : x[3] < 0 ? T("sin límite") : "", x[4] === 1 ? T("tras una condición") : x[4] ? T("tras vencer a {0}", x[4]) : ""].filter(Boolean).join(" · ");
+      return `<li>${icon(it) || '<span class="noico"></span>'}<a href="#id=${it.id}">${esc(it.name)}</a>${h === true ? ` <span class="have" title="${esc(T("Lo tienes"))}">✓</span>` : ""}<span class="p">${price(x)}${cond ? `<span class="c">${esc(cond)}</span>` : ""}</span></li>`; }).join("")}</ul>`;
+  }
+  function showNpc(k, box) {
+    const n = NG && NG.npcs[k]; if (!n) return false;
+    document.title = npcName(n) + " · Next Grace";
+    const other = lang === "en" ? n.n.es : n.n.en, q = n.quest && QUEST.get(n.quest);
+    const spots = n.spots.map((p, i) => `<a href="map.html#pin=${p.join(",")}&amp;name=${encodeURIComponent(npcName(n))}&amp;npc=${encodeURIComponent(k)}">${esc(n.spots.length > 1 ? T("Sitio {0}", i + 1) : T("Ver en el mapa"))}</a>`).join(" · ");
+    const gives = (n.gives || []).map(id => find(id)).filter(Boolean);
+    box.innerHTML = `<section class="item"><h2 class="name">${esc(npcName(n))}</h2>${other && other !== npcName(n) ? `<div class="sub">${esc(other)}</div>` : ""}`
+      + (n.aka ? `<div class="sub">${esc(T("También aparece como"))}: ${esc(n.aka.join(", "))}</div>` : "")
+      + `<ul class="facts" style="margin-top:8px">`
+      + (spots ? `<li>${esc(n.spots.length > 1 ? T("Aparece en {0} sitios a lo largo del juego:", n.spots.length) : T("Dónde está:"))} ${spots}${n.near ? ` <span class="muted">(${esc(T("cerca de {0}", n.near))})</span>` : ""}</li>` : "")
+      + (q ? `<li>${esc(T("Tiene misión."))} <a href="./#progress">${esc(T("Ver en Progreso → Misiones de NPC"))}</a>${q.steps && q.steps.some(s => s.at) ? ` · <a href="map.html#l=quest&amp;m=${encodeURIComponent(q.id)}">${esc(T("Ver los pasos en el mapa"))}</a>` : ""}${q.guide ? ` · <a href="${esc(q.guide)}" target="_blank" rel="noopener">${esc(T("Guía detallada en Let Me Guide You (de Kat)"))}</a>` : ""}</li>` : "")
+      + `</ul></section>`
+      + (n.shop ? `<section><h2>${esc(T("Vende"))} (${n.shop.length})</h2>${shopList(n.shop)}<div class="src">${esc(T("Precios y existencias: datos del juego (ShopLineupParam), versión actual."))}</div></section>` : "")
+      + (n.bell ? `<section><h2>${esc(T("Con las campanas de otros comerciantes"))}</h2><p class="muted">${esc(T("Al entregarles la Campana de un comerciante o personaje (al morir o al acabar su historia), venden lo mismo que él."))}</p>${n.bell.map(([o, rows]) => `<details class="bell"><summary>${NG.npcs[o] ? npcLabel(NG.npcs[o]) : esc(o)} (${rows.length})</summary>${shopList(rows)}</details>`).join("")}</section>` : "")
+      + (gives.length ? `<section><h2>${esc(T("Te da (al hablar o en su misión)"))}</h2><div class="lorelist">${gives.map(it => `<a href="#id=${it.id}">${esc(it.name)}</a>`).join("")}</div></section>` : "");
     box.scrollIntoView({ block: "start" }); return true;
   }
   let tm = 0; $("#q").oninput = () => { clearTimeout(tm); tm = setTimeout(list, 120); };

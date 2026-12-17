@@ -515,7 +515,17 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   loadRoute(new URLSearchParams(location.hash.slice(1)).get("route") === "1"); // #route=1 (from the report): open on the route
   // #focus=<name>: centre on a place (from the report or the progress lists); bosses and graces resolve to their place
   (function focus() {
-    const h = new URLSearchParams(location.hash.slice(1)); const name = h.get("focus"); if (!name) return false;
+    const h = new URLSearchParams(location.hash.slice(1));
+    // #pin=x,y,Layer_X&name=…: an exact spot (an NPC from the guide, gamedata/npcguide.json), shown with a popup
+    const pin = (h.get("pin") || "").split(","), pn = h.get("name") || "";
+    if (pin.length === 3 && isFinite(pin[0]) && isFinite(pin[1])) {
+      const p = { x: +pin[0], y: +pin[1], layer: pin[2] }, lay = layerOf(p);
+      if ($("#layerSel").value !== lay) { $("#layerSel").value = lay; setBg(lay); render(); }
+      map.setView(at(p), 1, { animate: false });
+      L.popup({ offset: [0, -8] }).setLatLng(at(p)).setContent(`<div class="popup"><h4>${esc(pn)}</h4><div class="m">${T("Personaje")} · <a href="guide.html#npc=${encodeURIComponent(h.get("npc") || "")}">${T("Ver en la guía")}</a></div></div>`).openOn(map);
+      return true;
+    }
+    const name = h.get("focus"); if (!name) return false;
     // the heading names what the link was about (boss, grace or item from &q=) and links to ITS wiki page; the place it is
     // shown at goes on the second line with its own wiki link
     let p = findPlace(name), title = wl(p ? p.article || p.name : name, esc(p ? p.name : name)), kind = T("Lugar"), at0 = "";

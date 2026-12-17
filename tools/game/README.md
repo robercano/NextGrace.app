@@ -135,3 +135,21 @@ subject's own lines), en + es, with ids. These packs are the source for the summ
 
 `python tools/game/selftest_text_scripts.py` checks the three readers against synthetic files that soulstruct writes (no
 game data involved).
+
+## 6. Shops and NPCs → the guide's NPC pages (5 minutes)
+
+Who stands where, which talk script they run (the link the talk scripts of §5 lack) and what they sell. Needs §5 done
+(`gamesrc/talk/index.json`, `NpcName` text), the unpacked `map\mapstudio` folder (§2) and the map calibration (§1).
+
+1. `py tools\game\params_from_regulation.py "…\Game\regulation.bin" C:\ng-work NpcParam ShopLineupParam`, then
+   `py tools\game\itemlots_from_params.py C:\ng-work` again (shop rows now carry the currency and the exchange material).
+2. `py tools\game\npcs_from_msb.py "C:\...\ELDEN RING\Game\map\mapstudio" C:\ng-work` → `gamedata/npcs_world.json`
+   (every enemy part of the map files whose talk id is a talk script and whose NpcParam row has a name: map, position,
+   entity id, NpcParam row, name id, talk script; git-ignored like every `*_world.json`).
+3. `python tools/game/npcguide_from_gamesrc.py` (anywhere) → `gamedata/npcguide.json`: one entry per NPC (placements that
+   share a name id, a talk script or a character code `t<NNN>…` are merged; generic merchants get one page per talk script,
+   named by the nearest grace), with map spots (same projection as `calibrate_map.py`), shop rows (price, currency, stock,
+   "after beating X" from the release flag), the Twin Maiden Husks' stock per Bell Bearing (a shop range opened by several
+   talk scripts belongs to the NPC with the fewest ranges), the items their talk scripts hand out and the quest id from
+   `gamedata/quests.json`. Served as `/gamedata/npcguide.json`; `guide.html#npc=<slug>` shows it.
+4. Commit and push `gamedata/npcguide.json` (and `gamesrc/itemlots.json`) in `nextgrace-assets`.

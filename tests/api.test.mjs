@@ -101,6 +101,7 @@ test("gamedata and icons are served from the bucket, with the asset fallback", a
   const miss = await fetch(BASE + "/gamedata/nope.json"); assert.equal(miss.status, 404);
   const txt = await fetch(BASE + "/gamedata/itemtext_en.json"); assert.equal(txt.status, 200, "item descriptions (guide, option B) are public"); assert.equal((await txt.json())["1000000"].n, "Dagger");
   const gd = await fetch(BASE + "/gamedata/itemguide.json"); assert.equal(gd.status, 200, "guide facts are public"); assert.deepEqual((await gd.json())["1000000"].shop, [400]);
+  const ng = await fetch(BASE + "/gamedata/npcguide.json"); assert.equal(ng.status, 200, "shop and NPC pages are public"); assert.deepEqual((await ng.json()).sold["1000000"], ["test-merchant"]);
   const raw = await fetch(BASE + "/gamedata/itemtext_fr.json"); assert.equal(raw.status, 404);
   const dump = await fetch(BASE + "/gamedata/graces_world.json"); assert.equal(dump.status, 404, "intermediate *_world.json dumps are never served, even when present in the bucket");
   const man = await fetch(BASE + "/icons/map/tiles/manifest.json"); assert.equal(man.status, 200); assert.equal((await man.json()).rev, "test"); assert.match(man.headers.get("cache-control"), /max-age=600/, "the tiles manifest is replaced in place: short cache, unlike the immutable tiles");

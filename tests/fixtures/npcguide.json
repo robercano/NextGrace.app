@@ -1,0 +1,1 @@
+{"npcs":{"test-merchant":{"n":{"en":"Test Merchant","es":"Comerciante de prueba"},"talk":[1],"spots":[[100,200,"Layer_TLB"]],"near":"Test Grace","shop":[[1000000,400,"r",-1,0]]}},"sold":{"1000000":["test-merchant"]}}

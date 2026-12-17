@@ -25,6 +25,7 @@ $WR r2 object put nextgrace-assets/gamedata/armor.json --file tests/fixtures/arm
 $WR r2 object put nextgrace-assets/gamedata/itemtext_en.json --file tests/fixtures/itemtext_en.json --local --persist-to "$STATE" >/dev/null # synthetic text (tools/game/itemtext_from_gamesrc.py makes the real one)
 $WR r2 object put nextgrace-assets/gamedata/itemguide.json --file tests/fixtures/itemguide.json --local --persist-to "$STATE" >/dev/null # synthetic facts (tools/game/itemguide_from_gamesrc.py makes the real one)
 $WR r2 object put nextgrace-assets/gamedata/quests.json --file tests/fixtures/quests.json --local --persist-to "$STATE" >/dev/null # NPC quests (made-up flags; the real file is in nextgrace-assets)
+$WR r2 object put nextgrace-assets/gamedata/npcguide.json --file tests/fixtures/npcguide.json --local --persist-to "$STATE" >/dev/null # synthetic shop/NPC page (tools/game/npcguide_from_gamesrc.py makes the real one)
 $WR r2 object put nextgrace-assets/gamedata/quest_locks.json --file tests/fixtures/quest_locks.json --local --persist-to "$STATE" >/dev/null # quest locks (made-up flags; the real file is in nextgrace-assets)
 $WR dev --local --test-scheduled --port "$PORT" --persist-to "$STATE" --var ADVICE_MOCK:1 --var ADMIN_STEAMIDS:76561198000000001,${TEST_STEAMID:-0} --var ADVISOR_MODE:closed >"$STATE/wrangler.log" 2>&1 &
 WPID=$!

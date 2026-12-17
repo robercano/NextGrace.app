@@ -18,6 +18,22 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Guía: tiendas y personajes** (`tl-v185`, 2026-12-17). Abre https://nextgrace.app/guide.html → "Tiendas y personajes":
+  busca "Kalé" → su página: sitio en el mapa (el pin debe caer en la Church of Elleh), lo que vende con precio y cuántas
+  unidades. Prueba también Twin Maiden Husks (abajo, "Con las campanas de otros comerciantes": lo que venden con la campana
+  de cada uno), Finger Reader Enia (armaduras "tras vencer a…" y armas "a cambio de Recuerdo…"), un Comerciante nómada
+  (lleva el nombre de la gracia más cercana) y algún NPC con misión (Sellen, Patches: enlace a Progreso y a los pasos en el
+  mapa). En la ficha de un objeto que se compra (p. ej. Furlcalling Finger Remedy) debe salir "Lo vende: …" con enlaces.
+  Dime si falta algún comerciante o algún precio no cuadra.
+
+- [ ] **Jefes en su arena** (`tl-v184`, 2026-12-17). Los 154 jefes salen ahora en el sitio donde los pone el juego (leído
+  de sus mapas), no en la gracia o el centro de la región. Mira en el mapa, capa Jefes: Divine Beast Dancing Lion junto a
+  Theatre of the Divine Beast, Promised Consort Radahn en lo alto de Enir-Ilim, Midra junto a Discussion Chamber (DLC);
+  los dos Death Knight (Fogrift y Scorpion River Catacombs), Glintstone Dragon Smarag y Death Rite Bird en Liurnia, y
+  Agheel, Tree Sentinel o Night's Cavalry en Limgrave en su sitio y no amontonados en el centro de la región. Pulsa uno:
+  "Jefe · <región>", sin "cerca de". Elden Beast sigue en el Elden Throne. De paso, 18 tesoros de casillas grandes del
+  mapa (los que estaban fuera del mapa o en una esquina) quedan en su sitio.
+
 - [x] **Todos los pasos de misión en el mapa** (✓ Rob, 17 dic) (`tl-v170`, 2026-12-17). Capa "Misiones" con el filtro "Todo": salen todos
   los pasos con lugar (azul = pendiente, azul brillante = siguiente, verde ✓ = hecho, rojo ✕ = fallido o ya imposible).
   "Pendiente" deja solo los siguientes pasos y "Hecho" los hechos y fallidos. Elige una misión en el desplegable de debajo
@@ -505,7 +521,17 @@ from R2 under `/gamedata/`, like the icons):
     facts from the game data (`tools/game/itemguide_from_gamesrc.py` → `gamedata/itemguide.json`: shop prices, exact spots
     with a map link, handed out by an NPC or an event; 1,740 items). Linked from every item detail ("Ver ficha en la
     guía") and the sheet footer. Phase 1 done; pending Rob's check.
-  - [ ] 2. Shop and NPC pages (needs `NpcParam` + the NPC ↔ talk script link from the MSB).
+  - [x] 2. Shop and NPC pages (2026-12-17, `tl-v185`): `tools/game/npcs_from_msb.py` reads the enemy parts of every map file
+    (NpcParam row + talk id + position: the NPC ↔ talk script link), `npcguide_from_gamesrc.py` writes
+    `gamedata/npcguide.json` (86 NPCs, 43 with a shop, 46 linked to their quest, 776 items sold; tools/game/README.md §6).
+    `guide.html`: "Tiendas y personajes" list with search, one page per NPC (`#npc=<slug>`: official name es/en, every
+    spot with an exact map pin (`map.html#pin=`), quest link (Progress, map steps, Let Me Guide You), stock with price,
+    currency (runes, dragon hearts, starlight shards, lost ashes, Heart of Bayle, or an exchange such as Enia's
+    remembrances), stock count and "after beating X" from the release flag; the Twin Maiden Husks also list each NPC's
+    stock they sell once given their Bell Bearing; items their talk scripts hand out). Item pages: "Lo vende: X (price)"
+    and "Te lo da: X". Generic merchants get one page each, named by the nearest grace. Known gaps: a few shop scripts
+    have no placed NPC (unnamed merchants, t800xxx/t603xxx: rows 123000+, 600401+, 102700+) and are left out; Melina and
+    Florissax have no talk part in the map files. Pending Rob's check.
   - [x] 3. Quests: 43 NPCs in `quests.json` (ROADMAP item 9, tl-v139–tl-v145).
   - [ ] 4. Boss and place pages (enemies and bosses with positions, ROADMAP item 8).
   - [~] 5. Lore summaries by character and region. Started 2026-12-13 (Rob asked): `tools/game/lore_sources.py` +

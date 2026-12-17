@@ -9,10 +9,11 @@ Input: a folder with the CSVs params_from_regulation.py writes (kept outside eve
 
 Output (private assets repo): <assets>/gamesrc/itemlots.json
   {"map": {"<lot>": {"flag": f, "items": [[category, id, count, flag]...]}}, "enemy": {...},
-   "shop": {"<row>": [equipType, equipId, price, stock flag, release flag, quantity]},
+   "shop": {"<row>": [equipType, equipId, price, stock flag, release flag, quantity, costType, mtrlId]},
    "by_flag": {"<flag>": ["map:<lot>" | "enemy:<lot>" | "shop:<row>"...]}}
 Category (lots): 1 goods, 2 weapon, 3 armor, 4 talisman, 5 ash of war (as in the param). equipType (shops): 0 weapon,
-1 armor, 2 talisman, 3 goods, 4 ash of war.
+1 armor, 2 talisman, 3 goods, 4 ash of war. costType: 0 runes, 1 dragon hearts, 2 starlight shards, 4 lost ashes of war,
+5 Heart of Bayle; mtrlId: EquipMtrlSetParam row of an exchange (Enia's remembrances, Boc's alterations), -1 if none.
 
   py tools\\game\\params_from_regulation.py "C:\\...\\Game\\regulation.bin" C:\\ng-work ItemLotParam_map ItemLotParam_enemy ShopLineupParam
   py tools\\game\\itemlots_from_params.py C:\\ng-work
@@ -59,7 +60,7 @@ def main():
         shop = {}
         for rid, r in read_param_csv(p).items():
             row = [num(r.get("equipType")), num(r.get("equipId")), num(r.get("value"), -1), num(r.get("eventFlag_forStock")),
-                   num(r.get("eventFlag_forRelease")), num(r.get("sellQuantity"), -1)]
+                   num(r.get("eventFlag_forRelease")), num(r.get("sellQuantity"), -1), num(r.get("costType")), num(r.get("mtrlId"), -1)]
             shop[str(rid)] = row
             for f in {row[3], row[4]} - {0}: by_flag[str(f)].append(f"shop:{rid}")
         res["shop"] = shop
