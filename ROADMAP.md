@@ -39,6 +39,11 @@ qué falló (eso abre el arreglo).
   "Encontrarlo en la Academia" (cadáver junto a Schoolhouse Classroom: Thops's Barrier). Antes usaba un flag temporal del
   diálogo que el juego borra al volver a hablarle.
 
+- [ ] **Flags de diálogo que el juego borra** (datos, 2026-12-17, assets b42e2c5). Revisados Boc, Roderika, Rogier, Leda,
+  Hornsent, Florissax y Gideon. Solo fallaban dos: Boc "Encontrarlo junto a Bellum Church" (ahora cuenta lo que oíste
+  allí o haberlo visto ya en Altus/Leyndell) y la recompensa del Hornsent (también cuenta tener la Furnace Visage). El
+  resto ya tenía un flag permanente de respaldo. Tras releer el save, mira esos dos pasos en Arcano.
+
 - [ ] **Nombre de región en el mapa** (`tl-v160`, 2026-12-16). Abre en el mapa un jefe de zona sin pin propio, p. ej.
   Progreso → Crucible Knight Siluria → mapa: la ventana debe decir "Jefe · en Deeproot Depths · Región", no
   "PlaceNameDeeproot".
