@@ -18,6 +18,11 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Thops: paso de la llave** (datos, 2026-12-17, assets 2eca863, sin versión de la web). Vuelve a leer el save (o deja
+  que sincronice el companion). En Arcano, Thops debe marcar "Darle la segunda Academy Glintstone Key" hecho y pedir
+  "Encontrarlo en la Academia" (cadáver junto a Schoolhouse Classroom: Thops's Barrier). Antes usaba un flag temporal del
+  diálogo que el juego borra al volver a hablarle.
+
 - [ ] **Nombre de región en el mapa** (`tl-v160`, 2026-12-16). Abre en el mapa un jefe de zona sin pin propio, p. ej.
   Progreso → Crucible Knight Siluria → mapa: la ventana debe decir "Jefe · en Deeproot Depths · Región", no
   "PlaceNameDeeproot".
