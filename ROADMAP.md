@@ -29,7 +29,7 @@ qué falló (eso abre el arreglo).
   También vale la ventana de un jefe de región, p. ej. Progreso → Morgott, the Omen King → mapa: "Jefe · en Leyndell,
   Royal Capital · Región".
 
-- [ ] **Objetos clave entregados cuentan como conseguidos** (`tl-v167`/`tl-v168`, 2026-12-17). Incluye bell bearings dadas
+- [ ] **Objetos clave entregados cuentan como conseguidos** (`tl-v167`–`tl-v170`, 2026-12-17). También en Progreso → Objetos únicos → Pendientes, en el mapa y en la guía. Incluye bell bearings dadas
   a las Twin Maiden Husks y libros de oraciones y pergaminos dados a Corhyn, Miriel, Sellen o Seluvis. Deja que el companion suba el save de
   Arcano (o vuelve a abrirlo) → Inventario → "No tengo" → Clave: ya no salen Alexander's Innards, Dark Moon Ring,
   Fingerslayer Blade, Cursemark of Death, Valkyrie's Prosthesis, Weathered Dagger, Seedbed Curse, Deathroot, Shabriri
@@ -527,6 +527,8 @@ from R2 under `/gamedata/`, like the icons):
     `tl-v168`: bell bearings given to the Twin Maiden Husks (flag 11109700+(id−8900), DLC 11109790+(id−2008900), from their
     talk script and ShopLineupParam release flags) and prayerbooks/scrolls given to Corhyn, Miriel, Sellen or Seluvis (their
     shop release flags, gamesrc/itemlots.json) are marked the same way: 96 key items in all.
+    `tl-v170`: also in Progreso → "Objetos únicos del mundo", the map's missing-item pins and the guide's have/missing
+    (map.html and guide.html now read the slimmed sheet's `enriched` lists too: `all` is not kept in tl.last).
   - [x] Inventory "No tengo · Todo": one folding header per category with its count; armor and key items start folded. (Consumables were never in that list: the catalog only holds collectibles.)
 - [x] MCP server (2026-11-07): `/mcp` with OAuth 2.1 over the Steam login (`functions/_oauth.js`, `functions/mcp.js`); read tools + route-writing tools; connections listed/revoked in the account sheet; moderators only (`MCP_BETA` in `functions/_oauth.js`; `"advisor"` opens it to everyone with the advisor). Works as a remote connector from claude.ai, the Claude app and Claude Code; this replaced the old `/mcp/<token>` idea and the "OAuth of our own" item. Ideas: resources (the report as a resource), prompts ("plan my hour"), per-connection scopes chosen on the consent page.
 - [x] Routes on the map (2026-11-07): per-character ordered stops in D1 (`routes`), the advisor's report ends with a ```route block (PROMPT_VERSION 4) that becomes the route; map panel with numbered pins, dashed line, tick/delete, 30 s refresh; advisor tab links to it. The MCP server writes routes too (`set_route` / `add_stop` / `mark_stop` / `clear_route`).

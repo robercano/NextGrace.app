@@ -215,7 +215,9 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   const baseKey = i => { let n = i.name || ""; if (i.kind === "weapon" && i.infusion && i.infusion !== "Standard" && n.startsWith(i.infusion + " ")) n = n.slice(i.infusion.length + 1); if (i.kind !== "talisman") n = n.replace(/\s*\+\d+$/, ""); return n.toLowerCase(); };
   const CATS = new Set(["melee_armaments", "ranged_and_catalysts", "shields", "head", "chest", "arms", "legs", "talismans", "ashes_of_war", "ashes", "sorceries", "incantations", "key_items"]);
   const CATALOG = Object.entries(DB.items).filter(([id, e]) => !e.f && CATS.has(e.c) && !(e.k === "weapon" && (+id) % 10000) && !(e.c === "ashes" && /\s\+\d+$/.test(e.n))).map(([id, e]) => ({ id: +id, name: e.n, kind: e.k, cat: e.c, loc: e.loc || "" }));
-  const haveSet = c => new Set((c.all || []).map(baseKey));
+  const spentIds = c => !c || !c.spent ? [] : c.spent instanceof Map ? [...c.spent.keys()] : Array.isArray(c.spent) ? c.spent.map(x => x[0]) : []; // key items used up or handed over (Pipeline.computeSpent): obtained
+  const allOf = c => c.all || (c.enriched ? [].concat(c.enriched.inventory || [], c.enriched.keyItems || [], c.enriched.storage || [], c.enriched.storageKeys || []) : []); // tl.last keeps the slimmed sheet (Pipeline.slim drops `all`)
+  const haveSet = c => new Set(allOf(c).map(baseKey).concat(spentIds(c).map(id => DB.items[id]).filter(Boolean).map(e => baseKey({ name: e.n, kind: e.k }))));
 
   // ---- map -----------------------------------------------------------------
   const map = L.map("map", { crs: L.CRS.Simple, minZoom: -4, maxZoom: 2, zoomSnap: 0.25, attributionControl: true, zoomControl: false });
@@ -343,7 +345,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     const layer = $("#layerSel").value;
     const have = CUR ? haveSet(CUR) : null;
     const gv = new Set(CUR && CUR.progress ? CUR.progress.graces : []), bd = new Set(CUR && CUR.progress ? CUR.progress.bosses : []);
-    const picked = new Set(CUR && CUR.progress ? CUR.progress.picked || [] : []), haveIds = new Set(CUR ? (CUR.all || []).map(i => i.id) : []);
+    const picked = new Set(CUR && CUR.progress ? CUR.progress.picked || [] : []), haveIds = new Set(CUR ? allOf(CUR).map(i => i.id).concat(spentIds(CUR)) : []);
     // "visited" evidence per place name: any grace touched or boss beaten whose place is this one
     const seen = new Set(), known = new Set();
     const CK = CUR ? Marks.charKey(CUR) : null, manual = CK ? Marks.load(CK) : new Set();
