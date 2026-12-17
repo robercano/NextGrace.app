@@ -18,6 +18,11 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Kenneth y Gostoc dependen de Nepheli** (datos, 2026-12-17, assets 46c45a4, sin versión de la web). Vuelve a leer el
+  save (o deja que sincronice el companion). En Arcano, Nepheli, Kenneth Haight y Gatekeeper Gostoc deben salir como
+  fallidas con "⛔ Bloqueo:". Sacado de los scripts del juego: Kenneth (evento 3599) y Gostoc (3279) solo se mudan al trono
+  cuando Nepheli está sentada en él. Kenneth además exige hablar con él en Fort Haight (ese paso ya no es opcional).
+
 - [ ] **Thops: paso de la llave** (datos, 2026-12-17, assets 2eca863, sin versión de la web). Vuelve a leer el save (o deja
   que sincronice el companion). En Arcano, Thops debe marcar "Darle la segunda Academy Glintstone Key" hecho y pedir
   "Encontrarlo en la Academia" (cadáver junto a Schoolhouse Classroom: Thops's Barrier). Antes usaba un flag temporal del
@@ -332,6 +337,10 @@ from R2 under `/gamedata/`, like the icons):
      Rykard) and Boggart (needs Rya's first talk, game; Rykard does not lock him, game). tools/game/quest_check.py also checks
      the lock flags (342 flags, 1 without setter: Dung Eater's cell). tl-v153. To add a fact: append an entry, run
      quest_check.py, push nextgrace-assets.
+   - [x] Kenneth/Gostoc depend on Nepheli (2026-12-17, Rob asked; assets 46c45a4): common events 3599 (Kenneth, states
+     3580-3587) and 3279 (Gostoc, 3260-3270) move them to the throne only when Nepheli is in 4229, so 4223 before their throne
+     state = lock. Death locks 3583 / 3263. Kenneth's Fort Haight talk (1046369205) is required; "accept" is 1045389222 only.
+     A scan of common.json state events for other NPCs' state flags finds 16 cross-NPC dependencies (to review).
    - [x] Nepheli Loux lock (2026-12-13, Rob asked): confirmed in the game's common event 4239. She disappears (state 4223)
      if the Erdtree is burned (flag 110, set at the Forge of the Giants) while she is still before the Omenkiller at the
      Village of the Albinaurics (states 4225–4227), or if Maliketh is beaten (9116) in state 4228 without The Stormhawk
