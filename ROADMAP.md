@@ -141,6 +141,11 @@ qué falló (eso abre el arreglo).
 - [ ] **Patches tras unirte al Volcano Manor** (datos). Scenic Isle pasa a opcional: si te unes al Manor antes, Patches se lo
   salta. Recarga el save: Progreso → Patches debe pedir "Verlo en el Volcano Manor" (vestíbulo, cerca de Tanith). Habla con él,
   descansa y búscalo en el pasillo ante la sala de Elemer (The Shaded Castle) para las Dancer's Castanets.
+- [ ] **Gracias subterráneas en el mapa** (datos). Las 19 que faltaban (Siofra, Nokron, Deeproot, Mohgwyn, Astel) y Fractured
+  Marika ya tienen pin: 396/396. Capa subterránea: mira Deeproot (Siluria debe salir junto a The Nameless Eternal City, una ruta
+  a ella ya pinta el pin), Siofra y Mohgwyn; las de Ainsel/Nokstella se han movido a su sitio. Los tesoros de Siofra y Nokron
+  salen en su punto exacto en vez de agrupados en la entrada. Elden Beast se pinta en el Elden Throne. Si alguna cae lejos de
+  lo dibujado (sobre todo Deeproot), dime cuál.
 - [ ] **Gracias de mazmorras grandes en el mapa** (datos). 104 gracias nuevas (Leyndell, Capital Ceniza, Farum Azula, Haligtree,
   Volcano Manor…) colocadas con WorldMapLegacyConvParam del juego: 376/396. Mira en el mapa East Capital Rampart (al sur-sureste de
   Capital Rampart) y alguna de Farum Azula. Faltan 19 subterráneas (Siofra, Nokron, Deeproot, Ainsel) y la arena de Elden Beast.
@@ -313,7 +318,7 @@ from R2 under `/gamedata/`, like the icons):
    placed by Rob on the site map (`data/overrides/map_anchors.json`; mean error 9 px, worst 14 px; the old by-eye inset was
    off by ~100 px, its scale 0.95 instead of ~1.0). Pending: the south and east of the DLC are extrapolated (no anchors
    past Gravesite Plain / Fort of Reprimand yet: add Cerulean Coast, Jagged Peak, Rauh when discovered), the
-   underground frames (Siofra, Deeproot, Nokron, Mohgwyn) and the legacy dungeons (Leyndell, Farum Azula, Haligtree,
+   underground frames (done 17 Dec 2026: WorldMapLegacyConvParam has m12 rows too, 396/396 graces placed) and the legacy dungeons (Leyndell, Farum Azula, Haligtree,
    Volcano Manor, Raya Lucaria, DLC dungeons): 3 pins per frame in `data/overrides/map_anchors.json`.
 2. [~] **Item positions** (map `.msb` treasures + `ItemLotParam_map`): exact pin per treasure instead of the wiki's location
    text, and "picked up" by flag per item. Published 26 Nov 2026: 1,347 maps read, 3,850 treasures (3,672 with a lot in
@@ -525,8 +530,8 @@ from R2 under `/gamedata/`, like the icons):
   route stops that name a boss are pinned too). Missing: Divine Beast Dancing Lion, Promised Consort Radahn, Midra (legacy
   dungeons without calibration). Since tl-v160 a boss is pinned most-precise-first (its own pin, its own `boss_places.json`
   alias, its area's place, the region centre last; same order in `functions/_routes.js`) and a region pin says "Región"
-  instead of the wiki's group id (`PlaceNameDeeproot`). Crucible Knight Siluria is aliased to The Nameless Eternal City, which
-  only takes effect once the Deeproot frame (m12_03) has its 3 anchors; until then she sits at the Deeproot Depths centre.
+  instead of the wiki's group id (`PlaceNameDeeproot`). Crucible Knight Siluria is aliased to The Nameless Eternal City (placed since 17 Dec 2026 with
+  the underground conversion); Elden Beast at Fractured Marika (drawn at the Elden Throne), Gideon and Hoarah Loux at the Elden Throne.
   Per-item icons on community markers (done 2 Dec 2026: a marker that names an item shows its icon, `Icons` from src/icons.js); boss-type filter: done 2 Dec 2026 (selector next to the state one, shown while the boss layer is on; #t= still works).
 - [x] Account management: a user can withdraw a marker of their own, approved ones included (2026-12-11, `tl-v134`): `DELETE /api/markers/:id` lets the author delete any status, `GET /api/markers` flags the caller's own with `mine`, the map popup shows "Withdraw my marker"; privacy page says so.
 - [x] Full-resolution map (11–12 Dec 2026, live). The backgrounds were one 4096 px image per layer for a 9645×9119 frame

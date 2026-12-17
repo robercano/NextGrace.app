@@ -1,15 +1,15 @@
 {
  "_comment": "Bosses the wiki map has no pin for: boss name (as in flags.json) → place or site of grace to pin them at (graces come from gamedata/graces_pos.json). approx: the pin is the area's grace, not the arena itself. Added 2 Dec 2026; the legacy dungeons (Ashen Capital, Belurat, Enir-Ilim, Midra's Manse) need WorldMapLegacyConvParam.",
  "Sir Gideon Ofnir, the All-Knowing": {
-  "at": "Leyndell, Royal Capital",
+  "at": "Elden Throne",
   "approx": true
  },
  "Hoarah Loux, Warrior": {
-  "at": "Leyndell, Royal Capital",
+  "at": "Elden Throne",
   "approx": true
  },
  "Elden Beast": {
-  "at": "Leyndell, Royal Capital",
+  "at": "Fractured Marika",
   "approx": true
  },
  "Regal Ancestor Spirit": {

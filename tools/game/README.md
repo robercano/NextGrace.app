@@ -46,8 +46,11 @@ there (`functions/_icons.js`). Only `data/overrides/map_anchors.json` (hand-made
 
 Legacy dungeons (Leyndell, Farum Azula, Haligtree, Volcano Manor…) are placed the way the game draws them on its own map: pass
 `WorldMapLegacyConvParam.csv` as the second argument of `graces_from_param.py` (it writes `gamedata/legacy_conv_world.json`,
-never committed) and `calibrate_map.py` moves them into the overworld frame. Underground rivers are separate frames: each needs
-3 graces (or anchors) that the wiki map places; the calibration report says which ones are still missing.
+never committed) and `calibrate_map.py` moves them into the overworld frame. The underground (m12: Ainsel, Siofra, Deeproot,
+Nokron, Mohgwyn, Astel's arena) goes the same way: the param has rows for it too (Deeproot only as the destination of other
+rows, so rows are also followed backwards), and the overworld fit places it on the underground layer, which the game draws on the
+same grid. Arenas that are a world of their own (Fractured Marika, the Elden Beast) go to the grace you enter them from
+(`SAME_AS` in the script).
 
 ## 3. Equipment numbers → attack-rating calculator (10 minutes)
 

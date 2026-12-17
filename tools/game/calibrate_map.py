@@ -6,7 +6,7 @@ the site's map images, and writes gamedata/graces_pos.json and gamedata/pickups_
 How: the wiki map already places some graces (data/places.json). Each game map frame (the overworld m60 tiles as one frame,
 the DLC m61 tiles as one frame, and every other map file — underground rivers, legacy dungeons — as its own frame) gets an
 affine fit  px = a·X + b·Z + c,  py = d·X + e·Z + f  from the graces that exist on both sides (≥ 3 anchors, least squares).
-Legacy dungeons with a WorldMapLegacyConvParam row are first moved into the overworld frame (how the game draws them on
+Legacy dungeons and the underground (m12) with a WorldMapLegacyConvParam row are first moved into the overworld frame (how the game draws them on
 its own map), so they need no anchors of their own. Frames without enough anchors are reported and skipped (add anchors to data/overrides/map_anchors.json: name → {x, y, layer});
 their graces and treasures go to the wiki pin of the place's entrance when one of its graces has a pin ("entrance" in the output).
 
@@ -31,28 +31,48 @@ CONV = {}
 
 def load_conv(rows):
     """rows of legacy_conv_world.json → {src map: [(srcX, srcZ, dst map, dstX, dstZ), …]}, base-point rows first, in param order.
-    A map can have several base rows (Leyndell: the overworld tile, but also m34/m35/m19 sub-maps); frame_of tries them in order."""
+    A map can have several base rows (Leyndell: the overworld tile, but also m34/m35/m19 sub-maps); frame_of tries them in order.
+    Every row is also added backwards (dst → src) after the forward ones: some maps only appear as a destination (Deeproot
+    m12_03 is the dst of a Siofra/Ainsel row, the Elden Beast arena m19 the dst of the Ashen Capital), so the inverse is their
+    only way to the overworld."""
     out = {}
     for base in (True, False):
         for r in rows or []:
             if bool(r.get("base")) == base: out.setdefault(r["src"], []).append((r["sx"], r["sz"], r["dst"], r["dx"], r["dz"]))
+    for base in (True, False):
+        for r in rows or []:
+            if bool(r.get("base")) == base and r["src"] != r["dst"]:
+                out.setdefault(r["dst"], []).append((r["dx"], r["dz"], r["src"], r["sx"], r["sz"]))
     return out
 
-def frame_of(map_id, x, z, depth=0):
-    """(frame key, X, Z) in that frame's coordinates. A legacy dungeon that the game projects onto the overworld (or the DLC
-    map) goes into that frame, so the overworld fit places its graces and treasures; underground maps (m12) stay apart."""
+def _project(map_id, x, z, seen):
     area, gx, gz = map_id[1:3], int(map_id[4:6]), int(map_id[7:9])
     if area in ("60", "61"):
         return "m" + area, gx * TILE + x, gz * TILE + z
-    if area != "12" and depth < 5:
+    if len(seen) < 6:
         for c in CONV.get(map_id, []):  # the first conversion that ends on the overworld (or the DLC map) wins
-            fr = frame_of(c[2], c[3] + (x - c[0]), c[4] + (z - c[1]), depth + 1)
-            if fr[0] in ("m60", "m61"): return fr
-    return map_id, x, z
+            if c[2] in seen: continue
+            fr = _project(c[2], c[3] + (x - c[0]), c[4] + (z - c[1]), seen | {c[2]})
+            if fr: return fr
+    return None
+
+def frame_of(map_id, x, z):
+    """(frame key, X, Z) in that frame's coordinates. Legacy dungeons and the underground maps (m12: Siofra, Ainsel, Deeproot,
+    Nokron, Mohgwyn…) that the game projects onto the overworld (or the DLC map) go into that frame, so the overworld fit
+    places them; the underground ones keep their own layer (frame "m60/ug": same fit, Layer_GUGR). Maps with no conversion
+    stay their own frame."""
+    fr = _project(map_id, x, z, {map_id})
+    if not fr: return map_id, x, z
+    if map_id.startswith("m12_") and fr[0] == "m60": return ("m60/ug",) + fr[1:]
+    return fr
+
+# graces in an arena that is a world of its own (no map conversion that makes sense) are drawn at the grace you enter it from;
+# when that name exists twice (intact and ashen Leyndell) the last one in the param (the later state) is used
+SAME_AS = {"Fractured Marika": "Elden Throne"}
 
 def layer_of_frame(frame):
     if frame == "m61": return "Layer_SOTE"
-    if frame.startswith("m12_"): return "Layer_GUGR"
+    if frame.startswith("m12_") or frame.endswith("/ug"): return "Layer_GUGR"
     return "Layer_TLB"
 
 def lstsq3(rows, ys):
@@ -104,6 +124,7 @@ def main():
         return ax, ay, errs
     fits = {}
     for fr, pts in sorted(per.items()):
+        if fr.endswith("/ug"): continue  # underground maps use the overworld fit (checked below against the wiki's labels)
         if len(pts) < 3: print(f"{fr}: only {len(pts)} anchor(s), skipped ({', '.join(p[4] for p in pts)})"); continue
         dropped = []
         try:
@@ -116,6 +137,12 @@ def main():
         errs.sort(reverse=True); mean = sum(e for e, _ in errs) / len(errs)
         print(f"{fr}: {len(pts)} anchors, mean error {mean:.0f} px, worst {errs[0][0]:.0f} px ({errs[0][1]})" + (f"; dropped {len(dropped)}: {', '.join(dropped)}" if dropped else ""))
         fits[fr] = {"ax": ax, "ay": ay, "anchors": len(pts), "dropped": dropped, "mean_px": round(mean, 1), "worst_px": round(errs[0][0], 1), "layer": layer_of_frame(fr)}
+    if "m60" in fits and per.get("m60/ug"):
+        f = fits["m60"]
+        errs = sorted(((((f["ax"][0] * X + f["ax"][1] * Z + f["ax"][2] - px) ** 2 + (f["ay"][0] * X + f["ay"][1] * Z + f["ay"][2] - py) ** 2) ** 0.5, nm)
+                       for X, Z, px, py, nm in per["m60/ug"]), reverse=True)
+        print(f"underground (WorldMapLegacyConvParam + overworld fit): {len(errs)} wiki labels, mean distance "
+              f"{sum(e for e, _ in errs) / len(errs):.0f} px, worst {errs[0][0]:.0f} px ({errs[0][1]}); the wiki pins are area labels, not graces")
     # frames without enough anchors can carry a hand-made transform (data/overrides/map_frames.json: {frame: {scale, tx, ty, note}}),
     # e.g. the DLC inset, placed by eye until real anchors exist; marked provisional in the outputs
     for fr, t in (load("data/overrides/map_frames.json", {}) or {}).items():
@@ -124,15 +151,19 @@ def main():
         print(f"{fr}: provisional transform from data/overrides/map_frames.json ({t.get('note', '')})")
     os.makedirs(OUT, exist_ok=True); json.dump(fits, open(os.path.join(OUT, "map_calibration.json"), "w"), indent=1)
     def to_px(map_id, x, z):
-        fr, X, Z = frame_of(map_id, x, z); f = fits.get(fr)
+        fr, X, Z = frame_of(map_id, x, z); f = fits.get(fr) or (fits.get(fr[:-3]) if fr.endswith("/ug") else None)
         if not f: return None
-        return round(f["ax"][0] * X + f["ax"][1] * Z + f["ax"][2], 1), round(f["ay"][0] * X + f["ay"][1] * Z + f["ay"][2], 1), f["layer"], bool(f.get("provisional"))
+        return round(f["ax"][0] * X + f["ax"][1] * Z + f["ax"][2], 1), round(f["ay"][0] * X + f["ay"][1] * Z + f["ay"][2], 1), layer_of_frame(fr), bool(f.get("provisional"))
     # entrance pin per uncalibrated frame (a cave, a catacomb, a tower): the wiki pin of a grace inside it; its treasures go there
     entrance = {fr: (pts[0][2], pts[0][3], layer_of_frame(fr), pts[0][4]) for fr, pts in per.items() if fr not in fits and pts}
     gout, miss, at_place = [], 0, 0
+    last = {}
+    for g in graces:
+        if g.get("name"): last[g["name"]] = g
     for g in graces:
         if not g.get("name"): continue
-        r = to_px(g["map"], g["x"], g["z"])
+        via = last.get(SAME_AS.get(g["name"]), g)
+        r = to_px(via["map"], via["x"], via["z"])
         if not r:
             # a grace in an uncalibrated frame whose name the wiki map already pins (a cave, a catacomb, a tower: the grace is at
             # the entrance, which is what the map shows) takes that pin
