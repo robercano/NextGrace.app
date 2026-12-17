@@ -28,6 +28,8 @@ qué falló (eso abre el arreglo).
   save (o deja que sincronice el companion). En Arcano, Nepheli, Kenneth Haight y Gatekeeper Gostoc deben salir como
   fallidas con "⛔ Bloqueo:". Sacado de los scripts del juego: Kenneth (evento 3599) y Gostoc (3279) solo se mudan al trono
   cuando Nepheli está sentada en él. Kenneth además exige hablar con él en Fort Haight (ese paso ya no es opcional).
+  Además, nuevos avisos "Depende de:" sacados del juego en Rya, Jar-Bairn, Diallos, Gowry, Leda, Sellen, Hyetta e
+  Irina & Edgar: mira que el texto tenga sentido con lo que viviste en tu partida.
 
 - [ ] **Boggart sin Rya** (datos, 2026-12-17, assets c5da9a8, sin versión de la web). Vuelve a leer el save (o deja que
   sincronice el companion). En Arcano, Boggart debe pedir "Comprarle gambas y descansar" (el collar de Rya ahora es
@@ -378,7 +380,9 @@ from R2 under `/gamedata/`, like the icons):
    - [x] Kenneth/Gostoc depend on Nepheli (2026-12-17, Rob asked; assets 46c45a4): common events 3599 (Kenneth, states
      3580-3587) and 3279 (Gostoc, 3260-3270) move them to the throne only when Nepheli is in 4229, so 4223 before their throne
      state = lock. Death locks 3583 / 3263. Kenneth's Fort Haight talk (1046369205) is required; "accept" is 1045389222 only.
-     A scan of common.json state events for other NPCs' state flags finds 16 cross-NPC dependencies (to review).
+     Scan of common.json state events for other NPCs' state flags: reviewed the same day; dep entries for Rya (Manor talk
+     queue), Jar-Bairn, Diallos, Gowry, Leda, Sellen/Jerren, Hyetta, Irina & Edgar; Fia/D already covered; 3049 (Roundtable
+     NPC bookkeeping), Yura and merchant events (3299/4999) not turned into entries.
    - [x] Nepheli Loux lock (2026-12-13, Rob asked): confirmed in the game's common event 4239. She disappears (state 4223)
      if the Erdtree is burned (flag 110, set at the Forge of the Giants) while she is still before the Omenkiller at the
      Village of the Albinaurics (states 4225–4227), or if Maliketh is beaten (9116) in state 4228 without The Stormhawk
