@@ -39,7 +39,7 @@ qué falló (eso abre el arreglo).
   el scroll no se mueve. Si estás escribiendo en un campo o tienes abierto el panel de cuenta, espera a que termines.
   Antes de probar, recarga una vez la web para coger la versión nueva (https://nextgrace.app/sw.js debe decir `tl-v164`).
 
-- [ ] **Motivo del fallo en las misiones fallidas** (`tl-v165`, 2026-12-17). Recarga la web (sw.js debe decir `tl-v165`) y
+- [x] (2026-12-17, Rob: funciona bien) **Motivo del fallo en las misiones fallidas** (`tl-v165`, 2026-12-17). Recarga la web (sw.js debe decir `tl-v165`) y
   vuelve a leer el save (o deja que sincronice el companion; coge el código nuevo en 15 min como mucho). En Arcano, despliega
   una misión del grupo "Fallidas" (Nepheli, Kenneth, Boggart…): arriba del todo debe salir en rojo "✕ Motivo del fallo:" con
   el bloqueo que se cumplió en tu partida, y ese bloqueo ya no se repite abajo como "⛔ Bloqueo:". Si sale "Vuelve a leer la
@@ -274,7 +274,7 @@ qué falló (eso abre el arreglo).
 23. Why a quest failed (17 Dec 2026, `tl-v165`, asked by Rob): `Quests.evaluate` adds `why` to a failed quest (ids of the
    `quest_locks.json` locks whose `when` holds; `[]` = only the quest's own `fail`), `reconcile` keeps it. The quest pane shows
    it in red at the top of the expanded quest ("✕ Motivo del fallo:") and drops that lock from the "⛔ Bloqueo:" list. Results
-   from before this version have no `why` and ask to re-read the save. Advisor summary unchanged. Status: shipped, pending Rob's check.
+   from before this version have no `why` and ask to re-read the save. Advisor summary unchanged. Status: done, Rob checked it 17 Dec.
 
 ## Public beta: legal review and plan (1 Nov 2026)
 
