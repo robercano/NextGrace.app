@@ -23,6 +23,7 @@ qué falló (eso abre el arreglo).
   como mucho debe salir "Ficha actualizada…" y cambiar los datos sin recargar: misma pestaña, mismo personaje, el filtro y
   la búsqueda del inventario intactos, lo desplegado (misiones, armas al máximo, explicaciones del glosario) sigue abierto y
   el scroll no se mueve. Si estás escribiendo en un campo o tienes abierto el panel de cuenta, espera a que termines.
+  Antes de probar, recarga una vez la web para coger la versión nueva (https://nextgrace.app/sw.js debe decir `tl-v164`).
 
 - [ ] **Kenneth y Gostoc dependen de Nepheli** (datos, 2026-12-17, assets 46c45a4, sin versión de la web). Vuelve a leer el
   save (o deja que sincronice el companion). En Arcano, Nepheli, Kenneth Haight y Gatekeeper Gostoc deben salir como
