@@ -64,7 +64,8 @@ qué falló (eso abre el arreglo).
   "Tiendas y personajes": Twin Maiden Husks, cada fila suya dice qué la desbloquea ("al darles la Smithing-Stone Miner's
   Bell Bearing [1]", "cuando ya tengas el tuyo", "si no lo conseguiste en su sitio"); comprueba que cuadra con lo que ves
   en la Roundtable. Nuevas páginas: Melina (Spectral Steed Whistle), Ancient Dragon Florissax (pin en el Grand Altar of
-  Dragon Communion, enlace a su misión) y Mausoleo errante (duplicar recuerdos; aún sin sitio en el mapa).
+  Dragon Communion, enlace a su misión) y Mausoleo errante (duplicar recuerdos; desde el 18-12 con sus 7 sitios en el mapa:
+  comprueba que los pines caen donde los ves en el juego, 6 en la superficie y 1 en Deeproot Depths).
 - [ ] **Husks: Glintstone Scrap y Reverse-Bladed Sword** (`tl-v194`, 2026-12-18). En la página de las Twin Maiden Husks,
   Glintstone Scrap dice «al darles la Smithing-Stone Miner's Bell Bearing [1] o Somberstone Miner's Bell Bearing [1]» y
   Reverse-Bladed Sword «añadido con la Tarnished Edition» (igual que el set Steel, la Hefty Scimitar y el set Silver
@@ -616,8 +617,9 @@ from R2 under `/gamedata/`, like the icons):
     are named too: Glintstone Scrap opens with Smithing-Stone Miner's [1] or Somberstone Miner's Bell Bearing [1] (the
     Husks' own talk script sets 11109781 from either flag), and flag 6953 (Reverse-Bladed Sword at the Husks, plus the Steel
     set, Hefty Scimitar and Silver Grooved set at three merchants) is never set by events or talk: it marks the content added
-    with the Tarnished Edition update (common event 6911 removes it when off; wiki: no other condition). Still open: the
-    mausoleums' positions need the map files (Hoppie).
+    with the Tarnished Edition update (common event 6911 removes it when off; wiki: no other condition). The seven Wandering
+    Mausoleums are on the map since assets `cf60306` (2026-12-18): `npcs_from_msb.py` keeps the unnamed t603 talking parts
+    (six overworld, one in Deeproot Depths) and the guide pins them.
     Pending Rob's check.
   - [x] 3. Quests: 43 NPCs in `quests.json` (ROADMAP item 9, tl-v139–tl-v145).
   - [ ] 4. Boss and place pages (enemies and bosses with positions, ROADMAP item 8).
