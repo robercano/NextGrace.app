@@ -34,6 +34,7 @@ EXPECTED = {2010000: 50, 2010100: 25}  # what the game holds (the in-game blessi
 # relative to a grace (dx, dy in map px; y grows northwards). The tile fit alone named the wrong grace for these.
 HAND = {2047417995: ("Scorched Ruins", 60, 15),      # Shadowpot (pot-bearing shadow that runs away), east of the grace, by the graveyard
         2044417995: ("Cliffroad Terminus", -120, -60)}  # Shadowpot among shadows and a dog, in the graves southwest of the grace
+SEEN = {2047397070: (4249.5, 2812.6)}  # spots Rob marked in game (map markers 18 Dec 2026): exact, not approximate
 NEAR = {2047407100: "Cerulean Coast West"}  # the grace you walk from (the nearest one, Lamenter's Gaol, is a dungeon)
 # (18 Dec 2026: Rob's marker in the cave north of Cerulean Coast West sits on the placed treasure 2047407100, so that flag is the
 # cave body and the unplaced 2047397070 is the Lesser Golden Hippopotamus of Charo's Hidden Grave; data/overrides/blessings.json)
@@ -107,6 +108,7 @@ def main():
                     if xy: e.update(x=xy[0], y=xy[1])
                 if flag in HAND:
                     g = next(g for g in graces if g["name"] == HAND[flag][0]); e.update(x=round(g["x"] + HAND[flag][1], 1), y=round(g["y"] + HAND[flag][2], 1))
+                if flag in SEEN: e.update(x=SEEN[flag][0], y=SEEN[flag][1], approx=False)
                 if "x" in e: e["near"] = NEAR.get(flag) or near(e["x"], e["y"])[0]
                 out.append(e)
     out.sort(key=lambda e: (e["item"], e.get("y", 0), e.get("x", 0)))

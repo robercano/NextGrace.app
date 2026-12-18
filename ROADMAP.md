@@ -33,7 +33,7 @@ qué falló (eso abre el arreglo).
   "Lamenter's Gaol" lo lleva un Lesser Golden Hippopotamus delante de su entrada. 15 textos llevan "(por confirmar)" porque
   hay dos sitios muy juntos y no sé cuál es cuál: dime cuáles cuadran.
   `tl-v201` (18 dic, Rob): el fragmento de la cueva al norte de Cerulean Coast West es el flag 2047407100 (su marcador cae
-  encima); el que estaba ahí era el del Lesser Golden Hippopotamus de Charo's Hidden Grave (pin aproximado). Intercambiados.
+  encima); el que estaba ahí era el del Lesser Golden Hippopotamus de Charo's Hidden Grave (pin aproximado). Intercambiados. `tl-v202`: el hipopótamo, en el sitio del marcador de Rob.
 
 - [ ] **Consejero: llaves que no se gastan** (`tl-v192`, 2026-12-17). El consejero decía que faltaba abrir "el cofre de
   Rennala's Full Moon" porque Gabriell aún tiene la Discarded Palace Key. Ahora la línea de objetos clave dice qué abre cada
