@@ -83,20 +83,26 @@ EXTRA = {
                             "talk": [603006000, 603016000, 603026000, 603036000, 603206000, 603216000, 603001203],
                             "note": {"es": "Los mausoleos errantes (los que caminan por el mapa y alguno quieto) duplican un "
                                            "recuerdo de jefe que tengas: eliges uno y te dan una copia, una vez por mausoleo. "
-                                           "Dos de ellos no duplican los de los semidioses. Sin coste: el precio es 0. Su "
-                                           "posición no está todavía en el mapa de Next Grace.",
+                                           "Dos de ellos no duplican los de los semidioses. Sin coste: el precio es 0. Los que "
+                                           "caminan se mueven: el pin marca dónde los pone el juego al cargar la zona.",
                                      "en": "Wandering Mausoleums (the ones that walk around the map, and a still one) duplicate a "
                                            "boss remembrance you own: pick one and get a copy, once per mausoleum. Two of them "
-                                           "do not duplicate demigod remembrances. Free: the price is 0. Their position is not on "
-                                           "the Next Grace map yet."}},
+                                           "do not duplicate demigod remembrances. Free: the price is 0. The walking ones move: "
+                                           "the pin is where the game places them when the area loads."}},
 }
 
 
-def extras(J, names, npcs):
+def extras(J, names, npcs, unnamed):
+    """EXTRA pages; spots: another page's ("spots_of") or those of unnamed talking parts with one of their talk scripts."""
     out = {}
     for slug, x in EXTRA.items():
+        spots = list((npcs.get(x.get("spots_of")) or {}).get("spots", []))
+        seen = {(p[0] // 40, p[1] // 40, p[2]) for p in spots}
+        for t in x.get("talk", []):
+            for p in unnamed.get(t, []):
+                if (p[0] // 40, p[1] // 40, p[2]) not in seen: seen.add((p[0] // 40, p[1] // 40, p[2])); spots.append(p)
         n = {"n": x.get("n") or {l: names[l].get(str(x["name_id"])) or names["en"][str(x["name_id"])] for l in ("en", "es")},
-             "talk": x.get("talk", []), "spots": list((npcs.get(x.get("spots_of")) or {}).get("spots", [])),
+             "talk": x.get("talk", []), "spots": spots,
              "note": x["note"], "extra": 1, "_lots": x.get("lots", [])}
         out[slug] = n
     return out
@@ -162,6 +168,12 @@ def placed_npcs(J, names, graces):
         while parent.setdefault(a, a) != a: parent[a] = parent[parent[a]]; a = parent[a]
         return a
     def union(a, b): parent[find(a)] = find(b)
+    unnamed = collections.defaultdict(list)  # talk id → spots of talking parts with no name (Wandering Mausoleums)
+    for e in world:
+        if not e["name_id"]:
+            p = to_px(e)
+            if p: unnamed[e["talk"]].append(p)
+    world = [e for e in world if e["name_id"]]
     for e in world:
         nid, t = ("n", e["name_id"]), ("t", e["talk"])
         if MERCHANT.search(e["name"]): union(t, t); continue  # generic merchants: keyed by their talk script only
@@ -189,7 +201,7 @@ def placed_npcs(J, names, graces):
         if aka: n["aka"] = aka
         if MERCHANT.search(en) and spots: n["near"] = nearest_grace(spots[0])
         npcs[slug] = n
-    return npcs
+    return npcs, unnamed
 
 
 
@@ -213,9 +225,12 @@ def main():
     if patch:  # stage 1 from the current file: only what came from the map files
         old = J(ASSETS, "gamedata", "npcguide.json")["npcs"]
         npcs = {k: {f: v[f] for f in ("n", "talk", "spots", "aka", "near") if f in v} for k, v in old.items() if not v.get("extra")}
+        unnamed = collections.defaultdict(list)  # keep the spots the last full run gave the extra pages
+        for v in old.values():
+            if v.get("extra") and v["talk"]: unnamed[v["talk"][0]] += v["spots"]
     else:
-        npcs = placed_npcs(J, names, graces)
-    npcs.update(extras(J, names, npcs))
+        npcs, unnamed = placed_npcs(J, names, graces)
+    npcs.update(extras(J, names, npcs, unnamed))
 
     # --- what each talk script opens and hands out
     range_users = collections.defaultdict(set)

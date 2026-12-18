@@ -22,6 +22,7 @@ from gamefiles import ASSETS, GAMESRC, read_param_csv, undcx, write_json  # noqa
 from pickups_from_msb import _utf16  # noqa: E402
 
 PART_ENEMY = 2
+UNNAMED_TALK = {603}  # talk script codes kept even without an NPC name: t603… = Wandering Mausoleum
 
 
 def read_lists(b):
@@ -69,8 +70,11 @@ def main():
             row = npcp.get(npc)
             try: name_id = int(float(row.get("nameId") or 0)) if row else 0
             except ValueError: name_id = 0
-            if name_id <= 0 or not names.get(str(name_id)): continue
-            out.append({"map": map_id, "part": part, "entity": entity, "npc": npc, "name_id": name_id, "name": names[str(name_id)],
+            if name_id <= 0 or not names.get(str(name_id)):
+                if talk // 1000000 not in UNNAMED_TALK: continue
+                name_id = 0  # a talking part with no name (the Wandering Mausoleums' remembrance duplication)
+
+            out.append({"map": map_id, "part": part, "entity": entity, "npc": npc, "name_id": name_id, "name": names.get(str(name_id), ""),
                         "talk": talk, "x": round(x, 3), "y": round(y, 3), "z": round(z, 3)})
     write_json(os.path.join(ASSETS, "gamedata", "npcs_world.json"), out, compact=False)
     for reason, n in failed.most_common(): print(f"  {n:4d} maps not read: {reason}")
