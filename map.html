@@ -165,7 +165,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 /*
  * map.html — the interactive map (Leaflet over the wiki's map tiles in icons/map/, coordinates from data/map.json).
  * Shows graces, bosses, places and the items you are missing (data/places.json links items to places by their location
- * text), Scadutree Fragments and Revered Spirit Ashes (gamedata/blessings_pos.json; #b=frag|ash, #bless=<flag> opens one),
+ * text), Scadutree Fragments and Revered Spirit Ashes (gamedata/blessings_pos.json; #b=frag|ash, #bless=<flag> opens one; #item=<id> opens a unique item's spot),
  * community markers (Cloud.markers) and your own ones (localStorage). Hash filters: #l=grace|boss|place|miss|user|quest|bless,
  * t=main|field|rem (boss type), s=all|todo|done, q=<text>, m=<quest id> (one NPC quest, numbered steps), focus=<name>[&q=item]
  * (centre and open a popup).
@@ -555,6 +555,14 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
       L.popup({ offset: [0, -8] }).setLatLng(at(p)).setContent(`<div class="popup"><h4>${esc(pn)}</h4><div class="m">${T("Personaje")} · <a href="guide.html#npc=${encodeURIComponent(h.get("npc") || "")}">${T("Ver en la guía")}</a></div></div>`).openOn(map);
       return true;
     }
+    // #item=<id>: a unique world item from Progreso → its game-extracted spot (pickups_pos.json); the title links to the wiki
+    const iid = +h.get("item"), ie = iid && DB ? DB.items[iid] : null, ispots = ie && PICKUPS ? PICKUPS.filter(pk => pk.items.some(x => x.id === iid)) : [];
+    if (ispots.length) { const pk = ispots[0], lay = layerFromName(pk.layer);
+      if ($("#layerSel").value !== lay) { $("#layerSel").value = lay; setBg(lay); render(); }
+      const CK = CUR ? Marks.charKey(CUR) : null, got = CUR && ((CUR.all || []).some(i => i.id === iid) || CUR.progress && ((CUR.progress.picked || []).includes(iid) || !!pk.flag && (CUR.progress.pickedFlags || []).includes(pk.flag))) || CK && Marks.load(CK).has("item:" + iid);
+      map.setView([pk.y, pk.x], 1, { animate: false });
+      L.popup({ offset: [0, -8] }).setLatLng([pk.y, pk.x]).setContent(`<div class="popup"><h4>${wl(ie.n)}</h4><div class="m">${T("Objeto")} · ${pk.chest ? T("Cofre") : T("Objeto en el suelo")}${pk.entrance ? " · " + T("en {0}", wl(pk.entrance)) : ""}${pk.provisional ? " · " + T("posición aproximada") : ""}${CUR ? " · " + (got ? T("conseguido") : T("pendiente")) : ""}</div></div>`).openOn(map);
+      return true; }
     // #bless=<flag>: one Scadutree Fragment / Revered Spirit Ash source (from Progreso), its popup open
     const bf = +h.get("bless"), bs = bf && BLS && BLS.spots ? BLS.spots.find(b => b.flag === bf && b.x != null) : null;
     if (bs) { if ($("#layerSel").value !== "sote") { $("#layerSel").value = "sote"; setBg("sote"); } vis.bless = true; state = "all"; render();
@@ -563,8 +571,10 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     const name = h.get("focus"); if (!name) return false;
     // the heading names what the link was about (boss, grace or item from &q=) and links to ITS wiki page; the place it is
     // shown at goes on the second line with its own wiki link
-    let p = findPlace(name), title = wl(p ? p.article || p.name : name, esc(p ? p.name : name)), kind = T("Lugar"), at0 = "";
-    if (!p) { const b = F.bosses.find(x => x.name.toLowerCase() === name.toLowerCase()); if (b) { p = bossPlace(b); kind = T("Jefe"); title = wl(b.name); } }
+    let bnote = "", p = findPlace(name), title = wl(p ? p.article || p.name : name, esc(p ? p.name : name)), kind = T("Lugar"), at0 = "";
+    // a boss wins over a place or grace of the same name (Margit, the Fell Omen and Godrick the Grafted are graces too)
+    { const b = F.bosses.find(x => x.name.toLowerCase() === name.toLowerCase()); if (b) { p = bossPlace(b) || p; kind = T("Jefe"); title = wl(b.name); const CK = CUR ? Marks.charKey(CUR) : null, done = CUR && CUR.progress && CUR.progress.bosses.includes(b.id) || CK && Marks.load(CK).has("boss:" + b.id);
+      bnote = ` · ${esc(b.region)}${CUR ? " · " + (done ? T("vencido") : T("pendiente")) : ""}${b.rem ? " · " + T("remembranza") : ""}`; } }
     // a grace (from the progress list): its own pin when it has one, else its region; the popup reads like the grace marker's
     const g = F.graces.find(x => x.name.toLowerCase() === name.toLowerCase()); let gnote = "";
     if (g && kind !== T("Jefe")) { p = p || findPlace(g.region); kind = T("Gracia"); title = wl(g.name);
@@ -572,11 +582,11 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
       gnote = ` · ${esc(g.region)}${CUR ? " · " + (done ? T("visitada") : T("pendiente")) : ""}`; }
     const item = h.get("q");
     if (item && DB && Object.values(DB.items).some(e => e.n === item)) { kind = T("Objeto"); title = wl(item); }
-    if (!p) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${gnote ? T("Gracia") + gnote + "<br>" : ""}${T("No tengo coordenadas de este sitio todavía.")}</div></div>`).openOn(map); return true; }
+    if (!p) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${gnote ? T("Gracia") + gnote + "<br>" : bnote ? T("Jefe") + bnote + "<br>" : ""}${T("No tengo coordenadas de este sitio todavía.")}</div></div>`).openOn(map); return true; }
     if (kind !== T("Lugar") && p.name.toLowerCase() !== name.toLowerCase() || kind === T("Objeto")) at0 = " · " + T("en {0}", wl(p.article || p.name, esc(p.name)));
     const lay = layerOf(p); if ($("#layerSel").value !== lay) { $("#layerSel").value = lay; setBg(lay); render(); }
     map.setView(at(p), 0, { animate: false });
-    L.popup({ offset: [0, -8] }).setLatLng(at(p)).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${kind}${at0}${gnote || " · " + esc(placeKind(p))}</div></div>`).openOn(map);
+    L.popup({ offset: [0, -8] }).setLatLng(at(p)).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${kind}${at0}${gnote || bnote || " · " + esc(placeKind(p))}</div></div>`).openOn(map);
     return true;
   })() || (() => { // no focus asked: say why the map is empty (a focus popup from the advisor/report wins over these notes)
     if (CUR && !CUR.progress) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${T("Falta el progreso")}</h4><div class="m">${T('Esta copia de la partida se guardó con una versión anterior. Vuelve a abrir tu .sl2 en la <a href="./">ficha</a> para ver gracias y jefes visitados.')}</div></div>`).openOn(map); }
