@@ -28,6 +28,12 @@ ITEMS = {2010000: "Scadutree Fragment", 2010100: "Revered Spirit Ash"}
 EXPECTED = {2010000: 50, 2010100: 25}  # what the game holds (the in-game blessing needs 50 / 25 at most)
 
 
+# Enemy drops cross-checked by hand (18 Dec 2026, fextralife "Scadutree Fragment" location table; facts only): the drop sits
+# relative to a grace (dx, dy in map px; y grows northwards). The tile fit alone named the wrong grace for these.
+HAND = {2047417995: ("Scorched Ruins", 60, 15),      # Shadowpot (pot-bearing shadow that runs away), east of the grace, by the graveyard
+        2044417995: ("Cliffroad Terminus", -120, -60)}  # Shadowpot among shadows and a dog, in the graves southwest of the grace
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--assets", default=os.environ.get("NEXTGRACE_ASSETS") or os.path.join(os.path.dirname(ROOT), "nextgrace-assets"))
@@ -94,6 +100,8 @@ def main():
                     xy = approx(flag)
                     e.update(how="drop" if kind == "enemy" else "ground", layer="Layer_SOTE", approx=True)
                     if xy: e.update(x=xy[0], y=xy[1])
+                if flag in HAND:
+                    g = next(g for g in graces if g["name"] == HAND[flag][0]); e.update(x=round(g["x"] + HAND[flag][1], 1), y=round(g["y"] + HAND[flag][2], 1))
                 if "x" in e: e["near"] = near(e["x"], e["y"])[0]
                 out.append(e)
     out.sort(key=lambda e: (e["item"], e.get("y", 0), e.get("x", 0)))

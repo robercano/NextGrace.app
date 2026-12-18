@@ -25,6 +25,8 @@ qué falló (eso abre el arreglo).
   pendiente, apagado = cogido; ×2 si da dos. 13 de los 69 sitios (drops de enemigos y algunos sueltos) están en posición
   aproximada (lo dice el popup): dime si alguno cae lejos de donde está de verdad. Comprueba que el X / 50 cuadra con lo que
   has gastado + lo que llevas. Desde Claude, `missing_items` con categoría "scadutree fragment" o "revered spirit ash".
+  `tl-v197` (18 dic): el fragmento "cerca de Ellac River Downstream" era el Shadowpot del cementerio de Scorched Ruins; ahora
+  sale junto a esa gracia (al este), igual que el de Cliffroad Terminus (al suroeste).
 
 - [ ] **Consejero: llaves que no se gastan** (`tl-v192`, 2026-12-17). El consejero decía que faltaba abrir "el cofre de
   Rennala's Full Moon" porque Gabriell aún tiene la Discarded Palace Key. Ahora la línea de objetos clave dice qué abre cada
