@@ -70,6 +70,10 @@ qué falló (eso abre el arreglo).
   Glintstone Scrap dice «al darles la Smithing-Stone Miner's Bell Bearing [1] o Somberstone Miner's Bell Bearing [1]» y
   Reverse-Bladed Sword «añadido con la Tarnished Edition» (igual que el set Steel, la Hefty Scimitar y el set Silver
   Grooved en sus comerciantes). Comprueba en el juego que la Scrap aparece con solo una de las dos campanas.
+- [ ] **Guía: todas las filas dicen qué las desbloquea** (`tl-v196`, 2026-12-18). Ya no queda ninguna «tras una condición».
+  Mira Sellen, Miriel o Corhyn («tras entregarle Conspectus Scroll», etc.), Boc («tras entregarle Gold Sewing Needle»),
+  Hewg («cuando ya tengas el tuyo»), Gowry (Pest Threads «si llevas Valkyrie's Prosthesis»), la Cathedral of Dragon
+  Communion (Magma Breath «tras vencer a Magma Wyrm (Mt. Gelmir)») y Patches o Moore («según avance su historia»).
 
 - [ ] **Jefes en su arena** (`tl-v186`, 2026-12-17). Los 154 jefes salen ahora en el sitio donde los pone el juego (leído
   de sus mapas), no en la gracia o el centro de la región. Mira en el mapa, capa Jefes: Divine Beast Dancing Lion junto a
@@ -619,7 +623,13 @@ from R2 under `/gamedata/`, like the icons):
     set, Hefty Scimitar and Silver Grooved set at three merchants) is never set by events or talk: it marks the content added
     with the Tarnished Edition update (common event 6911 removes it when off; wiki: no other condition). The seven Wandering
     Mausoleums are on the map since assets `cf60306` (2026-12-18): `npcs_from_msb.py` keeps the unnamed t603 talking parts
-    (six overworld, one in Deeproot Depths) and the guide pins them.
+    (six overworld, one in Deeproot Depths) and the guide pins them. `tl-v196`: no shop row says "after a
+    condition" any more. `talk_conditions()` reads the talk scripts: a flag set next to a state that takes an item from you
+    is "after giving them X" (scrolls and prayerbooks for Sellen, Miriel, Corhyn, Seluvis; Gold Sewing Needle for Boc;
+    Seluvis's Potion), goods ranges in calls (Miriel's CALL_x50) map item → flag; Hewg's duplicates are "once you have your
+    own" (common events 65810/65910); Gowry's Pest Threads "while you carry Valkyrie's Prosthesis" and the Cathedral's
+    Magma Breath "after beating Magma Wyrm (Mt. Gelmir)" by hand (MANUAL_AFTER, wiki-checked); every other flag some talk
+    or event sets is "as their story moves on" (Patches, Moore/Thiollier, Bernahl, Blackguard, Iji, Gostoc, Ymir…).
     Pending Rob's check.
   - [x] 3. Quests: 43 NPCs in `quests.json` (ROADMAP item 9, tl-v139–tl-v145).
   - [ ] 4. Boss and place pages (enemies and bosses with positions, ROADMAP item 8).

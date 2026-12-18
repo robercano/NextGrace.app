@@ -207,13 +207,18 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
       return `<li>${icon(it) || '<span class="noico"></span>'}<a href="#id=${it.id}">${esc(it.name)}</a>${h === true ? ` <span class="have" title="${esc(T("Lo tienes"))}">✓</span>` : ""}<span class="p">${price(x)}${cond ? `<span class="c">${cond}</span>` : ""}</span></li>`; }).join("")}</ul>`;
   }
   // when a row unlocks (HTML): a boss name, a Bell Bearing given to the Twin Maiden Husks ("bb:<id>"), "got" (sold again once
-  // you have the original), "miss" (sold if you skipped it where it is found), "upd" (added with the Tarnished Edition update), 1 (another condition) or 0
+  // you have the original), "miss" (sold if you skipped it where it is found), "upd" (added with the Tarnished Edition update), "give:<id>" (after giving the NPC that item), "have:<id>"
+  // (while you carry it), "quest" (as the NPC's story moves on), 1 (another condition) or 0
   function after(a) {
     if (!a) return "";
     if (a === 1) return esc(T("tras una condición"));
     if (a === "got") return esc(T("cuando ya tengas el tuyo"));
     if (a === "miss") return esc(T("si no lo conseguiste en su sitio"));
     if (a === "upd") return esc(T("añadido con la Tarnished Edition"));
+    if (a === "quest") return esc(T("según avance su historia"));
+    const items = ids => ids.split("|").map(id => { const m = find(id); return m ? `<a href="#id=${m.id}">${esc(m.name)}</a>` : "?"; }).join(esc(T(" o ")));
+    if (String(a).startsWith("give:")) return T("tras entregarle {0}", items(a.slice(5)));
+    if (String(a).startsWith("have:")) return T("si llevas {0}", items(a.slice(5)));
     if (String(a).startsWith("bb:")) return T("al darles la {0}", a.slice(3).split("|").map(id => { const m = find(id); return m ? `<a href="#id=${m.id}">${esc(m.name)}</a>` : "?"; }).join(esc(T(" o ")))); // any of them
     return esc(T("tras vencer a {0}", a));
   }

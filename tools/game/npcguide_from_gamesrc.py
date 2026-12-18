@@ -23,14 +23,15 @@ item = data/items.json id; currency: "r" runes, "dh" dragon hearts, "ss" starlig
 "bh" Heart of Bayle, or an exchange "x:<item id>[*n]"; quantity -1 = unlimited; after = boss name, or 1 (another
 condition), or 0; the Twin Maiden Husks' own rows say what unlocks them: "bb:<item>" (that Bell Bearing given to them), "got"
 (sold again once you got the original) or "miss" (sold if you skipped it where it is found); "bb:<a>|<b>" = either Bell Bearing; "upd" = content added with the
-Tarnished Edition update (any merchant).
+Tarnished Edition update (any merchant); "give:<item>[|…]" = after giving that item (a scroll, a prayerbook, the Gold
+Sewing Needle…), "have:<item>" = while you hold it, "quest" = as the NPC's story moves on (a flag their talk or events set).
 EXTRA: pages with no placed NPC in the map files (Melina, Florissax, the Wandering Mausoleums' remembrance duplication), with
 a short note of our own ("note": {"es", "en"}) and the spots we can take from other game data.
 NPC ↔ shop: a shop range belongs to the NPC whose talk scripts open it; a range opened by several NPCs (template code in a
 talk script, or the Twin Maiden Husks selling a dead NPC's stock once given their Bell Bearing) goes to the NPC with the
 fewest ranges, and the Husks list it under "bell".
 """
-import collections, json, os, re, sys, unicodedata
+import collections, glob, json, os, re, sys, unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gamefiles import ASSETS, GAMESRC, write_json  # noqa: E402
@@ -111,7 +112,8 @@ def extras(J, names, npcs, unnamed):
 def husk_conditions():
     """Release flags of the Twin Maiden Husks' own stock → what unlocks each row: "bb:<goods id>" (that Bell Bearing),
     "got" (sold again once you have the original) or "miss" (sold if you skipped it where it is found); "bb:<a>|<b>" = either Bell Bearing; "upd" = content added with the
-Tarnished Edition update (any merchant). From the
+Tarnished Edition update (any merchant); "give:<item>[|…]" = after giving that item (a scroll, a prayerbook, the Gold
+Sewing Needle…), "have:<item>" = while you hold it, "quest" = as the NPC's story moves on (a flag their talk or events set). From the
     Roundtable Hold events (m11_10_00_00) and common event 60701, which turns on 111097NN per Bell Bearing; the Bell
     Bearing of each flag follows the goods ids (111097NN ↔ 89NN, 1110979N ↔ 200890N in the DLC), checked by hand against
     what each row sells (smithing stones ↔ Smithing-Stone Miner's, Rada Fruit ↔ Herbalist's, String ↔ String-Seller's…)."""
@@ -137,6 +139,54 @@ Tarnished Edition update (any merchant). From the
         if bells and int(f) not in cond: cond[int(f)] = bells
     cond[6953] = "upd"  # never set by events or talk: the game turns it on for the content added with the Tarnished Edition
     return cond                # update (common event 6911 takes those items away when it is off)
+
+
+def talk_conditions():
+    """Shop release flags that NPC talk scripts or events turn on, by kind: {flag: "give:<goods>[|<goods>…]"} when the flag is
+    set next to a state that takes a goods item from the player (PlayerEquipmentQuantityChange(3, g, -1): a scroll or
+    prayerbook for the sorcery/incantation teachers, the Gold Sewing Needle for Boc, Seluvis's Potion…) or by a call that
+    pairs a goods range with a base flag (CALL_x50(0, 8850, 8854, 8855, 8865, F1, F2): goods g → F + g - first);
+    {flag: "got"} for Smithing Master Hewg's duplicates (common event 65810/65910: on once you have that ash of war);
+    set(): the other flags some talk script or event sets (the NPC's story moving on)."""
+    J = lambda *p: json.load(open(os.path.join(*p), encoding="utf-8"))
+    give, setters = collections.defaultdict(set), set()
+    def calls(st): return st.get("enter", []) + [c for i in st.get("if", []) for c in i[2]] + st.get("while", [])
+    for f in sorted(glob.glob(os.path.join(GAMESRC, "talk", "m*.json"))):
+        for mach in J(f).values():
+            for states in mach.values():
+                take, sets = {}, collections.defaultdict(set)
+                for sn, st in states.items():
+                    for c in calls(st):
+                        m = re.match(r"PlayerEquipmentQuantityChange\(3, (\d+), -1\)", c)
+                        if m: take[sn] = int(m.group(1))
+                        for m in re.finditer(r"SetEventFlag\((\d+), (?:1|-1)\)", c): sets[sn].add(int(m.group(1)))  # -1: as decompiled
+                        if c.startswith("CALL_"):
+                            args = [int(x) for x in re.findall(r"(?<![\w\[])(\d+)(?=[,)])", c)]
+                            sets[sn].update(x for x in args if x >= 1000000)
+                            goods = [x for x in args if 8000 <= x < 10000 or 2000000 <= x < 2100000]
+                            flags = [x for x in args if x >= 1000000 and not 2000000 <= x < 2100000]
+                            pairs = list(zip(goods[0::2], goods[1::2]))
+                            if pairs and len(pairs) == len(flags):
+                                for (a, b), fl in zip(pairs, flags):
+                                    for g in range(a, b + 1): give[fl + g - a].add(g)
+                nxt = {sn: {str(i[1]) for i in st.get("if", [])} for sn, st in states.items()}
+                for sn, fl in sets.items():
+                    setters |= fl
+                    for o, g in take.items():
+                        if o in nxt.get(sn, ()) or sn in nxt.get(o, ()):
+                            for x in fl: give[x].add(g)
+    out = {f: "give:" + "|".join(str(0x40000000 + g) for g in sorted(v)) for f, v in give.items()}
+    ev = J(GAMESRC, "events", "common.json")["events"]
+    for ins in ev.get("0", {}).get("instrs", []):  # InitializeEvent(slot, 65810|65910, [shop flag, the ash's pickup flags…])
+        if ins[0] == 2000 and len(ins[2]) > 2 and ins[2][1] in (65810, 65910): out[ins[2][2][0]] = "got"
+    for f in J(GAMESRC, "events", "index.json")["flags"].items():
+        if f[1].get("set"): setters.add(int(f[0]))
+    return out, setters
+
+
+# Release flags worked out by hand (checked against the wiki): a field boss missing from data/flags.json, an item you must hold
+MANUAL_AFTER = {1035530800: "Magma Wyrm (Mt. Gelmir)",            # common_func 90005861 on m60_35_53: Cathedral's Magma Breath
+                1038519257: "have:" + str(0x40000000 + 8977)}   # Gowry's Pest Threads: his talk checks Valkyrie's Prosthesis
 
 
 def placed_npcs(J, names, graces):
@@ -262,9 +312,13 @@ def main():
     # --- shops
     shop = lots.get("shop", {})
     hc = husk_conditions()
+    tc, setters = talk_conditions()
     def after(release):
         if not release: return 0
         if release in boss_flag: return boss_flag[release]
+        if release in MANUAL_AFTER: return MANUAL_AFTER[release]
+        if release in tc and release not in hc: return tc[release]
+        if release not in hc and release in setters: return "quest"
         c = hc.get(release)
         if isinstance(c, int): c = [c]
         if isinstance(c, list):  # Bell Bearings (any of them): only if each id is one and its name says so
