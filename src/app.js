@@ -534,9 +534,11 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
         + (lvl !== undefined ? " " + T("Bendición actual: {0}/{1}.", lvl, id === FRAG ? 20 : 10) : "") + (inv ? " " + T("Tienes {0} sin usar: se aplican en una gracia.", inv) : "") };
   }
   const HOW = { cross: "Cruz de Miquella", statue: "Estatua", altar: "Altar", corpse: "Cadáver", chalice: "Scadutree Chalice", chest: "Cofre", ground: "En el suelo", drop: "Lo suelta un enemigo", boss: "Al vencer al jefe" };
+  // a video search for the spot (item + nearest grace): the quickest way to see a tricky one
+  const blessVideo = x => "https://www.youtube.com/results?search_query=" + encodeURIComponent(`Elden Ring ${(DB.items[x.item] || {}).n || ""} ${x.near || ""}`);
   function blessRow(S, x) {
     const done = !!S.done(x), fromSave = S.got.has(x.id);
-    return `<div class="row${done ? " done" : ""}"><div class="n"><a class="wl" href="map.html#bless=${x.id}" title="${T("Ver en el mapa")}">${T(HOW[x.how] || "En el suelo")}${x.n > 1 ? " ×" + x.n : ""} · ${x.near ? T("cerca de {0}", esc(x.near)) : ""}</a></div><div class="q">${done ? (fromSave ? "✓" : T("✓ a mano")) : markBtn("bless", x.id)}</div>${x.txt ? `<div class="m">${esc(x.txt)}${x.ok ? "" : ` <span class="help">${T("(por confirmar)")}</span>`}</div>` : ""}</div>`;
+    return `<div class="row${done ? " done" : ""}"><div class="n"><a class="wl" href="map.html#bless=${x.id}" title="${T("Ver en el mapa")}">${T(HOW[x.how] || "En el suelo")}${x.n > 1 ? " ×" + x.n : ""} · ${x.near ? T("cerca de {0}", esc(x.near)) : ""}</a></div><div class="q">${done ? (fromSave ? "✓" : T("✓ a mano")) : markBtn("bless", x.id)}</div>${x.txt ? `<div class="m">${esc(x.txt)}${x.ok ? "" : ` <span class="help">${T("(por confirmar)")}</span>`}</div>` : ""}<div class="m"><a href="map.html#bless=${x.id}">${T("Ver en el mapa")}</a> · <a href="${blessVideo(x)}" target="_blank" rel="noopener">${T("Buscar vídeo")}</a></div></div>`;
   }
   function renderProgress(c) {
     const el = $("#progress"); if (!c.progress) { el.innerHTML = `<p class="muted small">${T("Sin datos de progreso (vuelve a abrir el .sl2).")}</p>`; return; }
