@@ -246,7 +246,8 @@
     "vuelve a abrir el .sl2 para saber si lo cogiste": "open the .sl2 again to know whether you picked it up", "✓ Cogido (a mano)": "✓ Picked up (by hand)", "Marcar como cogido": "Mark as picked up",
     "Vuelve a abrir el .sl2 (o deja que el companion lo suba) para saber cuáles has cogido.": "Open the .sl2 again (or let the companion upload it) to know which ones you picked up.",
     "Cada fila es un sitio donde hay uno (×2 si da dos); tócala para verlo en el mapa.": "Each row is a spot holding one (×2 if it gives two); tap it to see it on the map.",
-    "Bendición actual: {0}/{1}.": "Current blessing: {0}/{1}.", "Tienes {0} sin usar: se aplican en una gracia.": "You hold {0} unused: apply them at a site of grace.",
+    "Bendición actual: {0}/{1}.": "Current blessing: {0}/{1}.", "Cruz de Miquella": "Miquella's Cross", "Estatua": "Statue", "Altar": "Altar", "Cadáver": "Body", "(por confirmar)": "(to be confirmed)",
+    "Cada fila es un sitio donde hay uno (×2 si da dos); toca el título para verlo en el mapa.": "Each row is a spot holding one (×2 if it gives two); tap its title to see it on the map.", "Tienes {0} sin usar: se aplican en una gracia.": "You hold {0} unused: apply them at a site of grace.",
   };
   // ?lang= wins, then the choice remembered in localStorage, then the browser language: Spanish browsers get Spanish, everyone else English.
   let lang = "en";

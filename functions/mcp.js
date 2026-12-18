@@ -39,7 +39,7 @@ const TOOLS = [
 // DLC blessings: every Scadutree Fragment / Revered Spirit Ash source (flags.json "blessings": [flag, count, nearest grace, how])
 // minus the ones the save has picked up (summary progress.bless, since tl-v192)
 const BLESS = [[1075751824, "Scadutree Fragment", "scadutree", "scadutree", 20], [1075751924, "Revered Spirit Ash", "revered", "revered", 10]];
-const HOW_EN = { chest: "chest", ground: "on the ground", drop: "enemy drop", boss: "boss reward" };
+const HOW_EN = { chest: "chest", ground: "on the ground", drop: "enemy drop", boss: "boss reward", cross: "Miquella's Cross", statue: "statue", altar: "altar", corpse: "corpse", chalice: "Scadutree Chalice" };
 function blessingsMissing(row, F, filter, fog) {
   const P = row.S.progress || {}; if (!Array.isArray(P.bless)) return "This character's summary predates blessing tracking: ask the user to open the save again (or let the desktop companion upload it).";
   const got = new Set(P.bless), region = new Map(F.graces.map(g => [g.name, g.region])), graceBy = new Map(F.graces.map(g => [g.name, g])), out = [];
@@ -49,7 +49,7 @@ function blessingsMissing(row, F, filter, fog) {
     const tot = all.reduce((s, x) => s + x[1], 0), miss = left.reduce((s, x) => s + x[1], 0), lvl = (row.S.blessings || {})[lvlKey];
     out.push(`${name}: ${tot - miss}/${tot} picked up${typeof lvl === "number" ? `, blessing ${lvl}/${max}` : ""}. ${miss ? `${miss} left:` : "All found."}`);
     const vis = left.filter(shown), nh = left.length - vis.length;
-    for (const [, n, near, how] of vis) out.push(`- ${n > 1 ? n + "× " : ""}${HOW_EN[how] || how} near the ${near} grace (${region.get(near) || "Land of Shadow"})`);
+    for (const [, n, near, how, , en] of vis) out.push(`- ${n > 1 ? n + "× " : ""}${en || `${HOW_EN[how] || how} near the ${near} grace`} [nearest grace: ${near}, ${region.get(near) || "Land of Shadow"}]`);
     if (nh) out.push(`- ${nh} more spot${nh > 1 ? "s" : ""} hidden by spoiler-free mode (areas not discovered yet)`); }
   return out.join("\n") + "\n(Use the grace names as route stops. Enemy drops sit at an approximate spot.)";
 }

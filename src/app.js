@@ -524,19 +524,19 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   const FRAG = 1075751824, ASH = 1075751924, GRACE_BY_NAME = new Map(FLAGS.graces.map(g => [g.name, g]));
   function blessSet(c, id, name, key, manual, fog) {
     const got = new Set(c.progress.bless || []), known = Array.isArray(c.progress.bless);
-    const items = ((FLAGS.blessings || {})[id] || []).map(([f, n, near, how]) => ({ id: f, n, near, how, name: near, item: id }));
+    const items = ((FLAGS.blessings || {})[id] || []).map(([f, n, near, how, es, en, ok]) => ({ id: f, n, near, how, txt: I18N.lang === "en" ? en : es, ok: ok !== 0, name: near + " " + (es || ""), item: id }));
     const lvl = id === FRAG ? c.scadutree : c.revered, inv = c.all.filter(i => i.id === id).reduce((a, i) => a + (i.qty || 1), 0);
     return { title: name + "s", items, k: "bless", sum: true, known, got, map: "l=bless&b=" + key, done: x => got.has(x.id) || manual.has("bless:" + x.id),
       group: x => ((GRACE_BY_NAME.get(x.near) || {}).region || T("Otros")).replace(/^Shadow of the Erdtree( \(DLC\))? — /, ""),
       seen: fog && (x => { const g = GRACE_BY_NAME.get(x.near); return g ? fog.grace(g) : false; }),
       help: (known ? "" : T("Vuelve a abrir el .sl2 (o deja que el companion lo suba) para saber cuáles has cogido.") + " ")
-        + T("Cada fila es un sitio donde hay uno (×2 si da dos); tócala para verlo en el mapa.")
+        + T("Cada fila es un sitio donde hay uno (×2 si da dos); toca el título para verlo en el mapa.")
         + (lvl !== undefined ? " " + T("Bendición actual: {0}/{1}.", lvl, id === FRAG ? 20 : 10) : "") + (inv ? " " + T("Tienes {0} sin usar: se aplican en una gracia.", inv) : "") };
   }
-  const HOW = { chest: "Cofre", ground: "En el suelo", drop: "Lo suelta un enemigo", boss: "Al vencer al jefe" };
+  const HOW = { cross: "Cruz de Miquella", statue: "Estatua", altar: "Altar", corpse: "Cadáver", chalice: "Scadutree Chalice", chest: "Cofre", ground: "En el suelo", drop: "Lo suelta un enemigo", boss: "Al vencer al jefe" };
   function blessRow(S, x) {
     const done = !!S.done(x), fromSave = S.got.has(x.id);
-    return `<div class="row${done ? " done" : ""}"><div class="n"><a class="wl" href="map.html#bless=${x.id}" title="${T("Ver en el mapa")}">${T(HOW[x.how] || "En el suelo")}${x.n > 1 ? " ×" + x.n : ""} · ${x.near ? T("cerca de {0}", esc(x.near)) : ""}</a></div><div class="q">${done ? (fromSave ? "✓" : T("✓ a mano")) : markBtn("bless", x.id)}</div></div>`;
+    return `<div class="row${done ? " done" : ""}"><div class="n"><a class="wl" href="map.html#bless=${x.id}" title="${T("Ver en el mapa")}">${T(HOW[x.how] || "En el suelo")}${x.n > 1 ? " ×" + x.n : ""} · ${x.near ? T("cerca de {0}", esc(x.near)) : ""}</a></div><div class="q">${done ? (fromSave ? "✓" : T("✓ a mano")) : markBtn("bless", x.id)}</div>${x.txt ? `<div class="m">${esc(x.txt)}${x.ok ? "" : ` <span class="help">${T("(por confirmar)")}</span>`}</div>` : ""}</div>`;
   }
   function renderProgress(c) {
     const el = $("#progress"); if (!c.progress) { el.innerHTML = `<p class="muted small">${T("Sin datos de progreso (vuelve a abrir el .sl2).")}</p>`; return; }

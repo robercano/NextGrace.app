@@ -263,7 +263,7 @@ test("data: every Scadutree Fragment (50) and Revered Spirit Ash (25) has a flag
   const F = JSON.parse(readFileSync("data/flags.json", "utf8")), names = new Set(F.graces.map(g => g.name));
   for (const [id, total] of [[1075751824, 50], [1075751924, 25]]) { const xs = F.blessings[id];
     assert.equal(xs.reduce((s, x) => s + x[1], 0), total, String(id)); assert.equal(new Set(xs.map(x => x[0])).size, xs.length, "unique flags");
-    for (const [flag, n, near, how] of xs) { assert.ok(flag > 0 && n >= 1); assert.ok(names.has(near), near); assert.match(how, /^(chest|ground|drop|boss)$/); } }
+    for (const [flag, n, near, how, es, en] of xs) { assert.ok(flag > 0 && n >= 1); assert.ok(names.has(near), near); assert.match(how, /^(cross|statue|altar|corpse|ground|drop|boss|chalice)$/); assert.ok(es && en, "own location text for " + flag); } }
 });
 
 test("data: unobtainable rules name real items and bosses", () => {

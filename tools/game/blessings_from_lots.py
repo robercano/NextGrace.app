@@ -10,8 +10,10 @@ Runs anywhere (no game files needed): it reads what the other scripts already ex
 
 Writes
   gamedata/blessings_pos.json (assets repo → R2, served like every *_pos.json): one entry per source
-      { item, n, flag, how: chest|ground|drop|boss, x, y, layer, approx, near, boss? }
-  data/flags.json "blessings" (public repo; only event flags, counts and grace names): { "<items.json id>": [[flag, n, near, how], …] }
+      { item, n, flag, how, x, y, layer, approx, near, boss? }
+  data/flags.json "blessings" (public repo; event flags, counts, grace names and our own location texts from
+      data/overrides/blessings.json): { "<items.json id>": [[flag, n, near, how, text_es, text_en, checked], …] }
+      how: cross | statue | altar | corpse | ground | drop | boss | chalice (chest/ground/drop/boss without an override)
       read by src/pipeline.js (progress.bless = the flags set in the save) and the MCP server.
 
 Where a source has no placed treasure (an enemy drop, a treasure the MSB reader did not place), its spot is approximated:
@@ -112,11 +114,18 @@ def main():
     for e in out:
         if e.get("approx") or "x" not in e: print(f"  approx: {e['name']} flag {e['flag']} {e['how']} → {e.get('near')}", file=sys.stderr)
 
-    json.dump({"_source": "ItemLotParam_map/_enemy getItemFlagId + map treasures, boss arenas and graces (tools/game/blessings_from_lots.py)",
-               "spots": out}, open(A("gamedata", "blessings_pos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     fp = os.path.join(ROOT, "data", "flags.json")
     flags = json.load(open(fp, encoding="utf-8"))
-    flags["blessings"] = {str(GOODS + iid): [[e["flag"], e["n"], e.get("near", ""), e["how"]] for e in out if e["item"] == GOODS + iid] for iid in ITEMS}
+    # own-words location texts (data/overrides/blessings.json: flag → [how, es, en, checked?]) refine `how` and add the texts
+    ov = json.load(open(os.path.join(ROOT, "data", "overrides", "blessings.json"), encoding="utf-8"))
+    for e in out:
+        o = ov.get(str(e["flag"]))
+        if o: e["how"] = o[0]
+        else: print(f"  no location text: {e['name']} flag {e['flag']}", file=sys.stderr)
+    json.dump({"_source": "ItemLotParam_map/_enemy getItemFlagId + map treasures, boss arenas and graces (tools/game/blessings_from_lots.py)",
+               "spots": out}, open(A("gamedata", "blessings_pos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    row = lambda e, o: [e["flag"], e["n"], e.get("near", ""), e["how"]] + ([o[1], o[2], 1 if len(o) < 4 or o[3] else 0] if o else [])
+    flags["blessings"] = {str(GOODS + iid): [row(e, ov.get(str(e["flag"]))) for e in out if e["item"] == GOODS + iid] for iid in ITEMS}
     json.dump(flags, open(fp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 

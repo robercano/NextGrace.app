@@ -27,6 +27,11 @@ qué falló (eso abre el arreglo).
   has gastado + lo que llevas. Desde Claude, `missing_items` con categoría "scadutree fragment" o "revered spirit ash".
   `tl-v197` (18 dic): el fragmento "cerca de Ellac River Downstream" era el Shadowpot del cementerio de Scorched Ruins; ahora
   sale junto a esa gracia (al este), igual que el de Cliffroad Terminus (al suroeste).
+  `tl-v198` (18 dic): cada fila (y cada popup del mapa) dice ya con texto propio dónde está: cruz de Miquella, estatua de
+  Marika, altar, cadáver, Shadowpot, Lesser Golden Hippopotamus, cómo llegar (data/overrides/blessings.json, contrastado con
+  las listas de la comunidad). El de "cerca de Dragon's Pit" son los 2 de la estatua de la Church of Consolation; el de
+  "Lamenter's Gaol" lo lleva un Lesser Golden Hippopotamus delante de su entrada. 15 textos llevan "(por confirmar)" porque
+  hay dos sitios muy juntos y no sé cuál es cuál: dime cuáles cuadran.
 
 - [ ] **Consejero: llaves que no se gastan** (`tl-v192`, 2026-12-17). El consejero decía que faltaba abrir "el cofre de
   Rennala's Full Moon" porque Gabriell aún tiene la Discarded Palace Key. Ahora la línea de objetos clave dice qué abre cada
