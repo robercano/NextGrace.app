@@ -759,6 +759,31 @@ from R2 under `/gamedata/`, like the icons):
   - [ ] Sharing: a public link to a build or to the progress, without personal data.
   - [ ] NG+ and respec planner: what to do before finishing the playthrough (missable items, quest locks) and how many
     Larval Tears are left.
+- [ ] Features seen in similar apps (review of 33 apps, 18 Dec 2026, doc "Apps parecidas a Next Grace y features que nos
+  faltan": https://claude.ai/artifact/8uXgkGYW6sAAdqQqi5n9aP). Closest rival: Elden Ring Tracker by krut
+  (eldenring.krut.top). Rob picks them one by one; none started. Priority / effort in brackets:
+  - [ ] 1. Read Seamless Co-op saves (`.co2`) (high / low; krut, RingWatch, Tarnished's Chronicle, Ghostbroker).
+  - [ ] 2. "¿Dónde estoy?" button: centre the map on the last grace (`lastGrace`, already read) (high / low; krut).
+  - [ ] 3. Weapon ranking: every weapon (or only owned ones) sorted by AR for the character's stats, from `ar.json`
+    (high / low; eldenring.tclark.io, krut).
+  - [ ] 4. Summon range calculator from level and `matchmakingWpnLvl` (medium / low; ER Companion).
+  - [ ] 5. More Collection categories: cookbooks, paintings, gestures, whetblades (medium / low; Ghostbroker, Roundtable).
+  - [ ] 6. Share a build or the progress with a link, no personal data (high / medium; = "Sharing" above).
+  - [ ] 7. Boss pages: weaknesses, resistances, status effects and "is your build ready?" (high / medium; = guide phase 4;
+    Elden Ring Atlas, krut, Guiding Ring).
+  - [ ] 8. Console mode: tick bosses, graces and items by hand without a save (PS5/Xbox) (high / high; krut, all checklists).
+  - [ ] 9. Companion: text files for OBS and an overlay (deaths, playtime, last boss) (medium / low; Tarnished's Chronicle, ERTools).
+  - [ ] 10. Phone notification when a boss falls or the save is uploaded (medium / medium; RingWatch on PC).
+  - [ ] 11. Companion: local save backups named after the grace, nothing uploaded (medium / medium; Erdtree Keeper, ER Save Watcher).
+  - [ ] 12. Personal notes on any map pin (medium / medium; MapGenie, Guiding Ring).
+  - [ ] 13. More languages (FR, DE, IT, PT…) with the game's official texts (medium / medium; krut ~15, ER Companion 20).
+  - [ ] 14. Votes and comments on community markers (low / medium; Elden Ring Atlas).
+  - [ ] 15. Companion on Linux / Steam Deck (Proton) (low / medium; RingWatch, krut).
+  - [ ] 16. Best starting class and runes to the target level (low / low; 8Bit Design).
+  - [ ] 17. Nightreign support (low / high; Elden Ring Atlas, ER Companion, krut).
+- [ ] Guide: harvest FACTS from Fextralife / Let Me Guide You / wikis (locations, unlocks, step order) to fill guide gaps,
+  confirmed with the game data where possible and rewritten in our own words (CC BY-SA); no close paraphrase or
+  translation. Parked by Rob (18 Dec 2026): start only when he asks.
 - [ ] Python tools (`tools/*.py`): docstrings and log messages are still in Spanish; translate when touched.
 - [x] Self-hosted fonts (2026-12-11, `tl-v134`): Cinzel and EB Garamond (OFL) as variable woff2, latin + latin-ext, in `vendor/fonts/` (`fonts.css` + licences); the pages no longer call Google Fonts and the privacy page says no third-party requests are made on load.
 - [x] ~~Optional on PC: watch the .sl2 with the File System Access API~~: not possible, Chrome blocks `%APPDATA%`; replaced by the desktop companion (above).
