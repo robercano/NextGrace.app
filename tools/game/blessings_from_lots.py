@@ -123,9 +123,16 @@ def main():
     flags = json.load(open(fp, encoding="utf-8"))
     # own-words location texts (data/overrides/blessings.json: flag → [how, es, en, checked?]) refine `how` and add the texts
     ov = json.load(open(os.path.join(ROOT, "data", "overrides", "blessings.json"), encoding="utf-8"))
+    # the "near" label follows the grace the steps start from ("gracia X" in the Spanish text): the nearest grace in a straight
+    # line can sit on another level (Bonny Village under the cliff for the Shadowpot south of Moorth Ruins, Rob 18 Dec 2026)
+    gnames = sorted({g["name"] for g in graces}, key=len, reverse=True)
     for e in out:
         o = ov.get(str(e["flag"]))
         if o: e["how"] = o[0]
+        if o and e["flag"] not in NEAR:
+            m = re.search(r"gracia (.+)", o[1])
+            g = next((n for n in gnames if m and m.group(1).startswith(n)), None)
+            if g: e["near"] = g
         else: print(f"  no location text: {e['name']} flag {e['flag']}", file=sys.stderr)
     json.dump({"_source": "ItemLotParam_map/_enemy getItemFlagId + map treasures, boss arenas and graces (tools/game/blessings_from_lots.py)",
                "spots": out}, open(A("gamedata", "blessings_pos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
