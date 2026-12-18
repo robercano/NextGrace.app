@@ -14,22 +14,24 @@ export async function ensureRoutes(env) {
 
 const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
-/** Index of stop names: Map(normalized name → { name, kind, pinned, layer }) from places.json (places with coordinates), the game's
+/** Index of stop names: Map(normalized name → { name, kind, pinned, layer, pos? }) from places.json (places with coordinates), the game's
  * grace positions when extracted (gamedata/graces_pos.json in R2) and flags.json (graces, bosses: listed even without a pin). */
 export async function stopIndex(context) {
   const get = async p => { const r = await context.env.ASSETS.fetch(new Request(new URL(p, context.request ? context.request.url : "https://nextgrace.app/"))); return r.ok ? r.json() : null; };
   const [F, P, G, BP, GB] = await Promise.all([get("/data/flags.json"), get("/data/places.json"), gameGraces(context.env), get("/data/overrides/boss_places.json").catch(() => null), gameData(context.env, "gamedata/bosses_pos.json")]);
   const idx = new Map();
   const layerName = l => (l || "").includes("GUGR") ? "underground" : (l || "").includes("SOTE") ? "DLC" : "overworld";
-  const add = (n, kind, pinned, layer) => { const k = norm(n); if (!k) return; const cur = idx.get(k); if (!cur) idx.set(k, { name: n, kind, pinned, layer }); else if (pinned && !cur.pinned) { cur.pinned = true; cur.layer = layer; } };
-  if (P) for (const p of P.places || []) add(p.name, p.group === "SiteofGrace" ? "grace" : "place", !p.region, p.region ? null : layerName(p.layer));
-  if (G) for (const g of G.graces || []) add(g.name, "grace", true, layerName(g.layer));
+  // pos { x, y, l } (map pixels and raw layer) is kept for the spoiler-free fog (functions/_spoilers.js); region labels carry it too
+  const add = (n, kind, pinned, layer, pos) => { const k = norm(n); if (!k) return; const cur = idx.get(k); if (!cur) idx.set(k, { name: n, kind, pinned, layer, pos }); else { if (pinned && !cur.pinned) { cur.pinned = true; cur.layer = layer; cur.pos = pos || cur.pos; } else if (!cur.pos && pos) cur.pos = pos; } };
+  const at = o => o && o.x != null ? { x: o.x, y: o.y, l: o.layer } : undefined;
+  if (P) for (const p of P.places || []) add(p.name, p.group === "SiteofGrace" ? "grace" : "place", !p.region, p.region ? null : layerName(p.layer), at(p));
+  if (G) for (const g of G.graces || []) add(g.name, "grace", true, layerName(g.layer), at(g));
   if (F) {
     for (const g of F.graces || []) add(g.name, "grace", false, null);
     // a boss is pinned where the map draws it: its region/place, or the grace of its area (data/overrides/boss_places.json)
     // the game's own position of the boss first (gamedata/bosses_pos.json, as the map does)
     const gb = new Map(((GB && GB.bosses) || []).map(e => [e.flag, e]));
-    for (const b of F.bosses || []) { if (gb.has(b.id)) { add(b.name, "boss", true, layerName(gb.get(b.id).layer)); continue; } const own = BP && BP[b.name] && BP[b.name].at, reg = BP && BP._regions && BP._regions[b.region] && BP._regions[b.region].at; const t = [b.name, own, b.region, reg].map(n => n && idx.get(norm(n))).find(v => v && v.pinned); add(b.name, "boss", !!t, t ? t.layer : null); }
+    for (const b of F.bosses || []) { if (gb.has(b.id)) { add(b.name, "boss", true, layerName(gb.get(b.id).layer), at(gb.get(b.id))); continue; } const own = BP && BP[b.name] && BP[b.name].at, reg = BP && BP._regions && BP._regions[b.region] && BP._regions[b.region].at; const t = [b.name, own, b.region, reg].map(n => n && idx.get(norm(n))).find(v => v && v.pinned); add(b.name, "boss", !!t, t ? t.layer : null); }
   }
   return idx;
 }

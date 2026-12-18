@@ -11,7 +11,9 @@
   };
   let me = null, available = null, pushP = Promise.resolve(null);
   const Cloud = {
-    async init() { try { const r = await api("/me"); available = !r.error || r.status === 401; me = r.user || null; return me; } catch (e) { available = false; return null; } },
+    async init() { try { const r = await api("/me"); available = !r.error || r.status === 401; me = r.user || null; if (me && root.Spoilers) root.Spoilers.adopt(me); return me; } catch (e) { available = false; return null; } },
+    // account preferences ({ nospoil }: spoiler-free mode, src/spoilers.js) so the advisor and the MCP follow them
+    async setPrefs(p) { const r = await api("/me", { method: "PATCH", body: p }); if (me && r && !r.error) Object.assign(me, p.nospoil === undefined ? {} : { nospoil: p.nospoil ? 1 : 0 }); return r; },
     user() { return me; },
     available() { return available !== false; },
     isAdmin() { return !!(me && me.role === "admin"); },

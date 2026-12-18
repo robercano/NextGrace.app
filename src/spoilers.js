@@ -8,16 +8,27 @@
  * the save has touched or of a boss it has beaten, on the same map layer (surface, underground, Realm of Shadow). Positions come
  * from the game data (gamedata/graces_pos.json, bosses_pos.json; flags are the event flags of data/flags.json).
  *
+ * The switch is also stored in the Steam account (users.nospoil, PATCH /api/me) so the advisor and the MCP connector follow it
+ * (functions/_spoilers.js does the same fog on the Worker). With a session, the account wins: src/cloud.js calls
+ * Spoilers.adopt(user) after /api/me; an account that never chose takes this browser's choice.
+ *
  *   Spoilers.on()                      → true when the mode is on (localStorage tl.nospoil = "1")
- *   Spoilers.set(bool)                 → switch it; calls every Spoilers.onChange(fn) listener
+ *   Spoilers.set(bool)                 → switch it (and the account's, when signed in); calls every Spoilers.onChange(fn) listener
+ *   Spoilers.adopt(user)               → align with the account (user from /api/me: user.nospoil 1 / 0 / null)
  *   Spoilers.fog(c, { graces, bosses }) → { seen(x, y, layer), points }: c is a prepared character (c.progress), graces and
  *                                        bosses the `graces` / `bosses` arrays of those files ({ flag, x, y, layer })
  *   Spoilers.layer(name)               → "tlb" | "gugr" | "sote" (same rule as map.html's layerFromName)
  */
 (function (root) {
-  const KEY = "tl.nospoil", RADIUS = 600, subs = [];
+  const KEY = "tl.nospoil", RADIUS = 600, subs = []; // RADIUS: keep in step with functions/_spoilers.js
   const on = () => { try { return root.localStorage.getItem(KEY) === "1"; } catch (e) { return false; } };
-  function set(v) { try { if (v) root.localStorage.setItem(KEY, "1"); else root.localStorage.removeItem(KEY); } catch (e) {} for (const f of subs) try { f(!!v); } catch (e) {} }
+  const save = v => { const C = root.Cloud; if (C && C.user && C.user() && C.setPrefs) C.setPrefs({ nospoil: !!v }).catch(() => {}); };
+  function set(v, local) { try { if (v) root.localStorage.setItem(KEY, "1"); else root.localStorage.removeItem(KEY); } catch (e) {} if (!local) save(v); for (const f of subs) try { f(!!v); } catch (e) {} }
+  function adopt(u) {
+    if (!u || !("nospoil" in u)) return;
+    if (u.nospoil == null) { if (on()) save(true); return; } // never chosen in the account: this browser's choice goes up
+    if (!!u.nospoil !== on()) set(!!u.nospoil, true);
+  }
   const onChange = f => { subs.push(f); };
   const layer = l => /gugr/i.test(l || "") ? "gugr" : /sote/i.test(l || "") ? "sote" : "tlb";
 
@@ -31,5 +42,5 @@
     return { seen, points };
   }
 
-  root.Spoilers = { on, set, onChange, fog, layer, RADIUS };
+  root.Spoilers = { on, set, adopt, onChange, fog, layer, RADIUS };
 })(typeof self !== "undefined" ? self : this);

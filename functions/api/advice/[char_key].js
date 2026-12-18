@@ -8,6 +8,7 @@
 import { splitRouteBlock, cleanStops, stopIndex, putRoute } from "../../_routes.js";
 import { handler, requireUser, json, bad, sha256, advisorEnabled } from "../../_lib.js";
 import { getProfile, profileContext, profileKey } from "../../_profile.js";
+import { noSpoil, loadFog } from "../../_spoilers.js";
 
 // Limits that bound what the Claude key can cost (see docs/ARCHITECTURE.md → "Advisor access"): per character, per user, and for
 // everybody together per day. Admins skip the per-user and global caps. 5.x models think by default and thinking counts
@@ -20,14 +21,14 @@ const maxTokensFor = model => MAX_TOKENS_BY_MODEL[model] || MAX_TOKENS_DEFAULT;
 const MAX_TOKENS = MAX_TOKENS_DEFAULT; // reported in ADVICE_LIMITS
 export const ADVICE_LIMITS = { cooldownH: COOLDOWN_H, dailyCap: DAILY_CAP, globalDailyCap: GLOBAL_DAILY_CAP, maxTokens: MAX_TOKENS };
 const DEFAULT_MODEL = "claude-opus-5-5";
-const PROMPT_VERSION = 12; // 12: key items that stay in the inventory after use carry what they open and whether its reward is already obtained (KEY_USES) + rule on keys and remembrance rewards; 11: key items already used or handed over (spentItems) in the context; 10: quest steps that can no longer be done ("x ya imposibles") in the context; 9: NPC quests (pilot, src/quests.js) in the context; 8: DLC blessings (Scadutree / Revered Spirit Ash levels) in the context; 7: player profile (functions/_profile.js) in the context and the hash + rule to follow it; 6: attack rating per weapon (AR, game params) + the game's scaling letters for the affinity; 5: equip load with/without load talismans + rule; 4: ```route block (stops for the map); 3: "Hoy en 1 hora" section + compact weapon list for big inventories // bump when SYSTEM/buildContext change: the cached report is then considered stale
+const PROMPT_VERSION = 13; // 13: spoiler-free mode (account switch users.nospoil): context filtered by the fog of war + rule; part of the hash; 12: key items that stay in the inventory after use carry what they open and whether its reward is already obtained (KEY_USES) + rule on keys and remembrance rewards; 11: key items already used or handed over (spentItems) in the context; 10: quest steps that can no longer be done ("x ya imposibles") in the context; 9: NPC quests (pilot, src/quests.js) in the context; 8: DLC blessings (Scadutree / Revered Spirit Ash levels) in the context; 7: player profile (functions/_profile.js) in the context and the hash + rule to follow it; 6: attack rating per weapon (AR, game params) + the game's scaling letters for the affinity; 5: equip load with/without load talismans + rule; 4: ```route block (stops for the map); 3: "Hoy en 1 hora" section + compact weapon list for big inventories // bump when SYSTEM/buildContext change: the cached report is then considered stale
 const JOB_TTL_S = 300; // an attempt older than this is assumed dead whatever it says
 const JOB_DEAD_S = 40; // an attempt that has not written its heartbeat (beat_at, every 10 s) for this long is dead: the Worker that ran it
 // was evicted (it happens when the browser that started it goes away mid-stream). The job stays in the queue and the cron
 // (worker/index.js → processQueue, every minute) runs it again, so the report is ready next time the page is opened.
 const MAX_ATTEMPTS = 3; // the first run (the POST that asked for it) + 2 resumptions by the cron; then the job is dropped
 
-const hashOf = async (summary, lang, profile) => { const pk = profileKey(profile); return (await sha256((summary || "") + "|" + lang + "|p" + PROMPT_VERSION + (pk ? "|" + pk : ""))).slice(0, 16); };
+const hashOf = async (summary, lang, profile, nospoil) => { const pk = profileKey(profile); return (await sha256((summary || "") + "|" + lang + "|p" + PROMPT_VERSION + (pk ? "|" + pk : "") + (nospoil ? "|ns" : ""))).slice(0, 16); };
 // advice_jobs is the queue (one row per character): created on the fly, see db/schema.sql for the columns.
 let jobsReady = false;
 async function jobs(env) {
@@ -69,9 +70,12 @@ const KEY_USES = {
   "Discarded Palace Key": { opens: "el cofre junto a Rennala en la Raya Lucaria Grand Library", gives: "Dark Moon Ring" },
 };
 
-export function buildContext(row, S, FLAGS, PROG, profile) {
+// fog: spoiler-free mode (functions/_spoilers.js makeFog/loadFog) or null. When on, pending bosses and graces outside the areas
+// the save has discovered, regions never visited, NPC quests not started and progression zones not reached are left out (and
+// counted), and a header tells the model the rule (SYSTEM: "Modo sin spoilers").
+export function buildContext(row, S, FLAGS, PROG, profile, fog) {
   const p = S.progress || {}; const gv = new Set(p.graces || []), bd = new Set(p.bosses || []);
-  const bosses = FLAGS.bosses.map(b => ({ n: b.name, r: b.region, t: b.type, rem: b.rem, done: bd.has(b.id) }));
+  const bosses = FLAGS.bosses.map(b => ({ n: b.name, r: b.region, t: b.type, rem: b.rem, done: bd.has(b.id), src: b }));
   const byRegion = {}; for (const b of bosses) { (byRegion[b.r] = byRegion[b.r] || []).push(b); }
   const graceByRegion = {}; for (const g of FLAGS.graces) { const o = graceByRegion[g.region] = graceByRegion[g.region] || { done: 0, total: 0 }; o.total++; if (gv.has(g.id)) o.done++; }
   const lastGrace = FLAGS.graces.find(g => g.id === S.lastGrace);
@@ -88,6 +92,7 @@ export function buildContext(row, S, FLAGS, PROG, profile) {
   const ST = { str: "FUE", dex: "DES", int: "INT", fai: "FE", arc: "ARC" };
   const fmtW = w => `${w.n}${w.inf ? " (" + w.inf + ")" : ""} +${w.lvl}/${w.max}${w.stored ? " [cofre]" : ""}${w.ar ? " AR " + w.ar + (w.ar2 ? " (a dos manos " + w.ar2 + ")" : "") : ""}${w.req ? " {req " + Object.entries(w.req).filter(([, v]) => v).map(([k, v]) => ST[k] + v).join("/") + (w.sc ? "; esc " + Object.entries(w.sc).map(([k, v]) => ST[k] + ":" + v).join("/") : "") + "; " + (w.use === "ok" ? "usable" : w.use === "boost" ? "usable solo gracias a " + (w.via || "un bonus de equipo") : w.use === "2h" ? "solo a dos manos" : "NO usable, faltan " + (w.miss || "")) + "}" : ""}`;
   const lines = [];
+  if (fog) lines.push(`# Modo sin spoilers ACTIVADO: el jugador no quiere saber nada que su partida aún no ha descubierto. Estos datos solo incluyen lo ya descubierto (zonas cerca de las gracias tocadas y de los jefes vencidos); lo pendiente fuera de ahí se ha quitado y solo se cuenta. No nombres zonas, jefes, PNJ ni objetos que no aparezcan aquí, aunque los conozcas.\n`);
   const prof = profileContext(profile); if (prof) lines.push(prof + "\n");
   lines.push(`# Personaje: ${row.name} — ${row.class} nivel ${row.level}, ${S.ng ? "NG+" + S.ng : "NG"}, ${Math.round((S.playtime || 0) / 3600)} h jugadas, ${S.deaths} muertes`);
   lines.push(`Atributos: ${Object.entries(S.stats || {}).map(([k, v]) => k + " " + v).join(", ")}. HP ${S.hp}, FP ${S.fp}, SP ${S.sp}.`);
@@ -109,11 +114,17 @@ export function buildContext(row, S, FLAGS, PROG, profile) {
   lines.push(`# Objetos clave: ${(S.keyItems || []).map(keyNote).join(", ")}`);
   if (Array.isArray(S.spentItems) && S.spentItems.length) lines.push(`# Objetos clave ya usados o entregados (los consiguió; no le faltan): ${S.spentItems.join(", ")}`);
   lines.push(`\n# Progreso: gracias ${gv.size}/${FLAGS.graces.length}; jefes ${bosses.filter(b => b.done).length}/${bosses.length} (principales ${bosses.filter(b => b.t === "main" && b.done).length}/${bosses.filter(b => b.t === "main").length}); zonas de mapa reveladas ${(p.regions || []).length}.`);
-  if (Array.isArray(S.quests) && S.quests.length) { const st = { done: "completada", on: "en curso", new: "sin empezar", failed: "fallida (ya no se puede completar)" };
-    lines.push(`Misiones de NPC (seguimiento parcial, solo estos NPC; leído de los flags del save): ${S.quests.map(q => `${q.npc} ${q.d}/${q.t} pasos${q.x ? ` (${q.x} ya imposible${q.x > 1 ? "s" : ""}, cuentan como cerrados)` : ""}, ${st[q.st] || q.st}${q.next ? ` — siguiente: ${q.next}${q.where ? ` (${q.where})` : ""}` : ""}`).join("; ")}.`); }
-  lines.push(`Gracias por región (descubiertas/total): ${Object.entries(graceByRegion).map(([r, o]) => `${r} ${o.done}/${o.total}`).join("; ")}`);
-  lines.push(`Jefes por región [✓ vencido, ✗ pendiente]: ${Object.entries(byRegion).map(([r, bs]) => `${r}: ${bs.map(b => (b.done ? "✓" : "✗") + b.n + (b.rem ? "*" : "")).join(", ")}`).join(" | ")}`);
-  lines.push(`\n# Tabla de progresión orientativa (comunidad)\n${PROG.note}\n` + PROG.zones.map(z => `- ${z.zone}: nivel ${z.level}, arma ${z.wpn}. Jefes: ${z.bosses.join(", ")}. ${z.notes}`).join("\n"));
+  const quests = fog && Array.isArray(S.quests) ? S.quests.filter(q => q.st !== "new") : S.quests, qHidden = fog && Array.isArray(S.quests) ? S.quests.length - quests.length : 0;
+  if (Array.isArray(quests) && quests.length) { const st = { done: "completada", on: "en curso", new: "sin empezar", failed: "fallida (ya no se puede completar)" };
+    lines.push(`Misiones de NPC (seguimiento parcial, solo estos NPC; leído de los flags del save${fog ? "; solo el paso siguiente" : ""}): ${quests.map(q => `${q.npc} ${q.d}/${q.t} pasos${q.x ? ` (${q.x} ya imposible${q.x > 1 ? "s" : ""}, cuentan como cerrados)` : ""}, ${st[q.st] || q.st}${q.next ? ` — siguiente: ${q.next}${q.where ? ` (${q.where})` : ""}` : ""}`).join("; ")}.`); }
+  if (qHidden) lines.push(`(${qHidden} misiones de NPC sin empezar ocultas por el modo sin spoilers.)`);
+  const gReg = Object.entries(graceByRegion).filter(([r, o]) => !fog || o.done || fog.region(r)), gHid = Object.keys(graceByRegion).length - gReg.length;
+  lines.push(`Gracias por región (descubiertas/total): ${gReg.map(([r, o]) => `${r} ${o.done}/${o.total}`).join("; ")}${gHid ? ` (${gHid} regiones aún sin descubrir, ocultas)` : ""}`);
+  let bHid = 0; const bReg = Object.entries(byRegion).map(([r, bs]) => [r, fog ? bs.filter(b => { const ok = b.done || fog.boss(b.src); if (!ok) bHid++; return ok; }) : bs]).filter(([, bs]) => bs.length);
+  lines.push(`Jefes por región [✓ vencido, ✗ pendiente]: ${bReg.map(([r, bs]) => `${r}: ${bs.map(b => (b.done ? "✓" : "✗") + b.n + (b.rem ? "*" : "")).join(", ")}`).join(" | ")}${bHid ? ` (+${bHid} jefes pendientes en zonas aún sin descubrir, ocultos)` : ""}`);
+  // spoiler-free: only the zones of the progression table the character has reached (a boss of it beaten or in the fog, or its region visited)
+  const zones = fog ? PROG.zones.filter(z => fog.region(z.zone) || (z.bosses || []).some(n => { const b = bosses.find(x => x.n === n); return b && (b.done || fog.boss(b.src)); })) : PROG.zones;
+  lines.push(`\n# Tabla de progresión orientativa (comunidad)${zones.length < PROG.zones.length ? ` (solo las zonas ya alcanzadas; ${PROG.zones.length - zones.length} más ocultas por el modo sin spoilers)` : ""}\n${PROG.note}\n` + zones.map(z => { const zb = fog ? z.bosses.filter(n => { const x = bosses.find(y => y.n === n); return x && (x.done || fog.boss(x.src)); }) : z.bosses; return `- ${z.zone}: nivel ${z.level}, arma ${z.wpn}. Jefes: ${zb.join(", ") || "(ocultos)"}. ${z.notes}`; }).join("\n"));
   lines.push(`Softcaps: ${Object.entries(PROG.softcaps).map(([k, v]) => k + " " + v).join("; ")}.`);
   lines.push(`Piedras: ${PROG.stones.normal} ${PROG.stones.somber} ${PROG.stones.bells}`);
   return lines.join("\n");
@@ -127,6 +138,7 @@ export const SYSTEM_EN = `You are a veteran Elden Ring advisor (base game and Sh
 - If the context starts with a "Player profile" section ("Perfil del jugador"), it is how the player wants to play: follow it in every section and in the route (what to prioritise, what to skip, which risks to avoid), say in the "Where you are" section in one sentence how you took it into account, and never recommend something it rules out (e.g. leveling up for a low-level run, summons when they play without them). Their note may be in any language.
 - Still holding a key doesn't mean it is unused: many keys aren't consumed. If the key's line says what it opens and that its reward is already obtained, don't send them to open it. Remembrance rewards are only obtained by trading the remembrance with Enia at the Roundtable Hold; if the remembrance is gone and they own the other option of that remembrance, they chose it: don't look for that reward in chests or in the world (they could get it by duplicating the remembrance at a Walking Mausoleum or in NG+).
 - No story spoilers; naming areas, bosses and items is fine.
+- If the context starts with "Modo sin spoilers ACTIVADO" (spoiler-free mode), the player wants to discover the game by themselves: name ONLY the areas, graces, bosses, NPCs and items that appear in the data, never others even if you know them (also in the route), and reveal nothing of the story. Vague hints are fine and welcome ("there is an optional boss near your last grace", "the north of this area is still unexplored"). Keep the same sections.
 - Use exactly these sections (## headings): "Where you are", "What to level and why" (attributes and weapons, 3 weapons at most), "Next steps" (3–5, in order), "Challenges within reach" (bosses and optional areas reasonable for the level), "Things you may have missed" (pending items or graces in areas already explored), "Today in one hour" (what to do if the next session is only one hour long: one goal, the route, what to bring), and close with a "Note" line reminding this is guidance only.
 - After the "Note" line, append the route of "Today in one hour" as a fenced block for the map, exactly in this form (3 to 8 stops, in visiting order; each name must be the exact English name of a site of grace, a boss or a map place; "why" is a short line): \`\`\`route\n[{"name":"Site of Grace or boss or place","why":"what to do there"}]\n\`\`\`
 - Be direct and concise: about 350–500 words. No introduction or sign-off.`;
@@ -138,14 +150,15 @@ export const SYSTEM = `Eres un consejero veterano de Elden Ring (juego base y Sh
 - Si el contexto empieza con una sección "Perfil del jugador", es cómo quiere jugar: síguela en todas las secciones y en la ruta (qué priorizar, qué saltarse, qué riesgos evitar), di en "Dónde estás" en una frase cómo la has tenido en cuenta, y nunca recomiendes algo que excluye (p. ej. subir de nivel en una partida a nivel bajo, invocaciones si juega sin ellas).
 - Tener todavía una llave no significa que falte usarla: muchas no se gastan. Si junto a la llave se indica qué abre y que su recompensa ya está obtenida, no le mandes a abrirla. Las recompensas de los recuerdos (remembrances) solo se consiguen canjeando el recuerdo con Enia en la Roundtable Hold; si el recuerdo ya no está y tiene la otra opción de ese recuerdo, la eligió: no busques esa recompensa en cofres ni en el mundo (podría conseguirla duplicando el recuerdo en un Walking Mausoleum o en NG+).
 - No reveles tramas ni giros de historia; sí puedes nombrar zonas, jefes y objetos.
+- Si el contexto empieza con "Modo sin spoilers ACTIVADO", el jugador quiere descubrir el juego por sí mismo: nombra SOLO las zonas, gracias, jefes, PNJ y objetos que aparecen en los datos, nunca otros aunque los conozcas (tampoco en la ruta), y no cuentes nada de la historia. Las pistas vagas sí valen y ayudan («hay un jefe opcional cerca de tu última gracia», «el norte de esta zona sigue sin explorar»). Mantén las mismas secciones.
 - Usa exactamente estas secciones (## títulos): "Dónde estás", "Qué subir y por qué" (atributos y armas, máximo 3 armas), "Siguientes pasos" (3-5, ordenados), "Retos a tu alcance" (jefes y zonas opcionales razonables para el nivel), "Cosas que se te pueden haber pasado" (objetos o gracias pendientes en zonas ya recorridas), "Hoy en 1 hora" (qué hacer si la próxima sesión dura solo una hora: un objetivo, la ruta y qué llevar), y cierra con una línea "Aviso" recordando que es orientativo.
 - Tras la línea "Aviso", añade la ruta de "Hoy en 1 hora" como bloque para el mapa, exactamente así (de 3 a 8 paradas en orden de visita; cada nombre debe ser el nombre exacto en inglés de una gracia, un jefe o un lugar del mapa; "why" es una línea corta): \`\`\`route\n[{"name":"Gracia o jefe o lugar","why":"qué hacer allí"}]\n\`\`\`
 - Sé directo y conciso: unas 350-500 palabras. Sin introducción ni despedida.`;
 
 // Streams the model's answer (SSE) so neither leg of the connection sits idle; onBeat is called as deltas arrive.
-async function generate(context, row, S, onBeat, lang, profile) {
+async function generate(context, row, S, onBeat, lang, profile, nospoil) {
   const [FLAGS, PROG] = await Promise.all([asset(context, "/data/flags.json"), asset(context, "/data/progression.json")]);
-  const ctx = buildContext(row, S, FLAGS, PROG, profile) + (lang === "en" ? "\n\n(Notes in the data above are in Spanish; answer in English.)" : "");
+  const ctx = buildContext(row, S, FLAGS, PROG, profile, nospoil ? await loadFog(context.env, S, FLAGS) : null) + (lang === "en" ? "\n\n(Notes in the data above are in Spanish; answer in English.)" : "");
   const model = context.env.ADVICE_MODEL || DEFAULT_MODEL;
   if (context.env.ADVICE_MOCK) { await new Promise(r => setTimeout(r, 1500)); return { text: "## Dónde estás\n(mock) " + ctx.slice(0, 200) + "\n\nAviso: orientativo.\n\n```route\n[{\"name\":\"Gatefront\",\"why\":\"empezar aquí\"},{\"name\":\"Grace: Stormhill Shack\",\"why\":\"activar la gracia\"},{\"name\":\"Margit, the Fell Omen\",\"why\":\"jefe a tu alcance\"},{\"name\":\"Sitio inventado\",\"why\":\"no existe\"}]\n```", model: "mock", usage: null, ctx }; }
   if (!context.env.ANTHROPIC_API_KEY) throw bad("advisor not configured (ANTHROPIC_API_KEY)", 503);
@@ -187,12 +200,13 @@ export const onRequestGet = handler(async context => {
     const row = await own(context, u, ck); const S = JSON.parse(row.summary || "{}");
     const [FLAGS, PROG] = await Promise.all([asset(context, "/data/flags.json"), asset(context, "/data/progression.json")]);
     const a = await context.env.DB.prepare("SELECT text, created_at FROM advice WHERE char_key = ?").bind(ck).first();
-    return json({ context: buildContext(row, S, FLAGS, PROG, await getProfile(context.env, ck)), advice: a ? a.text : null, adviceAt: a ? a.created_at : null });
+    const fog = (await noSpoil(context.env, u.steamid)) ? await loadFog(context.env, S, FLAGS) : null;
+    return json({ context: buildContext(row, S, FLAGS, PROG, await getProfile(context.env, ck), fog), nospoil: !!fog, advice: a ? a.text : null, adviceAt: a ? a.created_at : null });
   }
   if (!advisorEnabled(u, context.env)) return json({ enabled: false, advisor: u.advisor, configured: !!(context.env.ANTHROPIC_API_KEY || context.env.ADVICE_MOCK) });
   const row = await own(context, u, ck);
   const a = await context.env.DB.prepare("SELECT text, model, hash, created_at FROM advice WHERE char_key = ?").bind(ck).first();
-  const hash = await hashOf(row.summary, lang, await getProfile(context.env, ck));
+  const hash = await hashOf(row.summary, lang, await getProfile(context.env, ck), !!u.nospoil);
   const used = await usage(context, u.steamid);
   const stale = !a || a.hash !== hash;
   const cool = a ? Math.max(0, COOLDOWN_H * 3600 - (Date.now() - Date.parse(a.created_at + "Z")) / 1000) : 0;
@@ -209,8 +223,8 @@ export const onRequestPost = handler(async context => {
   if (!S.weapons) return bad("summary too old: open the save again while logged in", 409);
   let body = {}; try { body = await context.request.json(); } catch (e) {}
   const lang = body.lang === "en" ? "en" : "es";
-  const profile = await getProfile(context.env, ck);
-  const hash = await hashOf(row.summary, lang, profile);
+  const profile = await getProfile(context.env, ck), nospoil = !!u.nospoil;
+  const hash = await hashOf(row.summary, lang, profile, nospoil);
   const a = await context.env.DB.prepare("SELECT text, model, hash, created_at FROM advice WHERE char_key = ?").bind(ck).first();
   if (a && a.hash === hash && !body.force) return json({ advice: { text: a.text, model: a.model, created_at: a.created_at }, unchanged: true });
   const running = await runningJob(context, ck);
@@ -228,7 +242,7 @@ export const onRequestPost = handler(async context => {
   const job = (async () => {
     const beat = Date.now(); const hb = setInterval(() => send({ beat: Math.round((Date.now() - beat) / 1000) }), 4000);
     try {
-      const g = await runJob(context, { ck, steamid: u.steamid, lang, runId, row, S, profile, hash }, n => send({ progress: n }));
+      const g = await runJob(context, { ck, steamid: u.steamid, lang, runId, row, S, profile, nospoil, hash }, n => send({ progress: n }));
       await send(g.stored === false ? { error: "superseded by another run" } : { advice: { text: g.text, model: g.model, created_at: new Date().toISOString().slice(0, 19).replace("T", " ") }, usage: g.usage, ctx: context.env.ADVICE_MOCK ? g.ctx : undefined });
     } catch (e) {
       await send({ error: await errText(e) });
@@ -244,11 +258,11 @@ const errText = async e => { let msg = e && e.message || String(e); if (e instan
 // the job (run_id), so a run the cron replaced cannot overwrite the newer one. Heartbeat in D1 (beat_at, progress) every 10 s
 // so the GET and the cron can tell a live attempt from a dead one. The job row is deleted at the end, success or not: only an
 // attempt that dies silently (evicted Worker) is left for the cron.
-async function runJob(context, { ck, steamid, lang, runId, row, S, profile, hash }, onProgress) {
+async function runJob(context, { ck, steamid, lang, runId, row, S, profile, nospoil, hash }, onProgress) {
   const DB = context.env.DB; let last = 0;
   const db = setInterval(() => { DB.prepare("UPDATE advice_jobs SET beat_at = datetime('now'), progress = ? WHERE char_key = ? AND run_id = ?").bind(last, ck, runId).run().catch(() => {}); }, 10000);
   try {
-    const g = await generate(context, row, S, n => { if (n - last > 400) { last = n; if (onProgress) onProgress(n); } }, lang, profile);
+    const g = await generate(context, row, S, n => { if (n - last > 400) { last = n; if (onProgress) onProgress(n); } }, lang, profile, nospoil);
     const mine = await DB.prepare("SELECT 1 FROM advice_jobs WHERE char_key = ? AND run_id = ?").bind(ck, runId).first();
     if (!mine) return Object.assign(g, { stored: false });
     const split = splitRouteBlock(g.text); g.text = split.text; // the ```route block goes to the routes table, not into the report
@@ -267,7 +281,7 @@ async function runJob(context, { ck, steamid, lang, runId, row, S, profile, hash
 }
 
 // Cron (every minute, wrangler.toml [triggers]): resume the jobs whose attempt died (no heartbeat for JOB_DEAD_S) and drop the
-// ones out of attempts. A resumed job uses the character's current summary and profile, so the report matches the latest save.
+// ones out of attempts. A resumed job uses the character's current summary, profile and spoiler-free switch, so the report matches the latest save.
 export async function processQueue(env, { limit = 3 } = {}) {
   await jobs(env);
   const { results } = await env.DB.prepare("SELECT char_key, hash, lang, started_at, beat_at, steamid, run_id, attempts FROM advice_jobs ORDER BY started_at LIMIT 20").all();
@@ -289,8 +303,8 @@ export async function processQueue(env, { limit = 3 } = {}) {
       const j = await env.DB.prepare("SELECT lang, steamid FROM advice_jobs WHERE char_key = ? AND run_id = ?").bind(d.ck, d.run).first();
       if (!row || !j || row.owner !== j.steamid) { await env.DB.prepare("DELETE FROM advice_jobs WHERE char_key = ? AND run_id = ?").bind(d.ck, d.run).run(); d.error = "character gone"; return; }
       let S; try { S = JSON.parse(row.summary || "{}"); } catch (e) { S = {}; }
-      const profile = await getProfile(env, d.ck);
-      const g = await runJob(context, { ck: d.ck, steamid: j.steamid, lang: j.lang, runId: d.run, row, S, profile, hash: await hashOf(row.summary, j.lang, profile) });
+      const profile = await getProfile(env, d.ck), nospoil = await noSpoil(env, j.steamid);
+      const g = await runJob(context, { ck: d.ck, steamid: j.steamid, lang: j.lang, runId: d.run, row, S, profile, nospoil, hash: await hashOf(row.summary, j.lang, profile, nospoil) });
       d.ok = g.stored !== false;
     } catch (e) { d.error = await errText(e); console.error("advice queue", d.ck, d.error); }
   }));

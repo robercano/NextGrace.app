@@ -146,6 +146,17 @@ test("oauth + mcp: registration, consent, PKCE, tools, revocation", async () => 
   assert.match(ot, /^2 owned/); assert.match(ot, /Iron Helmet \(helm, weight 3\.8\)/); assert.match(ot, /Kaiden Helm \(helm, weight 4\.6, in the chest\)/);
   const ownW = await rpc("tools/call", { name: "owned_items", arguments: { char_key: CK, category: "weapon" } }); assert.match(ownW.result.content[0].text, /Heavy Dagger \+25 \(weapon\)/);
   const ch = await rpc("tools/call", { name: "get_character", arguments: { char_key: CK } }); assert.match(ch.result.content[0].text, /Armaduras que posee \(2 piezas.*Carga de equipo actual: 52\.3\/85\.9 = 61 % \(medium\); sin Great-Jar's Arsenal sería 52\.3\/72\.2 = 72 % \(heavy\).*cabeza: Iron Helmet \(3\.8\), Kaiden Helm \(4\.6\) \[cofre\]/);
+  // spoiler-free mode (account switch, PATCH /api/me): the tools leave out what the character hasn't discovered and say why
+  assert.equal((await j("/api/me", { method: "PATCH", body: { nospoil: "yes" } })).status, 400);
+  assert.equal((await j("/api/me", { method: "PATCH", body: { nospoil: true } })).status, 200); assert.equal((await j("/api/me")).body.user.nospoil, 1);
+  const initNs = await rpc("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "1" } }); assert.match(initNs.result.instructions, /spoiler-free mode ON/);
+  const bNs = (await rpc("tools/call", { name: "pending_bosses", arguments: { char_key: CK, region: "Limgrave" } })).result.content[0].text;
+  assert.doesNotMatch(bNs, /Tree Sentinel|Agheel/); assert.match(bNs, /\d+ more hidden by spoiler-free mode/); assert.match(bNs, /spoiler-free mode ON/);
+  const fNs = (await rpc("tools/call", { name: "find_places", arguments: { query: "midra", char_key: CK } })).result.content[0].text; assert.doesNotMatch(fNs, /Midra, Lord/); assert.match(fNs, /hidden by spoiler-free/);
+  const cNs = (await rpc("tools/call", { name: "get_character", arguments: { char_key: CK } })).result.content[0].text; assert.match(cNs, /^# Modo sin spoilers ACTIVADO/); assert.doesNotMatch(cNs, /✗Tree Sentinel/);
+  const mNs = (await rpc("tools/call", { name: "missing_items", arguments: { char_key: CK, category: "talisman", limit: 3 } })).result.content[0].text; assert.match(mNs, /hidden by spoiler-free mode/);
+  assert.equal((await j("/api/me", { method: "PATCH", body: { nospoil: false } })).status, 200);
+  assert.doesNotMatch((await rpc("tools/call", { name: "pending_bosses", arguments: { char_key: CK, region: "Limgrave" } })).result.content[0].text, /spoiler-free/, "off again: no filter, no note");
   const refreshed = await (await fetch(BASE + "/oauth/token", { method: "POST", body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: tok.refresh_token, client_id: reg.client_id }) })).json(); assert.ok(refreshed.access_token);
   const conns = await j("/api/connections"); assert.ok(conns.body.connections.some(c => c.client_id === reg.client_id));
   const rev = await j("/api/connections", { method: "POST", body: { action: "revoke", client_id: reg.client_id } }); assert.equal(rev.status, 200);
@@ -309,6 +320,28 @@ test("spoilers: the fog of war reveals what is near a grace touched or a boss be
   assert.equal(f.seen(G[0].x + S.RADIUS + 50, G[0].y, "tlb"), false, "beyond the radius");
   assert.equal(f.seen(B[0].x, B[0].y + 10, "Layer_SOTE"), true, "near a beaten boss");
   assert.equal(f.seen(null, null, "tlb"), false, "no position: not revealed by the fog");
+});
+
+test("spoilers: the account switch reaches the advisor (filtered context, rule, cache hash) and the Worker fog matches the site's", async () => {
+  const { makeFog, RADIUS } = await import("../functions/_spoilers.js");
+  const sb = { localStorage: { getItem: () => null, setItem() {}, removeItem() {} } }; sb.self = sb; vm.createContext(sb); vm.runInContext(readFileSync("src/spoilers.js", "utf8"), sb);
+  assert.equal(RADIUS, sb.Spoilers.RADIUS, "same radius on the Worker and the site");
+  const F = JSON.parse(readFileSync("data/flags.json", "utf8")), G = JSON.parse(readFileSync("tests/fixtures/graces_pos.json", "utf8")).graces, B = JSON.parse(readFileSync("tests/fixtures/bosses_pos.json", "utf8")).bosses;
+  const margit = F.bosses.find(b => b.name === "Margit, the Fell Omen"), g0 = F.graces.find(g => g.id === G[0].flag);
+  const fog = makeFog({ progress: { graces: [G[0].flag], bosses: [margit.id] } }, F, G, B, [{ x: G[0].x + 50, y: G[0].y, layer: "Layer_TLB", items: [{ id: 123 }] }]);
+  assert.equal(fog.grace(g0), true, "touched"); assert.equal(fog.boss(margit), true, "beaten"); assert.equal(fog.item(123), true, "item lying near a touched grace"); assert.equal(fog.item(456), false, "no position: hidden");
+  assert.equal(fog.region(margit.region), true, "region of a beaten boss counts as visited");
+  const midra = F.bosses.find(b => b.id === B[0].flag); assert.equal(fog.boss(midra), false, "far, other layer");
+  // the advisor: same switch, filtered context, rule in the system prompt, part of the cache hash
+  const A = "/api/advice/" + encodeURIComponent(CK);
+  const before = await j(A + "?lang=es"); assert.equal(before.body.stale, false);
+  await j("/api/me", { method: "PATCH", body: { nospoil: true } });
+  const ctx = await j(A + "?ctx=1"); assert.equal(ctx.body.nospoil, true); assert.match(ctx.body.context, /^# Modo sin spoilers ACTIVADO/); assert.match(ctx.body.context, /jefes pendientes en zonas aún sin descubrir, ocultos/);
+  assert.equal((await j(A + "?lang=es")).body.stale, true, "switching it makes the report stale");
+  await j("/api/me", { method: "PATCH", body: { nospoil: false } });
+  assert.equal((await j(A + "?lang=es")).body.stale, false, "off = the old hash again");
+  assert.doesNotMatch((await j(A + "?ctx=1")).body.context, /Modo sin spoilers/);
+  const { SYSTEM, SYSTEM_EN } = await import("../functions/api/advice/[char_key].js"); assert.match(SYSTEM, /Modo sin spoilers ACTIVADO/); assert.match(SYSTEM_EN, /Modo sin spoilers ACTIVADO/);
 });
 
 test("i18n: every Spanish key used in the pages has an English translation", () => {

@@ -945,11 +945,14 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     const q = ($("#askQ") && $("#askQ").value.trim()) || "";
     const pre = I18N.lang === "en" ? "You are my Elden Ring advisor. Below is the real state of my character, read from my save by Next Grace (nextgrace.app). Use it to answer; don't invent items I don't have. No story spoilers."
       : "Eres mi consejero de Elden Ring. Abajo va el estado real de mi personaje, leído de mi partida por Next Grace (nextgrace.app). Úsalo para responder; no inventes objetos que no tengo. Sin spoilers de la historia.";
+    // spoiler-free mode (account switch): the context already leaves out what the save hasn't discovered; say the rule too
+    const ns = !r.nospoil ? "" : " " + (I18N.lang === "en" ? "Spoiler-free mode: name only areas, bosses, NPCs and items that appear in the data, never others even if you know them; vague hints are fine."
+      : "Modo sin spoilers: nombra solo zonas, jefes, PNJ y objetos que aparecen en los datos, nunca otros aunque los conozcas; las pistas vagas sí valen.");
     let ctx = r.context || "";
     if (!full && ctx.length > ASK_URL_MAX) ctx = ctx.slice(0, ASK_URL_MAX) + "\n…";
     const rep = full && r.advice ? "\n\n" + (I18N.lang === "en" ? "Latest report from the site's advisor" : "Último informe del consejero del sitio") + ":\n" + r.advice : "";
     const ask = q ? "\n\n" + (I18N.lang === "en" ? "My question: " : "Mi pregunta: ") + q : "\n\n" + (I18N.lang === "en" ? "Say \"ready\" and wait for my question." : "Di «listo» y espera mi pregunta.");
-    return pre + "\n\n" + ctx + rep + ask;
+    return pre + ns + "\n\n" + ctx + rep + ask;
   }
   function wireAsk(c) {
     const a = $("#askClaude"), b = $("#askCopy"); if (!a) return;

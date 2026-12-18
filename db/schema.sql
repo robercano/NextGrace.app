@@ -6,7 +6,8 @@ CREATE TABLE IF NOT EXISTS users (
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
   last_seen TEXT NOT NULL DEFAULT (datetime('now')),
   -- advisor access (migration 003): unknown | unavailable | error | owner | private | none | requested | manual | denied
-  advisor TEXT NOT NULL DEFAULT 'unknown', advisor_checked_at TEXT, contact TEXT, advisor_note TEXT, advisor_requested_at TEXT, owns TEXT
+  advisor TEXT NOT NULL DEFAULT 'unknown', advisor_checked_at TEXT, contact TEXT, advisor_note TEXT, advisor_requested_at TEXT, owns TEXT,
+  nospoil INTEGER                              -- spoiler-free mode (migration 007): 1 on, 0 off, NULL never chosen
 );
 CREATE TABLE IF NOT EXISTS sessions (
   id TEXT PRIMARY KEY,                         -- random token (hashed)

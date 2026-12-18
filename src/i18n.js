@@ -152,7 +152,7 @@
     "ab.contact": "Contact address not published yet.",
     "Resumen": "Summary", "Responsable": "Data controller", "Qué datos tratamos y para qué": "What data we process and why", "Conservación y borrado": "Retention and deletion", "Tus derechos": "Your rights", "Marcadores de la comunidad": "Community markers", "Última actualización:": "Last updated:",
     "pv.s1": "Your save file is read in your browser and <b>never uploaded</b>. Without an account, the server stores nothing of yours.",
-    "pv.s2": "If you sign in with Steam, we store your public Steam identifier, your public name and avatar, a summary per character and what you add yourself (marks, markers, player profile, advisor reports).",
+    "pv.s2": "If you sign in with Steam, we store your public Steam identifier, your public name and avatar, a summary per character and what you add yourself (marks, markers, player profile, the spoiler-free switch, advisor reports).",
     "pv.s3": "No analytics, no ads, no third-party cookies. You can delete your account and all its data from the account sheet.",
     "pv.r1": "The data controller is the person who maintains this site, privately and not for profit. Contact for anything about your data:",
     "pv.d1": "<b>Without an account.</b> The <code>ER0000.sl2</code> file is parsed entirely in your browser. A summary of the last save you opened, your marks and your preferences (language, tab) are kept in your browser's local storage, on your device only; you can remove them by clearing the site's data. None of this reaches the server.",
@@ -233,7 +233,7 @@
     "Sin partida cargada": "No save loaded", "Abre tu .sl2 en la <a href=\"./\">ficha</a> y vuelve: verás gracias, jefes y objetos pendientes.": "Open your .sl2 in the <a href=\"./\">sheet</a> and come back: you'll see pending graces, bosses and items.",
     "Capa": "Layer", "Marcadores del mapa interactivo de": "Markers from the interactive map of", "Mapa: idea de MapGenie, datos propios.": "",
     // spoiler-free mode (src/spoilers.js)
-    "Modo sin spoilers": "Spoiler-free mode", "Oculta lo que tu partida aún no ha descubierto": "Hides what your save has not discovered yet", "activado": "on", "desactivado": "off",
+    "Modo sin spoilers": "Spoiler-free mode", "Oculta lo que tu partida aún no ha descubierto, también al consejero y al conector MCP": "Hides what your save has not discovered yet, also from the advisor and the MCP connector", "activado": "on", "desactivado": "off",
     "Mostrar": "Show", "Mostrar todo": "Show all", "Nada pendiente a la vista.": "Nothing pending in sight.",
     "{0} pendientes ocultos: están en zonas que tu partida aún no ha descubierto (modo sin spoilers).": "{0} pending hidden: they are in areas your save has not discovered yet (spoiler-free mode).",
     "{0} pasos más, ocultos por el modo sin spoilers.": "{0} more steps, hidden by spoiler-free mode.",

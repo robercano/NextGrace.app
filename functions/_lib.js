@@ -22,7 +22,7 @@ let schemaReady = null;
 export function ensureSchema(env) {
   if (!env.DB) return Promise.resolve();
   return schemaReady = schemaReady || (async () => {
-    const cols = [["advisor", "TEXT NOT NULL DEFAULT 'unknown'"], ["advisor_checked_at", "TEXT"], ["contact", "TEXT"], ["advisor_note", "TEXT"], ["advisor_requested_at", "TEXT"], ["owns", "TEXT"]];
+    const cols = [["advisor", "TEXT NOT NULL DEFAULT 'unknown'"], ["advisor_checked_at", "TEXT"], ["contact", "TEXT"], ["advisor_note", "TEXT"], ["advisor_requested_at", "TEXT"], ["owns", "TEXT"], ["nospoil", "INTEGER"]]; // nospoil: spoiler-free mode (1/0, NULL = never chosen; functions/_spoilers.js)
     for (const [c, t] of cols) { try { await env.DB.prepare(`ALTER TABLE users ADD COLUMN ${c} ${t}`).run(); } catch (e) { if (!/duplicate column/i.test(String(e && e.message))) { schemaReady = null; throw e; } } }
   })();
 }
@@ -37,7 +37,7 @@ export async function getUser(context) {
   const tok = cookies(request).tl_session; if (!tok || !env.DB) return null;
   await ensureSchema(env);
   const id = await sha256(tok);
-  const row = await env.DB.prepare("SELECT u.steamid, u.name, u.avatar, u.role, u.advisor, u.owns, u.advisor_checked_at, u.contact, u.advisor_requested_at, u.created_at FROM sessions s JOIN users u ON u.steamid = s.steamid WHERE s.id = ? AND s.expires_at > datetime('now')").bind(id).first();
+  const row = await env.DB.prepare("SELECT u.steamid, u.name, u.avatar, u.role, u.advisor, u.owns, u.advisor_checked_at, u.contact, u.advisor_requested_at, u.created_at, u.nospoil FROM sessions s JOIN users u ON u.steamid = s.steamid WHERE s.id = ? AND s.expires_at > datetime('now')").bind(id).first();
   if (!row) return null;
   const admins = (env.ADMIN_STEAMIDS || "").split(",").map(s => s.trim()).filter(Boolean);
   if (admins.includes(row.steamid)) row.role = "admin";

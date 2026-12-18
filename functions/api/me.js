@@ -1,12 +1,20 @@
 // GET    /api/me → current user (or null) + their characters.
+// PATCH  /api/me  body { nospoil: bool } → account preferences (spoiler-free mode: the advisor and the MCP follow it).
 // DELETE /api/me → delete the account and everything linked to it (privacy.html describes exactly this):
 //   users, sessions, characters + history + sheets, routes, player profiles, marks, advice + advice_log, pending/rejected markers.
 //   Approved markers stay on the community map, re-attributed to the placeholder user "deleted" (markers.author is NOT NULL).
-import { handler, getUser, requireUser, json, setCookie } from "../_lib.js";
+import { handler, getUser, requireUser, readJson, json, bad, setCookie } from "../_lib.js";
 export const onRequestGet = handler(async context => {
   const u = await getUser(context); if (!u) return json({ user: null });
   const { results } = await context.env.DB.prepare("SELECT char_key, name, level, class, playtime, summary, updated_at FROM characters WHERE owner = ? ORDER BY updated_at DESC").bind(u.steamid).all();
   return json({ user: u, characters: results.map(r => ({ ...r, summary: r.summary ? JSON.parse(r.summary) : null })) });
+});
+
+export const onRequestPatch = handler(async context => {
+  const u = await requireUser(context); const b = await readJson(context.request, 4096);
+  if (typeof b.nospoil !== "boolean") return bad("nospoil must be true or false", 400);
+  await context.env.DB.prepare("UPDATE users SET nospoil = ? WHERE steamid = ?").bind(b.nospoil ? 1 : 0, u.steamid).run();
+  return json({ ok: true, nospoil: b.nospoil });
 });
 
 export const onRequestDelete = handler(async context => {

@@ -274,6 +274,15 @@ qué falló (eso abre el arreglo).
   todo"). En Misiones de NPC, al desplegar una solo salen los pasos hechos y el siguiente. En la Guía, un resumen de lore
   sale tapado hasta pulsar "Mostrar". Dime si el radio (lo que cuenta como "cerca" de una gracia) se queda corto o largo.
 
+- [ ] **Sin spoilers también en el consejero y en Claude (MCP)** (`tl-v195`, 2026-12-18). Con sesión iniciada, abre la web:
+  si ya tenías el modo activado en ese navegador, se guarda solo en tu cuenta (compruébalo en otro dispositivo o en el mapa:
+  el interruptor sale igual). Consejero: con el modo activo, el informe sale como "desactualizado"; regenéralo y mira que no
+  nombre jefes, zonas ni PNJ que no hayas visto (pistas vagas sí, tipo "hay un jefe opcional cerca de…") y que la ruta solo
+  use sitios conocidos. "Pregunta tú a una IA" → Copiar: el texto empieza con la regla y el contexto con "# Modo sin
+  spoilers ACTIVADO". En Claude con el conector: `pending_bosses`, `missing_items` y `find_places` solo devuelven lo de
+  tus zonas descubiertas y dicen cuántos ocultan; pregúntale "¿qué jefes me quedan?" y mira que no se salga de ahí.
+  Desactiva el modo y comprueba que todo vuelve a salir.
+
 ### Prioridad media
 
 - [ ] **Textos de ubicación que solo puedes dar tú** (hilo "Review unsure location texts"): dónde se consigue cada uno de
@@ -737,8 +746,16 @@ from R2 under `/gamedata/`, like the icons):
     from `gamedata/graces_pos.json` / `bosses_pos.json`; graces/bosses without a position fall back to the regions visited,
     unique items to `pickups_pos.json`). Hides pending bosses, graces and unique items outside it in Progress ("🔒 N
     ocultos" + "Mostrar" per list), pending map pins outside it ("Mostrar todo" for the visit), future quest steps (only done
-    + next) and the guide's lore summaries (behind "Mostrar"). Done things, counters and % always show. Not yet: the advisor
-    and the MCP connector (they only avoid story spoilers by prompt); maybe hide pending Steam achievement names.
+    + next) and the guide's lore summaries (behind "Mostrar"). Done things, counters and % always show. Maybe later: hide
+    pending Steam achievement names.
+  - [x] Spoiler-free mode in the advisor and the MCP (2026-12-18, `tl-v195`, PROMPT_VERSION 13): the switch is stored in the
+    account (`users.nospoil`, `PATCH /api/me`; account wins, an account that never chose takes the browser's choice).
+    `functions/_spoilers.js` = the same fog on the Worker. Advisor context: pending bosses/graces outside the fog, unvisited
+    regions, NPC quests not started and progression zones not reached are left out and counted; header + rule "name only
+    what the data shows, vague hints OK"; the switch is part of the report hash (toggling makes it stale). MCP: get_character,
+    pending_bosses, pending_graces, missing_items (items by pickup position, blessings by nearest grace) and find_places
+    (optional char_key) filter the same way; `initialize` and every answer carry the no-spoilers note. "Pregunta tú a una
+    IA" adds the rule too.
   - [ ] Sharing: a public link to a build or to the progress, without personal data.
   - [ ] NG+ and respec planner: what to do before finishing the playthrough (missable items, quest locks) and how many
     Larval Tears are left.

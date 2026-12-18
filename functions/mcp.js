@@ -4,10 +4,15 @@
 //
 // Tools (all take char_key from list_characters unless noted): list_characters · get_character · get_report · pending_bosses ·
 // pending_graces · owned_items · missing_items · find_places · get_route · set_route · add_stop · mark_stop · clear_route
+//
+// Spoiler-free mode (the site's menu switch, stored in the account: functions/_spoilers.js): get_character, pending_bosses,
+// pending_graces, missing_items and find_places leave out what the character has not discovered (counted as hidden), the
+// initialize instructions say so and every tool answer ends with MCP_NOTE.
 import { json } from "./_lib.js";
 import { bearerUser } from "./_oauth.js";
 import { buildContext } from "./api/advice/[char_key].js";
 import { getProfile } from "./_profile.js";
+import { noSpoil, loadFog, MCP_NOTE } from "./_spoilers.js";
 import { stopIndex, cleanStops, getRoute, putRoute, ensureRoutes, MAX_STOPS } from "./_routes.js";
 
 const PROTOCOL = "2025-06-18", VERSION = "1.0";
@@ -23,7 +28,7 @@ const TOOLS = [
   { name: "pending_graces", description: "Sites of grace not yet discovered, by region. Optional region filter (substring).", inputSchema: { type: "object", properties: { char_key: { type: "string" }, region: { type: "string" } }, required: ["char_key"] } },
   { name: "owned_items", description: "Items the character owns (inventory and chest), by category: weapons (with upgrade level), armor (helms, chest armor, gauntlets, greaves, with weight), talismans, ashes, spells, key items. Filter by category (weapon, shield, armor, helm, chest, gauntlets, greaves, talisman, ash of war, spirit ash, sorcery, incantation, key item), by a text query on the name, and limit (default 60). For armor this is the full list; get_character only names the equipped set.", inputSchema: { type: "object", properties: { char_key: { type: "string" }, category: { type: "string" }, query: { type: "string" }, limit: { type: "integer" } }, required: ["char_key"] } },
   { name: "missing_items", description: "Collectible items the character does not own (weapons, armor, talismans, ashes, spells, key items) with where to find them. Filter by category (weapon, shield, armor, talisman, ash of war, spirit ash, sorcery, incantation, key item; or 'scadutree fragment' / 'revered spirit ash' for the DLC blessing items not yet picked up, each spot by its nearest grace), by a text query on the name or location (e.g. a region or dungeon name), and limit (default 40).", inputSchema: { type: "object", properties: { char_key: { type: "string" }, category: { type: "string" }, query: { type: "string" }, limit: { type: "integer" } }, required: ["char_key"] } },
-  { name: "find_places", description: "Search the map's places, graces and bosses by name. Use it to get exact names for route stops. Returns name, kind and map layer (overworld / underground / DLC).", inputSchema: { type: "object", properties: { query: { type: "string" }, limit: { type: "integer" } }, required: ["query"] } },
+  { name: "find_places", description: "Search the map's places, graces and bosses by name. Use it to get exact names for route stops. Returns name, kind and map layer (overworld / underground / DLC). With spoiler-free mode on, only places the character (char_key, else the one updated last) has discovered.", inputSchema: { type: "object", properties: { query: { type: "string" }, limit: { type: "integer" }, char_key: { type: "string" } }, required: ["query"] } },
   { name: "get_route", description: "The character's current route on the map (ordered stops, done flags, who wrote it).", inputSchema: { type: "object", properties: { char_key: { type: "string" } }, required: ["char_key"] } },
   { name: "set_route", description: "Replace the character's route on the map: an ordered list of 1–12 stops. Each stop needs the exact English name of a site of grace, boss or map place (use find_places) and a short 'why'. The user sees it on nextgrace.app → Map within 30 seconds.", inputSchema: { type: "object", properties: { char_key: { type: "string" }, title: { type: "string" }, stops: { type: "array", items: { type: "object", properties: { name: { type: "string" }, why: { type: "string" } }, required: ["name"] } } }, required: ["char_key", "stops"] } },
   { name: "add_stop", description: "Append one stop to the character's route (or insert at a position, 0-based).", inputSchema: { type: "object", properties: { char_key: { type: "string" }, name: { type: "string" }, why: { type: "string" }, position: { type: "integer" } }, required: ["char_key", "name"] } },
@@ -35,17 +40,22 @@ const TOOLS = [
 // minus the ones the save has picked up (summary progress.bless, since tl-v192)
 const BLESS = [[1075751824, "Scadutree Fragment", "scadutree", "scadutree", 20], [1075751924, "Revered Spirit Ash", "revered", "revered", 10]];
 const HOW_EN = { chest: "chest", ground: "on the ground", drop: "enemy drop", boss: "boss reward" };
-function blessingsMissing(row, F, filter) {
+function blessingsMissing(row, F, filter, fog) {
   const P = row.S.progress || {}; if (!Array.isArray(P.bless)) return "This character's summary predates blessing tracking: ask the user to open the save again (or let the desktop companion upload it).";
-  const got = new Set(P.bless), region = new Map(F.graces.map(g => [g.name, g.region])), out = [];
+  const got = new Set(P.bless), region = new Map(F.graces.map(g => [g.name, g.region])), graceBy = new Map(F.graces.map(g => [g.name, g])), out = [];
+  const shown = x => { if (!fog) return true; const g = graceBy.get(x[2]); return !!g && fog.grace(g); }; // spoiler-free: spots near a grace in the fog
   const which = BLESS.filter(b => !/scadu|revered/.test(filter) || filter.includes(b[2]));
   for (const [id, name, , lvlKey, max] of which) { const all = (F.blessings || {})[id] || [], left = all.filter(x => !got.has(x[0]));
     const tot = all.reduce((s, x) => s + x[1], 0), miss = left.reduce((s, x) => s + x[1], 0), lvl = (row.S.blessings || {})[lvlKey];
     out.push(`${name}: ${tot - miss}/${tot} picked up${typeof lvl === "number" ? `, blessing ${lvl}/${max}` : ""}. ${miss ? `${miss} left:` : "All found."}`);
-    for (const [, n, near, how] of left) out.push(`- ${n > 1 ? n + "× " : ""}${HOW_EN[how] || how} near the ${near} grace (${region.get(near) || "Land of Shadow"})`); }
+    const vis = left.filter(shown), nh = left.length - vis.length;
+    for (const [, n, near, how] of vis) out.push(`- ${n > 1 ? n + "× " : ""}${HOW_EN[how] || how} near the ${near} grace (${region.get(near) || "Land of Shadow"})`);
+    if (nh) out.push(`- ${nh} more spot${nh > 1 ? "s" : ""} hidden by spoiler-free mode (areas not discovered yet)`); }
   return out.join("\n") + "\n(Use the grace names as route stops. Enemy drops sit at an approximate spot.)";
 }
 
+const NO_NOTE = new Set(["list_characters", "get_route", "mark_stop", "clear_route"]); // answers that can't spoil: no reminder
+const hidden = n => n ? ` (${n} more hidden by spoiler-free mode: outside the areas this character has discovered)` : "";
 const rpc = (id, result) => ({ jsonrpc: "2.0", id, result });
 const rpcErr = (id, code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
 const text = (s, isError) => ({ content: [{ type: "text", text: s }], isError: !!isError });
@@ -74,12 +84,13 @@ class RpcError extends Error { constructor(code, message) { super(message); this
 
 async function handle(context, u, method, params) {
   switch (method) {
-    case "initialize": return { protocolVersion: PROTOCOL, capabilities: { tools: { listChanged: false } }, serverInfo: { name: "Next Grace", version: VERSION }, instructions: "Next Grace holds summaries of the user's Elden Ring characters read from their PC save. Start with list_characters, then get_character for the one they mean. Item, boss and place names are the English ones (as on the wiki). To draw a route on the user's map use find_places for exact names and prefer the ones marked 'pinned' (many sites of grace have no coordinates in the map data: pick the dungeon, church, ruin or boss next to them instead), then set_route. Avoid story spoilers." };
+    case "initialize": return { protocolVersion: PROTOCOL, capabilities: { tools: { listChanged: false } }, serverInfo: { name: "Next Grace", version: VERSION }, instructions: "Next Grace holds summaries of the user's Elden Ring characters read from their PC save. Start with list_characters, then get_character for the one they mean. Item, boss and place names are the English ones (as on the wiki). To draw a route on the user's map use find_places for exact names and prefer the ones marked 'pinned' (many sites of grace have no coordinates in the map data: pick the dungeon, church, ruin or boss next to them instead), then set_route. Avoid story spoilers." + ((await noSpoil(context.env, u.steamid)) ? " " + MCP_NOTE : "") };
     case "ping": return {};
     case "tools/list": return { tools: TOOLS };
     case "tools/call": {
       const fn = tools[params.name]; if (!fn) throw new RpcError(-32602, "unknown tool: " + params.name);
-      try { return text(await fn(context, u, params.arguments || {})); }
+      u.nospoil = await noSpoil(context.env, u.steamid); // per call: the user may switch it mid-conversation
+      try { const out = await fn(context, u, params.arguments || {}); return text(u.nospoil && !NO_NOTE.has(params.name) ? out + "\n\n(" + MCP_NOTE + ")" : out); }
       catch (e) { if (e instanceof ToolError) return text(e.message, true); throw e; }
     }
     default: throw new RpcError(-32601, "method not found: " + method);
@@ -98,6 +109,18 @@ const needWrite = u => { if (!u.scope.includes("write")) throw new ToolError("th
 const regionOk = (r, f) => !f || String(r || "").toLowerCase().includes(String(f).toLowerCase());
 const hours = s => Math.round((s || 0) / 360) / 10;
 
+// spoiler-free find_places: a grace or boss shows when done or in the fog; a place when its position is in the fog or (region
+// labels) its region has been visited. The fog of char_key when given, else of the account's most recently updated character.
+async function placeFilter(context, u, ck) {
+  const r = ck ? await charRow(context, u, ck) : await context.env.DB.prepare("SELECT summary FROM characters WHERE owner = ? ORDER BY updated_at DESC LIMIT 1").bind(u.steamid).first();
+  const S = r ? r.S || JSON.parse(r.summary || "{}") : {}, F = await asset(context, "/data/flags.json"), fog = await loadFog(context.env, S, F);
+  const lc = s => String(s || "").toLowerCase(), gr = new Map(F.graces.map(g => [lc(g.name), g])), bo = new Map(F.bosses.map(b => [lc(b.name), b]));
+  return v => { const k = lc(v.name);
+    if (v.kind === "grace" && gr.has(k)) return fog.grace(gr.get(k));
+    if (v.kind === "boss" && bo.has(k)) return fog.boss(bo.get(k));
+    return v.pos ? fog.seen(v.pos.x, v.pos.y, v.pos.l) || fog.region(v.name) : fog.region(v.name); };
+}
+
 const tools = {
   async list_characters(context, u) {
     const { results } = await context.env.DB.prepare("SELECT char_key, name, level, class, playtime, updated_at FROM characters WHERE owner = ? ORDER BY updated_at DESC").bind(u.steamid).all();
@@ -107,7 +130,7 @@ const tools = {
   async get_character(context, u, a) {
     const row = await charRow(context, u, a.char_key);
     const [FLAGS, PROG] = await Promise.all([asset(context, "/data/flags.json"), asset(context, "/data/progression.json")]);
-    return buildContext(row, row.S, FLAGS, PROG, await getProfile(context.env, a.char_key)) + "\n\n(Labels in this data are in Spanish; the names of items, bosses and places are the English ones.)";
+    return buildContext(row, row.S, FLAGS, PROG, await getProfile(context.env, a.char_key), u.nospoil ? await loadFog(context.env, row.S, FLAGS) : null) + "\n\n(Labels in this data are in Spanish; the names of items, bosses and places are the English ones.)";
   },
   async get_report(context, u, a) {
     const row = await charRow(context, u, a.char_key);
@@ -116,15 +139,17 @@ const tools = {
   },
   async pending_bosses(context, u, a) {
     const row = await charRow(context, u, a.char_key); const F = await asset(context, "/data/flags.json"); const done = new Set((row.S.progress || {}).bosses || []);
-    const by = {}; for (const b of F.bosses) { if (done.has(b.id) || !regionOk(b.region, a.region)) continue; (by[b.region] = by[b.region] || []).push(`${b.name}${b.type === "main" ? " [main]" : ""}${b.rem ? " [remembrance]" : ""}`); }
-    const keys = Object.keys(by); if (!keys.length) return "No pending bosses" + (a.region ? ` in "${a.region}"` : "") + ".";
-    return keys.map(r => `${r} (${by[r].length}):\n  ${by[r].join("\n  ")}`).join("\n");
+    const fog = u.nospoil ? await loadFog(context.env, row.S, F) : null; let nHid = 0;
+    const by = {}; for (const b of F.bosses) { if (done.has(b.id) || !regionOk(b.region, a.region)) continue; if (fog && !fog.boss(b)) { nHid++; continue; } (by[b.region] = by[b.region] || []).push(`${b.name}${b.type === "main" ? " [main]" : ""}${b.rem ? " [remembrance]" : ""}`); }
+    const keys = Object.keys(by); if (!keys.length) return "No pending bosses" + (a.region ? ` in "${a.region}"` : "") + (fog ? " in the areas discovered so far" : "") + "." + hidden(nHid);
+    return keys.map(r => `${r} (${by[r].length}):\n  ${by[r].join("\n  ")}`).join("\n") + hidden(nHid);
   },
   async pending_graces(context, u, a) {
     const row = await charRow(context, u, a.char_key); const F = await asset(context, "/data/flags.json"); const seen = new Set((row.S.progress || {}).graces || []);
-    const by = {}; for (const g of F.graces) { if (seen.has(g.id) || !regionOk(g.region, a.region)) continue; (by[g.region] = by[g.region] || []).push(g.name); }
-    const keys = Object.keys(by); if (!keys.length) return "No pending graces" + (a.region ? ` in "${a.region}"` : "") + ".";
-    return keys.map(r => `${r} (${by[r].length}): ${by[r].join("; ")}`).join("\n");
+    const fog = u.nospoil ? await loadFog(context.env, row.S, F) : null; let nHid = 0;
+    const by = {}; for (const g of F.graces) { if (seen.has(g.id) || !regionOk(g.region, a.region)) continue; if (fog && !fog.grace(g)) { nHid++; continue; } (by[g.region] = by[g.region] || []).push(g.name); }
+    const keys = Object.keys(by); if (!keys.length) return "No pending graces" + (a.region ? ` in "${a.region}"` : "") + (fog ? " in the areas discovered so far" : "") + "." + hidden(nHid);
+    return keys.map(r => `${r} (${by[r].length}): ${by[r].join("; ")}`).join("\n") + hidden(nHid);
   },
   async owned_items(context, u, a) {
     const row = await charRow(context, u, a.char_key); const DB = await asset(context, "/data/items.json");
@@ -148,29 +173,32 @@ const tools = {
     for (const id of row.S.haveKeys || []) { const e = DB.items[id] || DB.items[Math.floor(id / 10000) * 10000]; if (e) have.add(e.n.replace(/\s\+\d+$/, "").toLowerCase()); }
     for (const n of row.S.spentItems || []) have.add(String(n).toLowerCase()); // key items used up or handed to an NPC: obtained
     const cat = (a.category || "").toLowerCase(), q = (a.query || "").toLowerCase(), limit = Math.min(Math.max(a.limit | 0 || 40, 1), 200);
-    if (/scadu|revered|bless|fragment/.test(cat) || /scadu|revered|bless/.test(q)) return blessingsMissing(row, await asset(context, "/data/flags.json"), cat + " " + q);
+    const FL = await asset(context, "/data/flags.json"), fog = u.nospoil ? await loadFog(context.env, row.S, FL, { items: true }) : null;
+    if (/scadu|revered|bless|fragment/.test(cat) || /scadu|revered|bless/.test(q)) return blessingsMissing(row, FL, cat + " " + q, fog);
     const catKeys = Object.keys(CAT_LABEL).filter(k => !cat || CAT_LABEL[k].includes(cat) || k.includes(cat) || (cat === "armor" && ["head", "chest", "arms", "legs"].includes(k)));
-    const out = [];
+    const out = []; let nHid = 0;
     for (const [id, e] of Object.entries(DB.items)) {
       if (e.f || !CATALOG_CATS.has(e.c) || !catKeys.includes(e.c)) continue;
       if (e.k === "weapon" && (+id) % 10000) continue; if (e.c === "ashes" && /\s\+\d+$/.test(e.n)) continue;
       if (have.has(e.n.toLowerCase())) continue;
       const loc = (e.loc || "").replace(/\s+/g, " ").trim();
       if (q && !e.n.toLowerCase().includes(q) && !loc.toLowerCase().includes(q)) continue;
+      if (fog && !fog.item(id)) { nHid++; continue; } // spoiler-free: only items lying in the areas discovered (as the site's Progress tab)
       out.push(`- ${e.n} (${CAT_LABEL[e.c]}${e.dlc ? ", DLC" : ""})${loc ? ": " + loc.slice(0, 220) : ""}`);
     }
-    if (!out.length) return "Nothing missing for that filter.";
-    return `${out.length} missing${out.length > limit ? `, first ${limit}` : ""}:\n` + out.slice(0, limit).join("\n");
+    if (!out.length) return (fog ? "Nothing missing in the areas discovered so far for that filter." : "Nothing missing for that filter.") + hidden(nHid);
+    return `${out.length} missing${fog ? " in the areas discovered so far" : ""}${out.length > limit ? `, first ${limit}` : ""}:\n` + out.slice(0, limit).join("\n") + hidden(nHid);
   },
   async find_places(context, u, a) {
     const idx = await stopIndex(context);
+    const vis = u.nospoil ? await placeFilter(context, u, a.char_key) : null; let nHid = 0;
     const q = String(a.query || "").toLowerCase().trim(); if (!q) throw new ToolError("query is required");
     const limit = Math.min(Math.max(a.limit | 0 || 15, 1), 50);
     const rows = [];
-    for (const v of idx.values()) { if (!v.name.toLowerCase().includes(q)) continue;
+    for (const v of idx.values()) { if (!v.name.toLowerCase().includes(q)) continue; if (vis && !vis(v)) { nHid++; continue; }
       rows.push({ pinned: v.pinned, line: `- ${v.name} (${v.kind}${v.pinned ? ", " + v.layer + ", pinned" : ", no coordinates: listed but not pinned"})` }); }
     rows.sort((a, b) => b.pinned - a.pinned); const out = rows.slice(0, limit).map(r => r.line);
-    return out.length ? out.join("\n") + "\n(Prefer pinned names for route stops; a stop without coordinates is shown in the list but not on the map.)" : "No place matches.";
+    return (out.length ? out.join("\n") + "\n(Prefer pinned names for route stops; a stop without coordinates is shown in the list but not on the map.)" : "No place matches" + (vis ? " among the places discovered so far." : ".")) + hidden(nHid);
   },
   async get_route(context, u, a) {
     const row = await charRow(context, u, a.char_key); const r = await getRoute(context.env, row.char_key);
