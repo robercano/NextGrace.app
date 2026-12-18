@@ -33,7 +33,8 @@ EXPECTED = {2010000: 50, 2010100: 25}  # what the game holds (the in-game blessi
 # Enemy drops cross-checked by hand (18 Dec 2026, fextralife "Scadutree Fragment" location table; facts only): the drop sits
 # relative to a grace (dx, dy in map px; y grows northwards). The tile fit alone named the wrong grace for these.
 HAND = {2047417995: ("Scorched Ruins", 60, 15),      # Shadowpot (pot-bearing shadow that runs away), east of the grace, by the graveyard
-        2044417995: ("Cliffroad Terminus", -120, -60)}  # Shadowpot among shadows and a dog, in the graves southwest of the grace
+        2044417995: ("Cliffroad Terminus", -120, -60),  # Shadowpot among shadows and a dog, in the graves southwest of the grace
+        2047397070: ("Cerulean Coast West", 40, 130)}  # body in a small cave north of the grace, past the glow worms (powerpyx, gamerguides)
 
 
 def main():
