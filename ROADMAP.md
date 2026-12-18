@@ -39,7 +39,7 @@ qué falló (eso abre el arreglo).
   su nombre: debe salir "Jefe"). Una gracia sin coordenadas cae en el pin de su zona; un objeto sin posición extraída del
   juego sigue yendo a la wiki directamente.
 
-- [ ] **Gracias de Leyndell tras las cenizas** (`tl-v190`, 2026-12-17). Al arder Leyndell el juego borra las gracias de la
+- [ ] **Gracias de Leyndell tras las cenizas** (`tl-v194`, 2026-12-17). Al arder Leyndell el juego borra las gracias de la
   Royal Capital y enciende las de la Ashen Capital; ahora, en cuanto hay una gracia de la Ashen Capital, las 9 de la Royal
   Capital cuentan como hechas (también las 4 que no tienen pareja en cenizas: ya no se pueden alcanzar y el save no dice cuáles
   visitaste). Se aplica al volver a leer el save (el companion lo hace solo en cuanto el juego guarda). Mira Progreso →
@@ -65,6 +65,10 @@ qué falló (eso abre el arreglo).
   Bell Bearing [1]", "cuando ya tengas el tuyo", "si no lo conseguiste en su sitio"); comprueba que cuadra con lo que ves
   en la Roundtable. Nuevas páginas: Melina (Spectral Steed Whistle), Ancient Dragon Florissax (pin en el Grand Altar of
   Dragon Communion, enlace a su misión) y Mausoleo errante (duplicar recuerdos; aún sin sitio en el mapa).
+- [ ] **Husks: Glintstone Scrap y Reverse-Bladed Sword** (`tl-v194`, 2026-12-18). En la página de las Twin Maiden Husks,
+  Glintstone Scrap dice «al darles la Smithing-Stone Miner's Bell Bearing [1] o Somberstone Miner's Bell Bearing [1]» y
+  Reverse-Bladed Sword «añadido con la Tarnished Edition» (igual que el set Steel, la Hefty Scimitar y el set Silver
+  Grooved en sus comerciantes). Comprueba en el juego que la Scrap aparece con solo una de las dos campanas.
 
 - [ ] **Jefes en su arena** (`tl-v186`, 2026-12-17). Los 154 jefes salen ahora en el sitio donde los pone el juego (leído
   de sus mapas), no en la gracia o el centro de la región. Mira en el mapa, capa Jefes: Divine Beast Dancing Lion junto a
@@ -599,8 +603,12 @@ from R2 under `/gamedata/`, like the icons):
     (quest link, pin at the Grand Altar, gifts) and Wandering Mausoleum (the seven t603 scripts: remembrance duplication,
     two without demigods); overlapping ranges list a row once (Seluvis had 3 duplicates). The other shop scripts with no
     placed NPC (rows 123000+, 600401+, 600501+, 122050+, 129050+) have no rows in ShopLineupParam (cut content) and
-    t000001000's 111000+ is "Alter garment" at graces, not a shop. Still open: Glintstone Scrap and Reverse-Bladed Sword at
-    the Husks stay "after a condition" (no event sets their flags); the mausoleums' positions need the map files (Hoppie).
+    t000001000's 111000+ is "Alter garment" at graces, not a shop. `tl-v194`: the last two Husks rows
+    are named too: Glintstone Scrap opens with Smithing-Stone Miner's [1] or Somberstone Miner's Bell Bearing [1] (the
+    Husks' own talk script sets 11109781 from either flag), and flag 6953 (Reverse-Bladed Sword at the Husks, plus the Steel
+    set, Hefty Scimitar and Silver Grooved set at three merchants) is never set by events or talk: it marks the content added
+    with the Tarnished Edition update (common event 6911 removes it when off; wiki: no other condition). Still open: the
+    mausoleums' positions need the map files (Hoppie).
     Pending Rob's check.
   - [x] 3. Quests: 43 NPCs in `quests.json` (ROADMAP item 9, tl-v139–tl-v145).
   - [ ] 4. Boss and place pages (enemies and bosses with positions, ROADMAP item 8).

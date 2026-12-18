@@ -48,7 +48,7 @@
     "Tiendas y personajes": "Shops & characters", "Buscar personaje o tienda…": "Search a character or shop…", "Nada con ese nombre.": "Nothing by that name.",
     "Lo vende: {0}.": "Sold by: {0}.", "Te lo da: {0}.": "Given by: {0}.", "a cambio de {0}": "in exchange for {0}", "{0} runas": "{0} runes",
     "corazón(es) de dragón": "Dragon Heart(s)", "fragmento(s) de luz estelar": "Starlight Shard(s)", "ceniza(s) de guerra perdida(s)": "Lost Ashes of War", "corazón de Bayle": "Heart of Bayle",
-    "{0} unidades": "{0} in stock", "sin límite": "unlimited", "tras una condición": "after a condition", "cuando ya tengas el tuyo": "once you have your own", "si no lo conseguiste en su sitio": "if you missed it where it is found", "al darles la {0}": "once given {0}", "tras vencer a {0}": "after beating {0}",
+    "{0} unidades": "{0} in stock", "sin límite": "unlimited", "tras una condición": "after a condition", "cuando ya tengas el tuyo": "once you have your own", "si no lo conseguiste en su sitio": "if you missed it where it is found", "al darles la {0}": "once given {0}", "añadido con la Tarnished Edition": "added with the Tarnished Edition", " o ": " or ", "tras vencer a {0}": "after beating {0}",
     "Sitio {0}": "Spot {0}", "También aparece como": "Also appears as", "Aparece en {0} sitios a lo largo del juego:": "Appears in {0} places over the game:", "Dónde está:": "Where:",
     "cerca de {0}": "near {0}", "Tiene misión.": "Has a quest.", "Ver en Progreso → Misiones de NPC": "See in Progress → NPC quests", "Vende": "Sells",
     "Precios y existencias: datos del juego (ShopLineupParam), versión actual.": "Prices and stock: game data (ShopLineupParam), current version.",

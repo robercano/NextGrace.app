@@ -22,7 +22,8 @@ Output: <assets>/gamedata/npcguide.json (served as /gamedata/npcguide.json, see 
 item = data/items.json id; currency: "r" runes, "dh" dragon hearts, "ss" starlight shards, "la" lost ashes of war,
 "bh" Heart of Bayle, or an exchange "x:<item id>[*n]"; quantity -1 = unlimited; after = boss name, or 1 (another
 condition), or 0; the Twin Maiden Husks' own rows say what unlocks them: "bb:<item>" (that Bell Bearing given to them), "got"
-(sold again once you got the original) or "miss" (sold if you skipped it where it is found).
+(sold again once you got the original) or "miss" (sold if you skipped it where it is found); "bb:<a>|<b>" = either Bell Bearing; "upd" = content added with the
+Tarnished Edition update (any merchant).
 EXTRA: pages with no placed NPC in the map files (Melina, Florissax, the Wandering Mausoleums' remembrance duplication), with
 a short note of our own ("note": {"es", "en"}) and the spots we can take from other game data.
 NPC ↔ shop: a shop range belongs to the NPC whose talk scripts open it; a range opened by several NPCs (template code in a
@@ -103,7 +104,8 @@ def extras(J, names, npcs):
 
 def husk_conditions():
     """Release flags of the Twin Maiden Husks' own stock → what unlocks each row: "bb:<goods id>" (that Bell Bearing),
-    "got" (sold again once you have the original) or "miss" (sold if you skipped it where it is found). From the
+    "got" (sold again once you have the original) or "miss" (sold if you skipped it where it is found); "bb:<a>|<b>" = either Bell Bearing; "upd" = content added with the
+Tarnished Edition update (any merchant). From the
     Roundtable Hold events (m11_10_00_00) and common event 60701, which turns on 111097NN per Bell Bearing; the Bell
     Bearing of each flag follows the goods ids (111097NN ↔ 89NN, 1110979N ↔ 200890N in the DLC), checked by hand against
     what each row sells (smithing stones ↔ Smithing-Stone Miner's, Rada Fruit ↔ Herbalist's, String ↔ String-Seller's…)."""
@@ -121,7 +123,14 @@ def husk_conditions():
         for ins in rt.get(eid, {}).get("instrs", []):
             if ins[0] == 2003 and ins[1] == 66 and 11109770 <= ins[2][1] < 11109785 and ins[2][2] == 1: cond[ins[2][1]] = "miss"
     cond[1042369416] = "miss"  # Spirit Calling Bell + Lone Wolf Ashes: set by common event 3759 (Renna's) if you skipped her
-    return cond
+    # the Husks' own talk script also turns rows on when the shop opens: c5_11(<any of these Bell Bearing flags>, <row flag>, 1)
+    # (Glintstone Scrap: Smithing-Stone Miner's [1] or Somberstone Miner's [1])
+    talk = open(os.path.join(GAMESRC, "talk", "m11_10_00_00.json"), encoding="utf-8").read()
+    for test, f in re.findall(r"c5_11\((\(+GetEventFlag.*?), (\d+), 1\)", talk):
+        bells = [cond[int(x)] for x in re.findall(r"GetEventFlag\((\d+)\) == 1", test) if isinstance(cond.get(int(x)), int)]
+        if bells and int(f) not in cond: cond[int(f)] = bells
+    cond[6953] = "upd"  # never set by events or talk: the game turns it on for the content added with the Tarnished Edition
+    return cond                # update (common event 6911 takes those items away when it is off)
 
 
 def placed_npcs(J, names, graces):
@@ -242,9 +251,10 @@ def main():
         if not release: return 0
         if release in boss_flag: return boss_flag[release]
         c = hc.get(release)
-        if isinstance(c, int):  # a Bell Bearing: only if the id is one and its name says so
-            k = key(c)
-            return f"bb:{k}" if k and "Bell Bearing" in items[str(k)]["n"] else 1
+        if isinstance(c, int): c = [c]
+        if isinstance(c, list):  # Bell Bearings (any of them): only if each id is one and its name says so
+            ks = [key(x) for x in c]
+            return "bb:" + "|".join(map(str, ks)) if all(k and "Bell Bearing" in items[str(k)]["n"] for k in ks) else 1
         return c or 1
     def row(rid):
         r = shop.get(str(rid))
