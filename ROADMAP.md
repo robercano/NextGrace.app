@@ -59,6 +59,8 @@ qué falló (eso abre el arreglo).
   alta → agujero cuadrado. Rob lo encontró y puso marcador (pin movido ahí). `tl-v215`: ceniza del Shadowpot de Rauh oeste
   (2044467950): está arriba del ascensor, no el Shadowpot de abajo. `tl-v216`: pasos de Rob del tramo Bloodfiends → ascensor y
   pin en su marcador (confirmado).
+  `tl-v217`: cueva de Cerulean Coast West: dos cadáveres, el fragmento en el del fondo (Rob lo confirmó; tenía cogido el de
+  la entrada, por eso parecía un fallo del flag).
 
 - [ ] **Consejero: llaves que no se gastan** (`tl-v192`, 2026-12-17). El consejero decía que faltaba abrir "el cofre de
   Rennala's Full Moon" porque Gabriell aún tiene la Discarded Palace Key. Ahora la línea de objetos clave dice qué abre cada
