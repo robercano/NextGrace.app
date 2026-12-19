@@ -52,6 +52,9 @@ qué falló (eso abre el arreglo).
   `tl-v203` (18 dic, Rob: "muy breves"): los 12 que le faltan a Arcano (7 fragmentos, 5 cenizas) con pasos numerados desde
   una gracia; cada fila y popup lleva "Buscar vídeo" (búsqueda en YouTube del objeto + gracia). `tl-v204`: los 69 sitios
   con pasos numerados desde una gracia.
+  `tl-v205`: la etiqueta "cerca de" es la gracia desde la que empiezan los pasos. `tl-v206`: tres cenizas de Scadu Altus
+  reasignadas. `tl-v212` (19 dic): el fragmento de la estatua tapada (Belurat, flag 20007820) empezaba en First Rise; ahora
+  la ruta sale de Spiral Rise por las cornisas hasta el patio de Belurat. Comprueba que se entiende.
 
 - [ ] **Consejero: llaves que no se gastan** (`tl-v192`, 2026-12-17). El consejero decía que faltaba abrir "el cofre de
   Rennala's Full Moon" porque Gabriell aún tiene la Discarded Palace Key. Ahora la línea de objetos clave dice qué abre cada
