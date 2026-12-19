@@ -57,7 +57,8 @@ qué falló (eso abre el arreglo).
   la ruta sale de Spiral Rise por las cornisas hasta el patio de Belurat. `tl-v213`: pasos reescritos con los de Rob (confirmado).
   `tl-v214`: el Shadowpot de Rauh (flag 2046477960) no está en una cueva: ruta por el edificio de los dos faroles → puerta
   alta → agujero cuadrado. Rob lo encontró y puso marcador (pin movido ahí). `tl-v215`: ceniza del Shadowpot de Rauh oeste
-  (2044467950): está arriba del ascensor, no el Shadowpot de abajo. Por confirmar.
+  (2044467950): está arriba del ascensor, no el Shadowpot de abajo. `tl-v216`: pasos de Rob del tramo Bloodfiends → ascensor y
+  pin en su marcador (confirmado).
 
 - [ ] **Consejero: llaves que no se gastan** (`tl-v192`, 2026-12-17). El consejero decía que faltaba abrir "el cofre de
   Rennala's Full Moon" porque Gabriell aún tiene la Discarded Palace Key. Ahora la línea de objetos clave dice qué abre cada
