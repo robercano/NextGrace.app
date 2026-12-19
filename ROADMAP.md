@@ -326,6 +326,11 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad media
 
+- [ ] **Ansbach en Enir-Ilim** (datos, assets `2ae069a`, 2026-12-19, sin versión de la web). Progreso → Misiones de NPC →
+  Sir Ansbach → paso "Reencontrarlo en Enir-Ilim": pasos numerados (gracia Divine Gate Front Staircase → bajar las escaleras,
+  está junto al ascensor) y pin en esa gracia en la capa "Misiones" (tu marcador "ansbach" cae ahí; el MSB del juego lo pone
+  en el mismo sitio). Mira que el pin y el texto cuadran con lo que ves.
+
 - [ ] **Textos de ubicación que solo puedes dar tú** (hilo "Review unsure location texts"): dónde se consigue cada uno de
   estos 12: Erdtree
   Prayerbook, The Carian Oath, Fugitive Warrior's Recipe [5],
