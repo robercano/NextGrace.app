@@ -54,7 +54,7 @@ qué falló (eso abre el arreglo).
   con pasos numerados desde una gracia.
   `tl-v205`: la etiqueta "cerca de" es la gracia desde la que empiezan los pasos. `tl-v206`: tres cenizas de Scadu Altus
   reasignadas. `tl-v212` (19 dic): el fragmento de la estatua tapada (Belurat, flag 20007820) empezaba en First Rise; ahora
-  la ruta sale de Spiral Rise por las cornisas hasta el patio de Belurat. Comprueba que se entiende.
+  la ruta sale de Spiral Rise por las cornisas hasta el patio de Belurat. `tl-v213`: pasos reescritos con los de Rob (confirmado).
 
 - [ ] **Consejero: llaves que no se gastan** (`tl-v192`, 2026-12-17). El consejero decía que faltaba abrir "el cofre de
   Rennala's Full Moon" porque Gabriell aún tiene la Discarded Palace Key. Ahora la línea de objetos clave dice qué abre cada
