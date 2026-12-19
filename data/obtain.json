@@ -1,0 +1,1091 @@
+{
+ "_license": "CC BY-SA 4.0",
+ "_about": "Own 'where to get it' texts (Next Grace). Facts checked against the game data (gamedata/itemguide.json, pickups_pos.json, item lots) and, as reference only, eldenring.wiki.gg / Fextralife; never copied. status draft = only on guide.html?draft=1 until Rob reviews.",
+ "items": {
+  "536878972": {
+   "n": "Aged One's Exultation",
+   "en": "Dropped by the Aging Untouchable that roams closest to the Abandoned Church in the Abyssal Woods. It can only be hurt after a parry.",
+   "es": "Lo suelta el Aging Untouchable que ronda más cerca de la Abandoned Church, en el Abyssal Woods. Solo recibe daño tras un parry.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536879032": {
+   "n": "Ailment Talisman",
+   "en": "Gravesite Plain, Abandoned Ailing Village: on a corpse at the end of a half-built wooden bridge. Nearest grace: Greatbridge, North.",
+   "es": "Gravesite Plain, Abandoned Ailing Village: en un cadáver al final de un puente de madera a medio construir. Gracia más cercana: Greatbridge, North.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536877022": {
+   "n": "Ancestral Spirit's Horn",
+   "en": "Exchange the Remembrance of the Regal Ancestor (Regal Ancestor Spirit) with Finger Reader Enia at the Roundtable Hold, or duplicate it at a Wandering Mausoleum. Only one per playthrough.",
+   "es": "Cambia la Remembrance of the Regal Ancestor (Regal Ancestor Spirit) a Finger Reader Enia en la Roundtable Hold, o duplícala en un Wandering Mausoleum. Solo uno por partida.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873012": {
+   "n": "Arrow's Reach Talisman",
+   "en": "Stormgate, Limgrave: chest on the bridge above the gate, right next to the Gatefront grace. Reach it through the tower on the southwest side.",
+   "es": "Stormgate, Limgrave: cofre en el puente sobre la puerta, junto a la gracia Gatefront. Se llega por la torre del lado suroeste.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536878982": {
+   "n": "Arrow's Soaring Sting Talisman",
+   "en": "Fog Rift Fort, Scadu Altus: chest at the top of the fort's southernmost tower. Nearest grace: Scadu Altus, West.",
+   "es": "Fog Rift Fort, Scadu Altus: cofre en lo alto de la torre más al sur del fuerte. Gracia más cercana: Scadu Altus, West.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873062": {
+   "n": "Arrow's Sting Talisman",
+   "en": "Caelid: chest on top of the wooden siege tower beside the Impassable Greatbridge grace.",
+   "es": "Caelid: cofre en lo alto de la torre de asedio de madera junto a la gracia Impassable Greatbridge.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871942": {
+   "n": "Arsenal Charm",
+   "en": "Gift from Nepheli Loux at the Roundtable Hold once you have spoken to her in Stormveil Castle and Godrick the Grafted is dead.",
+   "es": "Te lo regala Nepheli Loux en la Roundtable Hold después de hablar con ella en Stormveil Castle y de vencer a Godrick the Grafted.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871943": {
+   "n": "Arsenal Charm +1",
+   "en": "Altus Tunnel: corpse on a wooden ledge high above the pit where an enemy throws gravity rocks; climb the overgrown root near the entrance to get there.",
+   "es": "Altus Tunnel: cadáver en una repisa de madera sobre el foso donde un enemigo lanza rocas gravitatorias; se sube por la raíz que hay cerca de la entrada.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536875972": {
+   "n": "Assassin's Cerulean Dagger",
+   "en": "Black Knife Catacombs, Liurnia: dropped by the Black Knife Assassin hidden behind an illusory wall.",
+   "es": "Black Knife Catacombs, Liurnia: lo suelta el Black Knife Assassin escondido tras un muro ilusorio.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536875962": {
+   "n": "Assassin's Crimson Dagger",
+   "en": "Deathtouched Catacombs, Stormhill (Limgrave): dropped by the Black Knife Assassin at the end of the dungeon.",
+   "es": "Deathtouched Catacombs, Stormhill (Limgrave): lo suelta el Black Knife Assassin del final de la mazmorra.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873042": {
+   "n": "Axe Talisman",
+   "en": "Mistwood Ruins, east Limgrave: chest in the cellar. A Runebear guards the ruins.",
+   "es": "Mistwood Ruins, este de Limgrave: cofre en el sótano. Un Runebear vigila las ruinas.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536879102": {
+   "n": "Beloved Stardust",
+   "en": "Count Ymir (Cathedral of Manus Metyr) gives it, with the second Ruins Map, after you ring the first Finger Ruins bell with the Hole-Laden Necklace and come back to him.",
+   "es": "Te lo da Count Ymir (Cathedral of Manus Metyr), con el segundo Ruins Map, cuando haces sonar la campana de las primeras Finger Ruins con el Hole-Laden Necklace y vuelves a hablar con él.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536879142": {
+   "n": "Blade of Mercy",
+   "en": "Scorched Ruins, Gravesite Plain: chest at the top of the ruins, by the Scorched Ruins grace.",
+   "es": "Scorched Ruins, Gravesite Plain: cofre en lo alto de las ruinas, junto a la gracia Scorched Ruins.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536878912": {
+   "n": "Blessed Blue Dew Talisman",
+   "en": "Church of Benediction, Gravesite Plain: in front of the statue of Marika.",
+   "es": "Church of Benediction, Gravesite Plain: delante de la estatua de Marika.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536875932": {
+   "n": "Blessed Dew Talisman",
+   "en": "Leyndell, Royal Capital: chest just west of the Divine Bridge grace (lift from the Fortified Manor courtyard, or the Tower of Return sending gate).",
+   "es": "Leyndell, Royal Capital: cofre justo al oeste de la gracia Divine Bridge (ascensor del patio de la Fortified Manor, o la puerta de teletransporte de la Tower of Return).",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873022": {
+   "n": "Blue Dancer Charm",
+   "en": "Highroad Cave, Limgrave: dropped by the Guardian Golem at the end of the cave.",
+   "es": "Highroad Cave, Limgrave: lo suelta el Guardian Golem del final de la cueva.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874992": {
+   "n": "Blue-Feathered Branchsword",
+   "en": "Stormhill, Limgrave: dropped by the Deathbird that appears at night east of the Warmaster's Shack, by ruins full of Ruin Fragments.",
+   "es": "Stormhill, Limgrave: lo suelta el Deathbird que aparece de noche al este de la Warmaster's Shack, junto a unas ruinas llenas de Ruin Fragments.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874942": {
+   "n": "Boltdrake Talisman",
+   "en": "Stormveil Castle: corpse just before the bridge to the Divine Tower of Limgrave, near the Limgrave Tower Bridge grace.",
+   "es": "Stormveil Castle: cadáver justo antes del puente a la Divine Tower of Limgrave, cerca de la gracia Limgrave Tower Bridge.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874943": {
+   "n": "Boltdrake Talisman +1",
+   "en": "Old Altus Tunnel: corpse in a wooden shed watched by stray dogs, near the tunnel's grace.",
+   "es": "Old Altus Tunnel: cadáver en un cobertizo de madera vigilado por perros, cerca de la gracia del túnel.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874944": {
+   "n": "Boltdrake Talisman +2",
+   "en": "Crumbling Farum Azula: from the Dragon Temple Rooftop grace, go past the dragon's arena and drop down the floating platforms on its east edge to an isolated building.",
+   "es": "Crumbling Farum Azula: desde la gracia Dragon Temple Rooftop, pasa la arena del dragón y baja por las plataformas flotantes de su borde este hasta un edificio aislado.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536878022": {
+   "n": "Boltdrake Talisman +3",
+   "en": "Shadow Keep, Specimen Storehouse: from the First Floor grace go up to the second floor, jump the railing at the dead end into a hidden room; its lever opens a bookcase back to the grace.",
+   "es": "Shadow Keep, Specimen Storehouse: desde la gracia del primer piso sube al segundo, salta la barandilla del callejón sin salida a una sala oculta; su palanca abre una estantería de vuelta a la gracia.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872122": {
+   "n": "Bull-Goat's Talisman",
+   "en": "Dragonbarrow Cave, Greyoll's Dragonbarrow: corpse to the left on entering the Runebear's chamber.",
+   "es": "Dragonbarrow Cave, Greyoll's Dragonbarrow: cadáver a la izquierda al entrar en la sala del Runebear.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536876932": {
+   "n": "Carian Filigreed Crest",
+   "en": "Sold by Smithing Master Iji (5,000 runes) once Blaidd sends you: after Darriwil, finish Blaidd's talk at the Weeping Evergaol and pick 'Blaidd sent me' with Iji.",
+   "es": "Lo vende Smithing Master Iji (5.000 runas) cuando te manda Blaidd: tras Darriwil, agota la conversación de Blaidd en el Weeping Evergaol y elige «Blaidd me envía» con Iji.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871922": {
+   "n": "Cerulean Amber Medallion",
+   "en": "Lakeside Crystal Cave, Liurnia: dropped by the Bloodhound Knight boss.",
+   "es": "Lakeside Crystal Cave, Liurnia: lo suelta el jefe Bloodhound Knight.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871923": {
+   "n": "Cerulean Amber Medallion +1",
+   "en": "Castle Sol: corpse hanging on a wooden platform on the castle's south wall, close to the Castle Sol Main Gate grace.",
+   "es": "Castle Sol: cadáver colgado en una plataforma de madera del muro sur, cerca de la gracia Castle Sol Main Gate.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871924": {
+   "n": "Cerulean Amber Medallion +2",
+   "en": "Lunar Estate Ruins, south Liurnia (reached from below, after the Grand Cloister): chest in a cellar hidden under an illusory floor, behind an imp statue (1 Stonesword Key).",
+   "es": "Lunar Estate Ruins, sur de Liurnia (se llega desde abajo, tras el Grand Cloister): cofre en un sótano oculto bajo un suelo ilusorio, tras una estatua de diablillo (1 Stonesword Key).",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536877922": {
+   "n": "Cerulean Amber Medallion +3",
+   "en": "Scorpion River Catacombs (Rauh Base): reward for beating the Death Knight.",
+   "es": "Scorpion River Catacombs (Rauh Base): recompensa por vencer al Death Knight.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536875922": {
+   "n": "Cerulean Seed Talisman",
+   "en": "Carian Study Hall, Liurnia (before inverting it): corpse on the highest rafters, up the ladders.",
+   "es": "Carian Study Hall, Liurnia (antes de invertirla): cadáver en las vigas más altas, subiendo por las escaleras de mano.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536878062": {
+   "n": "Cerulean Seed Talisman +1",
+   "en": "Finger Ruins of Dheo, Scaduview: ring the bell in the stone finger circle with the Hole-Laden Necklace (spot marked on Ymir's second Ruins Map).",
+   "es": "Finger Ruins of Dheo, Scaduview: haz sonar la campana del círculo de dedos de piedra con el Hole-Laden Necklace (sitio marcado en el segundo Ruins Map de Ymir).",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872092": {
+   "n": "Clarifying Horn Charm",
+   "en": "Siofra River: corpse on the stairs right by the Below the Well grace (the way in from Deep Siofra Well in Caelid).",
+   "es": "Siofra River: cadáver en las escaleras junto a la gracia Below the Well (la entrada desde el Deep Siofra Well de Caelid).",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872093": {
+   "n": "Clarifying Horn Charm +1",
+   "en": "Siofra River, from Nokron: past the Mimic Tear, follow the aqueduct northeast to where it has collapsed, drop to the field and then to the aqueduct's lower level.",
+   "es": "Siofra River, desde Nokron: pasado el Mimic Tear, sigue el acueducto al noreste hasta donde se ha derrumbado, baja al prado y luego al nivel inferior del acueducto.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536877972": {
+   "n": "Clarifying Horn Charm +2",
+   "en": "Lamenter's Gaol: past the rats after the drop, straight on into the next area; corpse on the right.",
+   "es": "Lamenter's Gaol: pasadas las ratas tras la caída, sigue recto hasta la zona siguiente; cadáver a la derecha.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873092": {
+   "n": "Claw Talisman",
+   "en": "Stormveil Castle: corpse on a watchtower roof. From the Rampart Tower grace, south door, spiral stairs up, then around the outer walkway to the roof.",
+   "es": "Stormveil Castle: cadáver en el tejado de una atalaya. Desde la gracia Rampart Tower, puerta sur, escalera de caracol arriba y luego por el pasillo exterior hasta el tejado.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873122": {
+   "n": "Companion Jar",
+   "en": "Jar-Bairn, Jarburg: after you hand him Alexander's Innards and exhaust his talk, reload the area; the talisman lies where he sat.",
+   "es": "Jar-Bairn, Jarburg: tras darle Alexander's Innards y agotar su conversación, recarga la zona; el talismán aparece donde se sentaba.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536876922": {
+   "n": "Concealing Veil",
+   "en": "Sage's Cave, west Altus Plateau: dropped by the Black Knife Assassin.",
+   "es": "Sage's Cave, oeste del Altus Plateau: lo suelta el Black Knife Assassin.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536876912": {
+   "n": "Crepus's Vial",
+   "en": "Dropped by Rileigh the Idle when you invade their world on Altus Plateau (second Volcano Manor contract).",
+   "es": "Lo suelta Rileigh the Idle al invadir su mundo en el Altus Plateau (segundo encargo de Volcano Manor).",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871912": {
+   "n": "Crimson Amber Medallion",
+   "en": "Starting keepsake option, or sold by the Nomadic Merchant at the Castle Morne Rampart grace (1,500 runes).",
+   "es": "Se puede elegir como recuerdo al crear el personaje, o lo vende el Nomadic Merchant de la gracia Castle Morne Rampart (1.500 runas).",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871913": {
+   "n": "Crimson Amber Medallion +1",
+   "en": "Volcano Manor, prison town: from Prison Town Church go east along the main street past an Iron Virgin to a brick courtyard; corpse before a door sealed by a fog wall.",
+   "es": "Volcano Manor, pueblo prisión: desde Prison Town Church ve al este por la calle principal pasando una Iron Virgin hasta un patio de ladrillo; cadáver ante una puerta con muro de niebla.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871914": {
+   "n": "Crimson Amber Medallion +2",
+   "en": "Leyndell, Ashen Capital (after Maliketh): corpse on a wooden beam south of the Leyndell, Capital of Ash grace, near the Avenue Balcony grace of the Shunning-Grounds.",
+   "es": "Leyndell, Ashen Capital (tras Maliketh): cadáver en una viga de madera al sur de la gracia Leyndell, Capital of Ash, cerca de la gracia Avenue Balcony de los Shunning-Grounds.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536877912": {
+   "n": "Crimson Amber Medallion +3",
+   "en": "Fog Rift Catacombs (Gravesite Plain): dropped by the Death Knight at the end.",
+   "es": "Fog Rift Catacombs (Gravesite Plain): lo suelta el Death Knight del final.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536875912": {
+   "n": "Crimson Seed Talisman",
+   "en": "Sainted Hero's Grave, Altus Plateau: corpse behind a fog wall near the start (imp statue, 1 Stonesword Key).",
+   "es": "Sainted Hero's Grave, Altus Plateau: cadáver tras un muro de niebla cerca del principio (estatua de diablillo, 1 Stonesword Key).",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536878052": {
+   "n": "Crimson Seed Talisman +1",
+   "en": "Finger Ruins of Rhia, Cerulean Coast: ring the bell in the stone finger circle with the Hole-Laden Necklace (spot marked on Ymir's first Ruins Map).",
+   "es": "Finger Ruins of Rhia, Cerulean Coast: haz sonar la campana del círculo de dedos de piedra con el Hole-Laden Necklace (sitio marcado en el primer Ruins Map de Ymir).",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874982": {
+   "n": "Crucible Feather Talisman",
+   "en": "Auriza Hero's Grave: at the bottom of the twin chariot slope, drop into the pit beside the hanging corpse, beam by beam, until you land on a thin stone arch.",
+   "es": "Auriza Hero's Grave: al pie de la rampa de los dos carros, baja al foso junto al cadáver colgado, viga a viga, hasta caer sobre un arco de piedra estrecho.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536875022": {
+   "n": "Crucible Knot Talisman",
+   "en": "Village of the Albinaurics, south Liurnia: dropped by the Omenkiller.",
+   "es": "Village of the Albinaurics, sur de Liurnia: lo suelta el Omenkiller.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874972": {
+   "n": "Crucible Scale Talisman",
+   "en": "Leyndell Catacombs (under the Royal Capital): guarded by an Omen; lower a fire-spewing pillar and ride it up to the room's upper level.",
+   "es": "Leyndell Catacombs (bajo la Royal Capital): lo vigila un Omen; baja un pilar que escupe fuego y súbete para llegar al nivel superior de la sala.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536878962": {
+   "n": "Crusade Insignia",
+   "en": "First kill of the invader Fire Knight Queelign: in Belurat, Tower Settlement (courtyard NE of the Small Private Altar) or inside the Church of the Crusade.",
+   "es": "La primera vez que vences al invasor Fire Knight Queelign: en Belurat, Tower Settlement (patio al NE de Small Private Altar) o dentro de la Church of the Crusade.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873112": {
+   "n": "Curved Sword Talisman",
+   "en": "Stormveil Castle: chest in the room where a Banished Knight locks you in, on Gostoc's side path near the Rampart Tower grace.",
+   "es": "Stormveil Castle: cofre en la sala donde te encierra un Banished Knight, por el camino lateral de Gostoc, cerca de la gracia Rampart Tower.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536876972": {
+   "n": "Daedicar's Woe",
+   "en": "Rya, Volcano Manor: at the end of her quest she asks you to kill her and drops it; if she just leaves instead, it lies on the floor of her room.",
+   "es": "Rya, Volcano Manor: al final de su misión te pide que la mates y lo suelta; si se marcha, queda en el suelo de su habitación.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873002": {
+   "n": "Dagger Talisman",
+   "en": "Volcano Manor: west stairs before the waygate to the Audience Pathway, fog wall (2 Stonesword Keys), then drop to the catwalk below on the right.",
+   "es": "Volcano Manor: escaleras al oeste antes de la puerta al Audience Pathway, muro de niebla (2 Stonesword Keys) y baja a la pasarela de la derecha.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874915": {
+   "n": "Dragoncrest Greatshield Talisman",
+   "en": "Elphael: from the Drainage Channel grace go east along roots and branches to the Pest-filled church roof, drop in and follow the rafters to the chest.",
+   "es": "Elphael: desde la gracia Drainage Channel ve al este por raíces y ramas hasta el tejado de la iglesia llena de Pests, entra y sigue las vigas hasta el cofre.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874912": {
+   "n": "Dragoncrest Shield Talisman",
+   "en": "Bestial Sanctum, Dragonbarrow: from the sanctum's door go round its southwest side and drop down root, branch and dome onto ring ledges on the cliff; corpse on the first.",
+   "es": "Bestial Sanctum, Dragonbarrow: desde la puerta rodea el santuario por el suroeste y baja por raíz, rama y cúpula a unos anillos del acantilado; cadáver en el primero.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874913": {
+   "n": "Dragoncrest Shield Talisman +1",
+   "en": "Sainted Hero's Grave, Altus Plateau: ride the first falling blade up, take the left ledge to a pair of fog walls (1 Stonesword Key); corpse behind them.",
+   "es": "Sainted Hero's Grave, Altus Plateau: súbete a la primera cuchilla que cae, toma la repisa izquierda hasta dos muros de niebla (1 Stonesword Key); cadáver detrás.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874914": {
+   "n": "Dragoncrest Shield Talisman +2",
+   "en": "Crumbling Farum Azula: from the Dragon Temple Altar head north through the window and along the floating debris; after a big drop, turn back to see a hidden chunk with the corpse.",
+   "es": "Crumbling Farum Azula: desde Dragon Temple Altar ve al norte, por la ventana y por los escombros flotantes; tras una caída grande, mira atrás: hay un trozo escondido con el cadáver.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536879012": {
+   "n": "Dried Bouquet",
+   "en": "Belurat, Tower Settlement: small pavilion SE of the Miquella's Cross; the way in hides behind rubble east of the tower with the spider scorpions.",
+   "es": "Belurat, Tower Settlement: pequeño pabellón al SE de la Miquella's Cross; el camino está tras unos escombros al este de la torre de los escorpiones araña.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536879092": {
+   "n": "Enraged Divine Beast",
+   "en": "Exchange the Remembrance of the Dancing Lion with Finger Reader Enia, or duplicate it at a Wandering Mausoleum. Only one per playthrough.",
+   "es": "Cambia la Remembrance of the Dancing Lion a Finger Reader Enia, o duplícala en un Wandering Mausoleum. Solo uno por partida.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536877012": {
+   "n": "Entwining Umbilical Cord",
+   "en": "Cut content: in the game files but not obtainable.",
+   "es": "Contenido eliminado: está en los archivos del juego pero no se puede conseguir.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871952": {
+   "n": "Erdtree's Favor",
+   "en": "Fringefolk Hero's Grave (Stranded Graveyard, 2 Stonesword Keys): on an altar past the poison pond and the chariot ramp; dodge the chariot in the side alcoves.",
+   "es": "Fringefolk Hero's Grave (Stranded Graveyard, 2 Stonesword Keys): en un altar pasado el estanque venenoso y la rampa del carro; esquiva el carro en los huecos laterales.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871953": {
+   "n": "Erdtree's Favor +1",
+   "en": "Cathedral of the Forsaken (Subterranean Shunning-Grounds): chest that appears once Mohg, the Omen is dead.",
+   "es": "Cathedral of the Forsaken (Subterranean Shunning-Grounds): cofre que aparece tras vencer a Mohg, the Omen.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871954": {
+   "n": "Erdtree's Favor +2",
+   "en": "Leyndell, Ashen Capital (after Maliketh): chest near the Queen's Bedchamber grace.",
+   "es": "Leyndell, Ashen Capital (tras Maliketh): cofre cerca de la gracia Queen's Bedchamber.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873952": {
+   "n": "Faithful's Canvas Talisman",
+   "en": "Sellia Crystal Tunnel, Caelid: corpse just off the main path to the right, with two Pests nearby.",
+   "es": "Sellia Crystal Tunnel, Caelid: cadáver a la derecha del camino principal, con dos Pests cerca.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536878922": {
+   "n": "Fine Crucible Feather Talisman",
+   "en": "Ancient Ruins of Rauh: northwest of the Rauh Ancient Ruins, East grace, in a room with huge branches and flies; jump to the left branch.",
+   "es": "Ancient Ruins of Rauh: al noroeste de la gracia Rauh Ancient Ruins, East, en una sala con ramas enormes y moscas; salta a la rama de la izquierda.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872932": {
+   "n": "Fire Scorpion Charm",
+   "en": "Fort Laiedd, west Mt. Gelmir: on the wooden catwalk hanging off a rampart at the top of the fort.",
+   "es": "Fort Laiedd, oeste del Mt. Gelmir: en la pasarela de madera que cuelga de una muralla en lo alto del fuerte.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874932": {
+   "n": "Flamedrake Talisman",
+   "en": "Groveside Cave, Limgrave: dropped by the Beastman of Farum Azula at the end.",
+   "es": "Groveside Cave, Limgrave: lo suelta el Beastman of Farum Azula del final.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874933": {
+   "n": "Flamedrake Talisman +1",
+   "en": "Leyndell, Royal Capital: corpse on the path leaving the city east towards the Grand Lift of Rold.",
+   "es": "Leyndell, Royal Capital: cadáver en el camino que sale de la ciudad hacia el este, al Grand Lift of Rold.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874934": {
+   "n": "Flamedrake Talisman +2",
+   "en": "Dragonbarrow Cave: dropped by the pair of Beastmen of Farum Azula at the end.",
+   "es": "Dragonbarrow Cave: lo sueltan los dos Beastmen of Farum Azula del final.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536878012": {
+   "n": "Flamedrake Talisman +3",
+   "en": "Fort of Reprimand: inside, down the stairs in the back right, left door, then over the cages beside two soldiers to the chest. Grace right next to it: Behind the Fort of Reprimand.",
+   "es": "Fort of Reprimand: dentro, baja las escaleras del fondo a la derecha, puerta izquierda y por encima de las jaulas junto a dos soldados hasta el cofre. Gracia al lado: Behind the Fort of Reprimand.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873962": {
+   "n": "Flock's Canvas Talisman",
+   "en": "On Sage Gowry's body once Millicent's quest is over (help her and then kill him, or kill her and find him dead).",
+   "es": "En el cuerpo de Sage Gowry cuando acaba la misión de Millicent (ayúdala y luego mátalo a él, o mátala a ella y lo encontrarás muerto).",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536876992": {
+   "n": "Furled Finger's Trick-Mirror",
+   "en": "Sold by the Twin Maiden Husks at the Roundtable Hold (5,000 runes).",
+   "es": "Lo venden las Twin Maiden Husks de la Roundtable Hold (5.000 runas).",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874002": {
+   "n": "Godfrey Icon",
+   "en": "Golden Lineage Evergaol, south Altus Plateau: dropped by Godefroy the Grafted.",
+   "es": "Golden Lineage Evergaol, sur del Altus Plateau: lo suelta Godefroy the Grafted.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536875952": {
+   "n": "Godskin Swaddling Cloth",
+   "en": "Spiritcaller Cave, Mountaintops of the Giants: reward for the boss fight at the end.",
+   "es": "Spiritcaller Cave, Mountaintops of the Giants: recompensa del combate final.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872022": {
+   "n": "Gold Scarab",
+   "en": "Abandoned Cave, Caelid (east of the Smoldering Wall, across the canyon on a dead tree root): dropped by the Cleanrot Knight duo.",
+   "es": "Abandoned Cave, Caelid (al este del Smoldering Wall, cruzando el cañón por una raíz muerta): lo sueltan los dos Cleanrot Knights.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536878032": {
+   "n": "Golden Braid",
+   "en": "Shaman Village, Scaduview (graces Hinterland and Hinterland Bridge): inside the trunk of the only dead tree, on the hill in front of the old woman.",
+   "es": "Shaman Village, Scaduview (gracias Hinterland y Hinterland Bridge): dentro del tronco del único árbol muerto, en la colina delante de la anciana.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873913": {
+   "n": "Graven-Mass Talisman",
+   "en": "Albinauric Rise, Consecrated Snowfield: chest at the top.",
+   "es": "Albinauric Rise, Consecrated Snowfield: cofre en lo alto.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873912": {
+   "n": "Graven-School Talisman",
+   "en": "Raya Lucaria Academy: in the room west of the Debate Parlour grace, an empty bookcase is an illusory wall; climb the ladder behind to a crystal pile.",
+   "es": "Raya Lucaria Academy: en la sala al oeste de la gracia Debate Parlour, una estantería vacía es un muro ilusorio; sube la escalera de detrás hasta un montón de cristales.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871944": {
+   "n": "Great-Jar's Arsenal",
+   "en": "Great Jar, Dragonbarrow (reached from Deep Siofra Well): talk to it and beat the three duelists it summons, one after another.",
+   "es": "Great Jar, Dragonbarrow (se llega desde Deep Siofra Well): habla con él y vence a los tres duelistas que invoca, uno detrás de otro.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536875012": {
+   "n": "Greatshield Talisman",
+   "en": "Altus Plateau: chest in a black carriage east of the Erdtree-Gazing Hill grace, roughly north of the Grand Lift of Dectus.",
+   "es": "Altus Plateau: cofre en un carruaje negro al este de la gracia Erdtree-Gazing Hill, más o menos al norte del Grand Lift of Dectus.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872062": {
+   "n": "Green Turtle Talisman",
+   "en": "Summonwater Village, northeast Limgrave: chest in the cellar behind a fog wall (1 Stonesword Key).",
+   "es": "Summonwater Village, noreste de Limgrave: cofre en el sótano tras un muro de niebla (1 Stonesword Key).",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874952": {
+   "n": "Haligdrake Talisman",
+   "en": "Stranded Graveyard: corpse on the cliff behind the spot where you wake after dying at the Chapel of Anticipation; you see it early but reach it later from outside, near the Cave of Knowledge grace.",
+   "es": "Stranded Graveyard: cadáver en el acantilado detrás de donde despiertas tras morir en la Chapel of Anticipation; se ve al principio pero se alcanza más tarde desde fuera, cerca de la gracia Cave of Knowledge.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874953": {
+   "n": "Haligdrake Talisman +1",
+   "en": "Leyndell Catacombs: lift up to the room with three phantoms, then dispel the illusory walls by and under the stairs; a Spiritcaller Snail guards the corpse.",
+   "es": "Leyndell Catacombs: ascensor hasta la sala de los tres fantasmas, y deshaz los muros ilusorios junto y bajo las escaleras; un Spiritcaller Snail vigila el cadáver.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874954": {
+   "n": "Haligdrake Talisman +2",
+   "en": "Mohgwyn Palace: corpse in the graveyard by the blood lake, below the Dynasty Mausoleum.",
+   "es": "Mohgwyn Palace: cadáver en el cementerio junto al lago de sangre, bajo el Dynasty Mausoleum.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872982": {
+   "n": "Hammer Talisman",
+   "en": "Stormhill, near the Limgrave Colosseum: dropped by the invader Recusant Henricus. He won't invade if you join Volcano Manor first.",
+   "es": "Stormhill, cerca del Limgrave Colosseum: lo suelta el invasor Recusant Henricus. No invade si antes te unes a Volcano Manor.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536877002": {
+   "n": "Host's Trick-Mirror",
+   "en": "Sold by the Twin Maiden Husks at the Roundtable Hold (5,000 runes).",
+   "es": "Lo venden las Twin Maiden Husks de la Roundtable Hold (5.000 runas).",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872082": {
+   "n": "Immunizing Horn Charm",
+   "en": "Ainsel River: corpse in an ant nest close to the Ainsel River Downstream grace.",
+   "es": "Ainsel River: cadáver en un hormiguero cerca de la gracia Ainsel River Downstream.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872083": {
+   "n": "Immunizing Horn Charm +1",
+   "en": "Lake of Rot: dropped by one of the Ancestral Followers southeast of the Lake of Rot Shoreside grace.",
+   "es": "Lake of Rot: lo suelta uno de los Ancestral Followers al sureste de la gracia Lake of Rot Shoreside.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536877962": {
+   "n": "Immunizing Horn Charm +2",
+   "en": "Belurat, Tower Settlement: dropped by the Ulcerated Tree Spirit in the sewer swamp (needs the Well Depths Key).",
+   "es": "Belurat, Tower Settlement: lo suelta el Ulcerated Tree Spirit del pantano de las alcantarillas (hace falta la Well Depths Key).",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873082": {
+   "n": "Kindred of Rot's Exultation",
+   "en": "Seethewater Cave, Mt. Gelmir: dropped by the Kindred of Rot.",
+   "es": "Seethewater Cave, Mt. Gelmir: lo suelta el Kindred of Rot.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536879052": {
+   "n": "Lacerating Crossed-Tree",
+   "en": "Needle Knight Leda gives it at the Highroad Cross grace if you help her kill the Hornsent in the joint invasion at Shadow Keep.",
+   "es": "Te lo da Needle Knight Leda en la gracia Highroad Cross si la ayudas a matar a Hornsent en la invasión conjunta de Shadow Keep.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873052": {
+   "n": "Lance Talisman",
+   "en": "Stormhill: the far northeastern tip, just west of the Divine Tower of Limgrave.",
+   "es": "Stormhill: la punta del extremo noreste, justo al oeste de la Divine Tower of Limgrave.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872922": {
+   "n": "Lightning Scorpion Charm",
+   "en": "Wyndham Catacombs, Mt. Gelmir: halfway in, behind a fog wall (1 Stonesword Key); corpse behind a coffin.",
+   "es": "Wyndham Catacombs, Mt. Gelmir: a mitad de camino, tras un muro de niebla (1 Stonesword Key); cadáver detrás de un ataúd.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536876952": {
+   "n": "Longtail Cat Talisman",
+   "en": "Raya Lucaria Academy: corpse at the bottom of the lift outside the Schoolhouse Classroom grace. Step off onto the ledge near the bottom: the lift's lowest stop is still a deadly fall.",
+   "es": "Raya Lucaria Academy: cadáver al pie del ascensor que hay fuera de la gracia Schoolhouse Classroom. Bájate a la repisa cerca del fondo: desde la parada más baja la caída es mortal.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873072": {
+   "n": "Lord of Blood's Exultation",
+   "en": "Leyndell Catacombs: dropped by Esgar, Priest of Blood.",
+   "es": "Leyndell Catacombs: lo suelta Esgar, Priest of Blood.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872912": {
+   "n": "Magic Scorpion Charm",
+   "en": "Preceptor Seluvis gives it after you hand him the Amber Starlight in his quest. Do it before giving Ranni the Fingerslayer Blade, which ends his quest.",
+   "es": "Te lo da Preceptor Seluvis cuando le entregas el Amber Starlight en su misión. Hazlo antes de darle a Ranni la Fingerslayer Blade, que pone fin a su misión.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872132": {
+   "n": "Marika's Scarseal",
+   "en": "Siofra River: corpse at the foot of a waterfall behind the Dragonkin Soldier's arena.",
+   "es": "Siofra River: cadáver al pie de una cascada detrás de la arena del Dragonkin Soldier.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872133": {
+   "n": "Marika's Soreseal",
+   "en": "Elphael: southeast of the Elphael Inner Wall grace, down the ladder from the old Erdtree Avatar courtyard to a fog wall (1 Stonesword Key); it rests in a chalice inside, near the Prayer Room grace.",
+   "es": "Elphael: al sureste de la gracia Elphael Inner Wall, baja la escalera del patio del Erdtree Avatar hasta un muro de niebla (1 Stonesword Key); está en un cáliz dentro, cerca de la gracia Prayer Room.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872162": {
+   "n": "Millicent's Prosthesis",
+   "en": "Drops from Millicent if you kill her any time after she wears the Valkyrie's Prosthesis you gave her (the first chance is at Windmill Heights, Dominula).",
+   "es": "Lo suelta Millicent si la matas en cualquier momento después de que lleve el Valkyrie's Prosthesis que le diste (la primera ocasión es en Windmill Heights, Dominula).",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872052": {
+   "n": "Moon of Nokstella",
+   "en": "Nokstella, Eternal City: chest under the throne in the northwest of the city.",
+   "es": "Nokstella, Eternal City: cofre bajo el trono, al noroeste de la ciudad.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872112": {
+   "n": "Mottled Necklace",
+   "en": "Siofra River side of Nokron: corpse at the end of a broken bridge, reached through the 'Night Sky Unceasing' waygate at the Four Belfries.",
+   "es": "Siofra River, lado de Nokron: cadáver al final de un puente roto; se llega por la puerta de las Four Belfries con el mensaje «Night Sky Unceasing».",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872113": {
+   "n": "Mottled Necklace +1",
+   "en": "Nokron, Eternal City: on top of the pillars over the Hallowhorn Grounds; climb up along the terrain on the left side of the ruins.",
+   "es": "Nokron, Eternal City: en lo alto de los pilares sobre los Hallowhorn Grounds; sube por el terreno del lado izquierdo de las ruinas.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536877992": {
+   "n": "Mottled Necklace +2",
+   "en": "Ancient Ruins of Rauh: once the spiritspring works, ride it up to a new area; chest at the top of a staircase.",
+   "es": "Ancient Ruins of Rauh: cuando el manantial espiritual funcione, úsalo para subir a una zona nueva; cofre en lo alto de una escalinata.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873972": {
+   "n": "Old Lord's Talisman",
+   "en": "Crumbling Farum Azula: chest in the tower at the end of a long walkway north of Beside the Great Bridge, guarded by Beastmen; Recusant Bernahl invades on the way.",
+   "es": "Crumbling Farum Azula: cofre en la torre al final de una pasarela larga al norte de Beside the Great Bridge, vigilado por Beastmen; Recusant Bernahl te invade por el camino.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536878932": {
+   "n": "Outer God Heirloom",
+   "en": "Prospect Town, Gravesite Plain: chest inside a small building.",
+   "es": "Prospect Town, Gravesite Plain: cofre dentro de una casita.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536879002": {
+   "n": "Pearl Shield Talisman",
+   "en": "Small Messmer soldier camp in the woods southwest of Taylew's Ruined Forge: chest.",
+   "es": "Pequeño campamento de soldados de Messmer en el bosque al suroeste de Taylew's Ruined Forge: cofre.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874962": {
+   "n": "Pearldrake Talisman",
+   "en": "Crumbling Farum Azula (via the 'Crumbling Lands' waygate at the Four Belfries): drop down past two Beastmen; corpse below the north edge of their platform.",
+   "es": "Crumbling Farum Azula (por la puerta de las Four Belfries con el mensaje «Crumbling Lands»): baja pasando dos Beastmen; cadáver bajo el borde norte de su plataforma.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874963": {
+   "n": "Pearldrake Talisman +1",
+   "en": "Wyndham Ruins, Mt. Gelmir: chest in the cellar behind a fog wall (1 Stonesword Key).",
+   "es": "Wyndham Ruins, Mt. Gelmir: cofre en el sótano tras un muro de niebla (1 Stonesword Key).",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874964": {
+   "n": "Pearldrake Talisman +2",
+   "en": "Miquella's Haligtree: northwest of the Haligtree Town grace, climb a ladder and jump back across a gap; corpse at a statue's base, with a Misbegotten Warrior.",
+   "es": "Miquella's Haligtree: al noroeste de la gracia Haligtree Town, sube una escalera y salta hacia atrás un hueco; cadáver al pie de una estatua, con un Misbegotten Warrior.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536878042": {
+   "n": "Pearldrake Talisman +3",
+   "en": "Shadow Keep, Specimen Storehouse: pull the lever on the seventh floor that turns the statues, then back on the third floor take it from the statue head's beard.",
+   "es": "Shadow Keep, Specimen Storehouse: acciona la palanca del séptimo piso que gira las estatuas y luego, en el tercer piso, cógelo de la barba de la cabeza de la estatua.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873132": {
+   "n": "Perfumer's Talisman",
+   "en": "Perfumer's Ruins, southwest Mt. Gelmir: chest in the cellar.",
+   "es": "Perfumer's Ruins, suroeste del Mt. Gelmir: cofre en el sótano.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873992": {
+   "n": "Primal Glintstone Blade",
+   "en": "Stargazer's Ruins, Mountaintops of the Giants: chest in the sealed cellar; summon Jellyfish Ashes near the talking jellyfish to lift the seal.",
+   "es": "Stargazer's Ruins, Mountaintops of the Giants: cofre en el sótano sellado; invoca las Jellyfish Ashes junto a la medusa que habla para romper el sello.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872103": {
+   "n": "Prince of Death's Cyst",
+   "en": "Deeproot Depths: dropped by a Runebear in a cave behind a waterfall northeast of the Deeproot Depths grace.",
+   "es": "Deeproot Depths: lo suelta un Runebear en una cueva tras una cascada al noreste de la gracia Deeproot Depths.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872102": {
+   "n": "Prince of Death's Pustule",
+   "en": "Under Stormveil Castle: corpse next to the giant root face, close to the Rampart Tower grace.",
+   "es": "Bajo Stormveil Castle: cadáver junto a la enorme cara de raíces, cerca de la gracia Rampart Tower.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871982": {
+   "n": "Prosthesis-Wearer Heirloom",
+   "en": "Millicent gives it in Caelid once you bring her the Unalloyed Gold Needle and she recovers.",
+   "es": "Te lo da Millicent en Caelid cuando le llevas la Unalloyed Gold Needle y se recupera.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873982": {
+   "n": "Radagon Icon",
+   "en": "Raya Lucaria Academy: from the Debate Parlour grace go round the building in the courtyard, over a fence, up a ladder and in through a broken window; chest on the upper landing.",
+   "es": "Raya Lucaria Academy: desde la gracia Debate Parlour rodea el edificio por el patio, salta una valla, sube una escalera y entra por una ventana rota; cofre en el rellano superior.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871962": {
+   "n": "Radagon's Scarseal",
+   "en": "Weeping Evergaol, NE of the Fourth Church of Marika: dropped by the Ancient Hero of Zamor.",
+   "es": "Weeping Evergaol, al NE de la Fourth Church of Marika: lo suelta el Ancient Hero of Zamor.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871963": {
+   "n": "Radagon's Soreseal",
+   "en": "Fort Faroth, Dragonbarrow: climb the ladder at the entrance, drop onto the roof, go down the hole past the gallows to the rat-filled barn and jump to the second walkway.",
+   "es": "Fort Faroth, Dragonbarrow: sube la escalera de la entrada, baja al tejado, entra por el agujero pasada la horca al granero de las ratas y salta a la segunda pasarela.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872952": {
+   "n": "Red-Feathered Branchsword",
+   "en": "Liurnia: dropped by the Deathbird that appears at night northeast of the Scenic Isle.",
+   "es": "Liurnia: lo suelta el Deathbird que aparece de noche al noreste de Scenic Isle.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536879132": {
+   "n": "Rellana's Cameo",
+   "en": "Castle Ensis: on an altar right behind Moonrithyll, Carian Knight.",
+   "es": "Castle Ensis: en un altar justo detrás de Moonrithyll, Carian Knight.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536879042": {
+   "n": "Retaliatory Crossed-Tree",
+   "en": "Needle Knight Leda gives it at the Highroad Cross grace if you help her kill Ansbach in the joint invasion at the Specimen Storehouse (killing him in your own world does not count).",
+   "es": "Te lo da Needle Knight Leda en la gracia Highroad Cross si la ayudas a matar a Ansbach en la invasión conjunta del Specimen Storehouse (matarlo en tu propio mundo no vale).",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536875002": {
+   "n": "Ritual Shield Talisman",
+   "en": "Leyndell, Royal Capital: corpse in front of the colosseum, south side of the city.",
+   "es": "Leyndell, Royal Capital: cadáver delante del coliseo, en el sur de la ciudad.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872962": {
+   "n": "Ritual Sword Talisman",
+   "en": "Lux Ruins, Altus Plateau: chest in the cellar, guarded by Demi-Human Queen Gilika.",
+   "es": "Lux Ruins, Altus Plateau: cofre en el sótano, vigilado por Demi-Human Queen Gilika.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873102": {
+   "n": "Roar Medallion",
+   "en": "Limgrave Tunnels: dropped by the Stonedigger Troll.",
+   "es": "Limgrave Tunnels: lo suelta el Stonedigger Troll.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872993": {
+   "n": "Rotten Winged Sword Insignia",
+   "en": "Millicent gives it if you help her against her sisters in her quest.",
+   "es": "Te lo da Millicent si la ayudas contra sus hermanas en su misión.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872942": {
+   "n": "Sacred Scorpion Charm",
+   "en": "Caelid, near the Smoldering Church: dropped by the invader Anastasia, Tarnished-Eater.",
+   "es": "Caelid, cerca de la Smoldering Church: lo suelta la invasora Anastasia, Tarnished-Eater.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536876982": {
+   "n": "Sacrificial Twig",
+   "en": "Many sources: sold by Patches (5,000 runes; the Twin Maiden Husks too once they have his Bell Bearing) and by the Isolated Merchant of the Weeping Peninsula (3,000 runes, 3 in stock); Edgar gives one when you first meet him at Castle Morne and Fia another as Rogier's story goes on; corpses on the cemetery ledge above Mistwood Ruins and on a cliff ledge in south Liurnia, a chest in an Altus Plateau camp; rare drop from Lesser Wormfaces.",
+   "es": "Muchas formas: lo vende Patches (5.000 runas; también las Twin Maiden Husks cuando tienen su Bell Bearing) y el Isolated Merchant de la Weeping Peninsula (3.000 runas, 3 unidades); Edgar te da uno al conocerlo en Castle Morne y Fia otro según avanza la historia de Rogier; cadáveres en la repisa del cementerio sobre Mistwood Ruins y en una repisa del acantilado del sur de Liurnia, un cofre en un campamento del Altus Plateau; botín raro de los Lesser Wormfaces.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536876962": {
+   "n": "Shabriri's Woe",
+   "en": "Starting keepsake option, or on a corpse on the steps of a building in the Frenzied Flame Village, NE Liurnia.",
+   "es": "Se puede elegir como recuerdo al crear el personaje, o en un cadáver en los escalones de una casa del Frenzied Flame Village, NE de Liurnia.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872143": {
+   "n": "Shard of Alexander",
+   "en": "Iron Fist Alexander gives it when his quest ends: beat him at Crumbling Farum Azula and talk to him.",
+   "es": "Te lo da Iron Fist Alexander al final de su misión: véncelo en Crumbling Farum Azula y habla con él.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536879062": {
+   "n": "Sharpshot Talisman",
+   "en": "Albinauric's Shack, Scaduview: east of the road between Commander Gaius's arena and the Scadutree Chalice.",
+   "es": "Albinauric's Shack, Scaduview: al este del camino entre la arena de Commander Gaius y el Scadutree Chalice.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536878942": {
+   "n": "Shattered Stone Talisman",
+   "en": "Near Moorth Ruins: through the big stone arch to the southeast, into a ruined house and out onto its small roof; corpse just round the corner on the left.",
+   "es": "Cerca de Moorth Ruins: cruza el gran arco de piedra al sureste, entra en una casa en ruinas y sal a su tejadillo; cadáver a la vuelta de la esquina, a la izquierda.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872012": {
+   "n": "Silver Scarab",
+   "en": "Hidden Path to the Haligtree: from the big round platform drop onto the invisible walkway, go south to a small room and dispel the illusory wall behind the Grave Glovewort.",
+   "es": "Hidden Path to the Haligtree: desde la gran plataforma redonda baja a la pasarela invisible, ve al sur a una salita y deshaz el muro ilusorio detrás de la Grave Glovewort.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536879022": {
+   "n": "Smithing Talisman",
+   "en": "Ruined Forge of Starfall Past: corpse in the room full of fire blobs on the top level.",
+   "es": "Ruined Forge of Starfall Past: cadáver en la sala llena de bolas de fuego del nivel superior.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872972": {
+   "n": "Spear Talisman",
+   "en": "Lakeside Crystal Cave, Liurnia: chest in a Demi-Human camp; stay on the upper path past two braziers into a small back cave.",
+   "es": "Lakeside Crystal Cave, Liurnia: cofre en un campamento de Demi-Humans; sigue el camino alto pasando dos braseros hasta una cueva pequeña al fondo.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874922": {
+   "n": "Spelldrake Talisman",
+   "en": "Earthbore Cave, Weeping Peninsula: dropped by the Runebear at the end.",
+   "es": "Earthbore Cave, Weeping Peninsula: lo suelta el Runebear del final.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874923": {
+   "n": "Spelldrake Talisman +1",
+   "en": "Sellia, Town of Sorcery: chest in a sealed alcove in the northwest of town; light the brazier in the southwest tower to break the seal.",
+   "es": "Sellia, Town of Sorcery: cofre en un hueco sellado al noroeste del pueblo; enciende el brasero de la torre suroeste para romper el sello.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536874924": {
+   "n": "Spelldrake Talisman +2",
+   "en": "Hidden Path to the Haligtree: from the big round platform drop onto the invisible walkway, go north and then west towards an enemy standing on it.",
+   "es": "Hidden Path to the Haligtree: desde la gran plataforma redonda baja a la pasarela invisible, ve al norte y luego al oeste hacia un enemigo que está sobre ella.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536878002": {
+   "n": "Spelldrake Talisman +3",
+   "en": "Castle Ensis: from the Castle Front grace drop off the cliff to the north and follow the path east to a storeroom.",
+   "es": "Castle Ensis: desde la gracia Castle Front baja por el acantilado al norte y sigue el camino al este hasta un almacén.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536879072": {
+   "n": "St. Trina's Smile",
+   "en": "Thiollier drops it when he invades you in the Garden of Deep Purple (Stone Coffin Fissure) at the end of his quest. Killing him earlier loses it for the playthrough.",
+   "es": "Lo suelta Thiollier cuando te invade en el Garden of Deep Purple (Stone Coffin Fissure) al final de su misión. Si lo matas antes, lo pierdes en esta partida.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872072": {
+   "n": "Stalwart Horn Charm",
+   "en": "East Liurnia: north of the Mausoleum Compound grace, circle a tall rock to a hole through it, drop off the ledge and go left; corpse hanging over the cliff.",
+   "es": "Este de Liurnia: al norte de la gracia Mausoleum Compound, rodea una roca alta hasta un agujero que la atraviesa, baja de la repisa y ve a la izquierda; cadáver colgando del acantilado.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872073": {
+   "n": "Stalwart Horn Charm +1",
+   "en": "Consecrated Snowfield: corpse over a log between two big dead trees east of Yelough Anix Ruins, with two Ancestral Followers.",
+   "es": "Consecrated Snowfield: cadáver sobre un tronco entre dos grandes árboles muertos al este de Yelough Anix Ruins, con dos Ancestral Followers.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536877952": {
+   "n": "Stalwart Horn Charm +2",
+   "en": "Bonny Gaol: drop into the hole, go past the rats and up the ladder to the east; room with jar innards.",
+   "es": "Bonny Gaol: baja por el agujero, pasa las ratas y sube la escalera del este; sala con vísceras de tinaja.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871992": {
+   "n": "Stargazer Heirloom",
+   "en": "Divine Tower of Liurnia: corpse at the very top.",
+   "es": "Divine Tower of Liurnia: cadáver en lo más alto.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871972": {
+   "n": "Starscourge Heirloom",
+   "en": "Fort Gael, west Caelid: chest under a canopy on the fort's upper platform.",
+   "es": "Fort Gael, oeste de Caelid: cofre bajo un toldo en la plataforma superior del fuerte.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536875942": {
+   "n": "Taker's Cameo",
+   "en": "Tanith gives it at Volcano Manor after the third contract: kill Juno Hoslow near the Shack of the Lofty.",
+   "es": "Te lo da Tanith en Volcano Manor tras el tercer encargo: matar a Juno Hoslow cerca de la Shack of the Lofty.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536879152": {
+   "n": "Talisman of All Crucibles",
+   "en": "Ancient Ruins of Rauh, west: from the Ancient Ruins, Grand Stairway grace take the lift down and double jump on Torrent (use the rock pile) into the square passage to the south; chest inside.",
+   "es": "Ancient Ruins of Rauh, oeste: desde la gracia Ancient Ruins, Grand Stairway baja en el ascensor y con el doble salto de Torrent (desde el montón de rocas) entra en el pasaje cuadrado del sur; cofre dentro.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536879112": {
+   "n": "Talisman of Lord's Bestowal",
+   "en": "Shadow Keep: beside the big golden tree, near the Main Gate Plaza grace.",
+   "es": "Shadow Keep: junto al gran árbol dorado, cerca de la gracia Main Gate Plaza.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536879082": {
+   "n": "Talisman of the Dread",
+   "en": "Elder's Hovel, Gravesite Plain, near the Behind the Fort of Reprimand grace.",
+   "es": "Elder's Hovel, Gravesite Plain, cerca de la gracia Behind the Fort of Reprimand.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536873032": {
+   "n": "Twinblade Talisman",
+   "en": "Castle Morne: from the Behind The Castle grace go down the cliff to the castle's west corner; climb the ladder of the tower guarded by a Scaly Misbegotten and circle the top to the chest.",
+   "es": "Castle Morne: desde la gracia Behind The Castle baja por el acantilado hasta la esquina oeste del castillo; sube la escalera de la torre vigilada por un Scaly Misbegotten y rodea su parte alta hasta el cofre.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872002": {
+   "n": "Two Fingers Heirloom",
+   "en": "Purified Ruins, south Liurnia (NE of Stormveil): chest in the cellar; roll through the planks covering its stairs.",
+   "es": "Purified Ruins, sur de Liurnia (al NE de Stormveil): cofre en el sótano; rueda contra los tablones que tapan la escalera.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536878952": {
+   "n": "Two-Handed Sword Talisman",
+   "en": "Temple Town Ruins (Rauh Base): in the highest building, up the stairs after the Horned Warrior; chest.",
+   "es": "Temple Town Ruins (Rauh Base): en el edificio más alto, subiendo la escalera tras el Horned Warrior; cofre.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536877942": {
+   "n": "Two-Headed Turtle Talisman",
+   "en": "Gravesite Plain: in a cave behind a waterfall just east of Rivermouth Cave, with enemies on guard.",
+   "es": "Gravesite Plain: en una cueva tras una cascada justo al este de Rivermouth Cave, con enemigos de guardia.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536879122": {
+   "n": "Verdigris Discus",
+   "en": "Ancient Ruins of Rauh: in front of the giant goddess statue past the Divine Bird Warrior. Way in: sending gate near the Highroad Cross grace (Imbued Sword Key), then uphill between the twin waterfalls.",
+   "es": "Ancient Ruins of Rauh: delante de la estatua gigante de la diosa, pasado el Divine Bird Warrior. Acceso: puerta de teletransporte cerca de la gracia Highroad Cross (Imbued Sword Key) y cuesta arriba entre las dos cascadas.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871932": {
+   "n": "Viridian Amber Medallion",
+   "en": "Tombsward Cave, Weeping Peninsula: dropped by Miranda the Blighted Bloom.",
+   "es": "Tombsward Cave, Weeping Peninsula: lo suelta Miranda the Blighted Bloom.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871933": {
+   "n": "Viridian Amber Medallion +1",
+   "en": "Capital Outskirts, NW Altus Plateau, south of the Outer Wall Battleground grace: dropped by Margit, the Fell Omen, disguised as a Commoner until you get close. He is there even after Morgott dies.",
+   "es": "Capital Outskirts, NO del Altus Plateau, al sur de la gracia Outer Wall Battleground: lo suelta Margit, the Fell Omen, disfrazado de Commoner hasta que te acercas. Sigue allí aunque Morgott haya muerto.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536871934": {
+   "n": "Viridian Amber Medallion +2",
+   "en": "Miquella's Haligtree: from the Haligtree Town Plaza grace go southeast over the Spiritcaller Snail rooftops, running-jump to a lower roof and jump back into the previous building; chest inside.",
+   "es": "Miquella's Haligtree: desde la gracia Haligtree Town Plaza ve al sureste por los tejados de los Spiritcaller Snails, salta con carrerilla a un tejado más bajo y vuelve a saltar dentro del edificio anterior; cofre dentro.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536877932": {
+   "n": "Viridian Amber Medallion +3",
+   "en": "Darklight Catacombs: right after the first cannon imp, jump to the ledge on the right and drop to the small archway beneath.",
+   "es": "Darklight Catacombs: justo después del primer diablillo con cañón, salta a la repisa de la derecha y baja al pequeño arco que hay debajo.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872142": {
+   "n": "Warrior Jar Shard",
+   "en": "Drops from Iron Fist Alexander if you kill him before his quest is over.",
+   "es": "Lo suelta Iron Fist Alexander si lo matas antes de que acabe su misión.",
+   "status": "draft",
+   "date": "2026-12-19"
+  },
+  "536872992": {
+   "n": "Winged Sword Insignia",
+   "en": "Stillwater Cave, Liurnia: dropped by the Cleanrot Knight at the bottom.",
+   "es": "Stillwater Cave, Liurnia: lo suelta el Cleanrot Knight del fondo.",
+   "status": "draft",
+   "date": "2026-12-19"
+  }
+ }
+}

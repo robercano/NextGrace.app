@@ -39,6 +39,7 @@ a{color:var(--gold-2)}
 .desc{white-space:pre-line;font-style:italic;color:var(--fg-2);margin:8px 0 0}
 .facts{padding-left:20px;margin:0}.facts li{margin:0 0 6px}
 .src{color:var(--muted);font-size:.8rem;margin-top:6px}
+.wikitxt{margin-top:8px}.wikitxt summary{cursor:pointer;color:var(--muted);font-size:.85rem}
 .lorelist{display:flex;flex-wrap:wrap;gap:8px}.lorelist a{border:1px solid var(--line-2);padding:4px 10px;text-decoration:none;font-family:var(--display);font-size:.8rem;letter-spacing:.04em}
 .lore p{margin:0 0 10px}.lore h2+.lorelist{margin-bottom:8px}.lore p+h2{margin-top:14px}.tag{font-family:var(--display);font-size:.65rem;letter-spacing:.1em;color:var(--bad);border:1px solid var(--bad);padding:1px 6px;margin-left:8px;vertical-align:middle}
 .warn{color:var(--muted);font-size:.9rem;font-style:italic}
@@ -76,6 +77,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
 /* guide.html — own guide, phase 1: one page per item (owned or not) with the official name and description (gamedata/itemtext_<lang>.json),
  * where to get it (data/items.json loc, wiki text) and facts from the game data (gamedata/itemguide.json: shop prices, exact map spots,
  * handed out by an NPC or an event). Search over every item; #id=<items.json id> opens an item (save ids with level/affinity are accepted).
+ * Own "where to get it" texts (data/obtain.json, CC BY-SA 4.0): shown instead of the wiki's once reviewed; drafts only with ?draft=1.
  * Lore summaries (data/lore.json, own text CC BY-SA 4.0): #lore=<slug>; drafts only with ?draft=1.
  * Shops and NPCs (phase 2, gamedata/npcguide.json from tools/game/npcguide_from_gamesrc.py): #npc=<slug> with where they stand (map
  * link), what they sell (price, currency, stock, from when), what the Twin Maiden Husks sell per Bell Bearing, what they hand out and
@@ -87,7 +89,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lang = I18N.lang === "en" ? "en" : "es";
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  const [DB, REQS, TXT, GUIDE, LORE, NG, QD] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json"), get("/gamedata/npcguide.json"), get("/gamedata/quests.json")]);
+  const [DB, REQS, TXT, GUIDE, LORE, NG, QD, OBT] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json"), get("/gamedata/npcguide.json"), get("/gamedata/quests.json"), get("data/obtain.json")]);
   if (!DB) { $("#count").textContent = T("Los datos del juego no están disponibles ahora mismo."); return; }
   const txt = TXT || {}, guide = GUIDE || {};
   // categories (items.json "c") grouped for the filter
@@ -150,6 +152,10 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
     if (givers.length) facts.push(T("Te lo da: {0}.", givers.map(([k]) => npcLink(k)).join(", ")));
     else if (gd.npc) facts.push(T("Te lo entrega un personaje al hablar con él (o como recompensa de su misión)."));
     if (gd.event) facts.push(T("Lo da un evento del juego: un jefe, un cofre o una misión."));
+    // own "where to get it" text (data/obtain.json, CC BY-SA 4.0): reviewed ones replace the wiki's; drafts only with ?draft=1
+    let own = ((OBT && OBT.items) || {})[it.id];
+    if (own && own.status !== "ok" && new URLSearchParams(location.search).get("draft") !== "1") own = null;
+    const wikiHtml = e.loc ? `<p>${esc(e.loc.replace(/\s+([.,;])/g, "$1").replace(/\s{2,}/g, " "))}</p><div class="src">${esc(T("Texto: eldenring.wiki.gg (CC BY-SA 4.0)"))}${e.locd ? " · " + esc(T("(borrador generado por IA, sin verificar)")) : ""}</div>` : "";
     const h = has(it);
     box.innerHTML = `<section class="item"><div class="top">${icon(it)}<div><h2 class="name">${esc(it.name)}</h2>${it.name !== e.n ? `<div class="sub">${esc(e.n)}</div>` : ""}<div class="sub">${esc(sub)}</div>`
       + (req ? `<div class="sub">${esc(T("Requisitos"))}: ${esc(req)}${scale ? ` · ${esc(T("Escalado"))}: ${esc(scale)}` : ""}</div>` : "")
@@ -157,7 +163,9 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
       + (t.d ? `<p class="desc">${esc(t.d)}</p>` : "")
       + `</section><section><h2>${esc(T("Dónde se consigue"))}</h2>`
       + (facts.length ? `<ul class="facts">${facts.map(f => `<li>${f}</li>`).join("")}</ul>` : "")
-      + (e.loc ? `<p>${esc(e.loc.replace(/\s+([.,;])/g, "$1").replace(/\s{2,}/g, " "))}</p><div class="src">${esc(T("Texto: eldenring.wiki.gg (CC BY-SA 4.0)"))}${e.locd ? " · " + esc(T("(borrador generado por IA, sin verificar)")) : ""}</div>` : (facts.length ? "" : `<p class="muted">${esc(T("Sin datos todavía."))}</p>`))
+      + (own ? `<p>${esc(own[lang] || own.en)}</p><div class="src">${esc(T("Texto: Next Grace (CC BY-SA 4.0), comprobado con los datos del juego."))}${own.status !== "ok" ? ` <span class="tag">${esc(T("borrador"))}</span>` : ""}</div>`
+        + (e.loc && !e.locd ? `<details class="wikitxt"><summary>${esc(T("Texto de la wiki"))}</summary>${wikiHtml}</details>` : "")
+        : e.loc ? wikiHtml : (facts.length ? "" : `<p class="muted">${esc(T("Sin datos todavía."))}</p>`))
       + `<p><a href="https://eldenring.wiki.gg/wiki/${encodeURIComponent(e.n.replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(T("Ver en la wiki"))}</a></p></section>`;
     box.scrollIntoView({ block: "start" });
   }

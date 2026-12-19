@@ -25,6 +25,11 @@ qué falló (eso abre el arreglo).
   de verdad la última en la que descansaste (el save la guarda como id de entidad + 1000; si sale otra, dímelo con el nombre
   de las dos). El consejero también la nombra ahora ("Última gracia de descanso"); antes esa línea no salía nunca.
 
+- [ ] **Guía: «Dónde se consigue» con texto propio, piloto de talismanes** (`tl-v208`, 2026-12-19). Abre
+  https://nextgrace.app/guide.html?draft=1, filtra «Talismanes» y abre unos cuantos (p. ej. Sacrificial Twig, Golden Braid,
+  Erdtree's Favor, Cerulean Amber Medallion +2). Arriba sale nuestro texto (etiqueta «borrador») y el de la wiki plegado
+  debajo. Dime si el formato y la longitud te valen (en español y con `?lang=en`) y si ves algún dato mal; si te convence,
+  los marco como revisados y sigo con armas, hechizos, armaduras y objetos.
 - [ ] **Scadutree Fragments y Revered Spirit Ashes** (`tl-v193`, 2026-12-17). Deja que el companion suba el save (o vuelve a
   abrirlo) → Progreso: dos casillas nuevas, "Scadutree Fragments X / 50" y "Revered Spirit Ashes Y / 25". Tócalas: lista de
   los que faltan por zona, cada uno "Cofre / En el suelo / Lo suelta un enemigo · cerca de <gracia>", con tu bendición actual
@@ -825,8 +830,12 @@ from R2 under `/gamedata/`, like the icons):
   write them in our own words, es + en (CC BY-SA); no copying, close paraphrase or translation. State on 19 Dec: 4,105 items
   show eldenring.wiki.gg text verbatim and in English only (1,735 also have game facts in `itemguide.json`: shop, spots,
   NPC, event; 2,370 have none), 5 old unverified AI drafts, ~20 real gaps (+ 46 hair/body types with nothing to say).
-  - [~] Scope and order proposed to Rob (waiting for his pick).
-  - [ ] Pilot category end to end (format reviewed by Rob).
+  - [x] Scope and order proposed to Rob: he picked a talisman pilot first (19 Dec).
+  - [~] Pilot: all 155 talismans (`tl-v208`). Own texts es/en in `data/obtain.json` (CC BY-SA 4.0, `status` draft|ok), written
+    from the game facts (shop rows in npcguide, exact pickup spots + nearest grace, boss/event/talk item lots) with
+    wiki.gg/Fextralife as fact references only (Fextralife settled Sacrificial Twig and Golden Braid). `guide.html` shows the
+    own text instead of the wiki's, with the wiki's folded under "Texto de la wiki"; drafts only with `?draft=1` until Rob
+    marks them `ok`. Data test in `tests/api.test.mjs`. Waiting for Rob's review of the format.
   - [ ] Remaining item categories.
   - [ ] NPC pages: where to find them and where they move.
   - [ ] Boss and place pages (phase 4) with the harvested facts.

@@ -245,6 +245,15 @@ test("achievements: Steam achievements of the signed-in account (STEAM_MOCK), wi
   const en = await j("/api/achievements?lang=en"); assert.equal(en.body.list.find(x => x.id === "ACH_B").name, "Test achievement B");
 });
 
+test("data: own 'where to get it' texts (obtain.json) name real items and have both languages", () => {
+  const O = JSON.parse(readFileSync("data/obtain.json", "utf8")).items, I = JSON.parse(readFileSync("data/items.json", "utf8")).items;
+  for (const [id, o] of Object.entries(O)) {
+    assert.ok(I[id], "unknown item " + id); assert.equal(o.n, I[id].n, id);
+    assert.ok(o.en && o.es && o.en !== o.es, "texts " + o.n); assert.ok(["draft", "ok"].includes(o.status), o.n);
+  }
+  assert.ok(Object.keys(O).length >= 155);
+});
+
 test("data: achievements.json links name real bosses", () => {
   const L = JSON.parse(readFileSync(new URL("../data/achievements.json", import.meta.url))), F = JSON.parse(readFileSync(new URL("../data/flags.json", import.meta.url)));
   const ids = new Set(F.bosses.map(b => b.id));
