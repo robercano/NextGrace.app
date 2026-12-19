@@ -805,9 +805,16 @@ from R2 under `/gamedata/`, like the icons):
   - [ ] 15. Companion on Linux / Steam Deck (Proton) (low / medium; RingWatch, krut).
   - [ ] 16. Best starting class and runes to the target level (low / low; 8Bit Design).
   - [ ] 17. Nightreign support (low / high; Elden Ring Atlas, ER Companion, krut).
-- [ ] Guide: harvest FACTS from Fextralife / Let Me Guide You / wikis (locations, unlocks, step order) to fill guide gaps,
-  confirmed with the game data where possible and rewritten in our own words (CC BY-SA); no close paraphrase or
-  translation. Parked by Rob (18 Dec 2026): start only when he asks.
+- [~] Guide: our own "where to get it" texts instead of the wiki's (started 19 Dec 2026, Rob asked). Harvest FACTS from
+  Fextralife / Let Me Guide You / wikis (locations, unlocks, step order), confirm them with the game data where possible and
+  write them in our own words, es + en (CC BY-SA); no copying, close paraphrase or translation. State on 19 Dec: 4,105 items
+  show eldenring.wiki.gg text verbatim and in English only (1,735 also have game facts in `itemguide.json`: shop, spots,
+  NPC, event; 2,370 have none), 5 old unverified AI drafts, ~20 real gaps (+ 46 hair/body types with nothing to say).
+  - [~] Scope and order proposed to Rob (waiting for his pick).
+  - [ ] Pilot category end to end (format reviewed by Rob).
+  - [ ] Remaining item categories.
+  - [ ] NPC pages: where to find them and where they move.
+  - [ ] Boss and place pages (phase 4) with the harvested facts.
 - [ ] Python tools (`tools/*.py`): docstrings and log messages are still in Spanish; translate when touched.
 - [x] Self-hosted fonts (2026-12-11, `tl-v134`): Cinzel and EB Garamond (OFL) as variable woff2, latin + latin-ext, in `vendor/fonts/` (`fonts.css` + licences); the pages no longer call Google Fonts and the privacy page says no third-party requests are made on load.
 - [x] ~~Optional on PC: watch the .sl2 with the File System Access API~~: not possible, Chrome blocks `%APPDATA%`; replaced by the desktop companion (above).
