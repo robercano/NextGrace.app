@@ -1,6 +1,6 @@
 /*
  * shell.js — the header both pages share (styles in src/shell.css): title, Steam account indicator, menu button,
- * the Sheet/Map row with the character on screen, and the drawer (characters, save, language, spoiler-free switch when
+ * the Sheet/Map/Guide row with the character on screen, and the drawer (characters, save, language, spoiler-free switch when
  * src/spoilers.js is loaded, legal links).
  *
  *   Shell.mount({ current: "sheet" | "map", openFile: true | false, onPick(slot), onAccount() })
@@ -32,7 +32,7 @@
     <button class="btn acct" id="acct" hidden title="Cuenta" data-i18n-title="Cuenta"></button>
     <button class="btn menub" id="menuBtn" aria-expanded="false" aria-controls="menu" title="Menú" data-i18n-title="Menú"><span></span><span></span><span></span></button>
   </div>
-  <div class="modes" id="modes"${sheet ? " hidden" : ""}><button class="who" id="who" title="Cambiar de personaje" data-i18n-title="Cambiar de personaje"></button><div class="modec"><a class="mode" href="./"${sheet ? ' aria-current="true"' : ""} data-i18n="Ficha">Ficha</a><a class="mode" href="map.html"${map ? ' aria-current="true"' : ""} data-i18n="Mapa">Mapa</a></div></div>`,
+  <div class="modes" id="modes"${sheet ? " hidden" : ""}><button class="who" id="who" title="Cambiar de personaje" data-i18n-title="Cambiar de personaje"></button><div class="modec"><a class="mode" href="./"${sheet ? ' aria-current="true"' : ""} data-i18n="Ficha">Ficha</a><a class="mode" href="map.html"${map ? ' aria-current="true"' : ""} data-i18n="Mapa">Mapa</a><a class="mode" href="guide.html" data-i18n="Guía">Guía</a></div></div>`,
       drawer: `<div class="menuback" id="menuBack" hidden></div>
 <nav class="menu" id="menu" hidden aria-label="Menú">
   <div class="menusec" id="menuChars" hidden><div class="menuh" data-i18n="Personaje">Personaje</div><div class="chars" id="chars"></div></div>
@@ -41,6 +41,7 @@
     <a class="mitem" id="barSteam" href="https://store.steampowered.com/account/remotestorageapp/?appid=1245620" target="_blank" rel="noopener"${o.openFile ? " hidden" : ""}><b>Steam Cloud</b><span class="help" data-i18n="Descargar la partida de Steam Cloud">Descargar la partida de Steam Cloud</span></a>
     <button class="mitem" id="barDrive" hidden><b>Google Drive</b><span class="help" data-i18n="Sincronizar la partida desde tu Drive">Sincronizar la partida desde tu Drive</span></button>
   </div>
+  <div class="menusec"><a class="mitem" href="guide.html"><b data-i18n="Guía">Guía</b><span class="help" data-i18n="Objetos, tiendas, personajes e historia">Objetos, tiendas, personajes e historia</span></a></div>
   <div class="menusec"><div class="menuh" data-i18n="Idioma">Idioma</div><button class="mitem" data-lang-toggle><b>English</b></button></div>
   <div class="menusec" id="menuSpoil" hidden><div class="menuh">Spoilers</div><button class="mitem" id="spoilToggle" aria-pressed="false"><b><span data-i18n="Modo sin spoilers">Modo sin spoilers</span> <span id="spoilState"></span></b><span class="help" data-i18n="Oculta lo que tu partida aún no ha descubierto, también al consejero y al conector MCP">Oculta lo que tu partida aún no ha descubierto, también al consejero y al conector MCP</span></button></div>
   <div class="menusec"><a class="mitem" href="about.html"><b data-i18n="Créditos y licencias">Créditos y licencias</b></a><a class="mitem" href="privacy.html"><b data-i18n="Política de privacidad">Política de privacidad</b></a></div>

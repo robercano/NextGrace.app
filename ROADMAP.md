@@ -25,6 +25,8 @@ qué falló (eso abre el arreglo).
   de verdad la última en la que descansaste (el save la guarda como id de entidad + 1000; si sale otra, dímelo con el nombre
   de las dos). El consejero también la nombra ahora ("Última gracia de descanso"); antes esa línea no salía nunca.
 
+- [ ] **Guía en la navegación** (`tl-v211`, 2026-12-19). En la ficha (con un save cargado) y en el mapa, la fila de pestañas
+  es ahora Ficha · Mapa · Guía, y el menú ☰ tiene una entrada «Guía». Mira que en el móvil caben las tres pestañas.
 - [ ] **Guía: «Dónde se consigue» con texto propio, piloto de talismanes** (`tl-v208`, 2026-12-19). Abre
   https://nextgrace.app/guide.html con tu cuenta, pulsa el botón «✎ Borradores» de la cabecera (solo lo ves tú, como
   administrador; se queda activado en ese navegador; `tl-v210`), filtra «Talismanes» y abre unos cuantos (p. ej. Sacrificial Twig, Golden Braid,
