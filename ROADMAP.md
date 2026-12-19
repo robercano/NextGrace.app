@@ -26,7 +26,8 @@ qué falló (eso abre el arreglo).
   de las dos). El consejero también la nombra ahora ("Última gracia de descanso"); antes esa línea no salía nunca.
 
 - [ ] **Guía: «Dónde se consigue» con texto propio, piloto de talismanes** (`tl-v208`, 2026-12-19). Abre
-  https://nextgrace.app/guide.html?draft=1, filtra «Talismanes» y abre unos cuantos (p. ej. Sacrificial Twig, Golden Braid,
+  https://nextgrace.app/guide.html con tu cuenta, pulsa el botón «✎ Borradores» de la cabecera (solo lo ves tú, como
+  administrador; se queda activado en ese navegador; `tl-v210`), filtra «Talismanes» y abre unos cuantos (p. ej. Sacrificial Twig, Golden Braid,
   Erdtree's Favor, Cerulean Amber Medallion +2). Arriba sale nuestro texto (etiqueta «borrador») y el de la wiki plegado
   debajo. Dime si el formato y la longitud te valen (en español y con `?lang=en`) y si ves algún dato mal; si te convence,
   los marco como revisados y sigo con armas, hechizos, armaduras y objetos.
@@ -834,8 +835,9 @@ from R2 under `/gamedata/`, like the icons):
   - [~] Pilot: all 155 talismans (`tl-v208`). Own texts es/en in `data/obtain.json` (CC BY-SA 4.0, `status` draft|ok), written
     from the game facts (shop rows in npcguide, exact pickup spots + nearest grace, boss/event/talk item lots) with
     wiki.gg/Fextralife as fact references only (Fextralife settled Sacrificial Twig and Golden Braid). `guide.html` shows the
-    own text instead of the wiki's, with the wiki's folded under "Texto de la wiki"; drafts only with `?draft=1` until Rob
-    marks them `ok`. Data test in `tests/api.test.mjs`. Waiting for Rob's review of the format.
+    own text instead of the wiki's, with the wiki's folded under "Texto de la wiki"; drafts only in draft mode until Rob
+    marks them `ok`. `tl-v210`: draft mode is admin-only (header button "✎ Borradores", `/api/me` role admin, localStorage
+    `tl.draft`; `?draft=1` switches it on for an admin) for these texts and the lore drafts. Data test in `tests/api.test.mjs`. Waiting for Rob's review of the format.
   - [ ] Remaining item categories.
   - [ ] NPC pages: where to find them and where they move.
   - [ ] Boss and place pages (phase 4) with the harvested facts.

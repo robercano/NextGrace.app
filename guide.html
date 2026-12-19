@@ -48,6 +48,7 @@ a{color:var(--gold-2)}
 .shop{list-style:none;padding:0;margin:0}.shop li{display:flex;align-items:center;gap:10px;padding:4px 2px;border-bottom:1px solid #2a2620}
 .shop .ico{width:32px;height:32px;object-fit:contain;flex:none}.shop .noico{width:32px;flex:none}
 .shop .p{margin-left:auto;text-align:right;color:var(--fg-2);font-size:.9rem;white-space:nowrap}.shop .c{display:block;color:var(--muted);font-size:.8rem;white-space:normal}
+.draftbtn[aria-pressed="true"]{border-color:var(--gold-2);color:var(--gold-2)}
 details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2)}
 </style>
 </head>
@@ -77,8 +78,8 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
 /* guide.html — own guide, phase 1: one page per item (owned or not) with the official name and description (gamedata/itemtext_<lang>.json),
  * where to get it (data/items.json loc, wiki text) and facts from the game data (gamedata/itemguide.json: shop prices, exact map spots,
  * handed out by an NPC or an event). Search over every item; #id=<items.json id> opens an item (save ids with level/affinity are accepted).
- * Own "where to get it" texts (data/obtain.json, CC BY-SA 4.0): shown instead of the wiki's once reviewed; drafts only with ?draft=1.
- * Lore summaries (data/lore.json, own text CC BY-SA 4.0): #lore=<slug>; drafts only with ?draft=1.
+ * Own "where to get it" texts (data/obtain.json, CC BY-SA 4.0): shown instead of the wiki's once reviewed; drafts only in draft mode.
+ * Lore summaries (data/lore.json, own text CC BY-SA 4.0): #lore=<slug>; drafts only in draft mode (admins: header button "Borradores", or ?draft=1 to switch it on).
  * Shops and NPCs (phase 2, gamedata/npcguide.json from tools/game/npcguide_from_gamesrc.py): #npc=<slug> with where they stand (map
  * link), what they sell (price, currency, stock, from when), what the Twin Maiden Husks sell per Bell Bearing, what they hand out and
  * the link to their quest (gamedata/quests.json); item pages say who sells them.
@@ -89,9 +90,19 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lang = I18N.lang === "en" ? "en" : "es";
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  const [DB, REQS, TXT, GUIDE, LORE, NG, QD, OBT] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json"), get("/gamedata/npcguide.json"), get("/gamedata/quests.json"), get("data/obtain.json")]);
+  const [DB, REQS, TXT, GUIDE, LORE, NG, QD, OBT, ME] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json"), get("/gamedata/npcguide.json"), get("/gamedata/quests.json"), get("data/obtain.json"), get("/api/me")]);
   if (!DB) { $("#count").textContent = T("Los datos del juego no están disponibles ahora mismo."); return; }
   const txt = TXT || {}, guide = GUIDE || {};
+  // draft mode (own texts and lore summaries not yet reviewed): admins only, switched with the header button (localStorage tl.draft)
+  const ADMIN = !!(ME && ME.user && ME.user.role === "admin");
+  if (ADMIN && new URLSearchParams(location.search).get("draft") === "1") localStorage.setItem("tl.draft", "1");
+  const DRAFT = ADMIN && localStorage.getItem("tl.draft") === "1";
+  if (ADMIN) {
+    const b = document.createElement("button"); b.className = "btn draftbtn"; b.setAttribute("aria-pressed", String(DRAFT));
+    b.textContent = "✎ " + T(DRAFT ? "Borradores: sí" : "Borradores: no"); b.title = T("Solo lo ves tú (administrador): muestra los textos aún sin revisar.");
+    b.addEventListener("click", () => { localStorage.setItem("tl.draft", DRAFT ? "0" : "1"); location.reload(); });
+    document.querySelector("header [data-lang-toggle]").before(b);
+  }
   // categories (items.json "c") grouped for the filter
   const GROUPS = [["", "Todo"], ["arms", "Armas y escudos", ["melee_armaments", "ranged_and_catalysts", "shields", "arrows_and_bolts"]], ["armor", "Armaduras", ["head", "chest", "arms", "legs"]],
     ["tal", "Talismanes", ["talismans"]], ["aow", "Cenizas de guerra", ["ashes_of_war"]], ["spells", "Hechizos", ["sorceries", "incantations"]], ["ashes", "Cenizas de espíritu", ["ashes"]],
@@ -152,9 +163,9 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
     if (givers.length) facts.push(T("Te lo da: {0}.", givers.map(([k]) => npcLink(k)).join(", ")));
     else if (gd.npc) facts.push(T("Te lo entrega un personaje al hablar con él (o como recompensa de su misión)."));
     if (gd.event) facts.push(T("Lo da un evento del juego: un jefe, un cofre o una misión."));
-    // own "where to get it" text (data/obtain.json, CC BY-SA 4.0): reviewed ones replace the wiki's; drafts only with ?draft=1
+    // own "where to get it" text (data/obtain.json, CC BY-SA 4.0): reviewed ones replace the wiki's; drafts only in draft mode
     let own = ((OBT && OBT.items) || {})[it.id];
-    if (own && own.status !== "ok" && new URLSearchParams(location.search).get("draft") !== "1") own = null;
+    if (own && own.status !== "ok" && !DRAFT) own = null;
     const wikiHtml = e.loc ? `<p>${esc(e.loc.replace(/\s+([.,;])/g, "$1").replace(/\s{2,}/g, " "))}</p><div class="src">${esc(T("Texto: eldenring.wiki.gg (CC BY-SA 4.0)"))}${e.locd ? " · " + esc(T("(borrador generado por IA, sin verificar)")) : ""}</div>` : "";
     const h = has(it);
     box.innerHTML = `<section class="item"><div class="top">${icon(it)}<div><h2 class="name">${esc(it.name)}</h2>${it.name !== e.n ? `<div class="sub">${esc(e.n)}</div>` : ""}<div class="sub">${esc(sub)}</div>`
@@ -169,8 +180,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
       + `<p><a href="https://eldenring.wiki.gg/wiki/${encodeURIComponent(e.n.replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(T("Ver en la wiki"))}</a></p></section>`;
     box.scrollIntoView({ block: "start" });
   }
-  // lore summaries (data/lore.json, own text, CC BY-SA 4.0): reviewed ones are public; drafts only with ?draft=1 (Rob's review)
-  const DRAFT = new URLSearchParams(location.search).get("draft") === "1";
+  // lore summaries (data/lore.json, own text, CC BY-SA 4.0): reviewed ones are public; drafts only in draft mode (admins, Rob's review)
   const LE = Object.entries((LORE && LORE.entries) || {}).filter(([, l]) => l.status === "ok" || DRAFT);
   if (LE.length) { $("#loreBox").hidden = false; $("#loreList").innerHTML = LE.map(([k, l]) => `<a href="#lore=${k}">${esc(l.title[lang] || l.title.en)}${l.status !== "ok" ? ` <span class="tag">${esc(T("borrador"))}</span>` : ""}</a>`).join(""); }
   // spoiler-free mode (src/spoilers.js, switched in the menu of the sheet or the map): the summary stays behind a button
