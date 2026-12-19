@@ -18,6 +18,13 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **¿Dónde estoy?** (`tl-v207`, 2026-12-19). Deja que el companion suba el save (o vuelve a abrirlo) y abre el mapa:
+  botón "📍 ¿Dónde estoy?" junto a "+ Añadir". Llévalo al sitio de la última gracia en la que descansaste, con un pin blanco
+  que late y un popup "Tu última gracia"; cambia de capa sola si estás en el Subsuelo o en el DLC. En la ficha, fila nueva
+  "Última gracia" debajo de Muertes: tócala y abre el mapa ahí. **Lo que hay que confirmar**: que la gracia que sale es
+  de verdad la última en la que descansaste (el save la guarda como id de entidad + 1000; si sale otra, dímelo con el nombre
+  de las dos). El consejero también la nombra ahora ("Última gracia de descanso"); antes esa línea no salía nunca.
+
 - [ ] **Scadutree Fragments y Revered Spirit Ashes** (`tl-v193`, 2026-12-17). Deja que el companion suba el save (o vuelve a
   abrirlo) → Progreso: dos casillas nuevas, "Scadutree Fragments X / 50" y "Revered Spirit Ashes Y / 25". Tócalas: lista de
   los que faltan por zona, cada uno "Cofre / En el suelo / Lo suelta un enemigo · cerca de <gracia>", con tu bendición actual
@@ -329,7 +336,7 @@ qué falló (eso abre el arreglo).
 ## Save format (what was hard to find)
 
 - BND4, header 0x300; 10 slots × (MD5 0x10 + 0x280000); UserData10 after them (active slots +0x1954, profiles +0x195E stride 0x24C: name, level +34, playtime +38; SteamID +4).
-- Slot: GaItem map (0x1400 entries), PlayerGameData 0x1B0 (attributes, runes, UTF-16 name, class, keepsake, +0xBE talisman pouches, +0xBF a spirit-ash level (it went 0→3→4 while Godrick's rune stayed equipped; it was misread as the Great Rune until 2026-11-04). The equipped Great Rune is in EquippedItems+0x84 (goods handle 0xB0000000 | 191–196, 0 if none; right after the pouch), not in the equipment id table (slot 10 reads 0xFFFFFFFF) nor in event flags 9800–9809 (those pick random NPC placements; misread as the rune until 2026-12-11), +0xF7 rune active, +0xF9/+0xFA flasks), equipment blocks, inventory (12-byte records), spells, quick slots and pouch (as GaItem handles), storage, 29 bytes of scalars (deaths, last grace), event flags 0x1BF99F.
+- Slot: GaItem map (0x1400 entries), PlayerGameData 0x1B0 (attributes, runes, UTF-16 name, class, keepsake, +0xBE talisman pouches, +0xBF a spirit-ash level (it went 0→3→4 while Godrick's rune stayed equipped; it was misread as the Great Rune until 2026-11-04). The equipped Great Rune is in EquippedItems+0x84 (goods handle 0xB0000000 | 191–196, 0 if none; right after the pouch), not in the equipment id table (slot 10 reads 0xFFFFFFFF) nor in event flags 9800–9809 (those pick random NPC placements; misread as the rune until 2026-12-11), +0xF7 rune active, +0xF9/+0xFA flasks), equipment blocks, inventory (12-byte records), spells, quick slots and pouch (as GaItem handles), storage, 29 bytes of scalars (deaths, last grace = BonfireWarpParam bonfireEntityId + 1000, flags.json graces[].ent), event flags 0x1BF99F.
 - Event flags: `block = id/1000 → pos` (SaveForge's BST table); byte = pos·125 + (id%1000)/8; bit = 7 − (id%1000)%8.
 - Weapon id = base·10000 + affinity·100 + level; somber max +10, normal +25.
 
@@ -390,6 +397,13 @@ qué falló (eso abre el arreglo).
    answers category "scadutree fragment" / "revered spirit ash". Summaries read before this show "?" until the save is read
    again. The old hand-made `bolstering` lists in flags.json are unused (12017460 there is an armour piece, not a fragment).
    Status: shipped, pending Rob's check.
+25. "¿Dónde estoy?" (19 Dec 2026, `tl-v207`, asked by Rob): the save's last grace (`lastGrace`, the 29 scalars after deaths)
+   is the grace's BonfireWarpParam `bonfireEntityId` + 1000, not its event flag, so the advisor's "Última gracia de descanso"
+   line never matched until now. `tools/game/graces_from_param.py` writes `entity` into `graces_world.json` and, with `--flags`,
+   `graces[].ent` into `data/flags.json` (all 396 filled, unique; extracted on Hoppie). The map has a "📍 ¿Dónde estoy?" button
+   and a pulsing pin on that grace (`#here=1` opens on it; a grace with no pin falls back to its region, none at all says so),
+   the sheet a "Última gracia" row linking there, the advisor names it (PROMPT_VERSION 14, so cached reports refresh).
+   Status: shipped, pending Rob's check (whether +1000 is right is only proven with a real save).
 
 ## Public beta: legal review and plan (1 Nov 2026)
 
@@ -787,7 +801,8 @@ from R2 under `/gamedata/`, like the icons):
   faltan": https://claude.ai/artifact/8uXgkGYW6sAAdqQqi5n9aP). Closest rival: Elden Ring Tracker by krut
   (eldenring.krut.top). Rob picks them one by one; none started. Priority / effort in brackets:
   - [ ] 1. Read Seamless Co-op saves (`.co2`) (high / low; krut, RingWatch, Tarnished's Chronicle, Ghostbroker).
-  - [ ] 2. "¿Dónde estoy?" button: centre the map on the last grace (`lastGrace`, already read) (high / low; krut).
+  - [x] 2. "¿Dónde estoy?" button: centre the map on the last grace (`lastGrace`, already read) (high / low; krut).
+    Shipped `tl-v207` (19 Dec), pending Rob's check: see Done 25.
   - [ ] 3. Weapon ranking: every weapon (or only owned ones) sorted by AR for the character's stats, from `ar.json`
     (high / low; eldenring.tclark.io, krut).
   - [ ] 4. Summon range calculator from level and `matchmakingWpnLvl` (medium / low; ER Companion).

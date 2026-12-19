@@ -26,7 +26,9 @@ there (`functions/_icons.js`). Only `data/overrides/map_anchors.json` (hand-made
 ## 1. Graces (10 minutes)
 
 1. Smithbox → *Param Editor* → `BonfireWarpParam` → *Export* → *CSV* → *All rows* → save as `BonfireWarpParam.csv`.
-2. `py tools\game\graces_from_param.py BonfireWarpParam.csv` → `gamedata/graces_world.json` (positions in game coordinates).
+2. `py tools\game\graces_from_param.py BonfireWarpParam.csv` → `gamedata/graces_world.json` (positions in game coordinates,
+   and each grace's `entity`, its bonfireEntityId). Add `--flags` to copy that entity into `data/flags.json` (`graces[].ent`):
+   the save stores the last grace rested at as entity + 1000, which the "¿Dónde estoy?" button and the advisor resolve.
 3. `py tools\game\calibrate_map.py` → fits each map frame against the graces the wiki map already places and writes
    `gamedata/graces_pos.json` (pixels + layer). Read the report: a frame with fewer than 3 anchors is skipped; add anchors by
    hand in `data/overrides/map_anchors.json` (`{"Grace name": {"x": 1234, "y": 5678, "layer": "Layer_GUGR"}}`, pixels read

@@ -70,6 +70,9 @@ out = {"bst": bst, "graces": graces, "bosses": bosses}
 try:
     old = json.load(open(os.path.join(ROOT, "data", "flags.json"), encoding="utf-8"))
     out = {**{k: v for k, v in old.items() if k not in out}, **out}
+    ent = {g["id"]: g["ent"] for g in old.get("graces", []) if "ent" in g}  # graces[].ent from tools/game/graces_from_param.py --flags
+    for g in graces:
+        if g["id"] in ent: g["ent"] = ent[g["id"]]
 except FileNotFoundError:
     pass
 json.dump(out, open(os.path.join(ROOT, "data", "flags.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

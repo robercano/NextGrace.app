@@ -63,6 +63,10 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 .pin.qn{width:auto!important;min-width:22px;height:22px!important;border-radius:11px;padding:0 5px;font:700 11px/1 var(--body);white-space:nowrap}
 #questBar{flex-wrap:wrap}#questBar select{min-width:0;max-width:100%;flex:0 1 auto}#questNote{flex-basis:100%}#questNote button{background:none;border:0;color:var(--accent);cursor:pointer;padding:0;font:inherit;text-align:left}
 .popup li.qdone{color:var(--muted)}.popup li .tag{font-size:.72rem;margin-left:4px;color:var(--muted)}.popup li.qdone .tag{color:var(--ok)}.popup li.qfail .tag{color:var(--bad)}.popup li.qnext .tag{color:#7fb0ff}
+.pin.here{background:#f3ead2;color:#1a1508;border-color:#000;box-shadow:0 0 0 2px var(--accent),0 0 14px #f3dc9acc}
+.pin.here::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--accent);animation:herePulse 1.8s ease-out infinite;pointer-events:none}
+@keyframes herePulse{from{transform:scale(.7);opacity:1}to{transform:scale(1.7);opacity:0}}
+@media (prefers-reduced-motion: reduce){.pin.here::after{animation:none;opacity:.7}}
 .pin.user{background:var(--user);color:#fff}.pin.user.todo{opacity:.75;outline:1px dashed #fff8}
 .pin.boss{background:#4d4259;color:#c9bfd6;border-radius:4px}.pin.boss.todo{background:#e0294f;color:#fff;box-shadow:0 0 0 1px #fff6,0 0 10px #e0294f99;border-radius:4px}
 .popup h4{margin:0 0 4px;font-family:var(--display);font-size:.95rem}
@@ -124,6 +128,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   <button class="chip" data-l="bless" aria-pressed="true"><i style="background:#d4a64a"></i><span data-i18n="Bendiciones">Bendiciones</span></button>
   <button class="chip" data-l="quest" aria-pressed="true"><i style="background:#7fb0ff"></i><span data-i18n="Misiones">Misiones</span></button>
   <button class="chip" data-l="user" aria-pressed="true"><i style="background:var(--user)"></i><span data-i18n="Añadidos">Añadidos</span></button>
+  <button class="btn" id="hereBtn" hidden data-i18n="📍 ¿Dónde estoy?">📍 ¿Dónde estoy?</button>
   <button class="btn" id="addBtn" data-i18n="+ Añadir">+ Añadir</button>
 </div>
 <div class="tools sub" id="placeTypes" hidden></div>
@@ -168,7 +173,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
  * text), Scadutree Fragments and Revered Spirit Ashes (gamedata/blessings_pos.json; #b=frag|ash, #bless=<flag> opens one; #item=<id> opens a unique item's spot),
  * community markers (Cloud.markers) and your own ones (localStorage). Hash filters: #l=grace|boss|place|miss|user|quest|bless,
  * t=main|field|rem (boss type), s=all|todo|done, q=<text>, m=<quest id> (one NPC quest, numbered steps), focus=<name>[&q=item]
- * (centre and open a popup).
+ * (centre and open a popup), here=1 (centre on the last grace rested at, the "¿Dónde estoy?" button).
  * State comes from the sheet (index.html) through localStorage: tl.last (parsed save, slimmed) and tl.cur (character slot); when
  * signed in, the account's newer sheet (/api/sheets, Cloud.freshSheets) is fetched first and written to tl.last.
  */
@@ -250,7 +255,13 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   }).catch(() => {});
   $("#layerSel").onchange = e => { setBg(e.target.value); render(); drawRoute(); };
   const layers = { grace: L.layerGroup().addTo(map), boss: L.layerGroup().addTo(map), place: L.layerGroup(), miss: L.layerGroup().addTo(map), bless: L.layerGroup().addTo(map), user: L.layerGroup().addTo(map), quest: L.layerGroup().addTo(map) };
-  const routeLayer = L.layerGroup().addTo(map);
+  const routeLayer = L.layerGroup().addTo(map), hereLayer = L.layerGroup().addTo(map);
+  const herePopup = (g, p) => `<div class="popup"><h4>${wl(g.name)}</h4><div class="m">${T("Tu última gracia (donde descansaste por última vez)")} · ${esc(g.region)}${p.name.toLowerCase() !== g.name.toLowerCase() ? " · " + T("sin posición exacta: se muestra {0}", esc(p.name)) : ""}</div></div>`;
+  function goHere() { const g = lastGraceOf(CUR), p = herePlace(g); if (!g) return false;
+    if (!p) { L.popup().setLatLng(map.getCenter()).setContent(`<div class="popup"><h4>${wl(g.name)}</h4><div class="m">${T("Tu última gracia (donde descansaste por última vez)")} · ${esc(g.region)}<br>${T("No tengo coordenadas de este sitio todavía.")}</div></div>`).openOn(map); return true; }
+    const lay = layerOf(p); if ($("#layerSel").value !== lay) { $("#layerSel").value = lay; setBg(lay); render(); drawRoute(); }
+    map.setView(at(p), Math.max(map.getZoom(), 0), { animate: true }); L.popup({ offset: [0, -10] }).setLatLng(at(p)).setContent(herePopup(g, p)).openOn(map); return true; }
+  $("#hereBtn").onclick = goHere;
   const vis = { grace: true, boss: true, place: false, miss: true, bless: true, user: true, quest: true };
   // filters from the URL hash (set by the progress tab): l=grace,boss,... s=todo|done|all t=main|field|rem q=text
   let state = "all", blessKind = null, bossType = null, hashQ = "", questId = null, spoilReveal = false;
@@ -315,6 +326,10 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     if (reg && (p = findPlace(reg.at))) return { p, approx: !!reg.approx };
     return p ? { p, approx: false } : null; };
   const bossPlace = b => { const l = bossLoc(b); return l ? l.p : null; };
+  // "¿Dónde estoy?": the last grace rested at. The save stores its BonfireWarpParam entity id + 1000 (ersave.js lastGrace);
+  // flags.json graces[].ent holds the entity id (tools/game/graces_from_param.py --flags). Its pin, or its region's when it has none.
+  const lastGraceOf = c => { const v = c && c.lastGrace; return v ? F.graces.find(g => g.ent && g.ent + 1000 === v) || F.graces.find(g => g.ent === v) || null : null; };
+  const herePlace = g => g ? findPlace(g.name) || findPlace(g.region) : null;
   const layerFromName = l => (l || "").includes("GUGR") ? "gugr" : (l || "").includes("SOTE") ? "sote" : "tlb";
   const layerOf = p => layerFromName(p.layer);
   const layerName = k => { const o = $("#layerSel").querySelector(`option[value="${k}"]`); return o ? o.textContent : k; };
@@ -374,6 +389,10 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     for (const g of F.graces) { const p = findPlace(g.name); if (!p || layerOf(p) !== layer) continue; graceNames.add(p.name.toLowerCase()); if (!match(g.name)) continue;
       const done = gv.has(g.id) || manual.has("grace:" + g.id); if (state !== "all" && (state === "done") !== done) continue; if (!done && hid(p)) continue;
       L.marker(at(p), { icon: pin("grace" + (done ? "" : " todo"), "grace") }).bindPopup(`<div class="popup"><h4>${wl(g.name)}</h4><div class="m">${T("Gracia")} · ${esc(g.region)} · ${done ? T("visitada") : T("pendiente")}</div></div>`).addTo(layers.grace); }
+    // the last grace rested at: a pulsing pin on top of everything (not filtered: it is where the character is); the button centres on it
+    hereLayer.clearLayers(); { const g = lastGraceOf(CUR), p = herePlace(g);
+      $("#hereBtn").hidden = !g;
+      if (p && layerOf(p) === layer) L.marker(at(p), { icon: L.divIcon({ className: "", html: `<div class="pin here" style="width:22px;height:22px">${glyph("grace", 13)}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] }), zIndexOffset: 2000, title: T("Tu última gracia") }).bindPopup(herePopup(g, p)).addTo(hereLayer); }
     // bosses: placed by region/place name, or at their area's grace (boss_places.json); several at one spot are fanned out
     const bossAt = new Map();
     for (const b of F.bosses) { if (bossType === "main" && b.type !== "main") continue; if (bossType === "field" && b.type === "main") continue; if (bossType === "rem" && !b.rem) continue;
@@ -539,7 +558,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   for (const b of document.querySelectorAll(".chip[data-l]")) b.setAttribute("aria-pressed", !!vis[b.dataset.l]);
   if (vis.place) $("#placeTypes").hidden = false;
   if (q) $("#q").value = q;
-  $("#legend").innerHTML = [["grace todo", "grace", "gracia pendiente"], ["grace", "grace", "visitada"], ["boss todo", "boss", "jefe pendiente"], ["boss", "boss", "vencido"], ["miss", "weapon", "objetos que te faltan"], ["place seen", "cave", "lugar visitado"], ["place todo", "cave", "lugar pendiente"], ["place", "cave", "lugar sin datos"], ["bless todo", "frag", "Scadutree Fragment / Revered Spirit Ash"], ["user", "user", "añadido"], ["quest todo", "quest", "siguiente paso de una misión"], ["quest", "quest", "paso de misión pendiente"], ["quest qdone", "qdone", "paso de misión hecho"], ["quest qfail", "qfail", "paso de misión fallido"]].map(([c, k, t0]) => [c, k, T(t0)]).map(([c, k, t]) => `<span><span class="pin ${c}" style="display:inline-flex;width:16px;height:16px;vertical-align:middle;margin-right:5px">${glyph(k, 10)}</span>${t}</span>`).join("");
+  $("#legend").innerHTML = [["here", "grace", "tu última gracia"], ["grace todo", "grace", "gracia pendiente"], ["grace", "grace", "visitada"], ["boss todo", "boss", "jefe pendiente"], ["boss", "boss", "vencido"], ["miss", "weapon", "objetos que te faltan"], ["place seen", "cave", "lugar visitado"], ["place todo", "cave", "lugar pendiente"], ["place", "cave", "lugar sin datos"], ["bless todo", "frag", "Scadutree Fragment / Revered Spirit Ash"], ["user", "user", "añadido"], ["quest todo", "quest", "siguiente paso de una misión"], ["quest", "quest", "paso de misión pendiente"], ["quest qdone", "qdone", "paso de misión hecho"], ["quest qfail", "qfail", "paso de misión fallido"]].map(([c, k, t0]) => [c, k, T(t0)]).map(([c, k, t]) => `<span><span class="pin ${c}" style="display:inline-flex;width:16px;height:16px;vertical-align:middle;margin-right:5px">${glyph(k, 10)}</span>${t}</span>`).join("");
   fillQuestSel(); if (questId) pickQuest(questId); else render();
   if (self.Icons) Icons.load().then(() => { if (Icons.size()) render(); }); // item icons for the markers (site icons + browser pack)
   syncMarks();
@@ -547,6 +566,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   // #focus=<name>: centre on a place (from the report or the progress lists); bosses and graces resolve to their place
   (function focus() {
     const h = new URLSearchParams(location.hash.slice(1));
+    if (h.has("here") && goHere()) return true; // #here=1 (from the sheet's "Última gracia"): centre on the last grace
     // #pin=x,y,Layer_X&name=…: an exact spot (an NPC from the guide, gamedata/npcguide.json), shown with a popup
     const pin = (h.get("pin") || "").split(","), pn = h.get("name") || "";
     if (pin.length === 3 && isFinite(pin[0]) && isFinite(pin[1])) {

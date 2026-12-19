@@ -259,6 +259,16 @@ test("data: Royal Capital graces count as visited once an Ashen Capital grace is
   for (const g of royal) assert.deepEqual([...(g.alt || [])].sort(), ashen, g.name);
 });
 
+test("data: every grace has its entity id (the save's last grace = entity + 1000), unique, and the advisor names it", async () => {
+  const F = JSON.parse(readFileSync("data/flags.json", "utf8")), ents = F.graces.map(g => g.ent);
+  assert.ok(ents.every(e => Number.isInteger(e) && e > 0), "graces without ent: run tools/game/graces_from_param.py --flags");
+  assert.equal(new Set(ents).size, ents.length);
+  const { buildContext } = await import("../functions/api/advice/[char_key].js");
+  const g = F.graces.find(x => x.id === 76101); // The First Step
+  const ctx = buildContext({ name: "T", class: "Wretch", level: 1 }, { lastGrace: g.ent + 1000, progress: {} }, F, JSON.parse(readFileSync("data/progression.json", "utf8")), null, null);
+  assert.ok(ctx.includes("Última gracia de descanso: " + g.name), "advisor context names the last grace");
+});
+
 test("data: every Scadutree Fragment (50) and Revered Spirit Ash (25) has a flag and a nearest grace", () => {
   const F = JSON.parse(readFileSync("data/flags.json", "utf8")), names = new Set(F.graces.map(g => g.name));
   for (const [id, total] of [[1075751824, 50], [1075751924, 25]]) { const xs = F.blessings[id];
