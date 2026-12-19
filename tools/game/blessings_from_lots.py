@@ -37,7 +37,8 @@ HAND = {2047417995: ("Scorched Ruins", 60, 15),      # Shadowpot (pot-bearing sh
 # spots Rob marked in game (map markers, Dec 2026): exact, not approximate
 SEEN = {2047397070: (4249.5, 2812.6),
         2047417700: (4430.0, 3327.2),  # the game spot drew the pin over the gap; the altar is a little west, on the cliff
-        2046477960: (3993.0, 4922.0)}  # Rauh Shadowpot (19 Dec); the enemy-drop guess was off
+        2046477960: (3993.0, 4922.0),  # Rauh Shadowpot (19 Dec); the enemy-drop guess was off
+        2044467950: (3610.2, 4777.0)}  # Rauh West Shadowpot at the top of the lift (19 Dec)
 NEAR = {2047407100: "Cerulean Coast West"}  # the grace you walk from (the nearest one, Lamenter's Gaol, is a dungeon)
 # (18 Dec 2026: Rob's marker in the cave north of Cerulean Coast West sits on the placed treasure 2047407100, so that flag is the
 # cave body and the unplaced 2047397070 is the Lesser Golden Hippopotamus of Charo's Hidden Grave; data/overrides/blessings.json)
