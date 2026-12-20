@@ -18,6 +18,10 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **"Ver en el mapa" de la guía abre la capa correcta** (`tl-v224`, 2026-12-20). Antes, con un objeto del DLC (p. ej.
+  Carian Sorcery Sword), el mapa se abría en las Tierras Intermedias y no salía nada. Ahora cambia solo a la capa donde está el
+  pin (Reino de las Sombras o Subsuelo) y se acerca a él. **Mira**: Guía → Carian Sorcery Sword → «Ver en el mapa».
+
 - [ ] **Guía: rutas paso a paso, lote 1 de armas** (`tl-v223`, 2026-12-20). Abre https://nextgrace.app/guide.html con el
   modo «✎ Borradores» activado, filtra armas y mira de Alabaster Lord's Sword a Envoy's Horn (por orden alfabético; p. ej.
   Brick Hammer, Blade of Calling, Bolt of Gransax, Carian Sorcery Sword, Cranial Vessel Candlestand). Cada una tiene pasos

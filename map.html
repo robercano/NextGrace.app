@@ -371,6 +371,17 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     if (here.length === 1) map.setView(here[0], 0); else if (here.length) { const rb = $("#route"), ph = rb.hidden ? 0 : rb.getBoundingClientRect().height; map.fitBounds(L.latLngBounds(here).pad(0.2), { maxZoom: 0, paddingTopLeft: [20, 20], paddingBottomRight: [20, ph + 20] }); } // keep the pins clear of the route panel
   }
   let q = hashQ;
+  // #q=<item> without focus (guide "Ver en el mapa"): open the layer that has its missing-item pins (DLC items live on the
+  // Land of Shadow, which is not the default layer) and zoom to them
+  function searchFocus() {
+    if (!hashQ || !vis.miss) return false;
+    const pins = () => { const b = []; layers.miss.eachLayer(m => b.push(m.getLatLng())); return b; };
+    const start = $("#layerSel").value; let here = pins();
+    for (const o of $("#layerSel").options) { if (here.length) break; if (o.value === start) continue; $("#layerSel").value = o.value; setBg(o.value); render(); drawRoute(); here = pins(); }
+    if (!here.length) { if ($("#layerSel").value !== start) { $("#layerSel").value = start; setBg(start); render(); drawRoute(); } return false; }
+    if (here.length === 1) map.setView(here[0], 0, { animate: false }); else map.fitBounds(L.latLngBounds(here).pad(0.2), { maxZoom: 0 });
+    return true;
+  }
   function render() {
     Shell.setChars(chars.map(c => ({ slot: c.slot, name: c.name, level: c.level, className: c.className })), CUR ? CUR.slot : null);
     for (const k in layers) layers[k].clearLayers();
@@ -627,7 +638,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     map.setView(at(p), 0, { animate: false });
     L.popup({ offset: [0, -8] }).setLatLng(at(p)).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${kind}${at0}${gnote || bnote || " · " + esc(placeKind(p))}</div></div>`).openOn(map);
     return true;
-  })() || (() => { // no focus asked: say why the map is empty (a focus popup from the advisor/report wins over these notes)
+  })() || searchFocus() || (() => { // no focus asked: say why the map is empty (a focus popup from the advisor/report wins over these notes)
     if (CUR && !CUR.progress) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${T("Falta el progreso")}</h4><div class="m">${T('Esta copia de la partida se guardó con una versión anterior. Vuelve a abrir tu .sl2 en la <a href="./">ficha</a> para ver gracias y jefes visitados.')}</div></div>`).openOn(map); }
     if (!CUR) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${T("Sin partida cargada")}</h4><div class="m">${T('Abre tu .sl2 en la <a href="./">ficha</a> y vuelve: verás gracias, jefes y objetos pendientes.')}</div></div>`).openOn(map); }
   })();
