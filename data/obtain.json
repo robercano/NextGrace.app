@@ -438,10 +438,24 @@
   },
   "536871954": {
    "n": "Erdtree's Favor +2",
-   "en": "Leyndell, Ashen Capital (after Maliketh): chest near the Queen's Bedchamber grace.",
-   "es": "Leyndell, Ashen Capital (tras Maliketh): cofre cerca de la gracia Queen's Bedchamber.",
+   "en": [
+    "Requires Leyndell, Ashen Capital (after defeating Maliketh, the Black Blade).",
+    "Travel to the Forbidden Lands grace and take the lift next to it back up to the city.",
+    "Leave through the west door. Fight past a knight and a few soldiers, then go down the stairs.",
+    "Take the large wooden lift down to a landing that overlooks a large courtyard.",
+    "Three Lesser Ulcerated Tree Spirits roam the courtyard: keep to the left wall to avoid them.",
+    "The talisman is on a branch growing out of the ground in that courtyard."
+   ],
+   "es": [
+    "Necesitas Leyndell, Ashen Capital (tras derrotar a Maliketh, the Black Blade).",
+    "Viaja a la gracia Forbidden Lands y sube a la ciudad con el ascensor que hay al lado.",
+    "Sal por la puerta oeste. Ábrete paso entre un caballero y unos cuantos soldados y baja las escaleras.",
+    "Coge el gran ascensor de madera y baja hasta un rellano que da a un gran patio.",
+    "Por el patio rondan tres Lesser Ulcerated Tree Spirits: ve pegado a la pared de la izquierda para esquivarlos.",
+    "El talismán está en una rama que sale del suelo, en ese patio."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-20"
   },
   "536873952": {
    "n": "Faithful's Canvas Talisman",

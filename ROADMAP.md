@@ -36,6 +36,7 @@ qué falló (eso abre el arreglo).
 - [ ] **Guía: rutas paso a paso, hechizos** (`tl-v239`, 2026-12-20). 207 textos (211 objetos): todos los conjuros y hechizos.
   Sin texto propio: Magma Shot (texto de la wiki cortado) y Land of Shadow (no se obtiene). **Mira**: unos cuantos al azar.
 - [x] **Ruta Crimson Amber Medallion +2** (`tl-v242`, 2026-12-20): reescrita en pasos con lo que contó Rob (rejilla abierta al suroeste de la gracia Leyndell, Capital of Ash, y caer hasta la viga). Confirmada por Rob.
+- [ ] **Ruta Erdtree's Favor +2** (`tl-v244`, 2026-12-20, Rob: «muy vago»): pasos desde la gracia Forbidden Lands (ascensor a la ciudad, puerta oeste, ascensor de madera, patio con tres Ulcerated Tree Spirits, rama en el suelo). **Mira**: si la ruta lleva al talismán.
 - [ ] **Guía: rutas paso a paso, Ashes of War** (`tl-v240`, 2026-12-20). 114 textos (229 objetos, con las variantes): todas las
   Ashes of War, con un último paso para duplicarlas con Hewg. **Mira**: unas cuantas al azar en el modo borrador.
 - [ ] **Guía: rutas paso a paso, escudos y armas a distancia** (`tl-v238`, 2026-12-20). 150 textos (231 objetos): arcos,
