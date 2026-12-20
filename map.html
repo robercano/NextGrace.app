@@ -396,6 +396,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 
   function render() {
     Shell.setChars(chars.map(c => ({ slot: c.slot, name: c.name, level: c.level, className: c.className })), CUR ? CUR.slot : null);
+    // an item popup open when the pins are redrawn (icons arriving, live refresh) opens again on the new pin at the same spot
+    let reopen = null; layers.miss.eachLayer(m => { if (m.isPopupOpen()) reopen = m.getLatLng(); });
     for (const k in layers) layers[k].clearLayers();
     const layer = $("#layerSel").value;
     const have = CUR ? haveSet(CUR) : null;
@@ -471,6 +473,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
         for (const pi of pls) { const p = P.places[pi]; if (p.region || layerOf(p) !== layer) continue; if (!match(it.name, p.name)) continue; if (!missOk(it)) continue; (byPlace.get(pi) || byPlace.set(pi, []).get(pi)).push({ it, done: d.done, man: d.man }); } }
       for (const [pi, list] of byPlace) { const p = P.places[pi]; if (!list.every(x => x.done) && hid(p)) continue; itemMarker(at(p), list, wl(p.article || p.name, esc(p.name)), ""); }
     }
+    if (reopen) layers.miss.eachLayer(m => { if (m.getLatLng().equals(reopen)) m.openPopup(); });
     { const box = $("#missTypes"); box.hidden = !have; // counts follow the layer, state, search and spoiler fog
       for (const c of box.querySelectorAll("[data-mk]")) { const k = c.dataset.mk, n = k === "*" ? missSeen.size : missCnt[k] || 0, sp = c.querySelector("span"); if (sp) sp.textContent = vis.miss ? n : ""; c.hidden = k !== "*" && k !== "-" && vis.miss && !n && !(missKinds && missKinds.has(k)); } }
     // DLC blessings: one pin per Scadutree Fragment / Revered Spirit Ash source, gold = still there, dim = picked up (progress.bless
@@ -658,7 +661,10 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
       if (mk) { map.setView(mk.getLatLng(), 1, { animate: false }); mk.openPopup(); return true; }
       const CK = CUR ? Marks.charKey(CUR) : null, got = CUR && ((CUR.all || []).some(i => i.id === iid) || CUR.progress && ((CUR.progress.picked || []).includes(iid) || !!pk.flag && (CUR.progress.pickedFlags || []).includes(pk.flag))) || CK && Marks.load(CK).has("item:" + iid);
       map.setView([pk.y, pk.x], 1, { animate: false });
-      L.popup({ offset: [0, -8] }).setLatLng([pk.y, pk.x]).setContent(`<div class="popup"><h4>${wl(ie.n)}</h4><div class="m">${T("Objeto")} · ${pk.chest ? T("Cofre") : T("Objeto en el suelo")}${pk.entrance ? " · " + T("en {0}", wl(pk.entrance)) : ""}${pk.provisional ? " · " + T("posición aproximada") : ""}${CUR ? " · " + (got ? T("conseguido") : T("pendiente")) : ""}</div></div>`).openOn(map);
+      // no save (or a pin the filters can't show): a pin of its own with the item's icon, kept across redraws
+      const solo = L.marker([pk.y, pk.x], { icon: pin("miss", CAT_KIND[ie.c] || "item"), zIndexOffset: 1000 }).addTo(map);
+      if (self.Icons) Icons.load().then(() => { const ip = itemPin({ item: ie.n }, "miss"); if (ip) solo.setIcon(ip); });
+      solo.bindPopup(`<div class="popup"><h4>${wl(ie.n)}</h4><div class="m">${T("Objeto")} · ${pk.chest ? T("Cofre") : T("Objeto en el suelo")}${pk.entrance ? " · " + T("en {0}", wl(pk.entrance)) : ""}${pk.provisional ? " · " + T("posición aproximada") : ""}${CUR ? " · " + (got ? T("conseguido") : T("pendiente")) : ""}</div></div>`, { offset: [0, -8] }).openPopup();
       return true; }
     // #bless=<flag>: one Scadutree Fragment / Revered Spirit Ash source (from Progreso), its popup open
     const bf = +h.get("bless"), bs = bf && BLS && BLS.spots ? BLS.spots.find(b => b.flag === bf && b.x != null) : null;
