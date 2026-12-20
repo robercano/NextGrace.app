@@ -607,7 +607,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   // urgent first (a choice that closes paths, then quests with a warning, then the ones closest to the end), at most 5; below,
   // one compact row per quest (tap to unfold the steps, which spoil the story), filtered by status / base-DLC / "has a choice";
   // completed and failed quests fold away in their own groups. The map has a "Misiones" layer with each next step.
-  const QF = { st: "all", dlc: "all", choice: false, open: new Set() };
+  const QF = { st: "all", dlc: "all", choice: false, open: new Set() }, ITEM_ID = new Map(); // ITEM_ID: item name → catalogue id (quest rewards → guide)
   document.addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.q) { if (d.open) QF.open.add(d.dataset.q); else QF.open.delete(d.dataset.q); } }, true);
   document.addEventListener("click", e => { const b = e.target.closest("[data-qf]"); if (!b || !CUR) return; const [k, v] = b.dataset.qf.split(":"); QF[k] = k === "choice" ? !QF.choice : v; renderProgress(CUR); });
   function questPane(c, hasDLC) { // hasDLC false: the Shadow of the Erdtree quests are left out (a base-game save cannot start them)
@@ -629,11 +629,20 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     const step = r => s => { const ok = r.done.includes(s.id), miss = !ok && (r.missed || []).includes(s.id); return `<div class="row${ok ? " done" : miss ? " missed" : ""}"><div class="n">${esc(s.t[L])}${s.opt ? `<span class="tag">${T("opcional")}</span>` : ""}${s.choice ? `<span class="tag">${T("elección")}</span>` : ""}${miss ? `<span class="tag">${T("ya no se puede")}</span>` : ""}</div><div class="q">${ok ? (r.seen.includes(s.id) ? "✓" : `<span title="${T("Deducido: un paso posterior ya está hecho")}">✓*</span>`) : miss ? `<span title="${T("Ya no se puede hacer: la misión siguió adelante sin él. Cuenta como cerrado.")}">✕</span>` : "○"}</div>${s.h ? `<div class="m">${esc(s.h[L])}</div>` : ""}</div>`; };
     // spoiler-free mode: only the steps already done (or closed) and the next one; the rest stays folded behind a count
     const nospoil = self.Spoilers && Spoilers.on();
+    // talismans and other items the quest gives (quests.json `rewards`): ✓ obtained · ✕ no longer obtainable (with why, as in
+    // "No tengo") · ○ still to get (hidden in spoiler-free mode). Results kept from before tl-v239 have no got/lost: re-read the save.
+    const itemId = n => { if (!ITEM_ID.size) for (const [id, e] of Object.entries(DB.items)) if (!e.f && !ITEM_ID.has(e.n)) ITEM_ID.set(e.n, +id); return ITEM_ID.get(n); };
+    const rewardLine = ({ q, r }) => { if (!Array.isArray(q.rewards) || !q.rewards.length) return "";
+      const got = r.got || [], lost = r.lost || [], known = Array.isArray(r.got);
+      const it = w => { const g = got.includes(w.item), l = lost.includes(w.item); if (!g && !l && (nospoil || !known)) return "";
+        return `<span class="qrw${g ? " got" : l ? " lost" : ""}"${l ? ` title="${esc(Quests.lostWhy(q, r, w.item, L))}"` : ""}>${g ? "✓" : l ? "✕" : "○"} ${itemId(w.item) ? `<a href="guide.html#id=${itemId(w.item)}">${esc(w.item)}</a>` : esc(w.item)}${l ? ` <span class="tag">${T("ya no se puede conseguir")}</span>` : ""}</span>`; };
+      const xs = q.rewards.map(it).filter(Boolean);
+      return xs.length ? `<p class="help"><b>${T("Recompensas:")}</b> ${xs.join(" · ")}</p>` : known ? "" : `<p class="help muted">${T("Vuelve a leer la partida para ver qué recompensas de esta misión tienes.")}</p>`; };
     const stepList = x => { if (!nospoil) return `<p class="help muted">${T("Todos los pasos (contiene spoilers):")}</p><div class="list">${x.q.steps.map(step(x.r)).join("")}</div>`;
       const shown = x.q.steps.filter(s => s.id === x.r.next || x.r.done.includes(s.id) || (x.r.missed || []).includes(s.id)), rest = x.q.steps.length - shown.length;
       return `<div class="list">${shown.map(step(x.r)).join("")}</div>${rest ? `<p class="help muted">🔒 ${T("{0} pasos más, ocultos por el modo sin spoilers.", rest)}</p>` : ""}`; };
     const row = x => `<details class="qrow" data-q="${esc(x.q.id)}"${QF.open.has(x.q.id) ? " open" : ""}><summary class="bar"><span><b class="qi ${x.st}" title="${LBL[x.st]}">${ICON[x.st]}</b> ${esc(x.q.npc)}${x.q.dlc ? ` <small class="muted">${T("DLC")}</small>` : ""}</span>${bar(x)}</summary>
-      <div class="qbody">${failLine(x)}${nextLine(x)}${warnLine(x)}${stepList(x)}${x.q.steps.some(s => s.at) ? `<p class="help"><a class="btn" href="map.html#l=quest&amp;m=${encodeURIComponent(x.q.id)}">${T("Ver los pasos en el mapa")}</a></p>` : ""}${x.q.guide ? `<p class="help"><a href="${esc(x.q.guide)}" target="_blank" rel="noopener">${T("Guía detallada en Let Me Guide You (de Kat)")}</a></p>` : ""}</div></details>`;
+      <div class="qbody">${failLine(x)}${rewardLine(x)}${nextLine(x)}${warnLine(x)}${stepList(x)}${x.q.steps.some(s => s.at) ? `<p class="help"><a class="btn" href="map.html#l=quest&amp;m=${encodeURIComponent(x.q.id)}">${T("Ver los pasos en el mapa")}</a></p>` : ""}${x.q.guide ? `<p class="help"><a href="${esc(x.q.guide)}" target="_blank" rel="noopener">${T("Guía detallada en Let Me Guide You (de Kat)")}</a></p>` : ""}</div></details>`;
     // right now
     const now = all.filter(x => x.st === "on" && x.r.next).sort((a, b) => Quests.urgency(b.q, b.r) - Quests.urgency(a.q, a.r)).slice(0, 5);
     const card = x => `<div class="qnow"><div class="bar"><span>${esc(x.q.npc)}</span>${bar(x)}</div>${nextLine(x)}${warnLine(x)}</div>`;

@@ -5,7 +5,7 @@
  *   const P = Pipeline.create({ DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS, lang })   (data/*.json and gamedata/*.json, as loaded)
  *   P.prep(save, { probe })   → enriches every character in place: enriched, all, progress, gone, spent, quests (event flags dropped)
  *   P.R                       → Rules.create(DB, REQS)
- *   P.computeGone(c, flag)    → Map id → why, items this playthrough can no longer obtain (data/unobtainable.json)
+ *   P.computeGone(c, flag)    → Map id → why, items this playthrough can no longer obtain (data/unobtainable.json; prep adds the quest rewards lost, quests.json `rewards`)
  *   P.computeSpent(c, flag)   → Map id → why, key items the character had and used up or handed to an NPC (unobtainable.json "spent")
  *   P.publish(root)           → sets root.TL_ITEM_NAME/TL_USE/TL_WEIGHT/TL_LOAD/TL_QUESTS/TL_AR, read by Cloud.summarize (src/cloud.js)
  *   P.slim(c)                 → what is kept of a prepared character (localStorage tl.last, and the account's copy of the
@@ -48,6 +48,14 @@
       return spent;
     }
 
+    // Quest rewards that can no longer be obtained (quests.json `rewards`, Quests.evaluate → r.lost) join c.gone, with the quest's
+    // reason; a rule in unobtainable.json for the same item keeps its own text.
+    function questGone(c) {
+      const byId = new Map(QUESTS.quests.map(q => [q.id, q]));
+      for (const r of c.quests || []) { const q = byId.get(r.id); if (!q) continue;
+        for (const n of r.lost || []) { const id = BY_NAME.get(n); if (id && !c.gone.has(id)) c.gone.set(id, root.Quests.lostWhy(q, r, n, lang())); } }
+    }
+
     // opts.probe: event-flag ids to report per character (diagnostics, index.html#flags=…) → c.flagProbe
     function prep(save, opts) {
       opts = opts || {};
@@ -67,7 +75,8 @@
           c.gone = computeGone(c, flag);
           c.spent = computeSpent(c, flag);
           if (QUESTS && root.Quests) { const bossByName = new Map(FLAGS.bosses.map(b => [b.name, b])), haveNames = new Set(c.all.map(i => i.name));
-            c.quests = root.Quests.evaluate(QUESTS, { flag, boss: n => bossDone(bossByName.get(n), flag), item: n => haveNames.has(n) }); }
+            c.quests = root.Quests.evaluate(QUESTS, { flag, boss: n => bossDone(bossByName.get(n), flag), item: n => haveNames.has(n) });
+            questGone(c); }
           if (opts.probe && opts.probe.length) c.flagProbe = { set: opts.probe.filter(i => flag(i) === true), unknown: opts.probe.filter(i => flag(i) === null) };
           delete c.eventFlags;
         }

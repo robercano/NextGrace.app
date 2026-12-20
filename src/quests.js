@@ -18,12 +18,18 @@
     return false;
   }
   // ctx: { flag(id) → true/false/null, boss(name) → bool, item(name) → bool }
-  // → [{ id, done: [stepId], missed: [stepId] (can no longer be done), seen: [stepId] (set by the save itself), started, complete, failed, why: [lockId] (only when failed), next: stepId|null }]
+  // → [{ id, done: [stepId], missed: [stepId] (can no longer be done), seen: [stepId] (set by the save itself), started, complete, failed, why: [lockId] (only when failed), next: stepId|null,
+//      got / lost: [item name] (quest rewards obtained / no longer obtainable; only for quests with `rewards`) }]
   function evaluate(Q, ctx) {
     if (!Q || !Array.isArray(Q.quests)) return [];
     return Q.quests.map(q => { const steps = q.steps || [];
       const r = resolve(q, steps.map(s => test(s.when, ctx)), steps.map(s => s.miss != null && test(s.miss, ctx)), () => test(q.fail, ctx));
       if (r.failed) r.why = (q.locks || []).filter(l => l.kind === "lock" && l.when != null && test(l.when, ctx)).map(l => l.id); // which locks failed it (texts in quest_locks.json); [] = only the quest's own `fail`
+      if (Array.isArray(q.rewards) && q.rewards.length) { // items the quest gives: got (owned, or its lot flag is set) / lost (can no longer be obtained)
+        const got = q.rewards.filter(w => ctx.item(w.item) || (w.flag != null && ctx.flag(w.flag) === true));
+        r.got = got.map(w => w.item);
+        r.lost = q.rewards.filter(w => !got.includes(w) && (r.failed || (w.step && r.missed.includes(w.step)) || (w.lost != null && test(w.lost, ctx)))).map(w => w.item);
+      }
       return r; });
   }
   // hit[i]: the save confirms step i; miss[i]: its `miss` condition holds; failed(): the quest-level fail condition
@@ -57,8 +63,18 @@
       const old = byId.get(q.id) || { seen: [], failed: false }, steps = q.steps || [], seen = new Set(old.seen || []), was = new Set(old.missed || []);
       const r = resolve(q, steps.map(s => seen.has(s.id)), steps.map(s => s.miss != null && was.has(s.id)), () => old.failed); // a `miss` condition can't be re-tested without flags: keep what it said
       if (r.failed && Array.isArray(old.why)) r.why = old.why; // results from before tl-v166 have no `why`: the UI asks to re-read the save
+      if (Array.isArray(old.got)) r.got = old.got; if (Array.isArray(old.lost)) r.lost = old.lost; // rewards need the flags too: keep them as they were
       return r;
     });
+  }
+  // Why a quest reward can no longer be obtained, for the item's "gone" note: the quest's failure reason (the locks that failed
+  // it) when it failed, else the reward's own text, else a generic line. lang: "es" | "en".
+  function lostWhy(q, r, item, lang) {
+    const L = lang === "en" ? "en" : "es", w = (q.rewards || []).find(x => x.item === item);
+    const locks = (q.locks || []).filter(l => (r.why || []).includes(l.id)).map(l => l.t[L] || l.t.es).join(" ");
+    if (r.failed) return (L === "en" ? `${q.npc}'s quest failed.` : `Misión de ${q.npc} fallida.`) + (locks ? " " + locks : w && w.why ? " " + (w.why[L] || w.why.es) : "");
+    if (w && w.why) return w.why[L] || w.why.es;
+    return L === "en" ? `${q.npc}'s quest went on without this step.` : `La misión de ${q.npc} siguió adelante sin este paso.`;
   }
   const cut = s => s.length > 80 ? s.slice(0, 79) + "…" : s; // the server keeps 80 characters per string (functions/api/characters.js)
   // Compact form for the account summary (Cloud.summarize → the advisor and the MCP read it); texts in Spanish like the context.
@@ -74,6 +90,6 @@
   // then the ones closest to the end (fraction of required steps done).
   function urgency(q, r) { const nx = q.steps.find(s => s.id === r.next), req = q.steps.filter(s => !s.opt);
     return (nx && nx.choice ? 100 : 0) + (q.warn ? 10 : 0) + req.filter(s => r.done.includes(s.id) || (r.missed || []).includes(s.id)).length / (req.length || 1); }
-  const api = { test, evaluate, withLocks, reconcile, summarize, status, urgency };
+  const api = { test, evaluate, withLocks, reconcile, summarize, status, urgency, lostWhy };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Quests = api;
 })(typeof self !== "undefined" ? self : this);

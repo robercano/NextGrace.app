@@ -18,6 +18,13 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Talismanes perdidos por misiones** (`tl-v240`, 2026-12-20). Cada misión sabe ahora qué talismanes da; si falla (o se
+  salta el paso que lo da), el talismán pasa a «ya no se puede conseguir» con el motivo. Vuelve a leer el save de Arcano (o
+  deja que suba el companion). **Mira**: Inventario → No tengo → Talismanes: Magic Scorpion Charm (Seluvis), Daedicar's Woe
+  (Rya) y los dos Crossed-Tree (Leda) salen tachados con su motivo, además de Warrior Jar Shard y Millicent's Prosthesis.
+  En Progreso → Misiones, Seluvis, Rya, Leda, Nepheli, Millicent, Volcano Manor, Alexander, Jar-Bairn, Thiollier, Queelign
+  e Ymir muestran «Recompensas:» con ✓ (la tienes) o ✕ (perdida). Si alguno no cuadra con lo que pasó en tu partida, dímelo.
+
 - [ ] **Objetos en el mapa sin «Me faltan»** (`tl-v232`, `tl-v234`, `tl-v235`, 2026-12-20). El chip «Me faltan» ya no está: los objetos se filtran
   con la fila «Objetos:» (Todos, Armas, Escudos… y «Ninguno» para ocultarlos) y con Todo/Pendiente/Hecho, como gracias y
   jefes (los conseguidos salen en gris). Un pin con un solo objeto lleva su icono. **Mira**: en la Guía, Brick Hammer →
@@ -529,6 +536,12 @@ qué falló (eso abre el arreglo).
    with one item shows its icon. `#item=<id>` (guide, Progress) selects that item's type, state Todo, lifts the spoiler fog and
    opens the item's own pin; `#focus=…&q=<item>` selects its type too. With no save, `#item` draws a pin of its own with the
    item's icon. A redraw (icons arriving, live refresh) reopens the item popup that was open. Hash `k=weapon,…` sets the types; `l=item` = `l=miss`.
+   Status: shipped, pending Rob's check.
+30. Quest rewards (20 Dec 2026, `tl-v240`, asked by Rob: talismans lost to failed quests). `quests.json` quests carry
+   `rewards: [{item, flag, step, lost, why}]` (flag = the reward's item-lot flag from gamesrc/itemlots.json, so a sold item
+   still counts as received). `Quests.evaluate` adds `got`/`lost`; `pipeline.js` merges `lost` into `c.gone` with
+   `Quests.lostWhy` (failure locks, else the reward's own `why`); the quest row shows "Recompensas:". 19 talismans linked
+   across 11 quests (every talisman given by a quest NPC; the remembrance trades and invader drops are not quests).
    Status: shipped, pending Rob's check.
 
 ## Public beta: legal review and plan (1 Nov 2026)
