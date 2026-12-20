@@ -24,7 +24,7 @@ qué falló (eso abre el arreglo).
   «Ver en el mapa»: se abre con el filtro Armas, el pin con el icono del martillo y su popup abierto. Prueba también
   Pendiente/Hecho con varios tipos y que el mapa no queda demasiado cargado con «Todo».
 
-- [ ] **Pearldrake Talisman +3 paso a paso** (`tl-v231`, 2026-12-20, Rob: «no menciona ninguna gracia»). En el mapa
+- [x] **Pearldrake Talisman +3 paso a paso** (`tl-v231`, confirmado por Rob en el juego el 2026-12-20; texto marcado ok, 2026-12-20, Rob: «no menciona ninguna gracia»). En el mapa
   (popup del pin) y en la guía, ahora son 5 pasos: palanca del séptimo piso, gracia Storehouse, Fourth Floor, barandilla al
   este, salto a los pies de la estatua y caída a su cabeza (tercer piso). Texto propio en `data/overrides/locations.json`
   (en) + `data/locations_es.json` (es) + `data/obtain.json`; datos contrastados con Fextralife (solo hechos). En el mapa, los
@@ -55,6 +55,9 @@ qué falló (eso abre el arreglo).
   Brick Hammer, Blade of Calling, Bolt of Gransax, Carian Sorcery Sword, Cranial Vessel Candlestand). Cada una tiene pasos
   numerados en español (y en inglés con `?lang=en`). **Mira**: si el formato en pasos te vale, si algún paso no cuadra con el
   juego, y cuánto ha subido tu medidor de uso desde el 14 % para decidir el siguiente lote.
+  (Rob, 2026-12-20: formato aprobado; ~1 % de uso por lote.)
+- [ ] **Guía: rutas paso a paso, lote 2 de armas** (`tl-v233`, 2026-12-20). Igual que el lote 1, de Envoy's Long Horn a
+  Leontiel's Greatsword (100 textos, 131 objetos con variantes de afinidad). **Mira**: unas cuantas al azar en modo borradores.
 
 - [ ] **Pines de objetos que caían en el castillo** (`tl-v222`, 2026-12-20). Un nombre corto dentro de otro largo ("Castle Morne"
   dentro de "Castle Morne Rampart", "Stormhill" en "Stormhill Shack", "Altus Tunnel" en "Old Altus Tunnel"…) ponía un segundo pin
@@ -736,7 +739,8 @@ from R2 under `/gamedata/`, like the icons):
   (~250–350 $ all). Batch 1 done (tl-v223): 100 melee-weapon texts (alphabetical, Alabaster Lord's Sword → Envoy's Horn),
   197 items with affinity variants, in `data/obtain.json` as numbered steps (`en`/`es` arrays, rendered as a list in
   guide.html), status draft. Facts from the wiki.gg text + game data (pins → nearest grace, shops, lots); no Fextralife
-  lookups in this batch. Next batches wait for Rob's decision after measuring usage.
+  lookups in this batch. Batch 1 cost ~1 % of Rob's usage meter; he approved the format and more batches (report every
+  few batches with usage). Batch 2 done (tl-v233): Envoy's Long Horn → Leontiel's Greatsword, 100 texts / 131 items.
 - [~] Own guide / wiki built from the game data (proposal doc 2026-12-12). Decided by Rob on 2026-12-12: publishing option B
   (our text + the official item description on each item page, served from the bucket; no full dialogue transcripts),
   moving to C (full dialogue + search) later if all goes well; our own text under CC BY-SA 4.0 in the public repo; drafts
