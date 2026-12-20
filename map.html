@@ -59,6 +59,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 .pin.miss{background:#b8322a;color:#fff;box-shadow:0 0 0 1px #fff6,0 0 8px #b8322a88;border-radius:6px}
 .pin.miss.got{background:#3b3a33;color:#bdb8a8;box-shadow:none;opacity:.85}
 .pin.ipin.miss{background:#1d1a14;border:2px solid #b8322a}.pin.ipin.miss.got{border-color:#5d7a52;opacity:.75}
+.pin.miss.gone{background:#3b3a33;color:#bdb8a8;box-shadow:none;opacity:.85;outline:2px dashed #b8322a;outline-offset:-2px}.pin.ipin.miss.gone{border:2px dashed #b8322a;opacity:.75}.popup .gone{color:#e06a5f}
 .pin.bless{background:#6b5520;color:#f3dc9a;border-radius:50%}.pin.bless.todo{background:#c8952e;color:#1a1408;box-shadow:0 0 0 1px #fff6,0 0 8px #c8952e88}
 .pin.quest{background:#2f5aa8;color:#fff;border-radius:50%}.pin.quest.todo{background:#3a6fd8;box-shadow:0 0 0 1px #fff6,0 0 8px #3a6fd888}
 .pin.quest.qdone{background:#3f7a3b;color:#cfe8c9}.pin.quest.qfail{background:#9b2c25;color:#fff}
@@ -445,20 +446,22 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     const locTxt = s => I18N.loc(s).replace(/\s*\[\s*Map Link\s*\]\s*;?/g, "");
     const locHtml = s => esc(locTxt(s)).replace(/ (?=\d{1,2}\. \S)/g, "<br>"); // numbered steps ("1. … 2. …", own texts) one per line // wiki "where to get it" text, in Spanish when the site is
     const markBtn = (it, on) => `<button class="chip" data-mark="item|${it.id}" aria-pressed="${on}" style="font-size:.72rem;padding:1px 7px" title="${T("Marcar a mano que ya lo tienes (si el save no lo refleja)")}">✓ ${on ? T("marcado a mano") : T("marcar conseguido")}</button>`;
-    const missLi = ({ it, done, man }) => `<li>${wl(it.name)} ${done && !man ? `<span class="muted small">✓ ${T("conseguido")}</span>` : markBtn(it, man)}${it.loc && !done ? `<div class="m">${locHtml(it.loc)}</div>` : ""}</li>`;
-    const countTxt = list => { const n = list.filter(x => !x.done).length, g = list.length - n;
-      return [n ? T("{0} objeto{1} que te faltan", n, n > 1 ? "s" : "") : "", g ? T("{0} conseguido{1}", g, g > 1 ? "s" : "") : ""].filter(Boolean).join(" · "); };
-    const itemMarker = (ll, list, title, note) => { const got = list.every(x => x.done), cls = "miss" + (got ? " got" : "");
+    // items this playthrough can no longer obtain (Pipeline: unobtainable.json + failed quests' rewards), by name → why
+    const goneWhy = new Map(); if (CUR && CUR.gone) for (const [id, why] of (CUR.gone instanceof Map ? [...CUR.gone] : Array.isArray(CUR.gone) ? CUR.gone : [])) { const e = DB.items[id]; if (e) goneWhy.set(e.n, why || ""); }
+    const missLi = ({ it, done, man, gone }) => `<li>${wl(it.name)} ${done && !man ? `<span class="muted small">✓ ${T("conseguido")}</span>` : gone ? `<span class="small gone">✕ ${T("ya no se puede conseguir")}</span>` : markBtn(it, man)}${gone ? `<div class="m gone">${esc(T("Ya no se puede conseguir en esta partida."))}${goneWhy.get(it.name) ? " " + esc(goneWhy.get(it.name)) : ""}</div>` : it.loc && !done ? `<div class="m">${locHtml(it.loc)}</div>` : ""}</li>`;
+    const countTxt = list => { const x = list.filter(y => !y.done && y.gone).length, n = list.filter(y => !y.done).length - x, g = list.length - n - x;
+      return [n ? T("{0} objeto{1} que te faltan", n, n > 1 ? "s" : "") : "", x ? T("{0} ya no se puede{1} conseguir", x, x > 1 ? "n" : "") : "", g ? T("{0} conseguido{1}", g, g > 1 ? "s" : "") : ""].filter(Boolean).join(" · "); };
+    const itemMarker = (ll, list, title, note) => { const got = list.every(x => x.done), lost = !got && list.every(x => x.done || x.gone), cls = "miss" + (got ? " got" : lost ? " gone" : "");
       const icon = (list.length === 1 && itemPin({ item: list[0].it.name }, cls)) || pin(cls, kindOf(list), list.length > 1 ? list.length : "");
-      L.marker(ll, { icon, zIndexOffset: got ? 0 : 500, itemIds: list.map(x => x.it.id) }).bindPopup(`<div class="popup"><h4>${title}</h4><div class="m">${countTxt(list)}${note || ""}</div><ul>${list.map(missLi).join("")}</ul></div>`, { maxWidth: 320 }).addTo(layers.miss); };
-    const itemDone = it => { const man = manual.has("item:" + it.id); return { done: have.has(baseKey({ name: it.name, kind: it.kind })) || picked.has(it.id) || man, man }; };
+      L.marker(ll, { icon, zIndexOffset: got || lost ? 0 : 500, itemIds: list.map(x => x.it.id) }).bindPopup(`<div class="popup"><h4>${title}</h4><div class="m">${countTxt(list)}${note || ""}</div><ul>${list.map(missLi).join("")}</ul></div>`, { maxWidth: 320 }).addTo(layers.miss); };
+    const itemDone = it => { const man = manual.has("item:" + it.id); return { done: have.has(baseKey({ name: it.name, kind: it.kind })) || picked.has(it.id) || man, man, gone: goneWhy.has(it.name) }; };
     if (have && vis.miss && PICKUPS) {
       // exact spots: one marker per treasure (chest, corpse, ground); a treasure the save says was taken counts as collected
       const pickedFlags = new Set(CUR && CUR.progress ? CUR.progress.pickedFlags || [] : []), catById = new Map(CATALOG.map(it => [it.id, it]));
       const entr = new Map();
       for (const pk of PICKUPS) {
         if (layerFromName(pk.layer) !== layer) continue; const taken = !!pk.flag && pickedFlags.has(pk.flag);
-        const list = pk.items.map(x => catById.get(x.id)).filter(it => it && (match(it.name) || !q)).map(it => { const d = itemDone(it); return { it, done: d.done || taken, man: d.man }; }).filter(x => stateOk(x.done) && missOk(x.it));
+        const list = pk.items.map(x => catById.get(x.id)).filter(it => it && (match(it.name) || !q)).map(it => { const d = itemDone(it); return { it, done: d.done || taken, man: d.man, gone: d.gone }; }).filter(x => stateOk(x.done) && missOk(x.it));
         if (!list.length || (!list.every(x => x.done) && hid(pk))) continue;
         // treasures inside a cave/catacomb/tower without its own calibration sit at the entrance pin: one marker per entrance
         if (pk.entrance) { const g = entr.get(pk.entrance) || entr.set(pk.entrance, { pk, list: [] }).get(pk.entrance); for (const x of list) if (!g.list.some(y => y.it === x.it)) g.list.push(x); continue; }
@@ -470,7 +473,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
       // the rest (boss drops, shops, treasures with no extracted spot): at the place their wiki location text names (data/places.json)
       const byPlace = new Map();
       for (const it of CATALOG) { if (PICK_IDS && PICK_IDS.has(it.id)) continue; const pls = P.items[it.id]; if (!pls) continue; const d = itemDone(it); if (!stateOk(d.done)) continue;
-        for (const pi of pls) { const p = P.places[pi]; if (p.region || layerOf(p) !== layer) continue; if (!match(it.name, p.name)) continue; if (!missOk(it)) continue; (byPlace.get(pi) || byPlace.set(pi, []).get(pi)).push({ it, done: d.done, man: d.man }); } }
+        for (const pi of pls) { const p = P.places[pi]; if (p.region || layerOf(p) !== layer) continue; if (!match(it.name, p.name)) continue; if (!missOk(it)) continue; (byPlace.get(pi) || byPlace.set(pi, []).get(pi)).push({ it, done: d.done, man: d.man, gone: d.gone }); } }
       for (const [pi, list] of byPlace) { const p = P.places[pi]; if (!list.every(x => x.done) && hid(p)) continue; itemMarker(at(p), list, wl(p.article || p.name, esc(p.name)), ""); }
     }
     if (reopen) layers.miss.eachLayer(m => { if (m.getLatLng().equals(reopen)) m.openPopup(); });

@@ -18,6 +18,11 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Mapa: objetos que ya no se pueden conseguir** (`tl-v247`, 2026-12-20, Rob vio talismanes perdidos en el mapa sin
+  aviso). En los pines de objetos, lo que ya no puedes conseguir sale en gris con borde rojo discontinuo y, en el popup,
+  «✕ ya no se puede conseguir» con el motivo, sin el texto de dónde se consigue ni el botón de marcar. **Mira**: Magic
+  Scorpion Charm o Daedicar's Woe en el mapa con Arcano (tras volver a leer el save).
+
 - [ ] **Armas, armaduras y hechizos perdidos por misiones** (`tl-v245`, 2026-12-20). Lo mismo que los talismanes, ahora con
   138 recompensas en 35 misiones (armas, armaduras, hechizos y cenizas). Vuelve a leer el save de Arcano. **Mira**: en No
   tengo deben salir como perdidos Goldmask's Rags, Gold Bracelets y Gold Waistwrap (Goldmask), Diallos's Mask (Diallos),
