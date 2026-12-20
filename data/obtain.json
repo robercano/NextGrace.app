@@ -739,10 +739,22 @@
   },
   "536878042": {
    "n": "Pearldrake Talisman +3",
-   "en": "Shadow Keep, Specimen Storehouse: pull the lever on the seventh floor that turns the statues, then back on the third floor take it from the statue head's beard.",
-   "es": "Shadow Keep, Specimen Storehouse: acciona la palanca del séptimo piso que gira las estatuas y luego, en el tercer piso, cógelo de la barba de la cabeza de la estatua.",
+   "en": [
+    "Go up through the Specimen Storehouse (Shadow Keep) to the seventh floor (grace Storehouse, Seventh Floor) and pull the lever there: it turns the statues.",
+    "Travel to the Storehouse, Fourth Floor grace.",
+    "Turn around and head east to a railing.",
+    "From the railing, make a long jump down onto the feet of the statue below.",
+    "Run along the statue's back until you can drop down to its head (third floor): take the talisman from its beard."
+   ],
+   "es": [
+    "Sube por el Specimen Storehouse (Shadow Keep) hasta el séptimo piso (gracia Storehouse, Seventh Floor) y tira de la palanca de allí: hace girar las estatuas.",
+    "Viaja a la gracia Storehouse, Fourth Floor.",
+    "Date la vuelta y ve hacia el este hasta una barandilla.",
+    "Desde la barandilla, da un salto largo hasta los pies de la estatua de abajo.",
+    "Corre por la espalda de la estatua hasta poder dejarte caer a su cabeza (tercer piso): saca el talismán de su barba."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-20"
   },
   "536873132": {
    "n": "Perfumer's Talisman",

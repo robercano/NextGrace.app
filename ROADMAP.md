@@ -18,6 +18,12 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Pearldrake Talisman +3 paso a paso** (`tl-v231`, 2026-12-20, Rob: «no menciona ninguna gracia»). En el mapa
+  (popup del pin) y en la guía, ahora son 5 pasos: palanca del séptimo piso, gracia Storehouse, Fourth Floor, barandilla al
+  este, salto a los pies de la estatua y caída a su cabeza (tercer piso). Texto propio en `data/overrides/locations.json`
+  (en) + `data/locations_es.json` (es) + `data/obtain.json`; datos contrastados con Fextralife (solo hechos). En el mapa, los
+  textos con pasos «1. … 2. …» salen ahora uno por línea. **Mira**: que los pasos cuadran con el juego.
+
 - [ ] **El mapa se actualiza solo con tu último save** (`tl-v230`, 2026-12-20). Recarga una vez (https://nextgrace.app/sw.js debe
   decir `tl-v230`). Con la sesión de Steam iniciada, deja el mapa abierto en la capa "Me faltan" y coge un talismán en
   Frostbite hasta que el juego guarde: en 1 minuto como mucho (hasta 5 si llevabas rato sin cambios) sale arriba «Mapa
