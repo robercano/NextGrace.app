@@ -260,6 +260,11 @@
     get lang() { return lang; },
     set(l) { try { localStorage.setItem("tl.lang", l); } catch (e) {} try { const u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.delete("lang"); history.replaceState(null, "", u.toString()); } } catch (e) {} location.reload(); },
     locale() { return lang === "en" ? "en-GB" : "es-ES"; },
+    // search boxes: every word typed must appear somewhere in the texts, in any order and as part of a word
+    // ("carian sword" finds Carian Sorcery Sword); case and accents are ignored. matcher(q)(...texts) → bool
+    fold(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); },
+    matcher(q) { const w = I18N.fold(q).split(/[\s,]+/).filter(Boolean); if (!w.length) return () => true;
+      return (...xs) => { const t = xs.map(I18N.fold).join("\n"); return w.every(x => t.includes(x)); }; },
     has(k) { return Object.prototype.hasOwnProperty.call(EN, k); }, // for the test suite
     // Spanish "where to get it" texts (data/locations_es.json, built by tools/locations_es.py): keyed by FNV-1a 32 of the
     // English wiki text, so an English text that changed falls back to English. loadLoc() before the first loc() call.

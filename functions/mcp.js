@@ -106,6 +106,9 @@ async function charRow(context, u, ck) {
   row.S = JSON.parse(row.summary || "{}"); return row;
 }
 const needWrite = u => { if (!u.scope.includes("write")) throw new ToolError("this connection has no write permission"); };
+// queries match by words: every word must appear in the texts, any order ("carian sword" → Carian Sorcery Sword), case/accents ignored
+const fold = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const matcher = q => { const w = fold(q).split(/[\s,]+/).filter(Boolean); return (...xs) => { const t = xs.map(fold).join("\n"); return w.every(x => t.includes(x)); }; };
 const regionOk = (r, f) => !f || String(r || "").toLowerCase().includes(String(f).toLowerCase());
 const hours = s => Math.round((s || 0) / 360) / 10;
 
@@ -153,17 +156,17 @@ const tools = {
   },
   async owned_items(context, u, a) {
     const row = await charRow(context, u, a.char_key); const DB = await asset(context, "/data/items.json");
-    const cat = (a.category || "").toLowerCase(), q = (a.query || "").toLowerCase(), limit = Math.min(Math.max(a.limit | 0 || 60, 1), 400);
+    const cat = (a.category || "").toLowerCase(), qm = matcher(a.query), limit = Math.min(Math.max(a.limit | 0 || 60, 1), 400);
     const catKeys = Object.keys(CAT_LABEL).filter(k => !cat || CAT_LABEL[k].includes(cat) || k.includes(cat) || (cat === "armor" && ["head", "chest", "arms", "legs"].includes(k)));
     const armorW = new Map((row.S.armor || []).map(a => [a.n, a])), seen = new Set(), out = [];
     for (const id of row.S.haveKeys || []) {
       const e = DB.items[id] || (id >= 1000000 ? DB.items[Math.floor(id / 10000) * 10000] : null); if (!e || !CATALOG_CATS.has(e.c) || !catKeys.includes(e.c)) continue;
       let name = e.n; if (e.k === "weapon" && !DB.items[id]) { const inf = Math.floor((id % 10000) / 100), lvl = id % 100; name = (INFUSIONS[inf] ? INFUSIONS[inf] + " " : "") + e.n + (lvl ? " +" + lvl : ""); }
-      if (q && !name.toLowerCase().includes(q)) continue; if (seen.has(name)) continue; seen.add(name);
+      if (!qm(name)) continue; if (seen.has(name)) continue; seen.add(name);
       const a2 = armorW.get(e.n); const extra = a2 ? (a2.w ? ", weight " + a2.w : "") + (a2.stored ? ", in the chest" : "") : "";
       out.push(`- ${name} (${CAT_LABEL[e.c]}${e.dlc ? ", DLC" : ""}${extra})`);
     }
-    for (const n of row.S.spentItems || []) { if (!catKeys.includes("key_items") || seen.has(n) || (q && !n.toLowerCase().includes(q))) continue; seen.add(n); out.push(`- ${n} (key item, already used or handed over)`); }
+    for (const n of row.S.spentItems || []) { if (!catKeys.includes("key_items") || seen.has(n) || !qm(n)) continue; seen.add(n); out.push(`- ${n} (key item, already used or handed over)`); }
     if (!out.length) return "Nothing owned for that filter.";
     return `${out.length} owned${out.length > limit ? `, first ${limit}` : ""}:\n` + out.slice(0, limit).join("\n");
   },
@@ -172,7 +175,7 @@ const tools = {
     const have = new Set(); const nm = id => { const e = DB.items[id]; return e ? e.n.replace(/\s\+\d+$/, "").toLowerCase() : null; };
     for (const id of row.S.haveKeys || []) { const e = DB.items[id] || DB.items[Math.floor(id / 10000) * 10000]; if (e) have.add(e.n.replace(/\s\+\d+$/, "").toLowerCase()); }
     for (const n of row.S.spentItems || []) have.add(String(n).toLowerCase()); // key items used up or handed to an NPC: obtained
-    const cat = (a.category || "").toLowerCase(), q = (a.query || "").toLowerCase(), limit = Math.min(Math.max(a.limit | 0 || 40, 1), 200);
+    const cat = (a.category || "").toLowerCase(), q = (a.query || "").toLowerCase(), qm = matcher(q), limit = Math.min(Math.max(a.limit | 0 || 40, 1), 200);
     const FL = await asset(context, "/data/flags.json"), fog = u.nospoil ? await loadFog(context.env, row.S, FL, { items: true }) : null;
     if (/scadu|revered|bless|fragment/.test(cat) || /scadu|revered|bless/.test(q)) return blessingsMissing(row, FL, cat + " " + q, fog);
     const catKeys = Object.keys(CAT_LABEL).filter(k => !cat || CAT_LABEL[k].includes(cat) || k.includes(cat) || (cat === "armor" && ["head", "chest", "arms", "legs"].includes(k)));
@@ -182,7 +185,7 @@ const tools = {
       if (e.k === "weapon" && (+id) % 10000) continue; if (e.c === "ashes" && /\s\+\d+$/.test(e.n)) continue;
       if (have.has(e.n.toLowerCase())) continue;
       const loc = (e.loc || "").replace(/\s+/g, " ").trim();
-      if (q && !e.n.toLowerCase().includes(q) && !loc.toLowerCase().includes(q)) continue;
+      if (!qm(e.n, loc)) continue;
       if (fog && !fog.item(id)) { nHid++; continue; } // spoiler-free: only items lying in the areas discovered (as the site's Progress tab)
       out.push(`- ${e.n} (${CAT_LABEL[e.c]}${e.dlc ? ", DLC" : ""})${loc ? ": " + loc.slice(0, 220) : ""}`);
     }
@@ -195,7 +198,8 @@ const tools = {
     const q = String(a.query || "").toLowerCase().trim(); if (!q) throw new ToolError("query is required");
     const limit = Math.min(Math.max(a.limit | 0 || 15, 1), 50);
     const rows = [];
-    for (const v of idx.values()) { if (!v.name.toLowerCase().includes(q)) continue; if (vis && !vis(v)) { nHid++; continue; }
+    const qm = matcher(q);
+    for (const v of idx.values()) { if (!qm(v.name)) continue; if (vis && !vis(v)) { nHid++; continue; }
       rows.push({ pinned: v.pinned, line: `- ${v.name} (${v.kind}${v.pinned ? ", " + v.layer + ", pinned" : ", no coordinates: listed but not pinned"})` }); }
     rows.sort((a, b) => b.pinned - a.pinned); const out = rows.slice(0, limit).map(r => r.line);
     return (out.length ? out.join("\n") + "\n(Prefer pinned names for route stops; a stop without coordinates is shown in the list but not on the map.)" : "No place matches" + (vis ? " among the places discovered so far." : ".")) + hidden(nHid);

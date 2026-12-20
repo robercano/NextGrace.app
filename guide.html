@@ -115,7 +115,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   // one entry per item: weapons without affinity variants, spirit ashes without their +N copies
   const ITEMS = Object.entries(DB.items).filter(([id, e]) => !(e.k === "weapon" && (+id) % 10000) && !(e.c === "ashes" && /\s\+\d+$/.test(e.n)) && e.n !== "Unarmed")
     .map(([id, e]) => { const t = txt[id], n = t && t.n && !/\?\w+\?/.test(t.n) ? t.n : ""; return { id, e, name: n || e.n.replace(/^\?\w+\?\s*/, ""), s: n + "\n" + e.n }; });
-  for (const it of ITEMS) it.s = it.s.toLowerCase();
+  for (const it of ITEMS) it.s = I18N.fold(it.s);
   ITEMS.sort((a, b) => a.name.localeCompare(b.name, I18N.locale()));
   const BYID = new Map(ITEMS.map(i => [i.id, i]));
   const find = id => { id = +id; for (const k of [id, id - (id % 100), id - (id % 10000)]) if (BYID.has(String(k))) return BYID.get(String(k)); return null; };
@@ -136,8 +136,8 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
 
   const groupOf = c => (GROUPS.find(g => g[2] && g[2].includes(c)) || [""])[0];
   function list() {
-    const q = $("#q").value.trim().toLowerCase(), g = $("#cat").value, miss = HAVE && $("#missOnly").checked;
-    const hits = ITEMS.filter(it => (!g || groupOf(it.e.c) === g) && (!q || it.s.includes(q)) && (!miss || !has(it)));
+    const qm = I18N.matcher($("#q").value), g = $("#cat").value, miss = HAVE && $("#missOnly").checked;
+    const hits = ITEMS.filter(it => (!g || groupOf(it.e.c) === g) && qm(it.s) && (!miss || !has(it)));
     $("#count").textContent = T("{0} objetos", hits.length.toLocaleString(I18N.locale())) + (hits.length > 80 ? " · " + T("se muestran los 80 primeros") : "");
     $("#list").innerHTML = hits.slice(0, 80).map(it => { const h = has(it);
       return `<li><a href="#id=${it.id}">${icon(it) || '<span class="noico"></span>'}<span>${esc(it.name)}${h === true ? ` <span class="have" title="${esc(T("Lo tienes"))}">✓</span>` : ""}</span><span class="k">${esc(T(CATNAME[it.e.c] || "Objeto"))}</span></a></li>`; }).join("");
@@ -211,8 +211,8 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   function npcLink(k) { const n = NG.npcs[k]; return n ? `<a href="#npc=${encodeURIComponent(k)}">${npcLabel(n)}</a>` : esc(k); }
   const QUEST = new Map(((QD && QD.quests) || []).map(q => [q.id, q]));
   function npcList() {
-    const q = $("#npcQ").value.trim().toLowerCase();
-    $("#npcList").innerHTML = NPCS.filter(([, n]) => !q || [n.n.en, n.n.es, n.near || ""].concat(n.aka || []).join("\n").toLowerCase().includes(q))
+    const qm = I18N.matcher($("#npcQ").value);
+    $("#npcList").innerHTML = NPCS.filter(([, n]) => qm(n.n.en, n.n.es, n.near, ...(n.aka || [])))
       .map(([k, n]) => `<a href="#npc=${encodeURIComponent(k)}">${npcLabel(n)}${n.shop || n.bell ? " ⚖" : ""}</a>`).join("") || `<span class="muted">${esc(T("Nada con ese nombre."))}</span>`;
   }
   if (NPCS.length) { $("#npcBox").hidden = false; npcList(); $("#npcQ").oninput = npcList; }

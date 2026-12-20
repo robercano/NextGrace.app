@@ -18,6 +18,9 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Búsqueda por palabras sueltas** (`tl-v228`, 2026-12-20). En la guía (objetos y personajes), el mapa, el inventario y los
+  listados de Progreso, escribe `Carian Sword` (o `sword carian`, o `sorc sw`): debe salir Carian Sorcery Sword. Todas las
+  palabras tienen que estar en el nombre, en cualquier orden; no importan mayúsculas ni tildes (`hechiceria` = `hechicería`).
 - [ ] **"Ver en el mapa" de la guía abre la capa correcta** (`tl-v224`–`tl-v227`, 2026-12-20). Antes, con un objeto del DLC (p. ej.
   Carian Sorcery Sword), el mapa se abría en las Tierras Intermedias y no salía nada. Ahora cambia solo a la capa donde está el
   pin (Reino de las Sombras o Subsuelo) y se acerca a él. `tl-v225`: si el modo sin spoilers lo tapaba, la búsqueda lo
@@ -465,6 +468,11 @@ qué falló (eso abre el arreglo).
 26. Missing items by type (20 Dec 2026, `tl-v219`, asked by Rob): a chip row under "Me faltan" on the map (`#missTypes`,
    `MISS_TYPES`/`MISS_OF` in map.html) filters treasure pins and place pins by item type, several at once, with per-layer counts
    (after search and spoiler fog). Status: shipped, pending Rob's check.
+
+27. Word search (20 Dec 2026, `tl-v228`, asked by Rob): every search box (guide items and NPCs, map, inventory, Progress lists)
+   and the MCP tools owned_items / missing_items / find_places match when every typed word appears in the name, in any order
+   and as part of a word ("Carian Sword" → Carian Sorcery Sword); case and accents ignored. `I18N.matcher(q)(...texts)` in
+   src/i18n.js (same logic copied into functions/mcp.js). No typo tolerance (not asked). Status: shipped, pending Rob's check.
 
 ## Public beta: legal review and plan (1 Nov 2026)
 

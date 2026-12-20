@@ -376,6 +376,15 @@ test("spoilers: the account switch reaches the advisor (filtered context, rule, 
   const { SYSTEM, SYSTEM_EN } = await import("../functions/api/advice/[char_key].js"); assert.match(SYSTEM, /Modo sin spoilers ACTIVADO/); assert.match(SYSTEM_EN, /Modo sin spoilers ACTIVADO/);
 });
 
+test("i18n: search boxes match every word typed, in any order (I18N.matcher)", () => {
+  const sandbox = { localStorage: { getItem: () => null, setItem() {} }, location: { href: "http://x/", search: "" }, navigator: { language: "es-ES" }, document: { documentElement: {} }, console };
+  sandbox.self = sandbox; vm.createContext(sandbox); vm.runInContext(readFileSync("src/i18n.js", "utf8"), sandbox);
+  const m = q => sandbox.I18N.matcher(q);
+  assert.ok(m("Carian Sword")("Carian Sorcery Sword")); assert.ok(m("sword carian")("Carian Sorcery Sword")); assert.ok(m("sorc sw")("Carian Sorcery Sword"));
+  assert.ok(!m("carian greatsword")("Carian Sorcery Sword")); assert.ok(m("")("anything"));
+  assert.ok(m("espada hechiceria")("Espada de hechicería")); assert.ok(m("ranni tower")("Ranni the Witch", "Three Sisters", "Ranni's Rise Tower"));
+});
+
 test("i18n: every Spanish key used in the pages has an English translation", () => {
   // run src/i18n.js in a sandbox as an English browser: T(key) returns the key itself when there is no translation
   const sandbox = { localStorage: { getItem: k => (k === "tl.lang" ? "en" : null), setItem() {} }, location: { href: "http://x/", search: "" }, navigator: { language: "en-GB" }, document: { documentElement: {} }, console };

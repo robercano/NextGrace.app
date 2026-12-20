@@ -565,9 +565,9 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     const tile = (key, label) => `<button class="tile${PL.view === key ? " on" : ""}" data-pl="${key}"><b>${cnt(key)}</b><span>${label}</span></button>`;
     let panel = "";
     if (PL.view && SETS[PL.view]) {
-      const S = SETS[PL.view], q = PL.q.toLowerCase();
+      const S = SETS[PL.view], qm = I18N.matcher(PL.q);
       const nameOf = x => x.name || (x.e && x.e.n) || "";
-      const rows0 = S.items.filter(x => (PL.state === "all" || (PL.state === "done") === !!S.done(x)) && (!q || nameOf(x).toLowerCase().includes(q) || String(S.group(x)).toLowerCase().includes(q)));
+      const rows0 = S.items.filter(x => (PL.state === "all" || (PL.state === "done") === !!S.done(x)) && qm(nameOf(x), S.group(x)));
       const hide = S.seen && !PL.reveal.has(PL.view) ? x => !S.done(x) && !S.seen(x) : null, rows = hide ? rows0.filter(x => !hide(x)) : rows0, nHidden = rows0.length - rows.length;
       const groups = new Map(); for (const x of rows) { const g = S.group(x); (groups.get(g) || groups.set(g, []).get(g)).push(x); }
       const row = x => { if (S.k === "bless") return blessRow(S, x);
@@ -718,10 +718,10 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
 
   function renderInv() {
     const c = CUR; if (!c) return;
-    const q = ($("#q").value || "").trim().toLowerCase();
+    const q = ($("#q").value || "").trim(), qm = I18N.matcher(q);
     const cats = GROUPS.find(g => g[0] === group)[1];
     const src = mode === "missing" ? missingFor(c) : c.all.concat(spentItems(c)), gone = mode === "missing" ? goneFor(c) : new Map();
-    let items = src.filter(i => (!cats || cats.includes(i.cat)) && (!q || i.name.toLowerCase().includes(q) || (i.aow || "").toLowerCase().includes(q)));
+    let items = src.filter(i => (!cats || cats.includes(i.cat)) && qm(i.name, i.aow));
     const nGone = items.filter(i => gone.has(i.id)).length; if (hideGone) items = items.filter(i => !gone.has(i.id));
     const ORDER = ["melee_armaments", "ranged_and_catalysts", "shields", "arrows_and_bolts", "head", "chest", "arms", "legs", "talismans", "ashes_of_war", "ashes", "sorceries", "incantations", "tools", "crafting_materials", "bolstering_materials", "key_items", "info", "gestures"];
     const oi = c => { const i = ORDER.indexOf(c); return i < 0 ? 99 : i; };

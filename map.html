@@ -404,7 +404,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     const CK = CUR ? Marks.charKey(CUR) : null, manual = CK ? Marks.load(CK) : new Set();
     for (const g of F.graces) { const p = findPlace(g.name); if (!p) continue; known.add(p.name.toLowerCase()); if (gv.has(g.id)) seen.add(p.name.toLowerCase()); }
     for (const b of F.bosses) { const p = bossPlace(b); if (!p) continue; known.add(p.name.toLowerCase()); if (bd.has(b.id)) seen.add(p.name.toLowerCase()); }
-    const match = s => !q || s.toLowerCase().includes(q);
+    const match = I18N.matcher(q); // every word, any order (src/i18n.js)
     // spoiler-free mode (src/spoilers.js): a pending pin shows only inside the fog of war (near a grace touched or a boss beaten);
     // what is done always shows; "Mostrar todo" lifts it for this visit
     const fog = self.Spoilers && Spoilers.on() && !spoilReveal && CUR && CUR.progress ? Spoilers.fog(CUR, { graces: GPOS && GPOS.graces, bosses: BPOS && BPOS.bosses }) : null;
@@ -455,7 +455,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     if (have) {
       const byPlace = new Map();
       for (const it of CATALOG) { if ((PICK_IDS && PICK_IDS.has(it.id)) || have.has(baseKey({ name: it.name, kind: it.kind })) || picked.has(it.id) || manual.has("item:" + it.id)) continue; const pls = P.items[it.id]; if (!pls) continue;
-        for (const pi of pls) { const p = P.places[pi]; if (p.region || layerOf(p) !== layer) continue; if (!match(it.name) && !match(p.name)) continue; if (!missOk(it)) continue; (byPlace.get(pi) || byPlace.set(pi, []).get(pi)).push(it); } }
+        for (const pi of pls) { const p = P.places[pi]; if (p.region || layerOf(p) !== layer) continue; if (!match(it.name, p.name)) continue; if (!missOk(it)) continue; (byPlace.get(pi) || byPlace.set(pi, []).get(pi)).push(it); } }
       for (const [pi, list] of byPlace) { const p = P.places[pi]; if (hid(p)) continue;
         L.marker(at(p), { icon: pin("miss", (() => { const n = {}; for (const it of list) { const k = CAT_KIND[it.cat] || "item"; n[k] = (n[k] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1])[0][0]; })(), list.length), zIndexOffset: 500 }).bindPopup(`<div class="popup"><h4>${wl(p.article || p.name, esc(p.name))}</h4><div class="m">${T("{0} objeto{1} que te faltan", list.length, list.length > 1 ? "s" : "")}</div><ul>${list.map(it => `<li>${wl(it.name)} <button class="chip" data-mark="item|${it.id}" aria-pressed="false" style="font-size:.72rem;padding:1px 7px" title="${T("Marcar a mano que ya lo tienes (si el save no lo refleja)")}">✓ ${T("marcar conseguido")}</button><div class="m">${esc(locTxt(it.loc))}</div></li>`).join("")}</ul></div>`, { maxWidth: 320 }).addTo(layers.miss); }
     }
@@ -468,7 +468,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
       const TXT = new Map(Object.values(F.blessings || {}).flat().map(r => [r[0], r])); // own-words location text per flag (data/overrides/blessings.json)
       const bAt = new Map(); // two sources at one approximate spot: fan them out
       for (const b of BLS.spots) { if (b.x == null || (blessKind && (b.item === 1075751824) !== (blessKind === "frag"))) continue;
-        if (!match(b.name) && !match(b.near || "") && !match(b.boss || "")) continue;
+        if (!match(b.name, b.near, b.boss)) continue;
         const done = got.has(b.flag) || manual.has("bless:" + b.flag), man = !got.has(b.flag) && manual.has("bless:" + b.flag), kind = b.item === 1075751824 ? "frag" : "ash";
         if (state !== "all" && (state === "done") !== done) continue; if (!done && hid(b)) continue;
         const st = !CUR ? "" : done ? " · " + (man ? T("✓ a mano") : T("cogido")) : known ? " · " + T("pendiente") : " · " + T("vuelve a abrir el .sl2 para saber si lo cogiste");
@@ -476,7 +476,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
         L.marker(i ? [b.y + 12 * Math.sin(i * 2.1), b.x + 12 * Math.cos(i * 2.1)] : [b.y, b.x], { icon: pin("bless" + (done ? "" : " todo"), kind, b.n > 1 ? "×" + b.n : ""), zIndexOffset: done ? 0 : 600, bflag: b.flag }).bindPopup(`<div class="popup"><h4>${wl(b.name)}${b.n > 1 ? " ×" + b.n : ""}</h4><div class="m">${HOW[b.how] || ""}${b.boss ? " · " + wl(b.boss) : ""}${b.near ? " · " + T("cerca de {0}", esc(b.near)) : ""}${b.approx ? " · " + T("posición aproximada") : ""}${st}</div>${(r => r && r[4] ? `<p class="m" style="margin:4px 0 0">${esc(I18N.lang === "en" ? r[5] : r[4])}${r[6] === 0 ? " " + T("(por confirmar)") : ""}</p>` : "")(TXT.get(b.flag))}<p class="m" style="margin:4px 0 0"><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(`Elden Ring ${b.name} ${b.near || ""}`)}" target="_blank" rel="noopener">${T("Buscar vídeo")}</a></p>${CUR && !got.has(b.flag) ? `<button class="chip" data-mark="bless|${b.flag}" aria-pressed="${man}" style="margin-top:6px">${man ? T("✓ Cogido (a mano)") : T("Marcar como cogido")}</button>` : ""}</div>`, { maxWidth: 300 }).addTo(layers.bless); } }
     // user + community markers
     const remoteIds = new Set(community.filter(m => m.remote).map(m => m.id));
-    for (const m of community.concat(userMarkers.filter(m => !(m.remoteId && remoteIds.has(m.remoteId))))) { if ((m.layer || "tlb") !== layer || !match(m.item || "") && !match(m.note || "")) continue; const own = have ? have.has((m.item || "").toLowerCase().replace(/\s*\+\d+$/, "")) : false;
+    for (const m of community.concat(userMarkers.filter(m => !(m.remoteId && remoteIds.has(m.remoteId))))) { if ((m.layer || "tlb") !== layer || !match(m.item, m.note)) continue; const own = have ? have.has((m.item || "").toLowerCase().replace(/\s*\+\d+$/, "")) : false;
       const st = m.status === "pending" ? T(" · pendiente de revisión") : m.status === "rejected" ? T(" · rechazado") : m.remote ? "" : m.remoteId ? T(" · enviado") : T(" · solo en este navegador");
       L.marker([m.y, m.x], { icon: itemPin(m, "user" + (m.status === "pending" ? " todo" : "")) || pin("user" + (m.status === "pending" ? " todo" : ""), "user") }).bindPopup(`<div class="popup"><h4>${m.item ? wl(m.item) : T("Marcador")}</h4><div class="m">${esc(m.note || "")}${own ? " · " + T("ya lo tienes") : ""}${m.by ? " · " + T("por {0}", esc(m.by)) : ""}${st}</div>${m.remote && (Cloud.isAdmin() || m.mine || m.status === "pending") ? `<button class="chip" data-mdel="${m.id}" data-mine="${m.mine ? 1 : ""}" style="margin-top:6px">${T(m.mine && !Cloud.isAdmin() ? "Retirar mi marcador" : "Borrar marcador")}</button>` : ""}</div>`).addTo(layers.user); }
     // NPC quests (gamedata/quests.json; results evaluated by the sheet: CUR.quests). Every step with a place (`at`), by state:
