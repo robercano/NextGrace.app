@@ -18,7 +18,7 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
-- [ ] **Objetos en el mapa sin «Me faltan»** (`tl-v232`, `tl-v234`, 2026-12-20). El chip «Me faltan» ya no está: los objetos se filtran
+- [ ] **Objetos en el mapa sin «Me faltan»** (`tl-v232`, `tl-v234`, `tl-v235`, 2026-12-20). El chip «Me faltan» ya no está: los objetos se filtran
   con la fila «Objetos:» (Todos, Armas, Escudos… y «Ninguno» para ocultarlos) y con Todo/Pendiente/Hecho, como gracias y
   jefes (los conseguidos salen en gris). Un pin con un solo objeto lleva su icono. **Mira**: en la Guía, Brick Hammer →
   «Ver en el mapa»: se abre con el filtro Armas, el pin con el icono del martillo y su popup abierto. Prueba también
@@ -507,7 +507,7 @@ qué falló (eso abre el arreglo).
    actualizado…"); it waits while a popup or panel is open, a field has the focus or a marker is being placed. The sheet keeps
    `refreshInPlace`. Push (Durable Object + WebSocket) considered and left out: ~30 s gain for more moving parts. Status:
    shipped, pending Rob's check.
-29. Item pins without "Me faltan" (20 Dec 2026, `tl-v232`, `tl-v234`, asked by Rob: the guide's Brick Hammer link showed a popup but no
+29. Item pins without "Me faltan" (20 Dec 2026, `tl-v232`, `tl-v234`, `tl-v235`, asked by Rob: the guide's Brick Hammer link showed a popup but no
    pin/icon). The "Me faltan" chip is gone: the item pins are driven by the "Objetos" chip row (`#missTypes`: Todos / types /
    Ninguno) and the Todo/Pendiente/Hecho selector like every other pin (collected items as dim pins, `.pin.miss.got`). A pin
    with one item shows its icon. `#item=<id>` (guide, Progress) selects that item's type, state Todo, lifts the spoiler fog and
