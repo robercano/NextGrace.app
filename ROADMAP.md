@@ -18,6 +18,10 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Textos de "dónde se consigue" en español** (`tl-v221`, 2026-12-20). Con la web en español, abre el mapa con "Me faltan" y
+  toca varios pines: cada objeto lleva ahora su texto en español (también los pines exactos de cofres y cadáveres, que antes no
+  traían texto). Mira también la ficha (detalle de un objeto e Inventario → faltan) y la Guía. Los nombres de objetos, sitios
+  y PNJ siguen en inglés, como en el resto de la web. **Mira**: si alguna frase suena rara o dice algo que no cuadra con el juego.
 - [ ] **Objetos del mapa en su sitio exacto** (`tl-v220`, 2026-12-20). Abre el mapa con "Me faltan": el Dragoncrest Shield
   Talisman y el Cinquedea salen ahora encima de tus dos marcadores de la cornisa de Bestial Sanctum (el talismán a ~3 px, el
   Cinquedea a ~11 px), no en el pin de Bestial Sanctum, y el Lance Talisman a ~12 px de tu marcador del norte de Stormhill. Lo mismo para casi todos los objetos de cofres, cadáveres y suelo:
@@ -657,10 +661,12 @@ from R2 under `/gamedata/`, like the icons):
 
 ## Pending / ideas
 
-- [~] Spanish "where to get it" texts (2026-12-20, Rob: the missing-item descriptions on the map are all in English).
-  In progress: translating the 2,289 wiki location texts (`data/items.json` `loc`, CC BY-SA) to Spanish in
-  `data/locations_es.json`; map, inventory and guide will show them with `lang=es`. Own reviewed texts
-  (`data/obtain.json`) still win.
+- [x] Spanish "where to get it" texts (2026-12-20, tl-v221; Rob: the missing-item descriptions on the map are all in English).
+  All 2,289 wiki location texts (`data/items.json` `loc`, CC BY-SA) translated to Spanish in `data/locations_es.json`
+  (keyed by FNV-1a 32 of the English text; `tools/locations_es.py` lists untranslated ones and imports new ones). With the
+  site in Spanish, `I18N.loc()` shows them in map popups (place and exact-spot ones: these now carry the text too), sheet
+  item detail/inventory/Progress rows and the guide. Own reviewed texts (`data/obtain.json`) still win in the guide. When the
+  monthly `locations` workflow changes a text, it falls back to English until re-translated (test warns under 95 %).
 - [~] Own guide / wiki built from the game data (proposal doc 2026-12-12). Decided by Rob on 2026-12-12: publishing option B
   (our text + the official item description on each item page, served from the bucket; no full dialogue transcripts),
   moving to C (full dialogue + search) later if all goes well; our own text under CC BY-SA 4.0 in the public repo; drafts

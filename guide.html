@@ -67,7 +67,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
 <p class="muted" id="count"></p>
 <ul id="list"></ul>
 </section>
-<p class="muted" data-i18n="gd.foot">Descripciones y nombres oficiales: del juego (© FromSoftware / Bandai Namco), mostrados a quien ya lo tiene. Precios, sitios exactos y quién lo entrega: sacados de los datos del juego por Next Grace. Texto de «Dónde se consigue»: eldenring.wiki.gg (CC BY-SA 4.0).</p>
+<p class="muted" data-i18n="gd.foot">Descripciones y nombres oficiales: del juego (© FromSoftware / Bandai Namco), mostrados a quien ya lo tiene. Precios, sitios exactos y quién lo entrega: sacados de los datos del juego por Next Grace. Texto de «Dónde se consigue»: eldenring.wiki.gg (CC BY-SA 4.0), traducido al español por Next Grace.</p>
 <p class="muted"><a href="about.html" data-i18n="Créditos y licencias">Créditos y licencias</a></p>
 </main>
 <script src="src/i18n.js"></script>
@@ -90,7 +90,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lang = I18N.lang === "en" ? "en" : "es";
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  const [DB, REQS, TXT, GUIDE, LORE, NG, QD, OBT, ME] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json"), get("/gamedata/npcguide.json"), get("/gamedata/quests.json"), get("data/obtain.json"), get("/api/me")]);
+  const [DB, REQS, TXT, GUIDE, LORE, NG, QD, OBT, ME] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json"), get("/gamedata/npcguide.json"), get("/gamedata/quests.json"), get("data/obtain.json"), get("/api/me"), I18N.loadLoc()]);
   if (!DB) { $("#count").textContent = T("Los datos del juego no están disponibles ahora mismo."); return; }
   const txt = TXT || {}, guide = GUIDE || {};
   // draft mode (own texts and lore summaries not yet reviewed): admins only, switched with the header button (localStorage tl.draft)
@@ -166,7 +166,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
     // own "where to get it" text (data/obtain.json, CC BY-SA 4.0): reviewed ones replace the wiki's; drafts only in draft mode
     let own = ((OBT && OBT.items) || {})[it.id];
     if (own && own.status !== "ok" && !DRAFT) own = null;
-    const wikiHtml = e.loc ? `<p>${esc(e.loc.replace(/\s+([.,;])/g, "$1").replace(/\s{2,}/g, " "))}</p><div class="src">${esc(T("Texto: eldenring.wiki.gg (CC BY-SA 4.0)"))}${e.locd ? " · " + esc(T("(borrador generado por IA, sin verificar)")) : ""}</div>` : "";
+    const wikiHtml = e.loc ? `<p>${esc(I18N.loc(e.loc).replace(/\s+([.,;])/g, "$1").replace(/\s{2,}/g, " "))}</p><div class="src">${esc(I18N.loc(e.loc) !== e.loc ? T("Texto: eldenring.wiki.gg (CC BY-SA 4.0), traducido por Next Grace") : T("Texto: eldenring.wiki.gg (CC BY-SA 4.0)"))}${e.locd ? " · " + esc(T("(borrador generado por IA, sin verificar)")) : ""}</div>` : "";
     const h = has(it);
     box.innerHTML = `<section class="item"><div class="top">${icon(it)}<div><h2 class="name">${esc(it.name)}</h2>${it.name !== e.n ? `<div class="sub">${esc(e.n)}</div>` : ""}<div class="sub">${esc(sub)}</div>`
       + (req ? `<div class="sub">${esc(T("Requisitos"))}: ${esc(req)}${scale ? ` · ${esc(T("Escalado"))}: ${esc(scale)}` : ""}</div>` : "")

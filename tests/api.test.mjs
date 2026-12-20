@@ -254,6 +254,19 @@ test("data: own 'where to get it' texts (obtain.json) name real items and have b
   assert.ok(Object.keys(O).length >= 155);
 });
 
+test("data: Spanish location texts (locations_es.json) cover the wiki texts and I18N.loc finds them", async () => {
+  const D = JSON.parse(readFileSync("data/locations_es.json", "utf8")), I = JSON.parse(readFileSync("data/items.json", "utf8")).items;
+  assert.equal(D.h.length, D.s.length); assert.equal(new Set(D.h).size, D.h.length);
+  for (const s of D.s) assert.ok(s && s.trim() === s && !/\t|\n/.test(s), "bad text " + s);
+  const ctx = { URLSearchParams, location: { search: "?lang=es" }, localStorage: { getItem() {}, setItem() {} }, navigator: { language: "es" }, fetch: async () => ({ ok: true, json: async () => D }) };
+  ctx.self = ctx; vm.createContext(ctx); vm.runInContext(readFileSync("src/i18n.js", "utf8"), ctx);
+  await ctx.I18N.loadLoc();
+  const locs = [...new Set(Object.values(I).map(e => e.loc).filter(Boolean))], done = locs.filter(t => D.h.includes(fnvHex(t)));
+  assert.ok(done.length >= locs.length * 0.95, `only ${done.length}/${locs.length} translated: run tools/locations_es.py`);
+  const lance = I["536873052"].loc; assert.notEqual(ctx.I18N.loc(lance), lance); assert.equal(ctx.I18N.loc("not a wiki text"), "not a wiki text");
+});
+const fnvHex = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); };
+
 test("data: achievements.json links name real bosses", () => {
   const L = JSON.parse(readFileSync(new URL("../data/achievements.json", import.meta.url))), F = JSON.parse(readFileSync(new URL("../data/flags.json", import.meta.url)));
   const ids = new Set(F.bosses.map(b => b.id));
