@@ -159,7 +159,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
     const sellers = ((NG && NG.sold) || {})[it.id] || [];
     if (sellers.length) facts.push(T("Lo vende: {0}.", sellers.map(k => { const x = (NG.npcs[k].shop || []).find(r => String(r[0]) === it.id); return npcLink(k) + (x ? ` (${price(x)})` : ""); }).join(", ")));
     else if (gd.shop) facts.push(gd.shop.length === 1 ? T("Se vende en una tienda por {0} runas.", runes(gd.shop[0])) : T("Se vende en {0} tiendas, desde {1} runas.", gd.shop.length, runes(Math.min(...gd.shop))));
-    if (gd.spots) facts.push(T("Está tirado en {0} sitio(s) exacto(s) del mapa.", gd.spots) + ` <a href="map.html#l=miss&amp;q=${encodeURIComponent(e.n)}">${esc(T("Ver en el mapa"))}</a>`);
+    if (gd.spots) facts.push(T("Está tirado en {0} sitio(s) exacto(s) del mapa.", gd.spots) + ` <a href="map.html#item=${encodeURIComponent(it.id)}">${esc(T("Ver en el mapa"))}</a>`);
     const givers = NPCS.filter(([, n]) => (n.gives || []).includes(+it.id));
     if (givers.length) facts.push(T("Te lo da: {0}.", givers.map(([k]) => npcLink(k)).join(", ")));
     else if (gd.npc) facts.push(T("Te lo entrega un personaje al hablar con él (o como recompensa de su misión)."));
