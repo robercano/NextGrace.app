@@ -10,12 +10,28 @@ M = json.load(open(os.path.join(ROOT, "data", "map.json"), encoding="utf-8"))
 SKIP_PAGES = re.compile(r"NIGHTREIGN|Network Test|Ver\. 1\.00")
 REGIONS = {"limgrave", "liurnia of the lakes", "caelid", "altus plateau", "mountaintops of the giants", "weeping peninsula", "dragonbarrow", "mt. gelmir", "siofra river", "ainsel river", "deeproot depths", "lake of rot", "consecrated snowfield", "leyndell, royal capital"}
 
+# The wiki names every Minor Erdtree marker just "Minor Erdtree" (11 trees); merged by name they all became the Limgrave one, so
+# a Mt. Gelmir drop was pinned in Mistwood. Each tree is kept, tagged with the words texts use for it, and a text naming a Minor
+# Erdtree gets the tree whose word sits closest to that mention ("Minor Erdtree (Mt. Gelmir)", "Caelid's Minor Erdtree"); no word, no pin.
+TREES = [((3900, 1000), ["weeping peninsula", "weeping"]), ((4545, 2040), ["limgrave", "mistwood"]), ((4900, 2950), ["caelid"]),
+         ((6040, 2885), ["dragonbarrow"]), ((1450, 3700), ["west liurnia", "west-liurnia", "western liurnia", "southwestern liurnia"]),
+         ((2700, 4770), ["liurnia", "east liurnia"]), ((3385, 6175), ["altus plateau", "altus"]), ((4290, 6225), ["capital outskirts", "outskirts"]),
+         ((2420, 6330), ["mt. gelmir", "gelmir"]), ((5650, 7050), ["consecrated snowfield", "snowfield"]), ((6195, 6990), ["mountaintops", "giants"])]
+TREE_RX = re.compile(r"(?<![a-z])minor erdtree(?! (?:catacombs|church))(?![a-z])")
+trees = {}  # index in TREES -> place id
 # unique places (merge same name across pages; prefer markers with a layer / most specific page)
 places, byname = [], {}
 for m in M["markers"]:
     if SKIP_PAGES.search(m["page"]) or not m["name"]:
         continue
     k = m["name"].strip().lower()
+    if k == "minor erdtree":
+        t = min(range(len(TREES)), key=lambda j: (TREES[j][0][0] - m["x"]) ** 2 + (TREES[j][0][1] - m["y"]) ** 2)
+        if t not in trees:
+            trees[t] = len(places)
+            places.append({"id": len(places), "name": m["name"].strip(), "x": m["x"], "y": m["y"], "layer": m["layer"] or "Layer_TLB",
+                           "group": m["group"], "article": m["article"], "region": False})
+        continue
     if k in byname:
         continue
     byname[k] = len(places)
@@ -33,6 +49,16 @@ for sid, e in DB.items():
         continue
     stats["with_loc"] += 1
     hits = []
+    for mt in TREE_RX.finditer(loc):  # which tree: the region word closest to this mention, within 80 characters
+        best = None
+        for j, (_, words) in enumerate(TREES):
+            for w in words:
+                for wm in re.finditer(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", loc):
+                    d = wm.start() - mt.end() if wm.start() >= mt.end() else mt.start() - wm.end()
+                    if 0 <= d <= 80 and j in trees and (best is None or (d, -len(w)) < best[0]):
+                        best = ((d, -len(w)), j)
+        if best and trees[best[1]] not in hits:
+            hits.append(trees[best[1]])
     for rx, i in pat:
         if rx.search(loc):
             hits.append(i)
