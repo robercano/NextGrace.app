@@ -24,6 +24,10 @@ qué falló (eso abre el arreglo).
   «Ver en el mapa»: se abre con el filtro Armas, el pin con el icono del martillo y su popup abierto. Prueba también
   Pendiente/Hecho con varios tipos y que el mapa no queda demasiado cargado con «Todo».
 
+- [ ] **Haligdrake Talisman (+0, +1, +2) paso a paso** (`tl-v237`, 2026-12-20, Rob: «tampoco está bien explicado»). Pasos
+  numerados desde una gracia: +0 desde Seaside Ruins bajando a la playa con Torrent por la corriente de viento; +1 desde
+  Leyndell Catacombs (ascensor, dos muros ilusorios); +2 desde Dynasty Mausoleum Entrance (tumbas junto al lago de sangre,
+  bajo un cuervo gigante). En la guía y en el popup del mapa. **Mira**: que los pasos cuadran con el juego.
 - [x] **Pearldrake Talisman +3 paso a paso** (`tl-v231`, confirmado por Rob en el juego el 2026-12-20; texto marcado ok, 2026-12-20, Rob: «no menciona ninguna gracia»). En el mapa
   (popup del pin) y en la guía, ahora son 5 pasos: palanca del séptimo piso, gracia Storehouse, Fourth Floor, barandilla al
   este, salto a los pies de la estatua y caída a su cabeza (tercer piso). Texto propio en `data/overrides/locations.json`

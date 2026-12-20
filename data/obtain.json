@@ -543,24 +543,60 @@
   },
   "536874952": {
    "n": "Haligdrake Talisman",
-   "en": "Stranded Graveyard: corpse on the cliff behind the spot where you wake after dying at the Chapel of Anticipation; you see it early but reach it later from outside, near the Cave of Knowledge grace.",
-   "es": "Stranded Graveyard: cadáver en el acantilado detrás de donde despiertas tras morir en la Chapel of Anticipation; se ve al principio pero se alcanza más tarde desde fuera, cerca de la gracia Cave of Knowledge.",
+   "en": [
+    "You can see this corpse from the Stranded Graveyard at the start of the game, but you reach it from the outside, from the beach.",
+    "Travel to the Seaside Ruins grace (western Limgrave).",
+    "Walk a short way south along the cliff edge, past the crumbling archway.",
+    "Look down at the beach: there is a windstream there. Mount Torrent and ride off the edge into it to land safely.",
+    "On the beach, head north along the foot of the cliff until you see a small cave opening in the cliff face.",
+    "Go in: the talisman is on the corpse on the ledge (the one you saw from the Stranded Graveyard)."
+   ],
+   "es": [
+    "Este cadáver se ve desde el Stranded Graveyard al principio del juego, pero se llega desde fuera, por la playa.",
+    "Viaja a la gracia Seaside Ruins (oeste de Limgrave).",
+    "Camina un poco hacia el sur por el borde del acantilado, pasado el arco derruido.",
+    "Mira abajo a la playa: hay una corriente de viento. Monta en Torrent y salta del borde dentro de ella para caer sin daño.",
+    "En la playa, ve al norte pegado al pie del acantilado hasta ver la entrada de una cueva pequeña en la pared.",
+    "Entra: el talismán está en el cadáver de la cornisa (el que veías desde el Stranded Graveyard)."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-20"
   },
   "536874953": {
    "n": "Haligdrake Talisman +1",
-   "en": "Leyndell Catacombs: lift up to the room with three phantoms, then dispel the illusory walls by and under the stairs; a Spiritcaller Snail guards the corpse.",
-   "es": "Leyndell Catacombs: ascensor hasta la sala de los tres fantasmas, y deshaz los muros ilusorios junto y bajo las escaleras; un Spiritcaller Snail vigila el cadáver.",
+   "en": [
+    "Travel to the Leyndell Catacombs grace (under Leyndell).",
+    "Take the elevator on the southeast side up to a room with three spirit crossbowmen.",
+    "Under the arch next to the stairs there is an illusory wall: hit it.",
+    "Behind it, hit the wall on the left: it is a second illusory wall.",
+    "The corpse is behind it, next to a Spirit-Caller Snail: take the talisman."
+   ],
+   "es": [
+    "Viaja a la gracia Leyndell Catacombs (bajo Leyndell).",
+    "Coge el ascensor del lado sureste y sube a una sala con tres ballesteros espectrales.",
+    "Bajo el arco junto a las escaleras hay un muro ilusorio: golpéalo.",
+    "Detrás, golpea la pared de la izquierda: es un segundo muro ilusorio.",
+    "El cadáver está detrás, junto a un Spirit-Caller Snail: coge el talismán."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-20"
   },
   "536874954": {
    "n": "Haligdrake Talisman +2",
-   "en": "Mohgwyn Palace: corpse in the graveyard by the blood lake, below the Dynasty Mausoleum.",
-   "es": "Mohgwyn Palace: cadáver en el cementerio junto al lago de sangre, bajo el Dynasty Mausoleum.",
+   "en": [
+    "Travel to the Dynasty Mausoleum Entrance grace (Mohgwyn Palace).",
+    "The talisman is just south of the mausoleum, at a lower level, down by the edge of the blood lake.",
+    "Look for a small cluster of graves with a Giant Crow perched high above it.",
+    "The talisman is on a body among those graves."
+   ],
+   "es": [
+    "Viaja a la gracia Dynasty Mausoleum Entrance (Mohgwyn Palace).",
+    "El talismán está justo al sur del mausoleo, más abajo, junto a la orilla del lago de sangre.",
+    "Busca un grupito de tumbas con un cuervo gigante (Giant Crow) posado en lo alto.",
+    "El talismán está en un cuerpo entre esas tumbas."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-20"
   },
   "536872982": {
    "n": "Hammer Talisman",
