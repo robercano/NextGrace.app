@@ -265,7 +265,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   $("#hereBtn").onclick = goHere;
   const vis = { grace: true, boss: true, place: false, miss: true, bless: true, user: true, quest: true };
   // filters from the URL hash (set by the progress tab): l=grace,boss,... s=todo|done|all t=main|field|rem q=text
-  let state = "all", blessKind = null, bossType = null, hashQ = "", questId = null, spoilReveal = false;
+  let state = "all", blessKind = null, bossType = null, hashQ = "", h0q = "", questId = null, spoilReveal = false;
   $("#spoilShow").onclick = () => { spoilReveal = true; render(); };
   if (self.Spoilers) Spoilers.onChange(v => { spoilReveal = false; render(); });
   (function fromHash() {
@@ -273,7 +273,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     if (h.get("l")) { const on = new Set(h.get("l").split(",")); for (const k in vis) vis[k] = on.has(k); }
     if (/^(todo|done|all)$/.test(h.get("s") || "")) state = h.get("s");
     if (/^(main|field|rem)$/.test(h.get("t") || "")) bossType = h.get("t");
-    if (h.get("q")) hashQ = h.get("q").toLowerCase();
+    if (h.get("q")) { hashQ = h.get("q").toLowerCase(); h0q = h.get("q"); }
     if (h.get("m")) questId = h.get("m");
     if (/^(frag|ash)$/.test(h.get("b") || "")) { blessKind = h.get("b"); $("#layerSel").value = "sote"; setBg("sote"); } // blessings exist only in the Land of Shadow
   })();
@@ -376,12 +376,22 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   function searchFocus() {
     if (!hashQ || !vis.miss) return false;
     const pins = () => { const b = []; layers.miss.eachLayer(m => b.push(m.getLatLng())); return b; };
-    const start = $("#layerSel").value; let here = pins();
-    for (const o of $("#layerSel").options) { if (here.length) break; if (o.value === start) continue; $("#layerSel").value = o.value; setBg(o.value); render(); drawRoute(); here = pins(); }
-    if (!here.length) { if ($("#layerSel").value !== start) { $("#layerSel").value = start; setBg(start); render(); drawRoute(); } return false; }
-    if (here.length === 1) map.setView(here[0], 0, { animate: false }); else map.fitBounds(L.latLngBounds(here).pad(0.2), { maxZoom: 0 });
+    const start = $("#layerSel").value, go = lay => { if ($("#layerSel").value !== lay) { $("#layerSel").value = lay; setBg(lay); } render(); drawRoute(); };
+    const tryLayers = () => { let here = pins(); for (const o of $("#layerSel").options) { if (here.length) break; if (o.value === $("#layerSel").value) continue; go(o.value); here = pins(); } return here; };
+    let here = tryLayers();
+    // an explicit item search lifts the spoiler fog for this visit (as "Mostrar todo" does)
+    if (!here.length && self.Spoilers && Spoilers.on() && !spoilReveal) { spoilReveal = true; go(start); here = tryLayers(); }
+    if (here.length) { if (here.length === 1) map.setView(here[0], 0, { animate: false }); else map.fitBounds(L.latLngBounds(here).pad(0.2), { maxZoom: 0 }); return true; }
+    // no pending pin (the save says that treasure was already taken, or the character has the item): show its exact spot anyway
+    const ids = new Set(CATALOG.filter(it => it.name.toLowerCase() === hashQ).map(it => it.id));
+    const pk = (PICKUPS || []).find(x => x.items.some(i => ids.has(i.id)));
+    if (!pk) { go(start); return false; }
+    go(layerFromName(pk.layer)); map.setView([pk.y, pk.x], 0, { animate: false });
+    const taken = CUR && CUR.progress && (CUR.progress.pickedFlags || []).includes(pk.flag);
+    L.popup({ offset: [0, -8] }).setLatLng([pk.y, pk.x]).setContent(`<div class="popup"><h4>${wl(h0q)}</h4><div class="m">${pk.chest ? T("Cofre") : T("Objeto en el suelo")}${taken ? " · " + T("tu partida dice que ya lo recogiste aquí") : ""}</div></div>`).openOn(map);
     return true;
   }
+
   function render() {
     Shell.setChars(chars.map(c => ({ slot: c.slot, name: c.name, level: c.level, className: c.className })), CUR ? CUR.slot : null);
     for (const k in layers) layers[k].clearLayers();
