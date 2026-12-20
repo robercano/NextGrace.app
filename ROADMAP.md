@@ -58,6 +58,7 @@ qué falló (eso abre el arreglo).
 - [ ] **Guía: rutas paso a paso, hechizos** (`tl-v239`, 2026-12-20). 207 textos (211 objetos): todos los conjuros y hechizos.
   Sin texto propio: Magma Shot (texto de la wiki cortado) y Land of Shadow (no se obtiene). **Mira**: unos cuantos al azar.
 - [x] **Ruta Crimson Amber Medallion +2** (`tl-v242`, 2026-12-20): reescrita en pasos con lo que contó Rob (rejilla abierta al suroeste de la gracia Leyndell, Capital of Ash, y caer hasta la viga). Confirmada por Rob.
+- [ ] **Guía: rutas paso a paso, armaduras (3)** (`tl-v254`, 2026-12-20). 96 textos (158 piezas): Confessor, Preceptor, Bandit, Battlemage, Snow Witch, cabezas de diablillo, soldados… **Mira**: unas cuantas en borradores.
 - [ ] **Guía: rutas paso a paso, armaduras (2)** (`tl-v253`, 2026-12-20). 96 textos (162 piezas): sets de Enia (Godfrey, Radahn, Malenia…), Crucible, Lusat/Azur, Academia (coronas), Volcano Manor. **Mira**: unas cuantas en borradores.
 - [ ] **Guía: rutas paso a paso, armaduras (1)** (`tl-v252`, 2026-12-20). 100 textos (177 piezas): primeros sets (Kaiden, Drake Knight, Alberich, Black Knife, Banished Knight, Nox, Aristocrat…); las piezas alteradas llevan el paso de alterar. **Mira**: unas cuantas en borradores.
 - [ ] **Pines de los Minor Erdtree** (`tl-v251`, 2026-12-20, Rob: Leaden Hardtear / Cerulean Hidden Tear). La wiki llama igual a los 11 Minor Erdtree y todos caían en el de Limgrave; ahora cada objeto va al árbol de la región que nombra su texto (44 objetos). Las dos lágrimas de Mt. Gelmir con pasos desde la gracia Road of Iniquity (al este). **Mira**: las dos lágrimas en Mt. Gelmir, y alguna de Caelid/Liurnia en su árbol.
@@ -819,7 +820,7 @@ from R2 under `/gamedata/`, like the icons):
   Batch 4 done (tl-v238): shields, ranged weapons, catalysts and torches, 150 texts / 231 items (skipped: Dueling
   Shield, Verdigris Greatshield, Silver Grooved Shield). Rob's meter: 16 % after batches 1–3. Batch 5 done (tl-v239): sorceries + incantations,
   207 texts / 211 items (skipped Magma Shot, Land of Shadow). Batch 6 done (tl-v240): all ashes of war, 114 texts / 229 items.
-  Rob's meter: 17 % after batches 5–6. Batch 7 done (tl-v252): armour part 1, 100 texts / 177 pieces. Batch 8 done (tl-v253): armour part 2, 96 texts / 162 pieces (cut content skipped). Next: rest of armour (~311 texts), key items.
+  Rob's meter: 17 % after batches 5–6. Batch 7 done (tl-v252): armour part 1, 100 texts / 177 pieces. Batch 8 done (tl-v253): armour part 2, 96 texts / 162 pieces (cut content skipped). Batch 9 done (tl-v254): armour part 3, 96 texts / 158 pieces. Next: rest of armour (~311 texts), key items.
 - [~] Own guide / wiki built from the game data (proposal doc 2026-12-12). Decided by Rob on 2026-12-12: publishing option B
   (our text + the official item description on each item page, served from the bucket; no full dialogue transcripts),
   moving to C (full dialogue + search) later if all goes well; our own text under CC BY-SA 4.0 in the public repo; drafts
