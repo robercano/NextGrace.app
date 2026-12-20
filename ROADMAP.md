@@ -58,6 +58,9 @@ qué falló (eso abre el arreglo).
   (Rob, 2026-12-20: formato aprobado; ~1 % de uso por lote.)
 - [ ] **Guía: rutas paso a paso, lote 2 de armas** (`tl-v233`, 2026-12-20). Igual que el lote 1, de Envoy's Long Horn a
   Leontiel's Greatsword (100 textos, 131 objetos con variantes de afinidad). **Mira**: unas cuantas al azar en modo borradores.
+- [ ] **Guía: rutas paso a paso, lote 3 de armas** (`tl-v236`, 2026-12-20). Resto de armas cuerpo a cuerpo, de Lightning
+  Perfume Bottle a Zweihander (136 textos, 185 objetos). Con esto todas las armas cuerpo a cuerpo tienen texto propio salvo
+  Sword of Milos (el texto de la wiki está cortado; se queda el de la wiki). **Mira**: unas cuantas al azar en modo borradores.
 
 - [ ] **Pines de objetos que caían en el castillo** (`tl-v222`, 2026-12-20). Un nombre corto dentro de otro largo ("Castle Morne"
   dentro de "Castle Morne Rampart", "Stormhill" en "Stormhill Shack", "Altus Tunnel" en "Old Altus Tunnel"…) ponía un segundo pin
@@ -742,6 +745,8 @@ from R2 under `/gamedata/`, like the icons):
   guide.html), status draft. Facts from the wiki.gg text + game data (pins → nearest grace, shops, lots); no Fextralife
   lookups in this batch. Batch 1 cost ~1 % of Rob's usage meter; he approved the format and more batches (report every
   few batches with usage). Batch 2 done (tl-v233): Envoy's Long Horn → Leontiel's Greatsword, 100 texts / 131 items.
+  Batch 3 done (tl-v236): rest of the melee weapons, 136 texts / 185 items (Sword of Milos skipped: truncated wiki text).
+  Next: shields and ranged weapons, then spells, ashes, armour by set, key items.
 - [~] Own guide / wiki built from the game data (proposal doc 2026-12-12). Decided by Rob on 2026-12-12: publishing option B
   (our text + the official item description on each item page, served from the bucket; no full dialogue transcripts),
   moving to C (full dialogue + search) later if all goes well; our own text under CC BY-SA 4.0 in the public repo; drafts

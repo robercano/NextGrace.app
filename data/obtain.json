@@ -6284,6 +6284,2873 @@
    ],
    "status": "draft",
    "date": "2026-12-20"
+  },
+  "61530000": {
+   "n": "Lightning Perfume Bottle",
+   "en": [
+    "Realm of Shadow (DLC), Gravesite Plain.",
+    "Start at the Ellac River Downstream grace and head southeast (it is also northeast of the Cerulean Coast grace).",
+    "Look for a small pond with Lightning Sheep around it.",
+    "The bottle is in the pond."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC), Gravesite Plain.",
+    "Empieza en la gracia Ellac River Downstream y ve al sureste (también queda al noreste de la gracia Cerulean Coast).",
+    "Busca un estanque pequeño rodeado de ovejas de rayo (Lightning Sheep).",
+    "La botella está en el estanque."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "15050000": {
+   "n": "Longhaft Axe",
+   "en": [
+    "2% drop from the large Scaly Misbegotten that wield it.",
+    "Easiest: Castle Morne (Weeping Peninsula). In the castle courtyard, one stands on top of the pile of bodies.",
+    "Others: Revenger's Shack (Liurnia), Unsightly Catacombs, Leyndell, Cave of the Forlorn, Miquella's Haligtree and Scadu Altus.",
+    "Kill, rest at the nearest grace and repeat until it drops."
+   ],
+   "es": [
+    "Lo suelta con un 2 % el Scaly Misbegotten grande que lo lleva.",
+    "Lo más fácil: Castle Morne (Weeping Peninsula). En el patio del castillo hay uno encima de la pila de cadáveres.",
+    "Otros: Revenger's Shack (Liurnia), Unsightly Catacombs, Leyndell, Cave of the Forlorn, Miquella's Haligtree y Scadu Altus.",
+    "Mata, descansa en la gracia más cercana y repite hasta que caiga."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "3030000": {
+   "n": "Lordsworn's Greatsword",
+   "en": [
+    "Start at the Gatefront grace (Limgrave).",
+    "Go a few steps southeast to the carriage.",
+    "Open the chest on the carriage."
+   ],
+   "es": [
+    "Empieza en la gracia Gatefront (Limgrave).",
+    "Ve unos pasos al sureste hasta el carruaje.",
+    "Abre el cofre del carruaje."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2040000": {
+   "n": "Lordsworn's Straight Sword",
+   "en": [
+    "2% drop from any soldier that wields it (Godrick, Raya Lucaria, Radahn, Leyndell, Mausoleum and Haligtree soldiers).",
+    "Earliest: Gatefront Ruins (Limgrave), right by the Gatefront grace: some Godrick Soldiers carry it.",
+    "Kill them, rest at Gatefront and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 2 % cualquier soldado que la lleve (de Godrick, Raya Lucaria, Radahn, Leyndell, mausoleo y Haligtree).",
+    "Lo antes posible: Gatefront Ruins (Limgrave), junto a la gracia Gatefront: algunos Godrick Soldiers la llevan.",
+    "Mátalos, descansa en Gatefront y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "18100000": {
+   "n": "Loretta's War Sickle",
+   "en": [
+    "Defeat Loretta, Knight of the Haligtree (Miquella's Haligtree).",
+    "The weapon is given to you when she dies."
+   ],
+   "es": [
+    "Derrota a Loretta, Knight of the Haligtree (Miquella's Haligtree).",
+    "Recibes el arma al vencerla."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "18020000": {
+   "n": "Lucerne",
+   "en": [
+    "Start at the Liurnia Highway North grace (Liurnia of the Lakes).",
+    "Head north along the area.",
+    "It lies next to a broken wagon."
+   ],
+   "es": [
+    "Empieza en la gracia Liurnia Highway North (Liurnia of the Lakes).",
+    "Ve hacia el norte.",
+    "Está junto a un carro roto."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "11000000": {
+   "n": "Mace",
+   "en": [
+    "Go to Roundtable Hold.",
+    "Talk to the Twin Maiden Husks.",
+    "Buy it for 800 runes (only one)."
+   ],
+   "es": [
+    "Ve a Roundtable Hold.",
+    "Habla con las Twin Maiden Husks.",
+    "Cómprala por 800 runas (solo una)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "21530000": {
+   "n": "Madding Hand",
+   "en": [
+    "Realm of Shadow (DLC), Abyssal Woods.",
+    "Start at the Woodland Trail grace and head south.",
+    "Kill the Madding Hand (NPC invader): it always drops the weapon."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC), Abyssal Woods.",
+    "Empieza en la gracia Woodland Trail y ve al sur.",
+    "Mata a Madding Hand (invasor): siempre suelta el arma."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "7050000": {
+   "n": "Magma Blade",
+   "en": [
+    "1% drop from the two Man-Serpents with flaming swords in Volcano Manor.",
+    "Start at the Temple of Eiglay grace and take the elevator back up into the Manor.",
+    "The first one is on the bridge leading out of the tower.",
+    "The second is on the walkway after the second tower. Kill both, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 1 % los dos Man-Serpents de espada de fuego de Volcano Manor.",
+    "Empieza en la gracia Temple of Eiglay y sube en el ascensor de vuelta a la mansión.",
+    "El primero está en el puente que sale de la torre.",
+    "El segundo, en la pasarela después de la segunda torre. Mata a los dos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "20030000": {
+   "n": "Magma Whip Candlestick",
+   "en": [
+    "Reward from Patches in Volcano Manor.",
+    "Defeat Great Horned Tragoth (Patches' assassination target) and go back to Patches.",
+    "The first time he gives you nothing: reload the area (fast travel, or quit and reload the game).",
+    "Talk to him again and he gives you the whip."
+   ],
+   "es": [
+    "Recompensa de Patches en Volcano Manor.",
+    "Derrota a Great Horned Tragoth (el encargo de Patches) y vuelve con Patches.",
+    "La primera vez no te da nada: recarga la zona (viaja a otra gracia, o sal y vuelve a cargar la partida).",
+    "Vuelve a hablar con él y te da el látigo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "8040000": {
+   "n": "Magma Wyrm's Scalesword",
+   "en": [
+    "Go to the Ruin-Strewn Precipice (northern Liurnia).",
+    "Go all the way through the dungeon to the boss at the end.",
+    "Defeat Magma Wyrm Makar: you get the sword."
+   ],
+   "es": [
+    "Ve a Ruin-Strewn Precipice (norte de Liurnia).",
+    "Recorre la mazmorra entera hasta el jefe del final.",
+    "Derrota a Magma Wyrm Makar: te da la espada."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "4020000": {
+   "n": "Maliketh's Black Blade",
+   "en": [
+    "Defeat Maliketh, the Black Blade to get the Remembrance of the Black Blade.",
+    "Go to Roundtable Hold and talk to Finger Reader Enia.",
+    "Trade the remembrance for the sword (or use a Wandering Mausoleum to duplicate it; one per playthrough either way)."
+   ],
+   "es": [
+    "Derrota a Maliketh, the Black Blade para conseguir el Remembrance of the Black Blade.",
+    "Ve a Roundtable Hold y habla con Finger Reader Enia.",
+    "Cambia el recuerdo por la espada (o duplícalo en un Wandering Mausoleum; solo una por partida de cualquiera de las dos formas)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "7120000": {
+   "n": "Mantis Blade",
+   "en": [
+    "Go into Gelmir Hero's Grave (Mt. Gelmir).",
+    "Go down the path just before the final lava stretch that leads to the boss room.",
+    "A Cemetery Shade waits in a nook there: kill it (it only drops the blade the first time).",
+    "Watch out: the chariot on this path follows you down and can kill you or the Shade."
+   ],
+   "es": [
+    "Entra en Gelmir Hero's Grave (Mt. Gelmir).",
+    "Baja por el camino justo antes del último tramo de lava que lleva a la sala del jefe.",
+    "En un hueco hay un Cemetery Shade: mátalo (solo suelta la espada la primera vez).",
+    "Cuidado: el carro de este camino te sigue hacia abajo y puede matarte a ti o al Shade."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "3150000": {
+   "n": "Marais Executioner's Sword",
+   "en": [
+    "Go to the Shaded Castle (Altus Plateau).",
+    "Climb to the top of the castle.",
+    "Defeat Elemer of the Briar: you get the sword."
+   ],
+   "es": [
+    "Ve a Shaded Castle (Altus Plateau).",
+    "Sube a lo alto del castillo.",
+    "Derrota a Elemer of the Briar: te da la espada."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14520000": {
+   "n": "Messmer Soldier's Axe",
+   "en": [
+    "2% drop from Messmer Soldiers with axes (Realm of Shadow).",
+    "Start at the Scadu Altus, West grace and drop down the cliff next to it to reach Fog Rift Fort.",
+    "From the Stake of Marika there, go down the ladder: two axe soldiers (and two spear soldiers) are below.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 2 % los Messmer Soldiers con hacha (Reino de las Sombras).",
+    "Empieza en la gracia Scadu Altus, West y déjate caer por el acantilado de al lado hasta Fog Rift Fort.",
+    "Desde la Stake of Marika de allí, baja por la escalera de mano: abajo hay dos soldados con hacha (y dos con lanza).",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14520100": {
+   "n": "Messmer Soldier's Heavy Axe",
+   "en": [
+    "This is the Messmer Soldier's Axe with another affinity: get the Messmer Soldier's Axe and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with axes (Realm of Shadow).",
+    "Start at the Scadu Altus, West grace and drop down the cliff next to it to reach Fog Rift Fort.",
+    "From the Stake of Marika there, go down the ladder: two axe soldiers (and two spear soldiers) are below.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Axe con otra afinidad: consigue Messmer Soldier's Axe y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con hacha (Reino de las Sombras).",
+    "Empieza en la gracia Scadu Altus, West y déjate caer por el acantilado de al lado hasta Fog Rift Fort.",
+    "Desde la Stake of Marika de allí, baja por la escalera de mano: abajo hay dos soldados con hacha (y dos con lanza).",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14520200": {
+   "n": "Messmer Soldier's Keen Axe",
+   "en": [
+    "This is the Messmer Soldier's Axe with another affinity: get the Messmer Soldier's Axe and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with axes (Realm of Shadow).",
+    "Start at the Scadu Altus, West grace and drop down the cliff next to it to reach Fog Rift Fort.",
+    "From the Stake of Marika there, go down the ladder: two axe soldiers (and two spear soldiers) are below.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Axe con otra afinidad: consigue Messmer Soldier's Axe y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con hacha (Reino de las Sombras).",
+    "Empieza en la gracia Scadu Altus, West y déjate caer por el acantilado de al lado hasta Fog Rift Fort.",
+    "Desde la Stake of Marika de allí, baja por la escalera de mano: abajo hay dos soldados con hacha (y dos con lanza).",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14520300": {
+   "n": "Messmer Soldier's Quality Axe",
+   "en": [
+    "This is the Messmer Soldier's Axe with another affinity: get the Messmer Soldier's Axe and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with axes (Realm of Shadow).",
+    "Start at the Scadu Altus, West grace and drop down the cliff next to it to reach Fog Rift Fort.",
+    "From the Stake of Marika there, go down the ladder: two axe soldiers (and two spear soldiers) are below.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Axe con otra afinidad: consigue Messmer Soldier's Axe y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con hacha (Reino de las Sombras).",
+    "Empieza en la gracia Scadu Altus, West y déjate caer por el acantilado de al lado hasta Fog Rift Fort.",
+    "Desde la Stake of Marika de allí, baja por la escalera de mano: abajo hay dos soldados con hacha (y dos con lanza).",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14520400": {
+   "n": "Messmer Soldier's Fire Axe",
+   "en": [
+    "This is the Messmer Soldier's Axe with another affinity: get the Messmer Soldier's Axe and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with axes (Realm of Shadow).",
+    "Start at the Scadu Altus, West grace and drop down the cliff next to it to reach Fog Rift Fort.",
+    "From the Stake of Marika there, go down the ladder: two axe soldiers (and two spear soldiers) are below.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Axe con otra afinidad: consigue Messmer Soldier's Axe y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con hacha (Reino de las Sombras).",
+    "Empieza en la gracia Scadu Altus, West y déjate caer por el acantilado de al lado hasta Fog Rift Fort.",
+    "Desde la Stake of Marika de allí, baja por la escalera de mano: abajo hay dos soldados con hacha (y dos con lanza).",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14520500": {
+   "n": "Messmer Soldier's Flame Art Axe",
+   "en": [
+    "This is the Messmer Soldier's Axe with another affinity: get the Messmer Soldier's Axe and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with axes (Realm of Shadow).",
+    "Start at the Scadu Altus, West grace and drop down the cliff next to it to reach Fog Rift Fort.",
+    "From the Stake of Marika there, go down the ladder: two axe soldiers (and two spear soldiers) are below.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Axe con otra afinidad: consigue Messmer Soldier's Axe y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con hacha (Reino de las Sombras).",
+    "Empieza en la gracia Scadu Altus, West y déjate caer por el acantilado de al lado hasta Fog Rift Fort.",
+    "Desde la Stake of Marika de allí, baja por la escalera de mano: abajo hay dos soldados con hacha (y dos con lanza).",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14520600": {
+   "n": "Messmer Soldier's Lightning Axe",
+   "en": [
+    "This is the Messmer Soldier's Axe with another affinity: get the Messmer Soldier's Axe and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with axes (Realm of Shadow).",
+    "Start at the Scadu Altus, West grace and drop down the cliff next to it to reach Fog Rift Fort.",
+    "From the Stake of Marika there, go down the ladder: two axe soldiers (and two spear soldiers) are below.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Axe con otra afinidad: consigue Messmer Soldier's Axe y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con hacha (Reino de las Sombras).",
+    "Empieza en la gracia Scadu Altus, West y déjate caer por el acantilado de al lado hasta Fog Rift Fort.",
+    "Desde la Stake of Marika de allí, baja por la escalera de mano: abajo hay dos soldados con hacha (y dos con lanza).",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14520700": {
+   "n": "Messmer Soldier's Sacred Axe",
+   "en": [
+    "This is the Messmer Soldier's Axe with another affinity: get the Messmer Soldier's Axe and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with axes (Realm of Shadow).",
+    "Start at the Scadu Altus, West grace and drop down the cliff next to it to reach Fog Rift Fort.",
+    "From the Stake of Marika there, go down the ladder: two axe soldiers (and two spear soldiers) are below.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Axe con otra afinidad: consigue Messmer Soldier's Axe y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con hacha (Reino de las Sombras).",
+    "Empieza en la gracia Scadu Altus, West y déjate caer por el acantilado de al lado hasta Fog Rift Fort.",
+    "Desde la Stake of Marika de allí, baja por la escalera de mano: abajo hay dos soldados con hacha (y dos con lanza).",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14520800": {
+   "n": "Messmer Soldier's Magic Axe",
+   "en": [
+    "This is the Messmer Soldier's Axe with another affinity: get the Messmer Soldier's Axe and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with axes (Realm of Shadow).",
+    "Start at the Scadu Altus, West grace and drop down the cliff next to it to reach Fog Rift Fort.",
+    "From the Stake of Marika there, go down the ladder: two axe soldiers (and two spear soldiers) are below.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Axe con otra afinidad: consigue Messmer Soldier's Axe y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con hacha (Reino de las Sombras).",
+    "Empieza en la gracia Scadu Altus, West y déjate caer por el acantilado de al lado hasta Fog Rift Fort.",
+    "Desde la Stake of Marika de allí, baja por la escalera de mano: abajo hay dos soldados con hacha (y dos con lanza).",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14520900": {
+   "n": "Messmer Soldier's Cold Axe",
+   "en": [
+    "This is the Messmer Soldier's Axe with another affinity: get the Messmer Soldier's Axe and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with axes (Realm of Shadow).",
+    "Start at the Scadu Altus, West grace and drop down the cliff next to it to reach Fog Rift Fort.",
+    "From the Stake of Marika there, go down the ladder: two axe soldiers (and two spear soldiers) are below.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Axe con otra afinidad: consigue Messmer Soldier's Axe y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con hacha (Reino de las Sombras).",
+    "Empieza en la gracia Scadu Altus, West y déjate caer por el acantilado de al lado hasta Fog Rift Fort.",
+    "Desde la Stake of Marika de allí, baja por la escalera de mano: abajo hay dos soldados con hacha (y dos con lanza).",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14521000": {
+   "n": "Messmer Soldier's Poison Axe",
+   "en": [
+    "This is the Messmer Soldier's Axe with another affinity: get the Messmer Soldier's Axe and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with axes (Realm of Shadow).",
+    "Start at the Scadu Altus, West grace and drop down the cliff next to it to reach Fog Rift Fort.",
+    "From the Stake of Marika there, go down the ladder: two axe soldiers (and two spear soldiers) are below.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Axe con otra afinidad: consigue Messmer Soldier's Axe y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con hacha (Reino de las Sombras).",
+    "Empieza en la gracia Scadu Altus, West y déjate caer por el acantilado de al lado hasta Fog Rift Fort.",
+    "Desde la Stake of Marika de allí, baja por la escalera de mano: abajo hay dos soldados con hacha (y dos con lanza).",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14521100": {
+   "n": "Messmer Soldier's Blood Axe",
+   "en": [
+    "This is the Messmer Soldier's Axe with another affinity: get the Messmer Soldier's Axe and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with axes (Realm of Shadow).",
+    "Start at the Scadu Altus, West grace and drop down the cliff next to it to reach Fog Rift Fort.",
+    "From the Stake of Marika there, go down the ladder: two axe soldiers (and two spear soldiers) are below.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Axe con otra afinidad: consigue Messmer Soldier's Axe y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con hacha (Reino de las Sombras).",
+    "Empieza en la gracia Scadu Altus, West y déjate caer por el acantilado de al lado hasta Fog Rift Fort.",
+    "Desde la Stake of Marika de allí, baja por la escalera de mano: abajo hay dos soldados con hacha (y dos con lanza).",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14521200": {
+   "n": "Messmer Soldier's Occult Axe",
+   "en": [
+    "This is the Messmer Soldier's Axe with another affinity: get the Messmer Soldier's Axe and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with axes (Realm of Shadow).",
+    "Start at the Scadu Altus, West grace and drop down the cliff next to it to reach Fog Rift Fort.",
+    "From the Stake of Marika there, go down the ladder: two axe soldiers (and two spear soldiers) are below.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Axe con otra afinidad: consigue Messmer Soldier's Axe y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con hacha (Reino de las Sombras).",
+    "Empieza en la gracia Scadu Altus, West y déjate caer por el acantilado de al lado hasta Fog Rift Fort.",
+    "Desde la Stake of Marika de allí, baja por la escalera de mano: abajo hay dos soldados con hacha (y dos con lanza).",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17510000": {
+   "n": "Messmer Soldier's Spear",
+   "en": [
+    "2% drop from Messmer Soldiers with spears (Realm of Shadow).",
+    "Start at the Moorth Ruins grace and head west.",
+    "Three spear soldiers are at a camp there. Kill them, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 2 % los Messmer Soldiers con lanza (Reino de las Sombras).",
+    "Empieza en la gracia Moorth Ruins y ve al oeste.",
+    "Hay tres soldados con lanza en un campamento. Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17510100": {
+   "n": "Messmer Soldier's Heavy Spear",
+   "en": [
+    "This is the Messmer Soldier's Spear with another affinity: get the Messmer Soldier's Spear and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with spears (Realm of Shadow).",
+    "Start at the Moorth Ruins grace and head west.",
+    "Three spear soldiers are at a camp there. Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Spear con otra afinidad: consigue Messmer Soldier's Spear y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con lanza (Reino de las Sombras).",
+    "Empieza en la gracia Moorth Ruins y ve al oeste.",
+    "Hay tres soldados con lanza en un campamento. Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17510200": {
+   "n": "Messmer Soldier's Keen Spear",
+   "en": [
+    "This is the Messmer Soldier's Spear with another affinity: get the Messmer Soldier's Spear and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with spears (Realm of Shadow).",
+    "Start at the Moorth Ruins grace and head west.",
+    "Three spear soldiers are at a camp there. Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Spear con otra afinidad: consigue Messmer Soldier's Spear y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con lanza (Reino de las Sombras).",
+    "Empieza en la gracia Moorth Ruins y ve al oeste.",
+    "Hay tres soldados con lanza en un campamento. Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17510300": {
+   "n": "Messmer Soldier's Quality Spear",
+   "en": [
+    "This is the Messmer Soldier's Spear with another affinity: get the Messmer Soldier's Spear and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with spears (Realm of Shadow).",
+    "Start at the Moorth Ruins grace and head west.",
+    "Three spear soldiers are at a camp there. Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Spear con otra afinidad: consigue Messmer Soldier's Spear y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con lanza (Reino de las Sombras).",
+    "Empieza en la gracia Moorth Ruins y ve al oeste.",
+    "Hay tres soldados con lanza en un campamento. Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17510400": {
+   "n": "Messmer Soldier's Fire Spear",
+   "en": [
+    "This is the Messmer Soldier's Spear with another affinity: get the Messmer Soldier's Spear and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with spears (Realm of Shadow).",
+    "Start at the Moorth Ruins grace and head west.",
+    "Three spear soldiers are at a camp there. Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Spear con otra afinidad: consigue Messmer Soldier's Spear y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con lanza (Reino de las Sombras).",
+    "Empieza en la gracia Moorth Ruins y ve al oeste.",
+    "Hay tres soldados con lanza en un campamento. Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17510500": {
+   "n": "Messmer Soldier's Flame Art Spear",
+   "en": [
+    "This is the Messmer Soldier's Spear with another affinity: get the Messmer Soldier's Spear and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with spears (Realm of Shadow).",
+    "Start at the Moorth Ruins grace and head west.",
+    "Three spear soldiers are at a camp there. Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Spear con otra afinidad: consigue Messmer Soldier's Spear y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con lanza (Reino de las Sombras).",
+    "Empieza en la gracia Moorth Ruins y ve al oeste.",
+    "Hay tres soldados con lanza en un campamento. Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17510600": {
+   "n": "Messmer Soldier's Lightning Spear",
+   "en": [
+    "This is the Messmer Soldier's Spear with another affinity: get the Messmer Soldier's Spear and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with spears (Realm of Shadow).",
+    "Start at the Moorth Ruins grace and head west.",
+    "Three spear soldiers are at a camp there. Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Spear con otra afinidad: consigue Messmer Soldier's Spear y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con lanza (Reino de las Sombras).",
+    "Empieza en la gracia Moorth Ruins y ve al oeste.",
+    "Hay tres soldados con lanza en un campamento. Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17510700": {
+   "n": "Messmer Soldier's Sacred Spear",
+   "en": [
+    "This is the Messmer Soldier's Spear with another affinity: get the Messmer Soldier's Spear and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with spears (Realm of Shadow).",
+    "Start at the Moorth Ruins grace and head west.",
+    "Three spear soldiers are at a camp there. Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Spear con otra afinidad: consigue Messmer Soldier's Spear y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con lanza (Reino de las Sombras).",
+    "Empieza en la gracia Moorth Ruins y ve al oeste.",
+    "Hay tres soldados con lanza en un campamento. Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17510800": {
+   "n": "Messmer Soldier's Magic Spear",
+   "en": [
+    "This is the Messmer Soldier's Spear with another affinity: get the Messmer Soldier's Spear and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with spears (Realm of Shadow).",
+    "Start at the Moorth Ruins grace and head west.",
+    "Three spear soldiers are at a camp there. Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Spear con otra afinidad: consigue Messmer Soldier's Spear y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con lanza (Reino de las Sombras).",
+    "Empieza en la gracia Moorth Ruins y ve al oeste.",
+    "Hay tres soldados con lanza en un campamento. Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17510900": {
+   "n": "Messmer Soldier's Cold Spear",
+   "en": [
+    "This is the Messmer Soldier's Spear with another affinity: get the Messmer Soldier's Spear and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with spears (Realm of Shadow).",
+    "Start at the Moorth Ruins grace and head west.",
+    "Three spear soldiers are at a camp there. Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Spear con otra afinidad: consigue Messmer Soldier's Spear y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con lanza (Reino de las Sombras).",
+    "Empieza en la gracia Moorth Ruins y ve al oeste.",
+    "Hay tres soldados con lanza en un campamento. Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17511000": {
+   "n": "Messmer Soldier's Poison Spear",
+   "en": [
+    "This is the Messmer Soldier's Spear with another affinity: get the Messmer Soldier's Spear and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with spears (Realm of Shadow).",
+    "Start at the Moorth Ruins grace and head west.",
+    "Three spear soldiers are at a camp there. Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Spear con otra afinidad: consigue Messmer Soldier's Spear y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con lanza (Reino de las Sombras).",
+    "Empieza en la gracia Moorth Ruins y ve al oeste.",
+    "Hay tres soldados con lanza en un campamento. Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17511100": {
+   "n": "Messmer Soldier's Blood Spear",
+   "en": [
+    "This is the Messmer Soldier's Spear with another affinity: get the Messmer Soldier's Spear and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with spears (Realm of Shadow).",
+    "Start at the Moorth Ruins grace and head west.",
+    "Three spear soldiers are at a camp there. Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Spear con otra afinidad: consigue Messmer Soldier's Spear y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con lanza (Reino de las Sombras).",
+    "Empieza en la gracia Moorth Ruins y ve al oeste.",
+    "Hay tres soldados con lanza en un campamento. Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17511200": {
+   "n": "Messmer Soldier's Occult Spear",
+   "en": [
+    "This is the Messmer Soldier's Spear with another affinity: get the Messmer Soldier's Spear and change its affinity with an Ash of War.",
+    "2% drop from Messmer Soldiers with spears (Realm of Shadow).",
+    "Start at the Moorth Ruins grace and head west.",
+    "Three spear soldiers are at a camp there. Kill them, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier's Spear con otra afinidad: consigue Messmer Soldier's Spear y cámbiale la afinidad con una Ash of War.",
+    "Lo suelta con un 2 % los Messmer Soldiers con lanza (Reino de las Sombras).",
+    "Empieza en la gracia Moorth Ruins y ve al oeste.",
+    "Hay tres soldados con lanza en un campamento. Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "9030000": {
+   "n": "Meteoric Ore Blade",
+   "en": [
+    "Go to Caelid Waypoint Ruins (Caelid); the nearest grace is Gaol Cave.",
+    "Go down into the underground chambers in the northwest part of the ruins.",
+    "In the far corner of the room there is a door: the chest behind it holds the blade."
+   ],
+   "es": [
+    "Ve a Caelid Waypoint Ruins (Caelid); la gracia más cercana es Gaol Cave.",
+    "Baja a las cámaras subterráneas de la parte noroeste de las ruinas.",
+    "En la esquina del fondo de la sala hay una puerta: el cofre de detrás tiene la espada."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2200000": {
+   "n": "Miquellan Knight's Sword",
+   "en": [
+    "Start at the Prayer Room grace (Elphael, Brace of the Haligtree).",
+    "Leave the grace room and keep going forward.",
+    "Take the parapet on your right; it leads to a tower with a ladder on the other side.",
+    "Climb that ladder: the sword is at the top."
+   ],
+   "es": [
+    "Empieza en la gracia Prayer Room (Elphael, Brace of the Haligtree).",
+    "Sal de la sala de la gracia y sigue adelante.",
+    "Ve por el parapeto de tu derecha; lleva a una torre con una escalera de mano al otro lado.",
+    "Sube por esa escalera: la espada está arriba."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1030000": {
+   "n": "Miséricorde",
+   "en": [
+    "Start at the Rampart Tower grace (Stormveil Castle). You need 1 Stonesword Key.",
+    "Near the grace is the elevator shortcut and the area where a Grafted Scion roams.",
+    "Next to them there is an imp-statue fog wall: open it with the Stonesword Key.",
+    "The dagger is on a corpse behind it."
+   ],
+   "es": [
+    "Empieza en la gracia Rampart Tower (Stormveil Castle). Necesitas 1 Stonesword Key.",
+    "Cerca de la gracia están el ascensor de atajo y la zona por la que deambula un Grafted Scion.",
+    "Allí hay un muro de niebla con estatua de diablillo: ábrelo con la Stonesword Key.",
+    "La daga está en un cadáver detrás."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17010000": {
+   "n": "Mohgwyn's Sacred Spear",
+   "en": [
+    "Defeat Mohg, Lord of Blood to get the Remembrance of the Blood Lord.",
+    "Go to Roundtable Hold and talk to Finger Reader Enia.",
+    "Trade the remembrance for the spear (or duplicate it at a Wandering Mausoleum; one per playthrough either way)."
+   ],
+   "es": [
+    "Derrota a Mohg, Lord of Blood para conseguir el Remembrance of the Blood Lord.",
+    "Ve a Roundtable Hold y habla con Finger Reader Enia.",
+    "Cambia el recuerdo por la lanza (o duplícalo en un Wandering Mausoleum; solo una por partida)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073748134": {
+   "n": "Bloodboon",
+   "en": [
+    "This is the Mohgwyn's Sacred Spear with another affinity: get the Mohgwyn's Sacred Spear and change its affinity with an Ash of War.",
+    "Defeat Mohg, Lord of Blood to get the Remembrance of the Blood Lord.",
+    "Go to Roundtable Hold and talk to Finger Reader Enia.",
+    "Trade the remembrance for the spear (or duplicate it at a Wandering Mausoleum; one per playthrough either way)."
+   ],
+   "es": [
+    "Es el arma Mohgwyn's Sacred Spear con otra afinidad: consigue Mohgwyn's Sacred Spear y cámbiale la afinidad con una Ash of War.",
+    "Derrota a Mohg, Lord of Blood para conseguir el Remembrance of the Blood Lord.",
+    "Ve a Roundtable Hold y habla con Finger Reader Enia.",
+    "Cambia el recuerdo por la lanza (o duplícalo en un Wandering Mausoleum; solo una por partida)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "8070000": {
+   "n": "Monk's Flameblade",
+   "en": [
+    "4% drop from Fire Monks with this blade in Giant-Conquering Hero's Grave (Mountaintops of the Giants). Blackflame Monks don't drop it.",
+    "Start at the grace at the entrance of the grave.",
+    "Go down the stairs into the grave and turn right: there is an illusory wall in the corner.",
+    "Kill the Fire Monks, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 4 % los Fire Monks con esta espada en Giant-Conquering Hero's Grave (Mountaintops of the Giants). Los Blackflame Monks no.",
+    "Empieza en la gracia de la entrada.",
+    "Baja las escaleras al interior y gira a la derecha: en la esquina hay un muro ilusorio.",
+    "Mata a los Fire Monks, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "11090000": {
+   "n": "Monk's Flamemace",
+   "en": [
+    "4% drop from Fire Monks with maces (Blackflame Monks don't drop it).",
+    "Start at the Scenic Isle grace (southern Liurnia) and head southwest.",
+    "Two Fire Monks are at a camp there. Kill them, rest and repeat.",
+    "They also appear at Fort Laiedd (Mt. Gelmir) and in the Mountaintops of the Giants."
+   ],
+   "es": [
+    "Lo suelta con un 4 % los Fire Monks con maza (los Blackflame Monks no).",
+    "Empieza en la gracia Scenic Isle (sur de Liurnia) y ve al suroeste.",
+    "Hay dos Fire Monks en un campamento. Mátalos, descansa y repite.",
+    "También salen en Fort Laiedd (Mt. Gelmir) y en Mountaintops of the Giants."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "4540000": {
+   "n": "Moonrithyll's Knight Sword",
+   "en": [
+    "Realm of Shadow (DLC), Castle Ensis.",
+    "Start at the Castle Ensis Checkpoint grace and head toward the Castle-Lord's Chamber grace.",
+    "Halfway, outside the chapel, Moonrithyll, Carian Knight attacks you.",
+    "Defeat her: she always drops the sword."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC), Castle Ensis.",
+    "Empieza en la gracia Castle Ensis Checkpoint y ve hacia la gracia Castle-Lord's Chamber.",
+    "A mitad de camino, fuera de la capilla, te ataca Moonrithyll, Carian Knight.",
+    "Derrótala: siempre suelta la espada."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "9060000": {
+   "n": "Moonveil",
+   "en": [
+    "Go to Gael Tunnel (Caelid).",
+    "Go through the tunnel to the Magma Wyrm.",
+    "Defeat it: it always drops the Moonveil."
+   ],
+   "es": [
+    "Ve a Gael Tunnel (Caelid).",
+    "Recorre el túnel hasta el Magma Wyrm.",
+    "Derrótalo: siempre suelta la Moonveil."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "8100000": {
+   "n": "Morgott's Cursed Sword",
+   "en": [
+    "Defeat Morgott, the Omen King to get the Remembrance of the Omen King.",
+    "Go to Roundtable Hold and talk to Finger Reader Enia.",
+    "Trade the remembrance for the sword (or duplicate it at a Wandering Mausoleum; one per playthrough either way)."
+   ],
+   "es": [
+    "Derrota a Morgott, the Omen King para conseguir el Remembrance of the Omen King.",
+    "Ve a Roundtable Hold y habla con Finger Reader Enia.",
+    "Cambia el recuerdo por la espada (o duplícalo en un Wandering Mausoleum; solo una por partida)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "11050000": {
+   "n": "Morning Star",
+   "en": [
+    "Weeping Peninsula. Start at the Bridge of Sacrifice grace (Irina is there).",
+    "Head south.",
+    "Find a broken-down black carriage: the Morning Star is in its chest."
+   ],
+   "es": [
+    "Weeping Peninsula. Empieza en la gracia Bridge of Sacrifice (allí está Irina).",
+    "Ve al sur.",
+    "Busca un carruaje negro destrozado: el Morning Star está en su cofre."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "9010000": {
+   "n": "Nagakiba",
+   "en": [
+    "Follow Bloody Finger Hunter Yura's questline (Limgrave, Liurnia, Altus Plateau, Mountaintops of the Giants).",
+    "At the end of it he leaves it at the Second Church of Marika (Altus Plateau).",
+    "Or kill Yura at any point: he drops it."
+   ],
+   "es": [
+    "Sigue la misión de Bloody Finger Hunter Yura (Limgrave, Liurnia, Altus Plateau, Mountaintops of the Giants).",
+    "Al terminarla la deja en la Second Church of Marika (Altus Plateau).",
+    "O mata a Yura en cualquier momento: la suelta."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "13000000": {
+   "n": "Nightrider Flail",
+   "en": [
+    "Weeping Peninsula, at night only.",
+    "Start at the Castle Morne Rampart grace and pass the time to night at the grace.",
+    "The Night's Cavalry rides nearby: defeat it and it always drops the flail."
+   ],
+   "es": [
+    "Weeping Peninsula, solo de noche.",
+    "Empieza en la gracia Castle Morne Rampart y pasa el tiempo hasta la noche en la gracia.",
+    "El Night's Cavalry cabalga cerca: derrótalo y siempre suelta el mangual."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "18050000": {
+   "n": "Nightrider Glaive",
+   "en": [
+    "Liurnia of the Lakes, at night only.",
+    "Start at the East Raya Lucaria Gate grace (where the Finger Reader Crone is) and wait until night.",
+    "Go just north of the grace: a Night's Cavalry rides there.",
+    "Defeat it: it drops the glaive and the Ash of War: Giant Hunt."
+   ],
+   "es": [
+    "Liurnia of the Lakes, solo de noche.",
+    "Empieza en la gracia East Raya Lucaria Gate (donde está la Finger Reader Crone) y espera a la noche.",
+    "Ve justo al norte de la gracia: por ahí cabalga un Night's Cavalry.",
+    "Derrótalo: suelta la guja y la Ash of War: Giant Hunt."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "5060000": {
+   "n": "Noble's Estoc",
+   "en": [
+    "Rare (0.5%) drop from Wandering Nobles wearing the Aristocrat Hat and Aristocrat Coat.",
+    "Start at the Mistwood Outskirts grace (eastern Limgrave).",
+    "Just north of it, two of them walk behind a torch bearer.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta (0,5 %) el Wandering Noble con Aristocrat Hat y Aristocrat Coat.",
+    "Empieza en la gracia Mistwood Outskirts (este de Limgrave).",
+    "Justo al norte hay dos caminando detrás de uno que lleva antorcha.",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2230000": {
+   "n": "Noble's Slender Sword",
+   "en": [
+    "Rare (0.5%) drop from Wandering Nobles wearing the Aristocrat Garb (Altered) and Aristocrat Boots. Those with sword and torch don't drop it.",
+    "Start at the Agheel Lake South grace (Limgrave).",
+    "Follow the road north: a carriage caravan has several of these nobles.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta (0,5 %) el Wandering Noble con Aristocrat Garb (Altered) y Aristocrat Boots. Los de espada y antorcha no.",
+    "Empieza en la gracia Agheel Lake South (Limgrave).",
+    "Sigue el camino hacia el norte: en la caravana del carruaje hay varios de estos nobles.",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "11120000": {
+   "n": "Nox Flowing Hammer",
+   "en": [
+    "Nokron, Eternal City. Start at the Night's Sacred Ground grace.",
+    "It is near the Mimic Tear Ashes, in the area with the Giant Silver Tear room.",
+    "The hammer is on a corpse there."
+   ],
+   "es": [
+    "Nokron, Eternal City. Empieza en la gracia Night's Sacred Ground.",
+    "Está cerca de las Mimic Tear Ashes, en la zona de la sala del Giant Silver Tear.",
+    "El martillo está en un cadáver."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2080000": {
+   "n": "Nox Flowing Sword",
+   "en": [
+    "Go to Sellia, Town of Sorcery (Caelid, east of the Swamp of Aeonia).",
+    "Light the three braziers in the town to remove the seal.",
+    "Defeat the Nox Swordstress and Nox Monk duo: you get the sword."
+   ],
+   "es": [
+    "Ve a Sellia, Town of Sorcery (Caelid, al este del Swamp of Aeonia).",
+    "Enciende los tres braseros del pueblo para quitar el sello.",
+    "Derrota al dúo Nox Swordstress y Nox Monk: te dan la espada."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "19500000": {
+   "n": "Obsidian Lamina",
+   "en": [
+    "Realm of Shadow (DLC). Help Sir Ansbach against Needle Knight Leda at the Specimen Storehouse.",
+    "Then defeat Promised Consort Radahn in Enir-Ilim.",
+    "Ansbach's body sits against a wall near the entrance of the boss arena: take the weapon from it."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC). Ayuda a Sir Ansbach contra Needle Knight Leda en el Specimen Storehouse.",
+    "Luego derrota a Promised Consort Radahn en Enir-Ilim.",
+    "El cuerpo de Ansbach está sentado contra una pared cerca de la entrada de la arena: recoge el arma."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "8060000": {
+   "n": "Omen Cleaver",
+   "en": [
+    "4% drop from Omens with swords.",
+    "Start at the Liftside Chamber grace (Stormveil Castle).",
+    "Just outside it, an Omen sits next to a Stray (a Beast-Repellent Torch keeps the dog away).",
+    "Kill the Omen, rest and repeat. Also in Cliffbottom Catacombs and the Subterranean Shunning-Grounds."
+   ],
+   "es": [
+    "Lo suelta con un 4 % los Omen con espada.",
+    "Empieza en la gracia Liftside Chamber (Stormveil Castle).",
+    "Justo fuera hay un Omen sentado junto a un perro (Stray; una Beast-Repellent Torch lo mantiene alejado).",
+    "Mata al Omen, descansa y repite. También en Cliffbottom Catacombs y Subterranean Shunning-Grounds."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "8010000": {
+   "n": "Onyx Lord's Greatsword",
+   "en": [
+    "Go to the Sealed Tunnel (Capital Outskirts).",
+    "Go through it to the boss at the end.",
+    "Defeat the Onyx Lord: you get the sword."
+   ],
+   "es": [
+    "Ve a Sealed Tunnel (Capital Outskirts).",
+    "Recórrelo hasta el jefe del final.",
+    "Derrota al Onyx Lord: te da la espada."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "3060000": {
+   "n": "Ordovis's Greatsword",
+   "en": [
+    "Go to Auriza Hero's Grave (Altus Plateau).",
+    "Go all the way to the bottom of the grave.",
+    "Defeat Crucible Knight Ordovis and the Crucible Knight: you get the sword."
+   ],
+   "es": [
+    "Ve a Auriza Hero's Grave (Altus Plateau).",
+    "Baja hasta el fondo.",
+    "Derrota a Crucible Knight Ordovis y al Crucible Knight: te dan la espada."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2060000": {
+   "n": "Ornamental Straight Sword",
+   "en": [
+    "Drop from the Grafted Scion at the Chapel of Anticipation.",
+    "Option 1: beat it in the very first fight of the game.",
+    "Option 2: go back later through The Four Belfries (western Liurnia) with an Imbued Sword Key and beat it then."
+   ],
+   "es": [
+    "Lo suelta el Grafted Scion de la Chapel of Anticipation.",
+    "Opción 1: gánale en el primer combate del juego.",
+    "Opción 2: vuelve más tarde por The Four Belfries (oeste de Liurnia) con una Imbued Sword Key y gánale entonces."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1020000": {
+   "n": "Parrying Dagger",
+   "en": [
+    "Talk to Patches in any of his spots (Murkwater Cave in Limgrave is the earliest).",
+    "Buy it for 1,600 runes (only one)."
+   ],
+   "es": [
+    "Habla con Patches en cualquiera de sus sitios (el primero es Murkwater Cave, en Limgrave).",
+    "Cómprala por 1.600 runas (solo una)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "16050000": {
+   "n": "Partisan",
+   "en": [
+    "Drop from knights that wield it.",
+    "Earliest: the Godrick Knight at Gatefront Ruins (Gatefront grace, Limgrave).",
+    "Also the two Leyndell Knights near the Ninth Mt. Gelmir Campsite grace.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta el caballero que la lleva.",
+    "Lo antes posible: el Godrick Knight de Gatefront Ruins (gracia Gatefront, Limgrave).",
+    "También los dos Leyndell Knights cerca de la gracia Ninth Mt. Gelmir Campsite.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "18010000": {
+   "n": "Pest's Glaive",
+   "en": [
+    "Random drop from Kindred of Rot.",
+    "Kill them wherever they appear and rest to respawn them."
+   ],
+   "es": [
+    "Lo suelta a veces el Kindred of Rot.",
+    "Mátalos donde aparezcan y descansa para que reaparezcan."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "12140000": {
+   "n": "Pickaxe",
+   "en": [
+    "2% drop from Miners (not the glintstone ones) in the mining tunnels.",
+    "Earliest: Limgrave Tunnels (Limgrave) or Morne Tunnel (Weeping Peninsula).",
+    "Kill the Miners, rest at the tunnel's grace and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 2 % los Mineros (no los de piedra brillante) de los túneles de minería.",
+    "Lo antes posible: Limgrave Tunnels (Limgrave) o Morne Tunnel (Weeping Peninsula).",
+    "Mata a los mineros, descansa en la gracia del túnel y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "16070000": {
+   "n": "Pike",
+   "en": [
+    "Stormveil Castle. Start at the Liftside Chamber grace.",
+    "Go to the open area with the flamethrower enemies.",
+    "The pike is on a corpse there."
+   ],
+   "es": [
+    "Stormveil Castle. Empieza en la gracia Liftside Chamber.",
+    "Ve a la zona abierta con los enemigos de lanzallamas.",
+    "La pica está en un cadáver."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "21520000": {
+   "n": "Poisoned Hand",
+   "en": [
+    "Belurat, Tower Settlement (Realm of Shadow). You need the Well Depths Key.",
+    "Open the way into the sewers with the key and go through them to the poison swamp.",
+    "The weapon is by the northern edge of the swamp."
+   ],
+   "es": [
+    "Belurat, Tower Settlement (Reino de las Sombras). Necesitas la Well Depths Key.",
+    "Abre el paso a las cloacas con la llave y recórrelas hasta el pantano venenoso.",
+    "El arma está en el borde norte del pantano."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "18510000": {
+   "n": "Poleblade of the Bud",
+   "en": [
+    "Defeat the Saint of the Bud (DLC) to get the Remembrance of the Saint of the Bud.",
+    "Go to Roundtable Hold and talk to Finger Reader Enia.",
+    "Trade the remembrance for the weapon."
+   ],
+   "es": [
+    "Derrota a la Saint of the Bud (DLC) para conseguir el Remembrance of the Saint of the Bud.",
+    "Ve a Roundtable Hold y habla con Finger Reader Enia.",
+    "Cambia el recuerdo por el arma."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "23000000": {
+   "n": "Prelate's Inferno Crozier",
+   "en": [
+    "Go to Fort Laiedd (Mt. Gelmir, west of Volcano Manor).",
+    "Kill the Fire Prelate there.",
+    "It always drops the crozier, once per playthrough."
+   ],
+   "es": [
+    "Ve a Fort Laiedd (Mt. Gelmir, al oeste de Volcano Manor).",
+    "Mata al Fire Prelate.",
+    "Siempre suelta el báculo, una vez por partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "8500000": {
+   "n": "Putrescence Cleaver",
+   "en": [
+    "Defeat the Putrescent Knight (DLC) to get the Remembrance of Putrescence.",
+    "Go to Roundtable Hold and talk to Finger Reader Enia.",
+    "Trade the remembrance for the weapon (or duplicate it at a Wandering Mausoleum; one per playthrough either way)."
+   ],
+   "es": [
+    "Derrota a the Putrescent Knight (DLC) para conseguir el Remembrance of Putrescence.",
+    "Ve a Roundtable Hold y habla con Finger Reader Enia.",
+    "Cambia el recuerdo por el arma (o duplícalo en un Wandering Mausoleum; solo una por partida)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "6500000": {
+   "n": "Queelign's Greatsword",
+   "en": [
+    "Realm of Shadow (DLC): Fire Knight Queelign's quest, Shadow Keep, Church District.",
+    "Give Queelign the Iris of Occultation.",
+    "You get the greatsword. It excludes the Fire Knight Queelign spirit ash: you need another playthrough for both."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): misión de Fire Knight Queelign, Shadow Keep, Church District.",
+    "Dale a Queelign el Iris of Occultation.",
+    "Recibes el espadón. Excluye las cenizas de Fire Knight Queelign: para tener las dos hace falta otra partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "6500100": {
+   "n": "Queelign's Heavy Greatsword",
+   "en": [
+    "This is the Queelign's Greatsword with another affinity: get the Queelign's Greatsword and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): Fire Knight Queelign's quest, Shadow Keep, Church District.",
+    "Give Queelign the Iris of Occultation.",
+    "You get the greatsword. It excludes the Fire Knight Queelign spirit ash: you need another playthrough for both."
+   ],
+   "es": [
+    "Es el arma Queelign's Greatsword con otra afinidad: consigue Queelign's Greatsword y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): misión de Fire Knight Queelign, Shadow Keep, Church District.",
+    "Dale a Queelign el Iris of Occultation.",
+    "Recibes el espadón. Excluye las cenizas de Fire Knight Queelign: para tener las dos hace falta otra partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "6500200": {
+   "n": "Queelign's Keen Greatsword",
+   "en": [
+    "This is the Queelign's Greatsword with another affinity: get the Queelign's Greatsword and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): Fire Knight Queelign's quest, Shadow Keep, Church District.",
+    "Give Queelign the Iris of Occultation.",
+    "You get the greatsword. It excludes the Fire Knight Queelign spirit ash: you need another playthrough for both."
+   ],
+   "es": [
+    "Es el arma Queelign's Greatsword con otra afinidad: consigue Queelign's Greatsword y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): misión de Fire Knight Queelign, Shadow Keep, Church District.",
+    "Dale a Queelign el Iris of Occultation.",
+    "Recibes el espadón. Excluye las cenizas de Fire Knight Queelign: para tener las dos hace falta otra partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "6500300": {
+   "n": "Queelign's Quality Greatsword",
+   "en": [
+    "This is the Queelign's Greatsword with another affinity: get the Queelign's Greatsword and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): Fire Knight Queelign's quest, Shadow Keep, Church District.",
+    "Give Queelign the Iris of Occultation.",
+    "You get the greatsword. It excludes the Fire Knight Queelign spirit ash: you need another playthrough for both."
+   ],
+   "es": [
+    "Es el arma Queelign's Greatsword con otra afinidad: consigue Queelign's Greatsword y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): misión de Fire Knight Queelign, Shadow Keep, Church District.",
+    "Dale a Queelign el Iris of Occultation.",
+    "Recibes el espadón. Excluye las cenizas de Fire Knight Queelign: para tener las dos hace falta otra partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "6500400": {
+   "n": "Queelign's Fire Greatsword",
+   "en": [
+    "This is the Queelign's Greatsword with another affinity: get the Queelign's Greatsword and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): Fire Knight Queelign's quest, Shadow Keep, Church District.",
+    "Give Queelign the Iris of Occultation.",
+    "You get the greatsword. It excludes the Fire Knight Queelign spirit ash: you need another playthrough for both."
+   ],
+   "es": [
+    "Es el arma Queelign's Greatsword con otra afinidad: consigue Queelign's Greatsword y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): misión de Fire Knight Queelign, Shadow Keep, Church District.",
+    "Dale a Queelign el Iris of Occultation.",
+    "Recibes el espadón. Excluye las cenizas de Fire Knight Queelign: para tener las dos hace falta otra partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "6500500": {
+   "n": "Queelign's Flame Art Greatsword",
+   "en": [
+    "This is the Queelign's Greatsword with another affinity: get the Queelign's Greatsword and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): Fire Knight Queelign's quest, Shadow Keep, Church District.",
+    "Give Queelign the Iris of Occultation.",
+    "You get the greatsword. It excludes the Fire Knight Queelign spirit ash: you need another playthrough for both."
+   ],
+   "es": [
+    "Es el arma Queelign's Greatsword con otra afinidad: consigue Queelign's Greatsword y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): misión de Fire Knight Queelign, Shadow Keep, Church District.",
+    "Dale a Queelign el Iris of Occultation.",
+    "Recibes el espadón. Excluye las cenizas de Fire Knight Queelign: para tener las dos hace falta otra partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "6500600": {
+   "n": "Queelign's Lightning Greatsword",
+   "en": [
+    "This is the Queelign's Greatsword with another affinity: get the Queelign's Greatsword and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): Fire Knight Queelign's quest, Shadow Keep, Church District.",
+    "Give Queelign the Iris of Occultation.",
+    "You get the greatsword. It excludes the Fire Knight Queelign spirit ash: you need another playthrough for both."
+   ],
+   "es": [
+    "Es el arma Queelign's Greatsword con otra afinidad: consigue Queelign's Greatsword y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): misión de Fire Knight Queelign, Shadow Keep, Church District.",
+    "Dale a Queelign el Iris of Occultation.",
+    "Recibes el espadón. Excluye las cenizas de Fire Knight Queelign: para tener las dos hace falta otra partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "6500700": {
+   "n": "Queelign's Sacred Greatsword",
+   "en": [
+    "This is the Queelign's Greatsword with another affinity: get the Queelign's Greatsword and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): Fire Knight Queelign's quest, Shadow Keep, Church District.",
+    "Give Queelign the Iris of Occultation.",
+    "You get the greatsword. It excludes the Fire Knight Queelign spirit ash: you need another playthrough for both."
+   ],
+   "es": [
+    "Es el arma Queelign's Greatsword con otra afinidad: consigue Queelign's Greatsword y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): misión de Fire Knight Queelign, Shadow Keep, Church District.",
+    "Dale a Queelign el Iris of Occultation.",
+    "Recibes el espadón. Excluye las cenizas de Fire Knight Queelign: para tener las dos hace falta otra partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "6500800": {
+   "n": "Queelign's Magic Greatsword",
+   "en": [
+    "This is the Queelign's Greatsword with another affinity: get the Queelign's Greatsword and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): Fire Knight Queelign's quest, Shadow Keep, Church District.",
+    "Give Queelign the Iris of Occultation.",
+    "You get the greatsword. It excludes the Fire Knight Queelign spirit ash: you need another playthrough for both."
+   ],
+   "es": [
+    "Es el arma Queelign's Greatsword con otra afinidad: consigue Queelign's Greatsword y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): misión de Fire Knight Queelign, Shadow Keep, Church District.",
+    "Dale a Queelign el Iris of Occultation.",
+    "Recibes el espadón. Excluye las cenizas de Fire Knight Queelign: para tener las dos hace falta otra partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "6500900": {
+   "n": "Queelign's Cold Greatsword",
+   "en": [
+    "This is the Queelign's Greatsword with another affinity: get the Queelign's Greatsword and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): Fire Knight Queelign's quest, Shadow Keep, Church District.",
+    "Give Queelign the Iris of Occultation.",
+    "You get the greatsword. It excludes the Fire Knight Queelign spirit ash: you need another playthrough for both."
+   ],
+   "es": [
+    "Es el arma Queelign's Greatsword con otra afinidad: consigue Queelign's Greatsword y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): misión de Fire Knight Queelign, Shadow Keep, Church District.",
+    "Dale a Queelign el Iris of Occultation.",
+    "Recibes el espadón. Excluye las cenizas de Fire Knight Queelign: para tener las dos hace falta otra partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "6501000": {
+   "n": "Queelign's Poison Greatsword",
+   "en": [
+    "This is the Queelign's Greatsword with another affinity: get the Queelign's Greatsword and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): Fire Knight Queelign's quest, Shadow Keep, Church District.",
+    "Give Queelign the Iris of Occultation.",
+    "You get the greatsword. It excludes the Fire Knight Queelign spirit ash: you need another playthrough for both."
+   ],
+   "es": [
+    "Es el arma Queelign's Greatsword con otra afinidad: consigue Queelign's Greatsword y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): misión de Fire Knight Queelign, Shadow Keep, Church District.",
+    "Dale a Queelign el Iris of Occultation.",
+    "Recibes el espadón. Excluye las cenizas de Fire Knight Queelign: para tener las dos hace falta otra partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "6501100": {
+   "n": "Queelign's Blood Greatsword",
+   "en": [
+    "This is the Queelign's Greatsword with another affinity: get the Queelign's Greatsword and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): Fire Knight Queelign's quest, Shadow Keep, Church District.",
+    "Give Queelign the Iris of Occultation.",
+    "You get the greatsword. It excludes the Fire Knight Queelign spirit ash: you need another playthrough for both."
+   ],
+   "es": [
+    "Es el arma Queelign's Greatsword con otra afinidad: consigue Queelign's Greatsword y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): misión de Fire Knight Queelign, Shadow Keep, Church District.",
+    "Dale a Queelign el Iris of Occultation.",
+    "Recibes el espadón. Excluye las cenizas de Fire Knight Queelign: para tener las dos hace falta otra partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "6501200": {
+   "n": "Queelign's Occult Greatsword",
+   "en": [
+    "This is the Queelign's Greatsword with another affinity: get the Queelign's Greatsword and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): Fire Knight Queelign's quest, Shadow Keep, Church District.",
+    "Give Queelign the Iris of Occultation.",
+    "You get the greatsword. It excludes the Fire Knight Queelign spirit ash: you need another playthrough for both."
+   ],
+   "es": [
+    "Es el arma Queelign's Greatsword con otra afinidad: consigue Queelign's Greatsword y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): misión de Fire Knight Queelign, Shadow Keep, Church District.",
+    "Dale a Queelign el Iris of Occultation.",
+    "Recibes el espadón. Excluye las cenizas de Fire Knight Queelign: para tener las dos hace falta otra partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "66520000": {
+   "n": "Rakshasa's Great Katana",
+   "en": [
+    "Realm of Shadow (DLC), Scadu Altus: go into the Eastern Nameless Mausoleum.",
+    "Defeat Rakshasa: you get the katana."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC), Scadu Altus: entra en el Eastern Nameless Mausoleum.",
+    "Derrota a Rakshasa: te da la katana."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "5020000": {
+   "n": "Rapier",
+   "en": [
+    "Go to Roundtable Hold.",
+    "Talk to the Twin Maiden Husks.",
+    "Buy it for 1,000 runes (only one)."
+   ],
+   "es": [
+    "Ve a Roundtable Hold.",
+    "Habla con las Twin Maiden Husks.",
+    "Cómprala por 1.000 runas (solo una)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "22030000": {
+   "n": "Raptor Talons",
+   "en": [
+    "Start at the Sage's Cave grace (Altus Plateau) and go into the cave.",
+    "Find the room with four skeletons.",
+    "Just past it, an illusory wall hides a chest: hit the wall and open the chest."
+   ],
+   "es": [
+    "Empieza en la gracia Sage's Cave (Altus Plateau) y entra en la cueva.",
+    "Busca la sala con cuatro esqueletos.",
+    "Justo pasada, un muro ilusorio esconde un cofre: golpea el muro y abre el cofre."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "68510000": {
+   "n": "Red Bear's Claw",
+   "en": [
+    "Realm of Shadow (DLC): reach the Northern Nameless Mausoleum through Rauh Base.",
+    "Defeat the Red Bear: you get the claws."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): llega al Northern Nameless Mausoleum por Rauh Base.",
+    "Derrota al Red Bear: te da las garras."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1040000": {
+   "n": "Reduvia",
+   "en": [
+    "Go to Murkwater Cave (Limgrave).",
+    "Near it, Bloody Finger Nerijus invades you: defeat him and he drops the Reduvia.",
+    "Do it early: once all the major Limgrave bosses are dead (Flying Dragon Agheel, Mad Pumpkin Head, Margit, Tibia Mariner, Tree Sentinel) the invasion may not happen."
+   ],
+   "es": [
+    "Ve a Murkwater Cave (Limgrave).",
+    "Cerca te invade Bloody Finger Nerijus: derrótalo y suelta la Reduvia.",
+    "Hazlo pronto: si matas a todos los jefes grandes de Limgrave (Flying Dragon Agheel, Mad Pumpkin Head, Margit, Tibia Mariner, Tree Sentinel) puede que la invasión ya no ocurra."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2220000": {
+   "n": "Regalia of Eochaid",
+   "en": [
+    "It is on a ledge above the beach on the Caelid–Limgrave border, east of the Third Church of Marika.",
+    "Reach it through Gaol Cave (Caelid): go all the way through the cave to come out onto the ledge.",
+    "The sword is in a chest on the ledge. (You can also climb the cliff with tricky Torrent jumps.)"
+   ],
+   "es": [
+    "Está en una cornisa sobre la playa de la frontera entre Caelid y Limgrave, al este de la Third Church of Marika.",
+    "Se llega por Gaol Cave (Caelid): recorre la cueva hasta salir a la cornisa.",
+    "La espada está en un cofre en la cornisa. (También se puede subir el acantilado con saltos difíciles de Torrent.)"
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "67520000": {
+   "n": "Rellana's Twin Blades",
+   "en": [
+    "Defeat Rellana, Twin Moon Knight to get the Remembrance of the Twin Moon Knight.",
+    "Go to Roundtable Hold and talk to Finger Reader Enia.",
+    "Trade the remembrance for the blades (or duplicate it at a Wandering Mausoleum; one per playthrough either way)."
+   ],
+   "es": [
+    "Derrota a Rellana, Twin Moon Knight para conseguir el Remembrance of the Twin Moon Knight.",
+    "Ve a Roundtable Hold y habla con Finger Reader Enia.",
+    "Cambia el recuerdo por las espadas (o duplícalo en un Wandering Mausoleum; solo una por partida)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "11130000": {
+   "n": "Ringed Finger",
+   "en": [
+    "Go into Gelmir Hero's Grave (Mt. Gelmir).",
+    "Follow the first lava-filled path, guarded by a chariot: run from nook to nook in the first half.",
+    "The second half is just lava that slows you and does little damage (backstep or Quickstep helps).",
+    "The chest at the end of that path holds the weapon."
+   ],
+   "es": [
+    "Entra en Gelmir Hero's Grave (Mt. Gelmir).",
+    "Sigue el primer camino de lava, vigilado por un carro: en la primera mitad corre de hueco en hueco.",
+    "La segunda mitad es solo lava que te frena y quita poco (esquivar hacia atrás o Quickstep ayuda).",
+    "El cofre del final de ese camino tiene el arma."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14050000": {
+   "n": "Ripple Blade",
+   "en": [
+    "Caria Manor (Liurnia): defeat Royal Knight Loretta at the end of the manor.",
+    "Go round to the back side of the manor to the hidden floor where Pidia, Carian Servant is.",
+    "Buy it from Pidia for 3,500 runes (only one)."
+   ],
+   "es": [
+    "Caria Manor (Liurnia): derrota a Royal Knight Loretta al final de la mansión.",
+    "Ve por la parte de atrás de la mansión al piso escondido donde está Pidia, Carian Servant.",
+    "Cómprasela a Pidia por 3.500 runas (solo una)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "18060000": {
+   "n": "Ripple Crescent Halberd",
+   "en": [
+    "2% drop from the Second-Generation Albinaurics that wield it.",
+    "They appear in Liurnia of the Lakes, the Consecrated Snowfield and Mohgwyn Palace.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 2 % el Second-Generation Albinauric que la lleva.",
+    "Salen en Liurnia of the Lakes, Consecrated Snowfield y Mohgwyn Palace.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "9040000": {
+   "n": "Rivers of Blood",
+   "en": [
+    "Go to the Church of Repose (Mountaintops of the Giants).",
+    "Okina invades you there: defeat him and he drops the katana."
+   ],
+   "es": [
+    "Ve a la Church of Repose (Mountaintops of the Giants).",
+    "Allí te invade Okina: derrótalo y suelta la katana."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "5030000": {
+   "n": "Rogier's Rapier",
+   "en": [
+    "Talk to Sorcerer Rogier (Stormveil Castle, later Roundtable Hold).",
+    "Defeat Godrick the Grafted and talk to Rogier at Roundtable Hold.",
+    "He gives it to you at +8, with Glintblade Phalanx equipped."
+   ],
+   "es": [
+    "Habla con Sorcerer Rogier (Stormveil Castle, luego Roundtable Hold).",
+    "Derrota a Godrick the Grafted y habla con Rogier en Roundtable Hold.",
+    "Te la da a +8, con Glintblade Phalanx puesta."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "840000": {
+   "n": "Roped Fire Pot",
+   "en": [
+    "The recipe comes with the Crafting Kit (sold by Kalé at the Church of Elleh, Limgrave).",
+    "Craft it from the crafting menu at a grace."
+   ],
+   "es": [
+    "La receta viene con el Crafting Kit (lo vende Kalé en la Church of Elleh, Limgrave).",
+    "Fabrícalo desde el menú de fabricación en una gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073742224": {
+   "n": "Roped Fire Pot",
+   "en": [
+    "The recipe comes with the Crafting Kit (sold by Kalé at the Church of Elleh, Limgrave).",
+    "Craft it from the crafting menu at a grace."
+   ],
+   "es": [
+    "La receta viene con el Crafting Kit (lo vende Kalé en la Church of Elleh, Limgrave).",
+    "Fabrícalo desde el menú de fabricación en una gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073742634": {
+   "n": "Rowa Raisin",
+   "en": [
+    "This is the Roped Fire Pot with another affinity: get the Roped Fire Pot and change its affinity with an Ash of War.",
+    "The recipe comes with the Crafting Kit (sold by Kalé at the Church of Elleh, Limgrave).",
+    "Craft it from the crafting menu at a grace."
+   ],
+   "es": [
+    "Es el arma Roped Fire Pot con otra afinidad: consigue Roped Fire Pot y cámbiale la afinidad con una Ash of War.",
+    "La receta viene con el Crafting Kit (lo vende Kalé en la Church of Elleh, Limgrave).",
+    "Fabrícalo desde el menú de fabricación en una gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073743534": {
+   "n": "Bone Dart",
+   "en": [
+    "This is the Roped Fire Pot with another affinity: get the Roped Fire Pot and change its affinity with an Ash of War.",
+    "The recipe comes with the Crafting Kit (sold by Kalé at the Church of Elleh, Limgrave).",
+    "Craft it from the crafting menu at a grace."
+   ],
+   "es": [
+    "Es el arma Roped Fire Pot con otra afinidad: consigue Roped Fire Pot y cámbiale la afinidad con una Ash of War.",
+    "La receta viene con el Crafting Kit (lo vende Kalé en la Church of Elleh, Limgrave).",
+    "Fabrícalo desde el menú de fabricación en una gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073743844": {
+   "n": "Rainbow Stone",
+   "en": [
+    "This is the Roped Fire Pot with another affinity: get the Roped Fire Pot and change its affinity with an Ash of War.",
+    "The recipe comes with the Crafting Kit (sold by Kalé at the Church of Elleh, Limgrave).",
+    "Craft it from the crafting menu at a grace."
+   ],
+   "es": [
+    "Es el arma Roped Fire Pot con otra afinidad: consigue Roped Fire Pot y cámbiale la afinidad con una Ash of War.",
+    "La receta viene con el Crafting Kit (lo vende Kalé en la Church of Elleh, Limgrave).",
+    "Fabrícalo desde el menú de fabricación en una gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14120000": {
+   "n": "Rosus' Axe",
+   "en": [
+    "Go to Black Knife Catacombs (northeast Liurnia). You need 1 Stonesword Key.",
+    "Open the imp-statue fog wall inside with the key.",
+    "The axe is on a corpse behind it."
+   ],
+   "es": [
+    "Ve a Black Knife Catacombs (noreste de Liurnia). Necesitas 1 Stonesword Key.",
+    "Abre con la llave el muro de niebla con estatua de diablillo del interior.",
+    "El hacha está en un cadáver detrás."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "12210000": {
+   "n": "Rotten Battle Hammer",
+   "en": [
+    "Start at the Consecrated Snowfield grace.",
+    "Head west: a Rotten Duelist is there.",
+    "Kill it: it always drops the hammer."
+   ],
+   "es": [
+    "Empieza en la gracia Consecrated Snowfield.",
+    "Ve al oeste: hay un Rotten Duelist.",
+    "Mátalo: siempre suelta el martillo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "16160000": {
+   "n": "Rotten Crystal Spear",
+   "en": [
+    "8% drop from the Putrid Crystalians with spears in Elphael, Brace of the Haligtree.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 8 % los Putrid Crystalians con lanza de Elphael, Brace of the Haligtree.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2260000": {
+   "n": "Rotten Crystal Sword",
+   "en": [
+    "Start at the Elphael Inner Wall grace.",
+    "Right after it, go behind the big tree roots.",
+    "Three Crystalians guard a chest: the sword is inside."
+   ],
+   "es": [
+    "Empieza en la gracia Elphael Inner Wall.",
+    "Justo después, ve detrás de las raíces grandes.",
+    "Tres Crystalians vigilan un cofre: la espada está dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "23150000": {
+   "n": "Rotten Greataxe",
+   "en": [
+    "Consecrated Snowfield: go to Ordina, Liturgical Town.",
+    "Northwest of the town there is a Rotten Duelist.",
+    "Kill it: it drops the greataxe and the Rotten Duelist Greaves."
+   ],
+   "es": [
+    "Consecrated Snowfield: ve a Ordina, Liturgical Town.",
+    "Al noroeste del pueblo hay un Rotten Duelist.",
+    "Mátalo: suelta el hacha y las Rotten Duelist Greaves."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "23140000": {
+   "n": "Rotten Staff",
+   "en": [
+    "Start at the Drainage Channel grace (Elphael, Brace of the Haligtree).",
+    "Just after it, a Putrid Avatar patrols the bridge on the outer wall.",
+    "Kill it: it drops the staff the first time."
+   ],
+   "es": [
+    "Empieza en la gracia Drainage Channel (Elphael, Brace of the Haligtree).",
+    "Justo después, un Putrid Avatar patrulla el puente de la muralla exterior.",
+    "Mátalo: suelta el bastón la primera vez."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "4060000": {
+   "n": "Royal Greatsword",
+   "en": [
+    "Finish Ranni the Witch's questline first (killing Blaidd before gives nothing).",
+    "Go to Ranni's Rise (Three Sisters, Liurnia): Blaidd is there and attacks you.",
+    "Defeat him: he drops the sword and his armour (not the Black Wolf Mask)."
+   ],
+   "es": [
+    "Termina antes la misión de Ranni the Witch (matar a Blaidd antes no da nada).",
+    "Ve a Ranni's Rise (Three Sisters, Liurnia): allí está Blaidd y te ataca.",
+    "Derrótalo: suelta la espada y su armadura (no la Black Wolf Mask)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "4080000": {
+   "n": "Ruins Greatsword",
+   "en": [
+    "Go to Redmane Castle (Caelid) when the Radahn festival is NOT on.",
+    "In the castle plaza, fight the Misbegotten Warrior and Crucible Knight duo.",
+    "Defeat them: you get the greatsword."
+   ],
+   "es": [
+    "Ve a Redmane Castle (Caelid) cuando NO esté el festival de Radahn.",
+    "En la plaza del castillo lucha contra el dúo Misbegotten Warrior y Crucible Knight.",
+    "Derrótalos: te dan el espadón."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "15060000": {
+   "n": "Rusted Anchor",
+   "en": [
+    "Go to Morne Tunnel (Weeping Peninsula).",
+    "Defeat the Scaly Misbegotten boss: it drops the anchor."
+   ],
+   "es": [
+    "Ve a Morne Tunnel (Weeping Peninsula).",
+    "Derrota al jefe Scaly Misbegotten: suelta el ancla."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "3100000": {
+   "n": "Sacred Relic Sword",
+   "en": [
+    "Defeat the Elden Beast to get the Elden Remembrance.",
+    "Go to Roundtable Hold and talk to Finger Reader Enia.",
+    "Trade the remembrance for the sword (or duplicate it at a Wandering Mausoleum; one per playthrough either way)."
+   ],
+   "es": [
+    "Derrota a the Elden Beast para conseguir el Elden Remembrance.",
+    "Ve a Roundtable Hold y habla con Finger Reader Enia.",
+    "Cambia el recuerdo por la espada (o duplícalo en un Wandering Mausoleum; solo una por partida)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "11150000": {
+   "n": "Marika's Hammer",
+   "en": [
+    "Defeat the Elden Beast to get the Elden Remembrance.",
+    "Go to Roundtable Hold and talk to Finger Reader Enia.",
+    "Trade the remembrance for the sword (or duplicate it at a Wandering Mausoleum; one per playthrough either way)."
+   ],
+   "es": [
+    "Derrota a the Elden Beast para conseguir el Elden Remembrance.",
+    "Ve a Roundtable Hold y habla con Finger Reader Enia.",
+    "Cambia el recuerdo por la espada (o duplícalo en un Wandering Mausoleum; solo una por partida)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14110000": {
+   "n": "Sacrificial Axe",
+   "en": [
+    "Weeping Peninsula, at night only.",
+    "Go to the wall north of Castle Morne, on its south side near where it meets the coast.",
+    "The Deathbird appears there at night: defeat it and you get the axe.",
+    "The Archer Golem there may help with its arrows (it can hit either of you)."
+   ],
+   "es": [
+    "Weeping Peninsula, solo de noche.",
+    "Ve a la muralla al norte de Castle Morne, por su lado sur, cerca de donde llega a la costa.",
+    "De noche aparece el Deathbird: derrótalo y te da el hacha.",
+    "El Archer Golem de allí puede ayudar con sus flechas (puede darte a ti también)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "7080000": {
+   "n": "Scavenger's Curved Sword",
+   "en": [
+    "Start at the First Mt. Gelmir Campsite grace.",
+    "Go a bit west and cross the stone bridge.",
+    "After the bridge, a wagon stands next to a ladder going up (where a Grafted Scion drops in).",
+    "The sword is on a corpse in the wagon."
+   ],
+   "es": [
+    "Empieza en la gracia First Mt. Gelmir Campsite.",
+    "Ve un poco al oeste y cruza el puente de piedra.",
+    "Tras el puente, hay un carro junto a una escalera de mano que sube (allí cae un Grafted Scion).",
+    "La espada está en un cadáver del carro."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "11110000": {
+   "n": "Scepter of the All-Knowing",
+   "en": [
+    "Go to Leyndell, Ashen Capital.",
+    "Defeat Sir Gideon Ofnir, the All-Knowing: you get the scepter."
+   ],
+   "es": [
+    "Ve a Leyndell, Ashen Capital.",
+    "Derrota a Sir Gideon Ofnir, the All-Knowing: te da el cetro."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1080000": {
+   "n": "Scorpion's Stinger",
+   "en": [
+    "Start at the Grand Cloister grace (Lake of Rot).",
+    "Go west to a small shrine guarded by a large group of Kindred of Rot.",
+    "The chest inside holds the dagger."
+   ],
+   "es": [
+    "Empieza en la gracia Grand Cloister (Lake of Rot).",
+    "Ve al oeste a un santuario pequeño vigilado por muchos Kindred of Rot.",
+    "El cofre de dentro tiene la daga."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "19000000": {
+   "n": "Scythe",
+   "en": [
+    "Go to Cliffbottom Catacombs (southeast Liurnia).",
+    "Go to the upper floor, guarded by four stone imps.",
+    "The scythe is on a body there."
+   ],
+   "es": [
+    "Ve a Cliffbottom Catacombs (sureste de Liurnia).",
+    "Ve al piso de arriba, vigilado por cuatro diablillos de piedra.",
+    "La guadaña está en un cuerpo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "13500000": {
+   "n": "Serpent Flail",
+   "en": [
+    "Realm of Shadow (DLC): start at the Scadu Altus, West grace.",
+    "Drop down into Fog Rift Fort.",
+    "The flail is in a chest inside the fort."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): empieza en la gracia Scadu Altus, West.",
+    "Baja a Fog Rift Fort.",
+    "El mangual está en un cofre dentro del fuerte."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "7110000": {
+   "n": "Serpent-God's Curved Sword",
+   "en": [
+    "Go through the Ruin-Strewn Precipice (northern Liurnia).",
+    "Just before the ladder up to the Ruin-Strewn Precipice Overlook grace, take a ladder to the side.",
+    "It leads to an overhang with a giant Land Octopus: the sword is there."
+   ],
+   "es": [
+    "Recorre Ruin-Strewn Precipice (norte de Liurnia).",
+    "Justo antes de la escalera que sube a la gracia Ruin-Strewn Precipice Overlook, coge una escalera lateral.",
+    "Lleva a un saliente con un Land Octopus gigante: la espada está allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17030000": {
+   "n": "Serpent-Hunter",
+   "en": [
+    "Volcano Manor: go into Praetor Rykard's boss arena.",
+    "Pick up the spear from the arena floor at the start of the fight.",
+    "If you discard it, it appears there again."
+   ],
+   "es": [
+    "Volcano Manor: entra en la arena de Praetor Rykard.",
+    "Recoge la lanza del suelo de la arena al empezar el combate.",
+    "Si la tiras, vuelve a aparecer allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "9080000": {
+   "n": "Serpentbone Blade",
+   "en": [
+    "Volcano Manor: do Tanith's assassinations.",
+    "Defeat Rileigh the Idle (the target of a Letter from Volcano Manor) and talk to Tanith.",
+    "She gives you the blade. If you beat Rykard first, it lies where Tanith sat, as long as you had that letter."
+   ],
+   "es": [
+    "Volcano Manor: haz los encargos de asesinato de Tanith.",
+    "Derrota a Rileigh the Idle (objetivo de una Letter from Volcano Manor) y habla con Tanith.",
+    "Te da la espada. Si derrotas antes a Rykard, aparece donde se sentaba Tanith, siempre que tuvieras esa carta."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "23510000": {
+   "n": "Shadow Sunflower Blossom",
+   "en": [
+    "Defeat the Scadutree Avatar to get the Remembrance of the Shadow Sunflower.",
+    "Go to Roundtable Hold and talk to Finger Reader Enia.",
+    "Trade the remembrance for the weapon (or duplicate it at a Wandering Mausoleum; one per playthrough either way)."
+   ],
+   "es": [
+    "Derrota a the Scadutree Avatar para conseguir el Remembrance of the Shadow Sunflower.",
+    "Ve a Roundtable Hold y habla con Finger Reader Enia.",
+    "Cambia el recuerdo por el arma (o duplícalo en un Wandering Mausoleum; solo una por partida)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "7030000": {
+   "n": "Shamshir",
+   "en": [
+    "Start at the Highroad Cave grace (Limgrave) and go into the cave.",
+    "Reach the body of water with pillars, guarded by two Giant Bats.",
+    "The sword is on a corpse on the biggest pillar."
+   ],
+   "es": [
+    "Empieza en la gracia Highroad Cave (Limgrave) y entra en la cueva.",
+    "Llega al agua con pilares, vigilada por dos murciélagos gigantes.",
+    "La espada está en un cadáver sobre el pilar más grande."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "16000000": {
+   "n": "Short Spear",
+   "en": [
+    "Starting weapon of the Prophet class.",
+    "Otherwise go to Roundtable Hold and buy it from the Twin Maiden Husks for 600 runes."
+   ],
+   "es": [
+    "Arma inicial del Profeta.",
+    "Si no, ve a Roundtable Hold y cómprasela a las Twin Maiden Husks por 600 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2010000": {
+   "n": "Short Sword",
+   "en": [
+    "Starting weapon of the Astrologer class.",
+    "Buy it from the Nomadic Merchant east of Saintsbridge (Liurnia) for 600 runes (only one).",
+    "Or 4% drop from enemies with short swords; Murkwater Cave (Limgrave) has many Highwaymen close together."
+   ],
+   "es": [
+    "Arma inicial del Astrólogo.",
+    "Cómprala al Nomadic Merchant al este de Saintsbridge (Liurnia) por 600 runas (solo una).",
+    "O 4 % de los enemigos con espada corta; Murkwater Cave (Limgrave) tiene muchos Highwaymen juntos."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "7020000": {
+   "n": "Shotel",
+   "en": [
+    "Go down to lower Siofra River and start at the Worshippers' Woods grace.",
+    "Head west: the Abandoned Merchant stands on top of a structure.",
+    "Buy it for 2,500 runes (only one)."
+   ],
+   "es": [
+    "Baja a la parte inferior de Siofra River y empieza en la gracia Worshippers' Woods.",
+    "Ve al oeste: el Abandoned Merchant está encima de una estructura.",
+    "Cómprala por 2.500 runas (solo una)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17020000": {
+   "n": "Siluria's Tree",
+   "en": [
+    "Go to Deeproot Depths.",
+    "Defeat Crucible Knight Siluria: you get the spear."
+   ],
+   "es": [
+    "Ve a Deeproot Depths.",
+    "Derrota a Crucible Knight Siluria: te da la lanza."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17500000": {
+   "n": "Spear of the Impaler",
+   "en": [
+    "Defeat Messmer the Impaler (DLC) to get the Remembrance of the Impaler.",
+    "Go to Roundtable Hold and talk to Finger Reader Enia.",
+    "Trade the remembrance for the spear."
+   ],
+   "es": [
+    "Derrota a Messmer the Impaler (DLC) para conseguir el Remembrance of the Impaler.",
+    "Ve a Roundtable Hold y habla con Finger Reader Enia.",
+    "Cambia el recuerdo por la lanza."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "21010000": {
+   "n": "Spiked Caestus",
+   "en": [
+    "Go to the Isolated Merchant's Shack (Dragonbarrow, Caelid).",
+    "Talk to the Isolated Merchant.",
+    "Buy it for 4,000 runes."
+   ],
+   "es": [
+    "Ve a Isolated Merchant's Shack (Dragonbarrow, Caelid).",
+    "Habla con el Isolated Merchant.",
+    "Cómpralo por 4.000 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "11070000": {
+   "n": "Spiked Club",
+   "en": [
+    "2% drop from the slightly larger Demi-Humans with clubs.",
+    "Coastal Cave (Limgrave): one is in the pit just past the entrance.",
+    "Or one just northeast of the Mistwood Outskirts grace (Limgrave). Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 2 % el Demi-Human algo más grande con garrote.",
+    "Coastal Cave (Limgrave): hay uno en el foso justo pasada la entrada.",
+    "O uno justo al noreste de la gracia Mistwood Outskirts (Limgrave). Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "16140000": {
+   "n": "Spiked Spear",
+   "en": [
+    "Random drop from the Marionette Soldiers that wield spears.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta a veces el Marionette Soldier con lanza.",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "18500000": {
+   "n": "Spirit Glaive",
+   "en": [
+    "Realm of Shadow (DLC): start at the Charo's Hidden Grave grace.",
+    "Walk through the arch to the northwest and turn right straight after.",
+    "Take the path that ramps up to the north and follow it to the edge of the Gravesite Plain.",
+    "The glaive is on a grave there."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): empieza en la gracia Charo's Hidden Grave.",
+    "Pasa por el arco del noroeste y gira a la derecha justo después.",
+    "Coge el camino que sube en rampa hacia el norte y síguelo hasta el borde de Gravesite Plain.",
+    "La guja está sobre una tumba."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "7500000": {
+   "n": "Spirit Sword",
+   "en": [
+    "Realm of Shadow (DLC): start at the Cerulean Coast West grace.",
+    "Go just northeast to the stranded coffin boat.",
+    "Behind it there is a triangular ravine: the sword is in its far right corner, near gravestones and Demi-Humans."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): empieza en la gracia Cerulean Coast West.",
+    "Ve un poco al noreste hasta el barco-ataúd varado.",
+    "Detrás hay un barranco triangular: la espada está en la esquina del fondo a la derecha, junto a lápidas y Demi-Humans."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "23070000": {
+   "n": "Staff of the Avatar",
+   "en": [
+    "Go to Deeproot Depths and rest at the Great Waterfall Crest grace.",
+    "An Erdtree Avatar is near the grace.",
+    "Defeat it: it always drops the staff."
+   ],
+   "es": [
+    "Ve a Deeproot Depths y descansa en la gracia Great Waterfall Crest.",
+    "Cerca de la gracia hay un Erdtree Avatar.",
+    "Derrótalo: siempre suelta el bastón."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "21080000": {
+   "n": "Star Fist",
+   "en": [
+    "Go to the colosseum in Leyndell, Royal Capital.",
+    "The weapon is on a body there."
+   ],
+   "es": [
+    "Ve al coliseo de Leyndell, Royal Capital.",
+    "El arma está en un cuerpo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2520000": {
+   "n": "Star-Lined Sword",
+   "en": [
+    "Realm of Shadow (DLC), Cerulean Coast.",
+    "Defeat Demi-Human Queen Marigga: she always drops the sword."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC), Cerulean Coast.",
+    "Derrota a Demi-Human Queen Marigga: siempre suelta la espada."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "4050000": {
+   "n": "Starscourge Greatsword",
+   "en": [
+    "Defeat Starscourge Radahn to get the Remembrance of the Starscourge.",
+    "Go to Roundtable Hold and talk to Finger Reader Enia.",
+    "Trade the remembrance for the greatsword (or duplicate it at a Wandering Mausoleum; one per playthrough either way)."
+   ],
+   "es": [
+    "Derrota a Starscourge Radahn para conseguir el Remembrance of the Starscourge.",
+    "Ve a Roundtable Hold y habla con Finger Reader Enia.",
+    "Cambia el recuerdo por el espadón (o duplícalo en un Wandering Mausoleum; solo una por partida)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "11140000": {
+   "n": "Stone Club",
+   "en": [
+    "4% drop from Battlemages.",
+    "Easiest: Miquella's Haligtree, just before the Haligtree Promenade grace: two Battlemages there.",
+    "Earlier: one alone among the graves just outside Sellia Hideaway (Caelid). Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 4 % cualquier Battlemage.",
+    "Lo más fácil: Miquella's Haligtree, justo antes de la gracia Haligtree Promenade: hay dos Battlemages.",
+    "Antes: uno solo entre las tumbas justo fuera de Sellia Hideaway (Caelid). Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2540000": {
+   "n": "Stone-Sheathed Sword",
+   "en": [
+    "Realm of Shadow (DLC). It sits on an altar in Fog Rift Catacombs, Ruins of Unte or Ancient Ruins of Rauh.",
+    "Take it at the Fog Rift Catacombs altar: it is the hardest one to reach, so later altar visits are shorter.",
+    "Its other forms (Sword of Light / Sword of Darkness) come from the other altars."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC). Está en un altar en Fog Rift Catacombs, Ruins of Unte o Ancient Ruins of Rauh.",
+    "Cógela en el altar de Fog Rift Catacombs: es el más difícil de alcanzar, y así las visitas a los otros altares son más cortas.",
+    "Sus otras formas (Sword of Light / Sword of Darkness) se consiguen en los otros altares."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "14140000": {
+   "n": "Stormhawk Axe",
+   "en": [
+    "Option 1: Leyndell, Royal Capital: start at the Fortified Manor, First Floor grace and go out to the courtyard where the Abductor Virgins roam. It is on a corpse there.",
+    "Option 2: Castle Sol (Mountaintops of the Giants): on a rooftop not far from the painting.",
+    "Option 3: Nepheli Loux drops it."
+   ],
+   "es": [
+    "Opción 1: Leyndell, Royal Capital: empieza en la gracia Fortified Manor, First Floor y sal al patio donde deambulan las Abductor Virgins. Está en un cadáver.",
+    "Opción 2: Castle Sol (Mountaintops of the Giants): en un tejado cerca del cuadro.",
+    "Opción 3: la suelta Nepheli Loux."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2560000": {
+   "n": "Sword of Darkness",
+   "en": [
+    "Realm of Shadow (DLC). First get the Stone-Sheathed Sword (or the Sword of Light).",
+    "Take it to the altar in Fog Rift Catacombs or Ruins of Unte.",
+    "It turns into the Sword of Darkness. You can switch forms at the altars, but the Stone-Sheathed Sword won't come back until New Game+."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC). Consigue antes la Stone-Sheathed Sword (o la Sword of Light).",
+    "Llévala al altar de Fog Rift Catacombs o de Ruins of Unte.",
+    "Se convierte en la Sword of Darkness. Puedes cambiar de forma en los altares, pero la Stone-Sheathed Sword no vuelve hasta NG+."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2550000": {
+   "n": "Sword of Light",
+   "en": [
+    "Realm of Shadow (DLC). First get the Stone-Sheathed Sword (or the Sword of Darkness).",
+    "Take it to the altar in Fog Rift Catacombs or Ancient Ruins of Rauh.",
+    "It turns into the Sword of Light. You can switch forms at the altars, but the Stone-Sheathed Sword won't come back until New Game+."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC). Consigue antes la Stone-Sheathed Sword (o la Sword of Darkness).",
+    "Llévala al altar de Fog Rift Catacombs o de Ancient Ruins of Rauh.",
+    "Se convierte en la Sword of Light. Puedes cambiar de forma en los altares, pero la Stone-Sheathed Sword no vuelve hasta NG+."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "9500000": {
+   "n": "Sword of Night",
+   "en": [
+    "Realm of Shadow (DLC): follow Count Ymir's questline and defeat Metyr, Mother of Fingers (Cathedral of Manus Metyr).",
+    "Then defeat Ymir and Jolán, Swordhand of Night.",
+    "Reload the area: Jolán sits on the ground against the pillar where she used to stand.",
+    "Give her the Iris of Occultation: she dies and drops the sword."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): sigue la misión del conde Ymir y derrota a Metyr, Mother of Fingers (Cathedral of Manus Metyr).",
+    "Después derrota a Ymir y a Jolán, Swordhand of Night.",
+    "Recarga la zona: Jolán está sentada en el suelo contra el pilar donde solía estar de pie.",
+    "Dale el Iris of Occultation: muere y suelta la espada."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2140000": {
+   "n": "Sword of Night and Flame",
+   "en": [
+    "Start at the Manor Lower Level grace (Caria Manor, Liurnia).",
+    "Walk out onto the stone walkways (where the Raya Lucaria Soldier puppets appear) and take the left branch where the path splits.",
+    "Follow it as it turns right; halfway across the last walkway, look left.",
+    "Jump down into the locked room below: the sword is in the chest."
+   ],
+   "es": [
+    "Empieza en la gracia Manor Lower Level (Caria Manor, Liurnia).",
+    "Sal a las pasarelas de piedra (donde aparecen las marionetas de soldados de Raya Lucaria) y coge la izquierda donde se divide el camino.",
+    "Síguelo cuando gira a la derecha; a mitad de la última pasarela, mira a la izquierda.",
+    "Salta a la sala cerrada de abajo: la espada está en el cofre."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2190000": {
+   "n": "Sword of St. Trina",
+   "en": [
+    "Start at the Rotview Balcony grace (Caelid). You need 1 Stonesword Key.",
+    "Look down from the ledge: the Forsaken Ruins are right below.",
+    "Go down there and open the imp-statue seal with the key: the chest behind it holds the sword."
+   ],
+   "es": [
+    "Empieza en la gracia Rotview Balcony (Caelid). Necesitas 1 Stonesword Key.",
+    "Mira abajo desde la cornisa: justo debajo están las Forsaken Ruins.",
+    "Baja y abre el sello con estatua de diablillo con la llave: el cofre de detrás tiene la espada."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "21500000": {
+   "n": "Thiollier's Hidden Needle",
+   "en": [
+    "Realm of Shadow (DLC): finish Thiollier's questline.",
+    "At its end, take the needle from his body in Enir-Ilim."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): termina la misión de Thiollier.",
+    "Al final, recoge la aguja de su cuerpo en Enir-Ilim."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "273465456": {
+   "n": "Thiollier's Mask",
+   "en": [
+    "This is the Thiollier's Hidden Needle with another affinity: get the Thiollier's Hidden Needle and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): finish Thiollier's questline.",
+    "At its end, take the needle from his body in Enir-Ilim."
+   ],
+   "es": [
+    "Es el arma Thiollier's Hidden Needle con otra afinidad: consigue Thiollier's Hidden Needle y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): termina la misión de Thiollier.",
+    "Al final, recoge la aguja de su cuerpo en Enir-Ilim."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "273465556": {
+   "n": "Thiollier's Garb",
+   "en": [
+    "This is the Thiollier's Hidden Needle with another affinity: get the Thiollier's Hidden Needle and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): finish Thiollier's questline.",
+    "At its end, take the needle from his body in Enir-Ilim."
+   ],
+   "es": [
+    "Es el arma Thiollier's Hidden Needle con otra afinidad: consigue Thiollier's Hidden Needle y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): termina la misión de Thiollier.",
+    "Al final, recoge la aguja de su cuerpo en Enir-Ilim."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "273465656": {
+   "n": "Thiollier's Gloves",
+   "en": [
+    "This is the Thiollier's Hidden Needle with another affinity: get the Thiollier's Hidden Needle and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): finish Thiollier's questline.",
+    "At its end, take the needle from his body in Enir-Ilim."
+   ],
+   "es": [
+    "Es el arma Thiollier's Hidden Needle con otra afinidad: consigue Thiollier's Hidden Needle y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): termina la misión de Thiollier.",
+    "Al final, recoge la aguja de su cuerpo en Enir-Ilim."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "273465756": {
+   "n": "Thiollier's Trousers",
+   "en": [
+    "This is the Thiollier's Hidden Needle with another affinity: get the Thiollier's Hidden Needle and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): finish Thiollier's questline.",
+    "At its end, take the needle from his body in Enir-Ilim."
+   ],
+   "es": [
+    "Es el arma Thiollier's Hidden Needle con otra afinidad: consigue Thiollier's Hidden Needle y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): termina la misión de Thiollier.",
+    "Al final, recoge la aguja de su cuerpo en Enir-Ilim."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "20020000": {
+   "n": "Thorned Whip",
+   "en": [
+    "4% drop from Fire Prelates that wield it (Mt. Gelmir, Mountaintops of the Giants, Giant-Conquering Hero's Grave).",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 4 % el Fire Prelate que lo lleva (Mt. Gelmir, Mountaintops of the Giants, Giant-Conquering Hero's Grave).",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "170000": {
+   "n": "Throwing Dagger",
+   "en": [
+    "Talk to Merchant Kalé at the Church of Elleh (Limgrave).",
+    "Buy them for 40 runes each."
+   ],
+   "es": [
+    "Habla con Merchant Kalé en la Church of Elleh (Limgrave).",
+    "Cómpralas por 40 runas cada una."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073743524": {
+   "n": "Throwing Dagger",
+   "en": [
+    "Talk to Merchant Kalé at the Church of Elleh (Limgrave).",
+    "Buy them for 40 runes each."
+   ],
+   "es": [
+    "Habla con Merchant Kalé en la Church of Elleh (Limgrave).",
+    "Cómpralas por 40 runas cada una."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "20500000": {
+   "n": "Tooth Whip",
+   "en": [
+    "Realm of Shadow (DLC), Scadu Altus: start at the Recluses' River Downstream grace.",
+    "Go to the Whipping Hut nearby.",
+    "The whip is on a corpse inside the hut."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC), Scadu Altus: empieza en la gracia Recluses' River Downstream.",
+    "Ve a la cabaña de los látigos (Whipping Hut) cercana.",
+    "El látigo está en un cadáver dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "16080000": {
+   "n": "Torchpole",
+   "en": [
+    "Random drop from the Exile Soldiers that wield it in Stormveil Castle.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta a veces el Exile Soldier que lo lleva en Stormveil Castle.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17070000": {
+   "n": "Treespear",
+   "en": [
+    "Start at the Liurnia Highway South grace (Liurnia of the Lakes).",
+    "Head south to a caravan.",
+    "The spear is in the chest inside the caravan."
+   ],
+   "es": [
+    "Empieza en la gracia Liurnia Highway South (Liurnia of the Lakes).",
+    "Ve al sur hasta una caravana.",
+    "La lanza está en el cofre de la caravana."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "4110000": {
+   "n": "Troll Knight's Sword",
+   "en": [
+    "Caria Manor (Liurnia): just before Royal Knight Loretta there is a Troll Knight.",
+    "Kill it: it always drops the sword the first time.",
+    "Otherwise 4% from any Troll Knight (Caria Manor, Converted Fringe Tower, The Four Belfries)."
+   ],
+   "es": [
+    "Caria Manor (Liurnia): justo antes de Royal Knight Loretta hay un Troll Knight.",
+    "Mátalo: siempre suelta la espada la primera vez.",
+    "Si no, 4 % de cualquier Troll Knight (Caria Manor, Converted Fringe Tower, The Four Belfries)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "4030000": {
+   "n": "Troll's Golden Sword",
+   "en": [
+    "Altus Plateau: start at the Erdtree-Gazing Hill grace.",
+    "Head toward the Altus Highway Junction grace: between them is a Leyndell Soldier camp.",
+    "The sword is in the chest at the back of the camp's carriage."
+   ],
+   "es": [
+    "Altus Plateau: empieza en la gracia Erdtree-Gazing Hill.",
+    "Ve hacia la gracia Altus Highway Junction: entre las dos hay un campamento de soldados de Leyndell.",
+    "La espada está en el cofre de la parte de atrás del carruaje del campamento."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "23130000": {
+   "n": "Troll's Hammer",
+   "en": [
+    "Old Altus Tunnel (between western Altus Plateau and Mt. Gelmir). You need 2 Stonesword Keys to get in.",
+    "Rest at the tunnel's grace and go on a short way.",
+    "Drop into the pit with explosive barrels: there is a shack with two dogs.",
+    "The hammer is on a corpse inside the shack."
+   ],
+   "es": [
+    "Old Altus Tunnel (entre el oeste de Altus Plateau y Mt. Gelmir). Necesitas 2 Stonesword Keys para entrar.",
+    "Descansa en la gracia del túnel y avanza un poco.",
+    "Baja al foso con barriles explosivos: hay una cabaña con dos perros.",
+    "El martillo está en un cadáver dentro de la cabaña."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "10030000": {
+   "n": "Twinned Knight Swords",
+   "en": [
+    "Altus Plateau: go to the East Windmill Pasture.",
+    "Just northwest of it, the swords are on a corpse."
+   ],
+   "es": [
+    "Altus Plateau: ve a East Windmill Pasture.",
+    "Justo al noroeste, las espadas están en un cadáver."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "9000000": {
+   "n": "Uchigatana",
+   "en": [
+    "Starting weapon of the Samurai class.",
+    "Otherwise go to Deathtouched Catacombs (Limgrave).",
+    "Just before the lever, a hidden platform has a Skeleton Archer: the katana is there."
+   ],
+   "es": [
+    "Arma inicial del Samurái.",
+    "Si no, ve a Deathtouched Catacombs (Limgrave).",
+    "Justo antes de la palanca hay una plataforma escondida con un Skeleton Archer: la katana está allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "20070000": {
+   "n": "Urumi",
+   "en": [
+    "Caria Manor (Liurnia): get up onto the rooftops of the manor.",
+    "The Urumi is on a corpse on the rooftops."
+   ],
+   "es": [
+    "Caria Manor (Liurnia): sube a los tejados de la mansión.",
+    "El Urumi está en un cadáver en los tejados."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "11060000": {
+   "n": "Varré's Bouquet",
+   "en": [
+    "Progress White Mask Varré's questline until he puts down an invasion sign in Mohgwyn Palace.",
+    "The sign is just before the Dynasty Mausoleum Midpoint grace: touch it and defeat him in his world.",
+    "Back in yours, he lies on the ground near the sign: talk to him until he repeats himself.",
+    "He then dies and drops the bouquet."
+   ],
+   "es": [
+    "Avanza la misión de White Mask Varré hasta que deje un signo de invasión en Mohgwyn Palace.",
+    "El signo está justo antes de la gracia Dynasty Mausoleum Midpoint: tócalo y derrótalo en su mundo.",
+    "De vuelta en el tuyo, está tirado en el suelo cerca del signo: habla con él hasta que se repita.",
+    "Entonces muere y suelta el ramo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2510000": {
+   "n": "Velvet Sword of St. Trina",
+   "en": [
+    "Realm of Shadow (DLC): start at the Fissure Cross grace (Cerulean Coast).",
+    "Head north and drop down two stone platforms to a lower cliff.",
+    "Go into the cave to the south, full of slimes.",
+    "The sword is at the very back of the cave."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): empieza en la gracia Fissure Cross (Cerulean Coast).",
+    "Ve al norte y baja por dos plataformas de piedra hasta un acantilado más bajo.",
+    "Entra en la cueva del sur, llena de babosas.",
+    "La espada está al fondo de la cueva."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "22010000": {
+   "n": "Venomous Fang",
+   "en": [
+    "Start at the Abandoned Cave grace (Caelid) and go through the cave.",
+    "The weapon is on a corpse inside."
+   ],
+   "es": [
+    "Empieza en la gracia Abandoned Cave (Caelid) y recorre la cueva.",
+    "El arma está en un cadáver dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "21120000": {
+   "n": "Veteran's Prosthesis",
+   "en": [
+    "Go to Castle Sol (Mountaintops of the Giants).",
+    "Defeat Commander Niall at the end of the castle: he drops it."
+   ],
+   "es": [
+    "Ve a Castle Sol (Mountaintops of the Giants).",
+    "Derrota a Commander Niall al final del castillo: la suelta."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "860000": {
+   "n": "Volcano Pot",
+   "en": [
+    "Buy the Nomadic Warrior's Cookbook [20] from the Nomadic Merchant on Mt. Gelmir for 3,000 runes.",
+    "Gather Volcanic Stones: there are plenty along the Seethewater River (Mt. Gelmir).",
+    "Craft the pot from the crafting menu."
+   ],
+   "es": [
+    "Compra el Nomadic Warrior's Cookbook [20] al Nomadic Merchant de Mt. Gelmir por 3.000 runas.",
+    "Recoge Volcanic Stones: hay muchas a lo largo de Seethewater River (Mt. Gelmir).",
+    "Fabrica la olla desde el menú de fabricación."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073742424": {
+   "n": "Volcano Pot",
+   "en": [
+    "Buy the Nomadic Warrior's Cookbook [20] from the Nomadic Merchant on Mt. Gelmir for 3,000 runes.",
+    "Gather Volcanic Stones: there are plenty along the Seethewater River (Mt. Gelmir).",
+    "Craft the pot from the crafting menu."
+   ],
+   "es": [
+    "Compra el Nomadic Warrior's Cookbook [20] al Nomadic Merchant de Mt. Gelmir por 3.000 runas.",
+    "Recoge Volcanic Stones: hay muchas a lo largo de Seethewater River (Mt. Gelmir).",
+    "Fabrica la olla desde el menú de fabricación."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "18070000": {
+   "n": "Vulgar Militia Saw",
+   "en": [
+    "Random drop from the Vulgar Militia enemies that wield it.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta a veces el Vulgar Militia que la lleva.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "18130000": {
+   "n": "Vulgar Militia Shotel",
+   "en": [
+    "Random drop from the Vulgar Militia enemies that wield it.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta a veces el Vulgar Militia que la lleva.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "17050000": {
+   "n": "Vyke's War Spear",
+   "en": [
+    "Go to the Church of Inhibition (Liurnia of the Lakes).",
+    "Festering Fingerprint Vyke invades you there: defeat him and he drops the spear."
+   ],
+   "es": [
+    "Ve a la Church of Inhibition (Liurnia of the Lakes).",
+    "Allí te invade Festering Fingerprint Vyke: derrótalo y suelta la lanza."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1100000": {
+   "n": "Wakizashi",
+   "en": [
+    "Gaol Cave (Caelid). You need 1 Stonesword Key to get in.",
+    "Pull the lever that opens all the cages.",
+    "From the lever, go right, then left.",
+    "In the second cage on your left, it is one of three items on a corpse."
+   ],
+   "es": [
+    "Gaol Cave (Caelid). Necesitas 1 Stonesword Key para entrar.",
+    "Tira de la palanca que abre todas las jaulas.",
+    "Desde la palanca, ve a la derecha y luego a la izquierda.",
+    "En la segunda jaula de tu izquierda, es uno de los tres objetos de un cadáver."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2240000": {
+   "n": "Warhawk's Talon",
+   "en": [
+    "2% drop from Warhawks.",
+    "Start at the Rampart Tower grace (Stormveil Castle): four of them perch on the walls outside.",
+    "Kill, rest and repeat. They also appear in Castle Sol."
+   ],
+   "es": [
+    "Lo suelta con un 2 % el Warhawk (halcón).",
+    "Empieza en la gracia Rampart Tower (Stormveil Castle): hay cuatro en las murallas de fuera.",
+    "Mata, descansa y repite. También salen en Castle Sol."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "15010000": {
+   "n": "Warped Axe",
+   "en": [
+    "4% drop from Omens with axes.",
+    "Earliest: Cliffbottom Catacombs (Liurnia); the two axe Omens are deep inside.",
+    "Also on the Altus Plateau and in the Subterranean Shunning-Grounds. Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 4 % los Omen con hacha.",
+    "Lo antes posible: Cliffbottom Catacombs (Liurnia); los dos Omen con hacha están al fondo.",
+    "También en Altus Plateau y en Subterranean Shunning-Grounds. Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "11040000": {
+   "n": "Warpick",
+   "en": [
+    "2% drop from any soldier that wields it (Godrick, Raya Lucaria, Radahn, Leyndell, Mausoleum and Haligtree soldiers).",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 2 % cualquier soldado que lo lleve (de Godrick, Raya Lucaria, Radahn, Leyndell, mausoleo y Haligtree).",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "4010000": {
+   "n": "Watchdog's Greatsword",
+   "en": [
+    "8% drop from the normal (non-boss) Erdtree Burial Watchdogs in Giant-Conquering Hero's Grave, Giants' Mountaintop Catacombs and Consecrated Snowfield Catacombs.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 8 % el Erdtree Burial Watchdog normal (no jefe) de Giant-Conquering Hero's Grave, Giants' Mountaintop Catacombs y Consecrated Snowfield Catacombs.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "23010000": {
+   "n": "Watchdog's Staff",
+   "en": [
+    "Go into Road's End Catacombs (Liurnia of the Lakes).",
+    "Walk down the first two flights of stairs and turn around.",
+    "The wall beside the lower stairs is illusory: hit it.",
+    "It opens into a dark room under the landing: the staff is there."
+   ],
+   "es": [
+    "Entra en Road's End Catacombs (Liurnia of the Lakes).",
+    "Baja los dos primeros tramos de escaleras y date la vuelta.",
+    "La pared junto a la escalera de abajo es ilusoria: golpéala.",
+    "Da a una sala oscura bajo el rellano: el bastón está allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "2050000": {
+   "n": "Weathered Straight Sword",
+   "en": [
+    "4% drop from Commoners.",
+    "Stormveil Castle: from the Rampart Tower grace, take the elevator next to it.",
+    "In the room with a Grafted Scion, three Commoners sit by a fireplace near the stairs to the second floor.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 4 % los Commoners.",
+    "Stormveil Castle: desde la gracia Rampart Tower, coge el ascensor de al lado.",
+    "En la sala con un Grafted Scion, tres Commoners están sentados junto a una chimenea cerca de la escalera al segundo piso.",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "20000000": {
+   "n": "Whip",
+   "en": [
+    "Castle Morne (Weeping Peninsula): start at the Beside the Rampart Gaol grace.",
+    "Drop down onto a couple of beams to reach the second prison cell area.",
+    "The room is full of rats and has a Misbegotten: the whip is there."
+   ],
+   "es": [
+    "Castle Morne (Weeping Peninsula): empieza en la gracia Beside the Rampart Gaol.",
+    "Déjate caer a un par de vigas para llegar a la segunda zona de celdas.",
+    "La sala está llena de ratas y hay un Misbegotten: el látigo está allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "7070000": {
+   "n": "Wing of Astel",
+   "en": [
+    "Start at the Ainsel River Main grace and go down the tunnel.",
+    "Take the left branch, guarded by a Hardhead Giant Ant.",
+    "Follow the cliffside path to a stone structure (Uhl Palace Ruins, above a Malformed Star).",
+    "Open the chest there."
+   ],
+   "es": [
+    "Empieza en la gracia Ainsel River Main y baja por el túnel.",
+    "Coge el desvío de la izquierda, vigilado por una hormiga gigante (Hardhead Giant Ant).",
+    "Sigue el camino del acantilado hasta una estructura de piedra (Uhl Palace Ruins, sobre una Malformed Star).",
+    "Abre el cofre."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "15110000": {
+   "n": "Winged Greathorn",
+   "en": [
+    "Defeat the Regal Ancestor Spirit to get the Remembrance of the Regal Ancestor.",
+    "Go to Roundtable Hold and talk to Finger Reader Enia.",
+    "Trade the remembrance for the axe (or duplicate it at a Wandering Mausoleum; one per playthrough either way)."
+   ],
+   "es": [
+    "Derrota a the Regal Ancestor Spirit para conseguir el Remembrance of the Regal Ancestor.",
+    "Ve a Roundtable Hold y habla con Finger Reader Enia.",
+    "Cambia el recuerdo por el hacha (o duplícalo en un Wandering Mausoleum; solo una por partida)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "19060000": {
+   "n": "Winged Scythe",
+   "en": [
+    "Go to the Tombsward Ruins (Weeping Peninsula).",
+    "Go down into the underground part of the ruins.",
+    "The scythe is in the chest there."
+   ],
+   "es": [
+    "Ve a Tombsward Ruins (Weeping Peninsula).",
+    "Baja a la parte subterránea de las ruinas.",
+    "La guadaña está en el cofre."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "8050000": {
+   "n": "Zamor Curved Sword",
+   "en": [
+    "Go to Giant-Conquering Hero's Grave (Mountaintops of the Giants).",
+    "Defeat the Ancient Hero of Zamor at the end: it drops the sword."
+   ],
+   "es": [
+    "Ve a Giant-Conquering Hero's Grave (Mountaintops of the Giants).",
+    "Derrota al Ancient Hero of Zamor al final: suelta la espada."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "4040000": {
+   "n": "Zweihander",
+   "en": [
+    "Go to the Isolated Merchant's Shack at the westernmost point of the Weeping Peninsula.",
+    "Buy it from the Isolated Merchant for 3,500 runes (only one)."
+   ],
+   "es": [
+    "Ve a Isolated Merchant's Shack, en el extremo oeste de Weeping Peninsula.",
+    "Cómpraselo al Isolated Merchant por 3.500 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
   }
  }
 }
