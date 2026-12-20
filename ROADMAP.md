@@ -18,6 +18,11 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Pines de objetos que caían en el castillo** (`tl-v222`, 2026-12-20). Un nombre corto dentro de otro largo ("Castle Morne"
+  dentro de "Castle Morne Rampart", "Stormhill" en "Stormhill Shack", "Altus Tunnel" en "Old Altus Tunnel"…) ponía un segundo pin
+  falso: 96 objetos lo tenían. Ahora solo cuenta el nombre largo. Abre el mapa con "Me faltan": el Crimson Amber Medallion ya no sale
+  en el pin de Castle Morne, solo en la gracia Castle Morne Rampart, y su texto explica dónde está esa gracia. **Mira**: el pin del
+  castillo y el de la gracia en Weeping Peninsula.
 - [ ] **Textos de "dónde se consigue" en español** (`tl-v221`, 2026-12-20). Con la web en español, abre el mapa con "Me faltan" y
   toca varios pines: cada objeto lleva ahora su texto en español (también los pines exactos de cofres y cadáveres, que antes no
   traían texto). Mira también la ficha (detalle de un objeto e Inventario → faltan) y la Guía. Los nombres de objetos, sitios

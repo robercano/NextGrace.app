@@ -36,6 +36,8 @@ for sid, e in DB.items():
     for rx, i in pat:
         if rx.search(loc):
             hits.append(i)
+            # blank the match so a shorter name inside it ("Castle Morne" in "Castle Morne Rampart") is not a second place
+            loc = rx.sub(lambda m: " " * len(m.group(0)), loc)
     if hits:
         stats["matched"] += 1
         spec = [i for i in hits if not places[i]["region"]]

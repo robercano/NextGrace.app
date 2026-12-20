@@ -256,8 +256,8 @@
   },
   "536871912": {
    "n": "Crimson Amber Medallion",
-   "en": "Starting keepsake option, or sold by the Nomadic Merchant at the Castle Morne Rampart grace (1,500 runes).",
-   "es": "Se puede elegir como recuerdo al crear el personaje, o lo vende el Nomadic Merchant de la gracia Castle Morne Rampart (1.500 runas).",
+   "en": "Starting keepsake option, or sold for 1,500 runes by the Nomadic Merchant next to the Castle Morne Rampart grace (beside a Spiritspring). That grace is not in the castle: it is on the main road down to Castle Morne, south of the Bridge of Sacrifice grace.",
+   "es": "Se puede elegir como recuerdo al crear el personaje, o lo vende por 1.500 runas el Nomadic Merchant que está junto a la gracia Castle Morne Rampart (al lado de un Spiritspring). Esa gracia no está en el castillo: está en el camino principal que baja hacia Castle Morne, al sur de la gracia Bridge of Sacrifice.",
    "status": "draft",
    "date": "2026-12-19"
   },
