@@ -326,6 +326,9 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad media
 
+- [ ] **Texto de Scorpion's Stinger** (`tl-v218`, 2026-12-20). Ficha del objeto: "It inside the small shrine" → "It is inside"
+  (la errata venía de la wiki; corregida con un override en data/overrides/locations.json para que no vuelva al re-descargar).
+
 - [ ] **Ansbach en Enir-Ilim** (datos, assets `2ae069a`, 2026-12-19, sin versión de la web). Progreso → Misiones de NPC →
   Sir Ansbach → paso "Reencontrarlo en Enir-Ilim": pasos numerados (gracia Divine Gate Front Staircase → bajar las escaleras,
   está junto al ascensor) y pin en esa gracia en la capa "Misiones" (tu marcador "ansbach" cae ahí; el MSB del juego lo pone
