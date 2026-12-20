@@ -38,6 +38,7 @@ a{color:var(--gold-2)}
 .item .sub{color:var(--fg-2);font-size:.95rem}
 .desc{white-space:pre-line;font-style:italic;color:var(--fg-2);margin:8px 0 0}
 .facts{padding-left:20px;margin:0}.facts li{margin:0 0 6px}
+.steps{padding-left:22px;margin:0 0 6px}.steps li{margin:0 0 6px}
 .src{color:var(--muted);font-size:.8rem;margin-top:6px}
 .wikitxt{margin-top:8px}.wikitxt summary{cursor:pointer;color:var(--muted);font-size:.85rem}
 .lorelist{display:flex;flex-wrap:wrap;gap:8px}.lorelist a{border:1px solid var(--line-2);padding:4px 10px;text-decoration:none;font-family:var(--display);font-size:.8rem;letter-spacing:.04em}
@@ -165,6 +166,8 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
     if (gd.event) facts.push(T("Lo da un evento del juego: un jefe, un cofre o una misión."));
     // own "where to get it" text (data/obtain.json, CC BY-SA 4.0): reviewed ones replace the wiki's; drafts only in draft mode
     let own = ((OBT && OBT.items) || {})[it.id];
+    // a text is a string, or an array of numbered steps (start at a grace, one action per step)
+    const ownHtml = t => Array.isArray(t) ? `<ol class="steps">${t.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : `<p>${esc(t)}</p>`;
     if (own && own.status !== "ok" && !DRAFT) own = null;
     const wikiHtml = e.loc ? `<p>${esc(I18N.loc(e.loc).replace(/\s+([.,;])/g, "$1").replace(/\s{2,}/g, " "))}</p><div class="src">${esc(I18N.loc(e.loc) !== e.loc ? T("Texto: eldenring.wiki.gg (CC BY-SA 4.0), traducido por Next Grace") : T("Texto: eldenring.wiki.gg (CC BY-SA 4.0)"))}${e.locd ? " · " + esc(T("(borrador generado por IA, sin verificar)")) : ""}</div>` : "";
     const h = has(it);
@@ -174,7 +177,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
       + (t.d ? `<p class="desc">${esc(t.d)}</p>` : "")
       + `</section><section><h2>${esc(T("Dónde se consigue"))}</h2>`
       + (facts.length ? `<ul class="facts">${facts.map(f => `<li>${f}</li>`).join("")}</ul>` : "")
-      + (own ? `<p>${esc(own[lang] || own.en)}</p><div class="src">${esc(T("Texto: Next Grace (CC BY-SA 4.0), comprobado con los datos del juego."))}${own.status !== "ok" ? ` <span class="tag">${esc(T("borrador"))}</span>` : ""}</div>`
+      + (own ? ownHtml(own[lang] || own.en) + `<div class="src">${esc(T("Texto: Next Grace (CC BY-SA 4.0), comprobado con los datos del juego."))}${own.status !== "ok" ? ` <span class="tag">${esc(T("borrador"))}</span>` : ""}</div>`
         + (e.loc && !e.locd ? `<details class="wikitxt"><summary>${esc(T("Texto de la wiki"))}</summary>${wikiHtml}</details>` : "")
         : e.loc ? wikiHtml : (facts.length ? "" : `<p class="muted">${esc(T("Sin datos todavía."))}</p>`))
       + `<p><a href="https://eldenring.wiki.gg/wiki/${encodeURIComponent(e.n.replace(/ /g, "_"))}" target="_blank" rel="noopener">${esc(T("Ver en la wiki"))}</a></p></section>`;

@@ -18,6 +18,12 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Guía: rutas paso a paso, lote 1 de armas** (`tl-v223`, 2026-12-20). Abre https://nextgrace.app/guide.html con el
+  modo «✎ Borradores» activado, filtra armas y mira de Alabaster Lord's Sword a Envoy's Horn (por orden alfabético; p. ej.
+  Brick Hammer, Blade of Calling, Bolt of Gransax, Carian Sorcery Sword, Cranial Vessel Candlestand). Cada una tiene pasos
+  numerados en español (y en inglés con `?lang=en`). **Mira**: si el formato en pasos te vale, si algún paso no cuadra con el
+  juego, y cuánto ha subido tu medidor de uso desde el 14 % para decidir el siguiente lote.
+
 - [ ] **Pines de objetos que caían en el castillo** (`tl-v222`, 2026-12-20). Un nombre corto dentro de otro largo ("Castle Morne"
   dentro de "Castle Morne Rampart", "Stormhill" en "Stormhill Shack", "Altus Tunnel" en "Old Altus Tunnel"…) ponía un segundo pin
   falso: 96 objetos lo tenían. Ahora solo cuenta el nombre largo. Abre el mapa con "Me faltan": el Crimson Amber Medallion ya no sale
@@ -672,6 +678,12 @@ from R2 under `/gamedata/`, like the icons):
   site in Spanish, `I18N.loc()` shows them in map popups (place and exact-spot ones: these now carry the text too), sheet
   item detail/inventory/Progress rows and the guide. Own reviewed texts (`data/obtain.json`) still win in the guide. When the
   monthly `locations` workflow changes a text, it falls back to English until re-translated (test warns under 95 %).
+- [~] Own step-by-step "where to get it" texts for every item, by batches (2026-12-20, Rob asked for a budget, then one batch
+  to measure his plan usage: 14 % before starting). Budget given: ~2,154 wiki texts left, ~0.10–0.15 $ each at API prices
+  (~250–350 $ all). Batch 1 done (tl-v223): 100 melee-weapon texts (alphabetical, Alabaster Lord's Sword → Envoy's Horn),
+  197 items with affinity variants, in `data/obtain.json` as numbered steps (`en`/`es` arrays, rendered as a list in
+  guide.html), status draft. Facts from the wiki.gg text + game data (pins → nearest grace, shops, lots); no Fextralife
+  lookups in this batch. Next batches wait for Rob's decision after measuring usage.
 - [~] Own guide / wiki built from the game data (proposal doc 2026-12-12). Decided by Rob on 2026-12-12: publishing option B
   (our text + the official item description on each item page, served from the bucket; no full dialogue transcripts),
   moving to C (full dialogue + search) later if all goes well; our own text under CC BY-SA 4.0 in the public repo; drafts
