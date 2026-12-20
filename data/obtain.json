@@ -3296,18 +3296,19 @@
    "n": "Carian Sorcery Sword",
    "en": [
     "Start at the Highroad Cross grace (Scadu Altus).",
-    "Go southwest into the river.",
+    "Go southwest down to the river and cross it to the other (western) bank: from this side you land on the wrong part of Castle Ensis.",
     "From the southern edge of the western riverbank, jump down onto a freestanding section of Castle Ensis.",
     "The chest is on top of that section (nearest grace: Castle Ensis Checkpoint)."
    ],
    "es": [
     "Empieza en la gracia Highroad Cross (Scadu Altus).",
-    "Ve al suroeste, al río.",
+    "Ve al suroeste hasta el río y crúzalo a la otra orilla (la oeste): desde este lado caes en otra parte de Castle Ensis.",
     "Desde el borde sur de la orilla oeste, salta a una sección suelta de Castle Ensis.",
     "El cofre está encima de esa sección (gracia más cercana: Castle Ensis Checkpoint)."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-20",
+   "note": "river crossing confirmed by Rob in game, 2026-12-20"
   },
   "14060000": {
    "n": "Celebrant's Cleaver",
