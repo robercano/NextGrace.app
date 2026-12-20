@@ -28,6 +28,8 @@ qué falló (eso abre el arreglo).
   Rampart Tower por el tejado del pilar roto (la de la wiki no llevaba allí).
 - [ ] **Guía: rutas paso a paso, hechizos** (`tl-v239`, 2026-12-20). 207 textos (211 objetos): todos los conjuros y hechizos.
   Sin texto propio: Magma Shot (texto de la wiki cortado) y Land of Shadow (no se obtiene). **Mira**: unos cuantos al azar.
+- [ ] **Guía: rutas paso a paso, Ashes of War** (`tl-v240`, 2026-12-20). 114 textos (229 objetos, con las variantes): todas las
+  Ashes of War, con un último paso para duplicarlas con Hewg. **Mira**: unas cuantas al azar en el modo borrador.
 - [ ] **Guía: rutas paso a paso, escudos y armas a distancia** (`tl-v238`, 2026-12-20). 150 textos (231 objetos): arcos,
   ballestas, bastones, sellos, escudos y antorchas. Sin texto propio aún: Dueling Shield y Verdigris Greatshield (texto de la
   wiki cortado) y Silver Grooved Shield (datos de la wiki dudosos). **Mira**: unas cuantas al azar en modo borradores.
@@ -759,7 +761,8 @@ from R2 under `/gamedata/`, like the icons):
   Batch 3 done (tl-v236): rest of the melee weapons, 136 texts / 185 items (Sword of Milos skipped: truncated wiki text).
   Batch 4 done (tl-v238): shields, ranged weapons, catalysts and torches, 150 texts / 231 items (skipped: Dueling
   Shield, Verdigris Greatshield, Silver Grooved Shield). Rob's meter: 16 % after batches 1–3. Batch 5 done (tl-v239): sorceries + incantations,
-  207 texts / 211 items (skipped Magma Shot, Land of Shadow). Next: ashes of war, armour by set, key items.
+  207 texts / 211 items (skipped Magma Shot, Land of Shadow). Batch 6 done (tl-v240): all ashes of war, 114 texts / 229 items.
+  Next: armour by set, key items.
 - [~] Own guide / wiki built from the game data (proposal doc 2026-12-12). Decided by Rob on 2026-12-12: publishing option B
   (our text + the official item description on each item page, served from the bucket; no full dialogue transcripts),
   moving to C (full dialogue + search) later if all goes well; our own text under CC BY-SA 4.0 in the public repo; drafts
