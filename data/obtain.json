@@ -594,20 +594,21 @@
    "n": "Haligdrake Talisman +1",
    "en": [
     "Travel to the Leyndell Catacombs grace (under Leyndell).",
-    "Take the elevator on the southeast side up to a room with three spirit crossbowmen.",
+    "Leave the grace room by the southeast exit (the northwest one leads to the boss) and turn right: the elevator is there. Ride it up to a room with three spirit crossbowmen.",
     "Under the arch next to the stairs there is an illusory wall: hit it.",
     "Behind it, hit the wall on the left: it is a second illusory wall.",
     "The corpse is behind it, next to a Spirit-Caller Snail: take the talisman."
    ],
    "es": [
     "Viaja a la gracia Leyndell Catacombs (bajo Leyndell).",
-    "Coge el ascensor del lado sureste y sube a una sala con tres ballesteros espectrales.",
+    "Sal de la sala de la gracia por la salida sureste (la noroeste lleva al jefe) y gira a la derecha: ahí está el ascensor. Súbelo hasta una sala con tres ballesteros espectrales.",
     "Bajo el arco junto a las escaleras hay un muro ilusorio: golpéalo.",
     "Detrás, golpea la pared de la izquierda: es un segundo muro ilusorio.",
     "El cadáver está detrás, junto a un Spirit-Caller Snail: coge el talismán."
    ],
-   "status": "draft",
-   "date": "2026-12-20"
+   "status": "ok",
+   "date": "2026-12-20",
+   "note": "route confirmed by Rob in game, 2026-12-20"
   },
   "536874954": {
    "n": "Haligdrake Talisman +2",
