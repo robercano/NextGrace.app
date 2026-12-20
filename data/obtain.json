@@ -927,10 +927,22 @@
   },
   "536875002": {
    "n": "Ritual Shield Talisman",
-   "en": "Leyndell, Royal Capital: corpse in front of the colosseum, south side of the city.",
-   "es": "Leyndell, Royal Capital: cadáver delante del coliseo, en el sur de la ciudad.",
+   "en": [
+    "Travel to the West Capital Rampart grace (Leyndell, Royal Capital).",
+    "Follow the marble stairway heading south-southwest.",
+    "On the way you pass a Valiant Gargoyle, next to a Golden Seed.",
+    "Climb the stairs toward the giant colosseum (Royal Colosseum).",
+    "The corpse is at the top of the hill, in front of the colosseum door: take the talisman."
+   ],
+   "es": [
+    "Viaja a la gracia West Capital Rampart (Leyndell, Royal Capital).",
+    "Sigue la escalinata de mármol hacia el sur-suroeste.",
+    "Por el camino pasas junto a un Valiant Gargoyle, al lado de una Golden Seed.",
+    "Sube las escaleras hacia el enorme coliseo (Royal Colosseum).",
+    "El cadáver está en lo alto de la colina, delante de la puerta del coliseo: coge el talismán."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-20"
   },
   "536872962": {
    "n": "Ritual Sword Talisman",
