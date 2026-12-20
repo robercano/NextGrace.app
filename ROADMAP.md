@@ -18,6 +18,11 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Objetos del mapa en su sitio exacto** (`tl-v220`, 2026-12-20). Abre el mapa con "Me faltan": el Dragoncrest Shield
+  Talisman y el Cinquedea salen ahora encima de tus dos marcadores de la cornisa de Bestial Sanctum (el talismán a ~3 px, el
+  Cinquedea a ~11 px), no en el pin de Bestial Sanctum, y el Lance Talisman a ~12 px de tu marcador del norte de Stormhill. Lo mismo para casi todos los objetos de cofres, cadáveres y suelo:
+  antes solo 130 de 3.672 tenían pin exacto (ids con la tabla de categorías vieja), ahora 3.660. **Mira**: dos o tres zonas
+  que conozcas bien (p. ej. Limgrave y Caelid) y dime si algún pin cae en un sitio raro o si se ve demasiado cargado.
 - [ ] **Filtrar "Me faltan" por tipo** (`tl-v219`, 2026-12-20). En el mapa, con "Me faltan" activo sale una fila de chips debajo:
   Todos, Armas, Escudos, Armadura, Talismanes, Cenizas de guerra, Cenizas de espíritu, Hechizos, Objetos clave, cada uno con
   cuántos te faltan en esa capa. Toca uno (o varios) y solo quedan los pines y las líneas de popup de esos tipos; "Todos" lo
@@ -492,6 +497,12 @@ from R2 under `/gamedata/`, like the icons):
    The map keeps the place-based markers (wiki location text) for every item no treasure covers (boss drops, shops, maps
    without calibration), so nothing disappears when `pickups_pos.json` is published. Pending: anchors for the legacy dungeons
    and underground frames (same as the graces), lots outside `ItemLotParam_map` (`ItemLotParam_enemy`?).
+   **20 Dec 2026 (`tl-v220`)**: the published `pickups_pos.json` still carried the pre-12-Dec category table (weapons as armour,
+   talismans as goods…), so only 130 of 3,672 ids matched `items.json` and the map fell back to the wiki place for the rest
+   (found with Rob's markers for the Dragoncrest Shield Talisman and the Cinquedea: the game positions were right).
+   `calibrate_map.py --fix-ids` rewrote the ids (3,660 match), and `calibrate_map.py` now does it to a stale
+   `pickups_world.json` too; `itemguide.json` regenerated (items with spots 692 → 916). Still to do on Hoppie: rerun
+   `pickups_from_msb.py` so `pickups_world.json` itself is current.
 3. [ ] **Full equipment params** (`EquipParamWeapon`, `ReinforceParamWeapon`, `CalcCorrectGraph`, `AttackElementCorrectParam`,
    `EquipParamProtector`, `EquipParamAccessory`, `Magic`): exact requirements and scaling for everything incl. DLC, and a real
    attack-rating calculator for the smithing planner and the advisor. Site side done: `tools/game/equip_from_params.py` reads

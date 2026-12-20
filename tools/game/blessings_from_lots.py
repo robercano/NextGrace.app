@@ -89,7 +89,7 @@ def main():
     placed = {}
     for p in picks:
         for it in p["items"]:
-            if it["id"] in ITEMS: placed.setdefault(p["flag"], []).append(p)
+            if it["id"] - GOODS in ITEMS: placed.setdefault(p["flag"], []).append(p)  # goods ids carry the 0x40000000 offset (raw before the 20 Dec 2026 id fix)
     out, seen = [], set()
     for kind in ("map", "enemy"):
         for lot, row in lots[kind].items():

@@ -43,7 +43,9 @@ there (`functions/_icons.js`). Only `data/overrides/map_anchors.json` (hand-made
 2. Smithbox → *Param Editor* → `ItemLotParam_map` → *Export* → *CSV* → *All rows* → `ItemLotParam_map.csv`.
 3. `py tools\game\pickups_from_msb.py "C:\...\ELDEN RING\Game\map\mapstudio" ItemLotParam_map.csv` → `gamedata/pickups_world.json`
    (every treasure: map, position, lot, flag, items).
-4. `py tools\game\calibrate_map.py` again → `gamedata/pickups_pos.json`.
+4. `py tools\game\calibrate_map.py` again → `gamedata/pickups_pos.json`. It checks the item ids against `data/items.json` and
+   rewrites them if `pickups_world.json` comes from the pre-12-Dec-2026 script (wrong `lotItemCategory` table). Only the ids of an
+   already published `pickups_pos.json`: `python tools/game/calibrate_map.py --fix-ids` (runs in the cloud).
 5. Commit and push `gamedata/` in `nextgrace-assets`. The site then pins missing items at their exact spot and tells picked-up ones apart by their flag.
 
 Bosses: `py tools\game\bosses_from_msb.py "C:\...\ELDEN RING\Game\map\mapstudio"` (after `events_from_emevd.py`, whose

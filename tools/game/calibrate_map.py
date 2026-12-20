@@ -12,6 +12,7 @@ its own map), so they need no anchors of their own. Frames without enough anchor
 their graces and treasures go to the wiki pin of the place's entrance when one of its graces has a pin ("entrance" in the output).
 
   python tools/game/calibrate_map.py            # prints the fit quality per frame and writes the outputs
+  python tools/game/calibrate_map.py --fix-ids  # only rewrites the item ids of an existing gamedata/pickups_pos.json (see fix_item_ids)
 """
 import json, os, sys
 
@@ -103,8 +104,32 @@ def lstsq3(rows, ys):
                 f = m[r][c] / m[c][c]; m[r] = [m[r][k] - f * m[c][k] for k in range(4)]
     return [m[i][3] / m[i][i] for i in range(3)]
 
+# pickups_world.json written by pickups_from_msb.py before 12 Dec 2026 used a shifted lotItemCategory table (1 weapon, 2 armour,
+# 3 talisman, 4 goods), so only ~4% of the ids matched data/items.json and the map put the rest at the wiki's place (Rob's markers for
+# the Dragoncrest Shield Talisman and the Cinquedea, 20 Dec 2026). OLD_TO_NEW maps that old id offset to the right one.
+OLD_TO_NEW = {0x0: 0x40000000, 0x1: 0x00000000, 0x2: 0x10000000, 0x4: 0x20000000, 0x8: 0x80000000}
+
+def fix_item_ids(pickups, label):
+    """Rewrites the item ids of pickups in place when they follow the old category table (decided by which table matches more
+    ids of data/items.json). Returns True when it changed them."""
+    db = load("data/items.json")["items"]; ids = [x["id"] for p in pickups for x in p.get("items", [])]
+    def new(i): return OLD_TO_NEW.get(i >> 28, i & 0xF0000000) + (i & 0x0FFFFFFF)
+    now, old = sum(str(i) in db for i in ids), sum(str(new(i)) in db for i in ids)
+    print(f"{label}: {now}/{len(ids)} item ids match data/items.json as they are, {old} with the pre-12-Dec category fix")
+    if old <= now: return False
+    for p in pickups:
+        for x in p.get("items", []): x["id"] = new(x["id"])
+    print(f"{label}: ids rewritten (old lotItemCategory table); rerun pickups_from_msb.py on the PC to refresh pickups_world.json")
+    return True
+
 def main():
+    if "--fix-ids" in sys.argv:
+        pos = load("gamedata/pickups_pos.json")
+        if pos and fix_item_ids(pos["pickups"], "pickups_pos.json"):
+            with open(os.path.join(OUT, "pickups_pos.json"), "w", encoding="utf-8") as f: json.dump(pos, f, ensure_ascii=False, indent=0)
+        return
     graces = load("gamedata/graces_world.json"); pickups = load("gamedata/pickups_world.json", []); bosses = load("gamedata/bosses_world.json", [])
+    fix_item_ids(pickups, "pickups_world.json")
     CONV.update(load_conv(load("gamedata/legacy_conv_world.json", [])))
     print(f"{len(CONV)} legacy maps projected onto the overworld (WorldMapLegacyConvParam)" if CONV else
           "no gamedata/legacy_conv_world.json: legacy dungeons need their own anchors (see graces_from_param.py)")
