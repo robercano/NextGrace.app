@@ -228,10 +228,25 @@
   },
   "536873092": {
    "n": "Claw Talisman",
-   "en": "Stormveil Castle: corpse on a watchtower roof. From the Rampart Tower grace, south door, spiral stairs up, then around the outer walkway to the roof.",
-   "es": "Stormveil Castle: cadáver en el tejado de una atalaya. Desde la gracia Rampart Tower, puerta sur, escalera de caracol arriba y luego por el pasillo exterior hasta el tejado.",
-   "status": "draft",
-   "date": "2026-12-19"
+   "en": [
+    "Start at the Rampart Tower grace (Stormveil Castle) and go out through the door that leads outside.",
+    "Look right and drop down onto the rooftop with a broken pillar.",
+    "Get onto the pillar, climb it and jump to the small ledge nearest to it.",
+    "Follow that ledge around the building to a ladder at the corner.",
+    "Watch out for the ambush: three enemies on a raised platform to your left and one playing dead on your right.",
+    "Climb the ladder: there are hawks at the top, and the talisman is on the corpse in the right-hand corner."
+   ],
+   "es": [
+    "Empieza en la gracia Rampart Tower (Stormveil Castle) y sal por la puerta que da al exterior.",
+    "Mira a la derecha y déjate caer al tejado con un pilar roto.",
+    "Súbete al pilar y salta a la cornisa pequeña más cercana.",
+    "Sigue esa cornisa rodeando el edificio hasta una escalera de mano en la esquina.",
+    "Cuidado con la emboscada: tres enemigos en una plataforma elevada a la izquierda y otro haciéndose el muerto a la derecha.",
+    "Sube la escalera: arriba hay halcones, y el talismán está en el cadáver de la esquina de la derecha."
+   ],
+   "status": "ok",
+   "date": "2026-12-20",
+   "note": "route confirmed by Rob in game, 2026-12-20"
   },
   "536873122": {
    "n": "Companion Jar",
@@ -9184,6 +9199,3581 @@
    "es": [
     "Ve a Isolated Merchant's Shack, en el extremo oeste de Weeping Peninsula.",
     "Cómpraselo al Isolated Merchant por 3.500 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33200000": {
+   "n": "Academy Glintstone Staff",
+   "en": [
+    "Option 1: Thops (Church of Irith, Liurnia). Kill him there, or finish his questline: then his body is in the Academy of Raya Lucaria, just before the Schoolhouse Classroom grace.",
+    "Option 2: 2% drop from Glintstone Sorcerers (not the Lazuli ones) in Liurnia, Caelid and Mt. Gelmir."
+   ],
+   "es": [
+    "Opción 1: Thops (Church of Irith, Liurnia). Mátalo allí, o termina su misión: entonces su cuerpo está en la Academy of Raya Lucaria, justo antes de la gracia Schoolhouse Classroom.",
+    "Opción 2: 2 % de los Glintstone Sorcerers (no los Lazuli) de Liurnia, Caelid y Mt. Gelmir."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "41010000": {
+   "n": "Albinauric Bow",
+   "en": [
+    "4% drop from Albinauric Archers (on wolves or not), Consecrated Snowfield.",
+    "Start at the Ordina, Liturgical Town grace.",
+    "Just south and southeast of it, three archers sit on top of small cliffs. Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 4 % el Albinauric Archer (a lomos de lobo o no), Consecrated Snowfield.",
+    "Empieza en la gracia Ordina, Liturgical Town.",
+    "Justo al sur y sureste hay tres arqueros sentados en lo alto de unos acantilados pequeños. Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33190000": {
+   "n": "Albinauric Staff",
+   "en": [
+    "Volcano Manor: start at the Guest Hall grace.",
+    "Get onto the roof of that building.",
+    "Facing the main entrance on the second floor, the balcony is to the right of the building: jump down onto it.",
+    "The room behind it (third floor) has an Omenkiller: the staff and the Albinauric Mask are there."
+   ],
+   "es": [
+    "Volcano Manor: empieza en la gracia Guest Hall.",
+    "Sube al tejado de ese edificio.",
+    "Mirando a la entrada principal del segundo piso, el balcón está a la derecha del edificio: salta a él.",
+    "La sala de detrás (tercer piso) tiene un Omenkiller: allí están el bastón y la Albinauric Mask."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "41510000": {
+   "n": "Ansbach's Longbow",
+   "en": [
+    "Realm of Shadow (DLC): give Sir Ansbach the Secret Rite Scroll.",
+    "Either help Leda invade Hornsent, or skip that invasion by challenging Messmer the Impaler.",
+    "Before burning the Sealing Tree, go to the first floor of the Specimen Storehouse and help Ansbach or Leda in their fight.",
+    "You get the longbow."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): dale a Sir Ansbach el Secret Rite Scroll.",
+    "O ayudas a Leda a invadir a Hornsent, o te saltas esa invasión enfrentándote a Messmer the Impaler.",
+    "Antes de quemar el Sealing Tree, ve al primer piso del Specimen Storehouse y ayuda a Ansbach o a Leda en su combate.",
+    "Recibes el arco."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "43080000": {
+   "n": "Arbalest",
+   "en": [
+    "Stormveil Castle: start at the Rampart Tower grace. You need 1 Stonesword Key.",
+    "Drop down and go into the room with a fog wall that opens with a Stonesword Key.",
+    "Leave that room, turn right and climb the ladder on the wall.",
+    "Follow the path and climb another ladder: the crossbow is up there, near the enemies firing an explosive ballista."
+   ],
+   "es": [
+    "Stormveil Castle: empieza en la gracia Rampart Tower. Necesitas 1 Stonesword Key.",
+    "Déjate caer y entra en la sala con un muro de niebla que se abre con una Stonesword Key.",
+    "Sal de esa sala, gira a la derecha y sube la escalera de mano de la pared.",
+    "Sigue el camino y sube otra escalera de mano: la ballesta está arriba, cerca de los enemigos de la balista explosiva."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33130000": {
+   "n": "Astrologer's Staff",
+   "en": [
+    "Starting weapon of the Astrologer class.",
+    "Otherwise go to the Liurnia Lake Shore grace: the Nomadic Merchant is there.",
+    "Buy it for 800 runes (only one)."
+   ],
+   "es": [
+    "Arma inicial del Astrólogo.",
+    "Si no, ve a la gracia Liurnia Lake Shore: allí está el Nomadic Merchant.",
+    "Cómpralo por 800 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33230000": {
+   "n": "Azur's Glintstone Staff",
+   "en": [
+    "Start at the Debate Parlor grace (Academy of Raya Lucaria).",
+    "Go outside to the left until you meet two Glintstone Sorcerers.",
+    "Jump down onto the stairs next to them and keep going forward until you can jump onto the rooftops.",
+    "Cross the rooftops to the Church of the Cuckoo: the staff is in a secluded room on its highest level."
+   ],
+   "es": [
+    "Empieza en la gracia Debate Parlor (Academy of Raya Lucaria).",
+    "Sal a la izquierda hasta encontrar a dos Glintstone Sorcerers.",
+    "Salta a la escalera de al lado y sigue de frente hasta poder saltar a los tejados.",
+    "Cruza los tejados hasta la Church of the Cuckoo: el bastón está en una sala apartada en su nivel más alto."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "41070000": {
+   "n": "Black Bow",
+   "en": [
+    "Start at the Avenue Balcony grace (Leyndell, Royal Capital).",
+    "Go down the stairs and jump over the railing on your right.",
+    "Climb the series of stairs to the northeast up onto the rooftops of lower Leyndell.",
+    "The bow is on a corpse on a southwestern roof."
+   ],
+   "es": [
+    "Empieza en la gracia Avenue Balcony (Leyndell, Royal Capital).",
+    "Baja las escaleras y salta la barandilla de tu derecha.",
+    "Sube la serie de escaleras del noreste hasta los tejados de la parte baja de Leyndell.",
+    "El arco está en un cadáver en un tejado del suroeste."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "40500000": {
+   "n": "Bone Bow",
+   "en": [
+    "Belurat, Tower Settlement (Realm of Shadow): start at the Stagefront grace.",
+    "Go to the tower with the spiral staircase at the northwestern edge of the settlement.",
+    "Go down to its bottom floor: two giant Spider Scorpions guard the bow."
+   ],
+   "es": [
+    "Belurat, Tower Settlement (Reino de las Sombras): empieza en la gracia Stagefront.",
+    "Ve a la torre de la escalera de caracol, en el borde noroeste del asentamiento.",
+    "Baja a su planta más baja: dos escorpiones araña gigantes vigilan el arco."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33170000": {
+   "n": "Carian Glintblade Staff",
+   "en": [
+    "Southeastern Liurnia: go to the Highway Lookout Tower (northeast of Laskyar Ruins, south of an Artist's Shack).",
+    "Climb to the top of the tower: the staff is there."
+   ],
+   "es": [
+    "Sureste de Liurnia: ve a Highway Lookout Tower (al noreste de Laskyar Ruins, al sur de una Artist's Shack).",
+    "Sube a lo alto de la torre: el bastón está allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33210000": {
+   "n": "Carian Glintstone Staff",
+   "en": [
+    "Go to the Carian Study Hall (Liurnia) in its normal (not inverted) state.",
+    "Just before the elevator to the second floor, the staff is on a small pedestal."
+   ],
+   "es": [
+    "Ve a Carian Study Hall (Liurnia) en su estado normal (no invertido).",
+    "Justo antes del ascensor al segundo piso, el bastón está en un pedestal pequeño."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33090000": {
+   "n": "Carian Regal Scepter",
+   "en": [
+    "Defeat Rennala, Queen of the Full Moon to get the Remembrance of the Full Moon Queen.",
+    "Go to Roundtable Hold and talk to Finger Reader Enia.",
+    "Trade the remembrance for the scepter (or duplicate it at a Wandering Mausoleum; one per playthrough either way)."
+   ],
+   "es": [
+    "Derrota a Rennala, Queen of the Full Moon para conseguir el Remembrance of the Full Moon Queen.",
+    "Ve a Roundtable Hold y habla con Finger Reader Enia.",
+    "Cambia el recuerdo por el cetro (o duplícalo en un Wandering Mausoleum; solo una por partida)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "34040000": {
+   "n": "Clawmark Seal",
+   "en": [
+    "Go to the Bestial Sanctum (Dragonbarrow, Caelid) and talk to Gurranq, Beast Clergyman.",
+    "Give him 1 Deathroot: he gives you the seal."
+   ],
+   "es": [
+    "Ve al Bestial Sanctum (Dragonbarrow, Caelid) y habla con Gurranq, Beast Clergyman.",
+    "Dale 1 Deathroot: te da el sello."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "40050000": {
+   "n": "Composite Bow",
+   "en": [
+    "Northern Liurnia: go to Bellum Church.",
+    "Just north of it, down an incline, is a Nomadic Merchant.",
+    "Buy it for 3,500 runes (only one)."
+   ],
+   "es": [
+    "Norte de Liurnia: ve a Bellum Church.",
+    "Justo al norte, bajando una pendiente, hay un Nomadic Merchant.",
+    "Cómpralo por 3.500 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "43110000": {
+   "n": "Crepus's Black-Key Crossbow",
+   "en": [
+    "Roundtable Hold. You need 1 Stonesword Key.",
+    "In the eastern wing, go past Smithing Master Hewg and down a flight of stairs, then turn around.",
+    "Open the fog wall with the key: the crossbow is in the chest behind it, with 20 Black-Key Bolts."
+   ],
+   "es": [
+    "Roundtable Hold. Necesitas 1 Stonesword Key.",
+    "En el ala este, pasa a Smithing Master Hewg y baja un tramo de escaleras; luego date la vuelta.",
+    "Abre el muro de niebla con la llave: la ballesta está en el cofre de detrás, con 20 Black-Key Bolts."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33040000": {
+   "n": "Crystal Staff",
+   "en": [
+    "Academy Crystal Cave (Liurnia). You need 2 Stonesword Keys to get in.",
+    "Go to the room with the Battlemage and the boss fog wall.",
+    "Just after the door into that room, on your left, is an illusory wall: hit it.",
+    "Behind it, the chest on a raised platform holds the staff."
+   ],
+   "es": [
+    "Academy Crystal Cave (Liurnia). Necesitas 2 Stonesword Keys para entrar.",
+    "Ve a la sala con el Battlemage y la niebla del jefe.",
+    "Justo después de la puerta de esa sala, a tu izquierda, hay un muro ilusorio: golpéalo.",
+    "Detrás, el cofre sobre una plataforma elevada tiene el bastón."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33060000": {
+   "n": "Demi-Human Queen's Staff",
+   "en": [
+    "Go to the Demi-Human Forest Ruins (Weeping Peninsula).",
+    "Defeat the Demi-Human Queen there: she always drops the staff."
+   ],
+   "es": [
+    "Ve a Demi-Human Forest Ruins (Weeping Peninsula).",
+    "Derrota a la Demi-Human Queen: siempre suelta el bastón."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33120000": {
+   "n": "Digger's Staff",
+   "en": [
+    "2% drop from Glintstone Miners (normal or carrying sacks).",
+    "Earliest: Sellia Crystal Tunnel (Caelid). Best: Raya Lucaria Crystal Tunnel (Liurnia), full of them.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 2 % el Glintstone Miner (normal o con saco).",
+    "Lo antes posible: Sellia Crystal Tunnel (Caelid). Lo mejor: Raya Lucaria Crystal Tunnel (Liurnia), lleno de ellos.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "34080000": {
+   "n": "Dragon Communion Seal",
+   "en": [
+    "Start at the Stranded Graveyard grace and go into the Fringefolk Hero's Grave.",
+    "Go down the first two ramps.",
+    "At the split, go right and up another two ramps.",
+    "A spectral Banished Knight waits in a small room at the end (tough early): it always drops the seal."
+   ],
+   "es": [
+    "Empieza en la gracia Stranded Graveyard y entra en Fringefolk Hero's Grave.",
+    "Baja las dos primeras rampas.",
+    "En la bifurcación, ve a la derecha y sube otras dos rampas.",
+    "Al final, en una sala pequeña, hay un Banished Knight espectral (duro al principio): siempre suelta el sello."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "34500000": {
+   "n": "Dryleaf Seal",
+   "en": [
+    "Realm of Shadow (DLC): start at the Recluses' River Downstream grace.",
+    "Head north along the river.",
+    "The seal is on one of the cliffs facing the river."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): empieza en la gracia Recluses' River Downstream.",
+    "Ve al norte siguiendo el río.",
+    "El sello está en uno de los acantilados que dan al río."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "41030000": {
+   "n": "Erdtree Bow",
+   "en": [
+    "Start at the Erdtree Sanctuary grace (Leyndell).",
+    "Get onto the rooftops of the Erdtree Sanctuary by climbing up a root.",
+    "Drop down on the side and go in through a window.",
+    "The bow is in the chest inside."
+   ],
+   "es": [
+    "Empieza en la gracia Erdtree Sanctuary (Leyndell).",
+    "Sube a los tejados de Erdtree Sanctuary trepando por una raíz.",
+    "Déjate caer por el lateral y entra por una ventana.",
+    "El arco está en el cofre de dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "42030000": {
+   "n": "Erdtree Greatbow",
+   "en": [
+    "Fringefolk Hero's Grave (Limgrave). You need a bow or crossbow and some ammunition.",
+    "Along the chariot's path there are three huge urns hanging above.",
+    "When the chariot turns around (the screen shakes and rumbles), shoot an urn so it falls on it.",
+    "Destroying the chariot gives you the greatbow and 10 Great Arrows."
+   ],
+   "es": [
+    "Fringefolk Hero's Grave (Limgrave). Necesitas un arco o ballesta y munición.",
+    "En el camino del carro hay tres urnas enormes colgadas.",
+    "Cuando el carro da la vuelta (la pantalla tiembla y retumba), dispara a una urna para que le caiga encima.",
+    "Al destruir el carro recibes el gran arco y 10 Great Arrows."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "34070000": {
+   "n": "Erdtree Seal",
+   "en": [
+    "Volcano Manor: start at the Prison Town Church grace.",
+    "Just northwest of it there is an open cell, with an Omenkiller nearby.",
+    "The seal is inside that cell."
+   ],
+   "es": [
+    "Volcano Manor: empieza en la gracia Prison Town Church.",
+    "Justo al noroeste hay una celda abierta, con un Omenkiller cerca.",
+    "El sello está dentro de esa celda."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "34000000": {
+   "n": "Finger Seal",
+   "en": [
+    "Starting weapon of the Prophet and Confessor classes.",
+    "Otherwise buy it from the Twin Maiden Husks (Roundtable Hold) for 800 runes."
+   ],
+   "es": [
+    "Arma inicial del Profeta y del Confesor.",
+    "Si no, cómpraselo a las Twin Maiden Husks (Roundtable Hold) por 800 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "34510000": {
+   "n": "Fire Knight's Seal",
+   "en": [
+    "Realm of Shadow (DLC): drain the water from the Shadow Keep, Church District.",
+    "Go into the largest church in the district.",
+    "Wego, Fire Knight Elder guards it with putrid corpse summons.",
+    "The seal is on the floor behind the headless statue of Marika."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): vacía el agua de Shadow Keep, Church District.",
+    "Entra en la iglesia más grande del distrito.",
+    "La vigila Wego, Fire Knight Elder, con cadáveres pútridos invocados.",
+    "El sello está en el suelo detrás de la estatua decapitada de Marika."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "34090000": {
+   "n": "Frenzied Flame Seal",
+   "en": [
+    "Follow Lightseeker Hyetta's questline.",
+    "In the Subterranean Shunning-Grounds, accept the blessing of the Three Fingers.",
+    "Touch Hyetta afterwards: you get the seal."
+   ],
+   "es": [
+    "Sigue la misión de Lightseeker Hyetta.",
+    "En Subterranean Shunning-Grounds, acepta la bendición de los Three Fingers.",
+    "Después toca a Hyetta: recibes el sello."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "43060000": {
+   "n": "Full Moon Crossbow",
+   "en": [
+    "Academy of Raya Lucaria: get onto the rooftops.",
+    "Climb up a tower on the rooftops.",
+    "The crossbow is in the chest up there."
+   ],
+   "es": [
+    "Academy of Raya Lucaria: sube a los tejados.",
+    "Sube a una torre de los tejados.",
+    "La ballesta está en el cofre de arriba."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33050000": {
+   "n": "Gelmir Glintstone Staff",
+   "en": [
+    "Volcano Manor: go to the throne at the end, right before Rykard's teleporter.",
+    "Kill the egg-headed Man-Serpent near the throne (11% drop).",
+    "Rest and repeat until it drops."
+   ],
+   "es": [
+    "Volcano Manor: ve al trono del final, justo antes del teletransporte a Rykard.",
+    "Mata al Man-Serpent con cabeza de huevo junto al trono (11 %).",
+    "Descansa y repite hasta que caiga."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "34020000": {
+   "n": "Giant's Seal",
+   "en": [
+    "Go into Giant-Conquering Hero's Grave (Mountaintops of the Giants).",
+    "Take the elevator down, then send it back up.",
+    "Pull the elevator's lever and ride down another floor in the hidden compartment.",
+    "Climb the ladder on the left to a room with a Fire Prelate: the seal is in the chest there."
+   ],
+   "es": [
+    "Entra en Giant-Conquering Hero's Grave (Mountaintops of the Giants).",
+    "Baja en el ascensor y luego mándalo arriba.",
+    "Tira de la palanca del ascensor y baja otro piso en el compartimento oculto.",
+    "Sube la escalera de mano de la izquierda a una sala con un Fire Prelate: el sello está en el cofre."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33000000": {
+   "n": "Glintstone Staff",
+   "en": [
+    "Starting weapon of the Prisoner class.",
+    "Otherwise go to Waypoint Ruins (Limgrave), just west of the graveyard with wolves.",
+    "Just south of the ruins, kill the Sorcerer Noble: he drops it once."
+   ],
+   "es": [
+    "Arma inicial del Prisionero.",
+    "Si no, ve a Waypoint Ruins (Limgrave), justo al oeste del cementerio con lobos.",
+    "Justo al sur de las ruinas, mata al Sorcerer Noble: lo suelta una vez."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "34010000": {
+   "n": "Godslayer's Seal",
+   "en": [
+    "Stormveil Castle. You need 1 Stonesword Key.",
+    "Coming in through the main gate, reach the courtyard just before the Liftside Chamber grace.",
+    "On your left is a cellar entrance guarded by four rats.",
+    "Open its fog wall with the key: the seal is in the chest behind."
+   ],
+   "es": [
+    "Stormveil Castle. Necesitas 1 Stonesword Key.",
+    "Entrando por la puerta principal, llega al patio justo antes de la gracia Liftside Chamber.",
+    "A la izquierda hay una entrada a un sótano vigilada por cuatro ratas.",
+    "Abre su muro de niebla con la llave: el sello está en el cofre de detrás."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "34060000": {
+   "n": "Golden Order Seal",
+   "en": [
+    "Start at the Minor Erdtree Church grace (Capital Outskirts, southwest of Leyndell).",
+    "Go into the church: the seal is at the tree inside."
+   ],
+   "es": [
+    "Empieza en la gracia Minor Erdtree Church (Capital Outskirts, al suroeste de Leyndell).",
+    "Entra en la iglesia: el sello está junto al árbol de dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "42010000": {
+   "n": "Golem Greatbow",
+   "en": [
+    "10% drop from Guardian Golems that wield it (5% from the ones that don't respawn), in many regions from the Weeping Peninsula to Scadu Altus.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 10 % el Guardian Golem que lo lleva (5 % los que no reaparecen), en muchas regiones, de Weeping Peninsula a Scadu Altus.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "34030000": {
+   "n": "Gravel Stone Seal",
+   "en": [
+    "Leyndell, Royal Capital: go to the front gate of the Fortified Manor.",
+    "Standing outside the gate, a spear-wielding Leyndell Knight is just to your left.",
+    "Kill it: it always drops the seal."
+   ],
+   "es": [
+    "Leyndell, Royal Capital: ve a la puerta principal de Fortified Manor.",
+    "Fuera de la puerta, justo a tu izquierda hay un Leyndell Knight con lanza.",
+    "Mátalo: siempre suelta el sello."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "42040000": {
+   "n": "Greatbow",
+   "en": [
+    "Go to the Highway Lookout Tower in northern Altus Plateau, on the border with the Capital Outskirts.",
+    "Climb to the top: the greatbow is in the chest.",
+    "Also a random drop from soldiers with greatbows."
+   ],
+   "es": [
+    "Ve a Highway Lookout Tower, al norte de Altus Plateau, en la frontera con Capital Outskirts.",
+    "Sube a lo alto: el gran arco está en el cofre.",
+    "También lo sueltan a veces los soldados con gran arco."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "44000000": {
+   "n": "Hand Ballista",
+   "en": [
+    "Go to the Forest Lookout Tower (Weeping Peninsula, southwest of the Bridge of Sacrifice).",
+    "Climb to the top: the ballista is in the chest."
+   ],
+   "es": [
+    "Ve a Forest Lookout Tower (Weeping Peninsula, al suroeste del Bridge of Sacrifice).",
+    "Sube a lo alto: la balista está en el cofre."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "40030000": {
+   "n": "Harp Bow",
+   "en": [
+    "First examine the \"Champion's Song\" painting, just inside the northeastern part of the wall around Shaded Castle.",
+    "Then go to the top of the cliff east of Sainted Hero's Grave (Altus Plateau).",
+    "The bow is your reward there."
+   ],
+   "es": [
+    "Primero mira el cuadro «Champion's Song», justo dentro de la parte noreste de la muralla de Shaded Castle.",
+    "Luego ve a lo alto del acantilado al este de Sainted Hero's Grave (Altus Plateau).",
+    "El arco es la recompensa que aparece allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "43030000": {
+   "n": "Heavy Crossbow",
+   "en": [
+    "2% drop from soldiers with crossbows (Godrick, Raya Lucaria, Radahn, Mausoleum, Leyndell, Haligtree and Messmer soldiers).",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 2 % los soldados con ballesta (de Godrick, Raya Lucaria, Radahn, mausoleo, Leyndell, Haligtree y Messmer).",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "41020000": {
+   "n": "Horn Bow",
+   "en": [
+    "Siofra River: start at the Siofra River Bank grace.",
+    "Head east to the bridge to the lower, southern part of Hallowhorn Grounds.",
+    "In the lower levels of the bridge, the bow is on a corpse in a niche."
+   ],
+   "es": [
+    "Siofra River: empieza en la gracia Siofra River Bank.",
+    "Ve al este hasta el puente hacia la parte baja y sur de Hallowhorn Grounds.",
+    "En los niveles inferiores del puente, el arco está en un cadáver en un nicho."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "42500000": {
+   "n": "Igon's Greatbow",
+   "en": [
+    "Realm of Shadow (DLC): Igon's quest (Gravesite Plain, Jagged Peak).",
+    "Finish his quest or kill him in any of his spots.",
+    "Take the greatbow from his body (with Igon's Drake Hunt only if you finished his quest)."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): misión de Igon (Gravesite Plain, Jagged Peak).",
+    "Termina su misión o mátalo en cualquiera de sus sitios.",
+    "Coge el gran arco de su cuerpo (con Igon's Drake Hunt solo si terminaste su misión)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "44010000": {
+   "n": "Jar Cannon",
+   "en": [
+    "Go to Volcano Cave (Mt. Gelmir).",
+    "Defeat Demi-Human Queen Margot: she drops it."
+   ],
+   "es": [
+    "Ve a Volcano Cave (Mt. Gelmir).",
+    "Derrota a Demi-Human Queen Margot: lo suelta."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "43020000": {
+   "n": "Light Crossbow",
+   "en": [
+    "Weeping Peninsula: go to the Castle Morne Rampart grace (north of Castle Morne).",
+    "The Nomadic Merchant is there.",
+    "Buy it for 1,500 runes (only one)."
+   ],
+   "es": [
+    "Weeping Peninsula: ve a la gracia Castle Morne Rampart (al norte de Castle Morne).",
+    "Allí está el Nomadic Merchant.",
+    "Cómprala por 1.500 runas (solo una)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "42000000": {
+   "n": "Lion Greatbow",
+   "en": [
+    "Defeat Starscourge Radahn to get the Remembrance of the Starscourge.",
+    "Go to Roundtable Hold and talk to Finger Reader Enia.",
+    "Trade the remembrance for the greatbow (or duplicate it at a Wandering Mausoleum; one per playthrough either way)."
+   ],
+   "es": [
+    "Derrota a Starscourge Radahn para conseguir el Remembrance of the Starscourge.",
+    "Ve a Roundtable Hold y habla con Finger Reader Enia.",
+    "Cambia el recuerdo por el gran arco (o duplícalo en un Wandering Mausoleum; solo una por partida)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "41000000": {
+   "n": "Longbow",
+   "en": [
+    "Starting weapon of the Samurai class.",
+    "Otherwise buy it from the Twin Maiden Husks (Roundtable Hold) for 1,200 runes."
+   ],
+   "es": [
+    "Arma inicial del Samurái.",
+    "Si no, cómpraselo a las Twin Maiden Husks (Roundtable Hold) por 1.200 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33240000": {
+   "n": "Lusat's Glintstone Staff",
+   "en": [
+    "Sellia, Town of Sorcery (Caelid): light the three braziers to break the seal.",
+    "Defeat the Nox Swordstress and Nox Monk duo.",
+    "Open the chest after the fight: the staff is inside."
+   ],
+   "es": [
+    "Sellia, Town of Sorcery (Caelid): enciende los tres braseros para romper el sello.",
+    "Derrota al dúo Nox Swordstress y Nox Monk.",
+    "Abre el cofre tras el combate: el bastón está dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33520000": {
+   "n": "Maternal Staff",
+   "en": [
+    "Realm of Shadow (DLC): defeat Metyr, Mother of Fingers in the Cathedral of Manus Metyr.",
+    "Then defeat Count Ymir there: he always drops the staff."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): derrota a Metyr, Mother of Fingers en la Cathedral of Manus Metyr.",
+    "Después derrota al conde Ymir allí: siempre suelta el bastón."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33250000": {
+   "n": "Meteorite Staff",
+   "en": [
+    "Caelid: go to the Street of Sages Ruins, in the northwest corner of the Swamp of Aeonia.",
+    "In the southwest part of the ruins there is a broken tower with Miranda Sprouts.",
+    "The staff is inside that tower."
+   ],
+   "es": [
+    "Caelid: ve a Street of Sages Ruins, en la esquina noroeste del Swamp of Aeonia.",
+    "En la parte suroeste de las ruinas hay una torre rota con Miranda Sprouts.",
+    "El bastón está dentro de esa torre."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "40010000": {
+   "n": "Misbegotten Shortbow",
+   "en": [
+    "2% drop from Winged Misbegotten.",
+    "Start at the Ailing Village Outskirts grace (Weeping Peninsula): three are just southeast, along the cliffs.",
+    "Or two on a small tower connected to the Beside the Rampart Gaol grace (Castle Morne). Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 2 % el Misbegotten alado.",
+    "Empieza en la gracia Ailing Village Outskirts (Weeping Peninsula): hay tres justo al sureste, junto a los acantilados.",
+    "O dos en una torre pequeña unida a la gracia Beside the Rampart Gaol (Castle Morne). Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33180000": {
+   "n": "Prince of Death's Staff",
+   "en": [
+    "Deeproot Depths: start at the Nameless Eternal City grace.",
+    "Head northeast and run up the roots.",
+    "They lead to the top of a building: the staff is there."
+   ],
+   "es": [
+    "Deeproot Depths: empieza en la gracia The Nameless Eternal City.",
+    "Ve al noreste y sube corriendo por las raíces.",
+    "Llevan a lo alto de un edificio: el bastón está allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "41060000": {
+   "n": "Pulley Bow",
+   "en": [
+    "Start at the First Mt. Gelmir Campsite grace.",
+    "Go just west to a tower.",
+    "Climb to the very top: the bow is on a corpse."
+   ],
+   "es": [
+    "Empieza en la gracia First Mt. Gelmir Campsite.",
+    "Ve justo al oeste hasta una torre.",
+    "Sube hasta lo más alto: el arco está en un cadáver."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "43050000": {
+   "n": "Pulley Crossbow",
+   "en": [
+    "Start at the Craftsman's Shack grace (Mt. Gelmir).",
+    "Go just outside onto the wooden platforms.",
+    "The crossbow is on a corpse on top of them."
+   ],
+   "es": [
+    "Empieza en la gracia Craftsman's Shack (Mt. Gelmir).",
+    "Sal justo fuera a las plataformas de madera.",
+    "La ballesta está en un cadáver encima de ellas."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "44500000": {
+   "n": "Rabbath's Cannon",
+   "en": [
+    "Realm of Shadow (DLC), Scadu Altus: go to Rabbath's Rise.",
+    "Go up with the nearby Sealed Spiritspring, or come down the rise from the cliffs southeast of Shaman Village.",
+    "The cannon is in the chest in the tower's study."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC), Scadu Altus: ve a Rabbath's Rise.",
+    "Sube con el Sealed Spiritspring cercano, o baja a la torre desde los acantilados al sureste de Shaman Village.",
+    "El cañón está en el cofre del estudio de la torre."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "40020000": {
+   "n": "Red Branch Shortbow",
+   "en": [
+    "4% drop from Pages and Noble Pages.",
+    "Earliest: the underground part of Tombsward Ruins (Weeping Peninsula): two Pages are there.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 4 % el Page y el Noble Page.",
+    "Lo antes posible: la parte subterránea de Tombsward Ruins (Weeping Peninsula): hay dos Pages.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "43500000": {
+   "n": "Repeating Crossbow",
+   "en": [
+    "Realm of Shadow (DLC), Scadu Altus: start at the Moorth Highway, South grace.",
+    "Head north along the road (southwest of Moorth Ruins) toward the Ghostflame Dragon.",
+    "The crossbow lies beside the road, just south of the dragon."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC), Scadu Altus: empieza en la gracia Moorth Highway, South.",
+    "Ve al norte por el camino (al suroeste de Moorth Ruins) hacia el Ghostflame Dragon.",
+    "La ballesta está junto al camino, justo al sur del dragón."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33270000": {
+   "n": "Rotten Crystal Staff",
+   "en": [
+    "8% drop from Putrid Crystalian Mages, such as the one near the Elphael Inner Wall grace (Miquella's Haligtree).",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 8 % el Putrid Crystalian mago, como el que hay cerca de la gracia Elphael Inner Wall (Miquella's Haligtree).",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "41040000": {
+   "n": "Serpent Bow",
+   "en": [
+    "Start at the Abandoned Cave grace (Caelid) and go into the cave.",
+    "Get out of the first pool of Scarlet Rot to the left.",
+    "Over a cliff on your right there is another pool of rot: jump down into it.",
+    "The bow is there, by a broken Abductor Virgin."
+   ],
+   "es": [
+    "Empieza en la gracia Abandoned Cave (Caelid) y entra en la cueva.",
+    "Sal de la primera charca de putrefacción por la izquierda.",
+    "Por un borde a tu derecha hay otra charca de putrefacción: salta a ella.",
+    "El arco está allí, junto a una Abductor Virgin rota."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "40000000": {
+   "n": "Shortbow",
+   "en": [
+    "Starting weapon of the Bandit class. Otherwise:",
+    "Go to the collapsed structure just southeast of Coastal Cave (Limgrave): the Nomadic Merchant is there.",
+    "Buy it for 600 runes (only one)."
+   ],
+   "es": [
+    "Arma inicial del Bandido. Si no:",
+    "Ve a la estructura derrumbada justo al sureste de Coastal Cave (Limgrave): allí está the Nomadic Merchant.",
+    "Cómpralo por 600 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "43000000": {
+   "n": "Soldier's Crossbow",
+   "en": [
+    "4% drop from Foot Soldiers with crossbows.",
+    "Start at the Saintsbridge grace (Limgrave): two Godrick Foot Soldiers stand on the cliff overlooking it, east of Deathtouched Catacombs.",
+    "Kill them, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 4 % el soldado raso con ballesta.",
+    "Empieza en la gracia Saintsbridge (Limgrave): dos Godrick Foot Soldiers están en el acantilado que la domina, al este de Deathtouched Catacombs.",
+    "Mátalos, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "34520000": {
+   "n": "Spiraltree Seal",
+   "en": [
+    "Realm of Shadow (DLC): examine \"The Sacred Tower\" painting in a cave northeast of the Scorched Ruins.",
+    "Burn the Sealing Tree (past the Church of the Bud) first: until then the painter's spot doesn't give it.",
+    "Go to the edge of the cliff south of the Northern Nameless Mausoleum (Rauh Base): the seal is your reward there."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): mira el cuadro «The Sacred Tower» en una cueva al noreste de Scorched Ruins.",
+    "Antes hay que quemar el Sealing Tree (pasada la Church of the Bud): hasta entonces no aparece.",
+    "Ve al borde del acantilado al sur del Northern Nameless Mausoleum (Rauh Base): el sello es la recompensa."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "43510000": {
+   "n": "Spread Crossbow",
+   "en": [
+    "Realm of Shadow (DLC): start at the Castle Front grace.",
+    "Circle around the tall mesa to the south.",
+    "Drop down to a low ledge with three Messmer Soldiers: a small ruined camp by the cliffs over the Ellac River.",
+    "The crossbow is on a corpse there."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): empieza en la gracia Castle Front.",
+    "Rodea por el sur la meseta alta.",
+    "Déjate caer a un saliente bajo con tres Messmer Soldiers: un pequeño campamento en ruinas junto a los acantilados sobre el río Ellac.",
+    "La ballesta está en un cadáver."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33280000": {
+   "n": "Staff of Loss",
+   "en": [
+    "Sellia, Town of Sorcery (Caelid): start at the Sellia Under-Stair grace.",
+    "Go to the northwestern part of the town.",
+    "The staff is on a corpse on a balcony."
+   ],
+   "es": [
+    "Sellia, Town of Sorcery (Caelid): empieza en la gracia Sellia Under-Stair.",
+    "Ve a la parte noroeste del pueblo.",
+    "El bastón está en un cadáver en un balcón."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33510000": {
+   "n": "Staff of the Great Beyond",
+   "en": [
+    "Defeat Metyr, Mother of Fingers (DLC) to get the Remembrance of the Mother of Fingers.",
+    "Go to Roundtable Hold and talk to Finger Reader Enia.",
+    "Trade the remembrance for the staff (or duplicate it at a Wandering Mausoleum; one per playthrough either way)."
+   ],
+   "es": [
+    "Derrota a Metyr, Mother of Fingers (DLC) para conseguir el Remembrance of the Mother of Fingers.",
+    "Ve a Roundtable Hold y habla con Finger Reader Enia.",
+    "Cambia el recuerdo por el bastón (o duplícalo en un Wandering Mausoleum; solo una por partida)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "33260000": {
+   "n": "Staff of the Guilty",
+   "en": [
+    "2% drop from Guilty (Thorn-Fire Sorcerers).",
+    "Earliest: around the Fire Monk camp just north of the Artist's Shack in eastern Liurnia.",
+    "Also at Fort Laiedd (Mt. Gelmir) and Guardians' Garrison (Mountaintops of the Giants). Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 2 % el Guilty (hechicero de fuego y espinas).",
+    "Lo antes posible: alrededor del campamento de Fire Monks justo al norte de la Artist's Shack, al este de Liurnia.",
+    "También en Fort Laiedd (Mt. Gelmir) y Guardians' Garrison (Mountaintops of the Giants). Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31040000": {
+   "n": "Albinauric Shield",
+   "en": [
+    "2% drop from Second-Generation Albinaurics with curved swords or axes (not the blood-red ones in Mohgwyn).",
+    "Start at the Academy Gate Town grace (Liurnia).",
+    "Head northwest to a sunken church / three buildings: three shield-wielders are there.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 2 % el Second-Generation Albinauric con espada curva o hacha (no los rojos de Mohgwyn).",
+    "Empieza en la gracia Academy Gate Town (Liurnia).",
+    "Ve al noroeste a una iglesia hundida / tres edificios: hay tres con escudo.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32220000": {
+   "n": "Ant's Skull Plate",
+   "en": [
+    "Start at the Nokstella, Eternal City grace.",
+    "Go up the stairs just west of the grace.",
+    "On the first landing, a room to the south has a chest: the greatshield is inside."
+   ],
+   "es": [
+    "Empieza en la gracia Nokstella, Eternal City.",
+    "Sube las escaleras justo al oeste de la gracia.",
+    "En el primer rellano, una sala al sur tiene un cofre: el gran escudo está dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31030000": {
+   "n": "Banished Knight's Shield",
+   "en": [
+    "4% drop from Banished Knights with shields (not the ones in Fringefolk Hero's Grave).",
+    "Easy farm: the knight at the entrance of the Cathedral of Dragon Communion (Caelid).",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 4 % el Banished Knight con escudo (no los de Fringefolk Hero's Grave).",
+    "Fácil: el caballero de la entrada de la Cathedral of Dragon Communion (Caelid).",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31280000": {
+   "n": "Beast Crest Heater Shield",
+   "en": [
+    "Stormhill (Limgrave): start at the Warmaster's Shack grace.",
+    "Head northeast (toward Deathtouched Catacombs) to a Godrick Knight camp.",
+    "The shield is in the chest at the camp."
+   ],
+   "es": [
+    "Stormhill (Limgrave): empieza en la gracia Warmaster's Shack.",
+    "Ve al noreste (hacia Deathtouched Catacombs) hasta un campamento de Godrick Knights.",
+    "El escudo está en el cofre del campamento."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "24060000": {
+   "n": "Beast-Repellent Torch",
+   "en": [
+    "Go to the Isolated Merchant's Shack (northwest Dragonbarrow, Caelid): the Isolated Merchant is there.",
+    "Buy it for 1,200 runes (only one)."
+   ],
+   "es": [
+    "Ve a Isolated Merchant's Shack (noroeste de Dragonbarrow, Caelid): allí está the Isolated Merchant.",
+    "Cómpralo por 1,200 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30060000": {
+   "n": "Beastman's Jar-Shield",
+   "en": [
+    "2% drop from Beastmen of Farum Azula with sword and shield or throwing knives.",
+    "Start at the Crumbling Beast Grave Depths grace: one with sword and shield is just after it, with a dog.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 2 % el Beastman of Farum Azula de espada y escudo o de cuchillos.",
+    "Empieza en la gracia Crumbling Beast Grave Depths: justo después hay uno de espada y escudo, con un perro.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31340000": {
+   "n": "Black Leather Shield",
+   "en": [
+    "Caria Manor (Liurnia): defeat Royal Knight Loretta.",
+    "Go to Pidia, Carian Servant, on the hidden floor at the back of the manor.",
+    "Buy it for 2,500 runes (only one)."
+   ],
+   "es": [
+    "Caria Manor (Liurnia): derrota a Royal Knight Loretta.",
+    "Ve a Pidia, Carian Servant, en el piso escondido de la parte de atrás de la mansión.",
+    "Cómpralo por 2.500 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32500000": {
+   "n": "Black Steel Greatshield",
+   "en": [
+    "Realm of Shadow (DLC): go to Fog Rift Fort.",
+    "Black Knight Garrew patrols the southern ramparts.",
+    "Defeat him: he always drops the greatshield."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): ve a Fog Rift Fort.",
+    "Black Knight Garrew patrulla las murallas del sur.",
+    "Derrótalo: siempre suelta el gran escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32500100": {
+   "n": "Heavy Black Steel Greatshield",
+   "en": [
+    "This is the Black Steel Greatshield with another affinity: get the Black Steel Greatshield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to Fog Rift Fort.",
+    "Black Knight Garrew patrols the southern ramparts.",
+    "Defeat him: he always drops the greatshield."
+   ],
+   "es": [
+    "Es el arma Black Steel Greatshield con otra afinidad: consigue Black Steel Greatshield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a Fog Rift Fort.",
+    "Black Knight Garrew patrulla las murallas del sur.",
+    "Derrótalo: siempre suelta el gran escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32500200": {
+   "n": "Keen Black Steel Greatshield",
+   "en": [
+    "This is the Black Steel Greatshield with another affinity: get the Black Steel Greatshield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to Fog Rift Fort.",
+    "Black Knight Garrew patrols the southern ramparts.",
+    "Defeat him: he always drops the greatshield."
+   ],
+   "es": [
+    "Es el arma Black Steel Greatshield con otra afinidad: consigue Black Steel Greatshield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a Fog Rift Fort.",
+    "Black Knight Garrew patrulla las murallas del sur.",
+    "Derrótalo: siempre suelta el gran escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32500300": {
+   "n": "Quality Black Steel Greatshield",
+   "en": [
+    "This is the Black Steel Greatshield with another affinity: get the Black Steel Greatshield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to Fog Rift Fort.",
+    "Black Knight Garrew patrols the southern ramparts.",
+    "Defeat him: he always drops the greatshield."
+   ],
+   "es": [
+    "Es el arma Black Steel Greatshield con otra afinidad: consigue Black Steel Greatshield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a Fog Rift Fort.",
+    "Black Knight Garrew patrulla las murallas del sur.",
+    "Derrótalo: siempre suelta el gran escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32500400": {
+   "n": "Fire Black Steel Greatshield",
+   "en": [
+    "This is the Black Steel Greatshield with another affinity: get the Black Steel Greatshield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to Fog Rift Fort.",
+    "Black Knight Garrew patrols the southern ramparts.",
+    "Defeat him: he always drops the greatshield."
+   ],
+   "es": [
+    "Es el arma Black Steel Greatshield con otra afinidad: consigue Black Steel Greatshield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a Fog Rift Fort.",
+    "Black Knight Garrew patrulla las murallas del sur.",
+    "Derrótalo: siempre suelta el gran escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32500500": {
+   "n": "Flame Art Black Steel Greatshield",
+   "en": [
+    "This is the Black Steel Greatshield with another affinity: get the Black Steel Greatshield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to Fog Rift Fort.",
+    "Black Knight Garrew patrols the southern ramparts.",
+    "Defeat him: he always drops the greatshield."
+   ],
+   "es": [
+    "Es el arma Black Steel Greatshield con otra afinidad: consigue Black Steel Greatshield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a Fog Rift Fort.",
+    "Black Knight Garrew patrulla las murallas del sur.",
+    "Derrótalo: siempre suelta el gran escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32500600": {
+   "n": "Lightning Black Steel Greatshield",
+   "en": [
+    "This is the Black Steel Greatshield with another affinity: get the Black Steel Greatshield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to Fog Rift Fort.",
+    "Black Knight Garrew patrols the southern ramparts.",
+    "Defeat him: he always drops the greatshield."
+   ],
+   "es": [
+    "Es el arma Black Steel Greatshield con otra afinidad: consigue Black Steel Greatshield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a Fog Rift Fort.",
+    "Black Knight Garrew patrulla las murallas del sur.",
+    "Derrótalo: siempre suelta el gran escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32500700": {
+   "n": "Sacred Black Steel Greatshield",
+   "en": [
+    "This is the Black Steel Greatshield with another affinity: get the Black Steel Greatshield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to Fog Rift Fort.",
+    "Black Knight Garrew patrols the southern ramparts.",
+    "Defeat him: he always drops the greatshield."
+   ],
+   "es": [
+    "Es el arma Black Steel Greatshield con otra afinidad: consigue Black Steel Greatshield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a Fog Rift Fort.",
+    "Black Knight Garrew patrulla las murallas del sur.",
+    "Derrótalo: siempre suelta el gran escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32500800": {
+   "n": "Magic Black Steel Greatshield",
+   "en": [
+    "This is the Black Steel Greatshield with another affinity: get the Black Steel Greatshield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to Fog Rift Fort.",
+    "Black Knight Garrew patrols the southern ramparts.",
+    "Defeat him: he always drops the greatshield."
+   ],
+   "es": [
+    "Es el arma Black Steel Greatshield con otra afinidad: consigue Black Steel Greatshield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a Fog Rift Fort.",
+    "Black Knight Garrew patrulla las murallas del sur.",
+    "Derrótalo: siempre suelta el gran escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32500900": {
+   "n": "Cold Black Steel Greatshield",
+   "en": [
+    "This is the Black Steel Greatshield with another affinity: get the Black Steel Greatshield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to Fog Rift Fort.",
+    "Black Knight Garrew patrols the southern ramparts.",
+    "Defeat him: he always drops the greatshield."
+   ],
+   "es": [
+    "Es el arma Black Steel Greatshield con otra afinidad: consigue Black Steel Greatshield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a Fog Rift Fort.",
+    "Black Knight Garrew patrulla las murallas del sur.",
+    "Derrótalo: siempre suelta el gran escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32501000": {
+   "n": "Poison Black Steel Greatshield",
+   "en": [
+    "This is the Black Steel Greatshield with another affinity: get the Black Steel Greatshield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to Fog Rift Fort.",
+    "Black Knight Garrew patrols the southern ramparts.",
+    "Defeat him: he always drops the greatshield."
+   ],
+   "es": [
+    "Es el arma Black Steel Greatshield con otra afinidad: consigue Black Steel Greatshield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a Fog Rift Fort.",
+    "Black Knight Garrew patrulla las murallas del sur.",
+    "Derrótalo: siempre suelta el gran escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32501100": {
+   "n": "Blood Black Steel Greatshield",
+   "en": [
+    "This is the Black Steel Greatshield with another affinity: get the Black Steel Greatshield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to Fog Rift Fort.",
+    "Black Knight Garrew patrols the southern ramparts.",
+    "Defeat him: he always drops the greatshield."
+   ],
+   "es": [
+    "Es el arma Black Steel Greatshield con otra afinidad: consigue Black Steel Greatshield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a Fog Rift Fort.",
+    "Black Knight Garrew patrulla las murallas del sur.",
+    "Derrótalo: siempre suelta el gran escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32501200": {
+   "n": "Occult Black Steel Greatshield",
+   "en": [
+    "This is the Black Steel Greatshield with another affinity: get the Black Steel Greatshield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to Fog Rift Fort.",
+    "Black Knight Garrew patrols the southern ramparts.",
+    "Defeat him: he always drops the greatshield."
+   ],
+   "es": [
+    "Es el arma Black Steel Greatshield con otra afinidad: consigue Black Steel Greatshield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a Fog Rift Fort.",
+    "Black Knight Garrew patrulla las murallas del sur.",
+    "Derrótalo: siempre suelta el gran escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31300000": {
+   "n": "Blue Crest Heater Shield",
+   "en": [
+    "Starting shield of the Confessor class. Otherwise:",
+    "Go to Bellum Church (northern Liurnia), just north of it: the Nomadic Merchant is there.",
+    "Buy it for 1,500 runes (only one)."
+   ],
+   "es": [
+    "Escudo inicial del Confesor. Si no:",
+    "Ve a Bellum Church (norte de Liurnia), justo al norte: allí está the Nomadic Merchant.",
+    "Cómpralo por 1,500 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31100000": {
+   "n": "Blue-Gold Kite Shield",
+   "en": [
+    "Go to the Mistwood (east Limgrave), just northwest of Fort Haight: the Nomadic Merchant is there.",
+    "Buy it for 1,000 runes (only one)."
+   ],
+   "es": [
+    "Ve a Mistwood (este de Limgrave), justo al noroeste de Fort Haight: allí está the Nomadic Merchant.",
+    "Cómpralo por 1,000 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30100000": {
+   "n": "Blue-White Wooden Shield",
+   "en": [
+    "Academy Gate Town (Liurnia): go to the far west of the town.",
+    "Just before the bridge to the Academy's locked gate, on the left, there is a building.",
+    "The shield is behind it."
+   ],
+   "es": [
+    "Academy Gate Town (Liurnia): ve al extremo oeste del pueblo.",
+    "Justo antes del puente a la puerta cerrada de la Academia, a la izquierda, hay un edificio.",
+    "El escudo está detrás."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31130000": {
+   "n": "Brass Shield",
+   "en": [
+    "2% drop from soldiers that carry it.",
+    "Earliest: Gatefront Ruins (Limgrave, by the Gatefront grace): four Godrick Soldiers carry it.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 2 % el soldado que lo lleva.",
+    "Lo antes posible: Gatefront Ruins (Limgrave, junto a la gracia Gatefront): cuatro Godrick Soldiers lo llevan.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32050000": {
+   "n": "Briar Greatshield",
+   "en": [
+    "Go to the Shaded Castle (Altus Plateau) and climb to the top.",
+    "Defeat Elemer of the Briar: he drops the greatshield."
+   ],
+   "es": [
+    "Ve a Shaded Castle (Altus Plateau) y sube a lo alto.",
+    "Derrota a Elemer of the Briar: suelta el gran escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30000000": {
+   "n": "Buckler",
+   "en": [
+    "Starting shield of the Bandit class.",
+    "Otherwise buy it from Gatekeeper Gostoc (Stormveil Castle) for 1,500 runes (only one)."
+   ],
+   "es": [
+    "Escudo inicial del Bandido.",
+    "Si no, cómpraselo a Gatekeeper Gostoc (Stormveil Castle) por 1.500 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30001100": {
+   "n": "Bloody Buckler",
+   "en": [
+    "This is the Buckler with another affinity: get the Buckler and change its affinity with an Ash of War.",
+    "Starting shield of the Bandit class.",
+    "Otherwise buy it from Gatekeeper Gostoc (Stormveil Castle) for 1,500 runes (only one)."
+   ],
+   "es": [
+    "Es el arma Buckler con otra afinidad: consigue Buckler y cámbiale la afinidad con una Ash of War.",
+    "Escudo inicial del Bandido.",
+    "Si no, cómpraselo a Gatekeeper Gostoc (Stormveil Castle) por 1.500 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31250000": {
+   "n": "Candletree Wooden Shield",
+   "en": [
+    "Start at the Sage's Cave grace (Altus Plateau) and go into the cave.",
+    "Pass the first waterfall and drop down a ledge just after it.",
+    "On the left, between two braziers, is an illusory wall: hit it.",
+    "Behind it are four chests: the shield is in one of them."
+   ],
+   "es": [
+    "Empieza en la gracia Sage's Cave (Altus Plateau) y entra en la cueva.",
+    "Pasa la primera cascada y baja un saliente justo después.",
+    "A la izquierda, entre dos braseros, hay un muro ilusorio: golpéalo.",
+    "Detrás hay cuatro cofres: el escudo está en uno de ellos."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31191100": {
+   "n": "Carian Knight's Bloody Shield",
+   "en": [
+    "This is the Carian Knight's Shield with the Blood affinity.",
+    "Get the Carian Knight's Shield from Moongrum, Carian Knight (Academy of Raya Lucaria).",
+    "Put a Blood-affinity Ash of War on it at a grace."
+   ],
+   "es": [
+    "Es el Carian Knight's Shield con afinidad de sangre.",
+    "Consigue el Carian Knight's Shield de Moongrum, Carian Knight (Academy of Raya Lucaria).",
+    "Ponle una Ash of War con afinidad de sangre en una gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31190000": {
+   "n": "Carian Knight's Shield",
+   "en": [
+    "Academy of Raya Lucaria: find Moongrum, Carian Knight.",
+    "Kill him and the shield is yours automatically.",
+    "Easy trick: run past him to the elevator and ride it up, so he falls into the hole underneath."
+   ],
+   "es": [
+    "Academy of Raya Lucaria: busca a Moongrum, Carian Knight.",
+    "Mátalo y el escudo es tuyo automáticamente.",
+    "Truco: pasa corriendo hasta el ascensor y súbelo, para que caiga por el hueco de debajo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62510000": {
+   "n": "Carian Thrusting Shield",
+   "en": [
+    "Realm of Shadow (DLC): start at the Storehouse, Back Section grace (Specimen Storehouse).",
+    "Head west into an open room guarded by a Fire Knight and a couple of Shadow Undead.",
+    "The shield is at the end of that room."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): empieza en la gracia Storehouse, Back Section (Specimen Storehouse).",
+    "Ve al oeste a una sala abierta vigilada por un Fire Knight y un par de Shadow Undead.",
+    "El escudo está al fondo de esa sala."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62510100": {
+   "n": "Heavy Carian Thrusting Shield",
+   "en": [
+    "This is the Carian Thrusting Shield with another affinity: get the Carian Thrusting Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): start at the Storehouse, Back Section grace (Specimen Storehouse).",
+    "Head west into an open room guarded by a Fire Knight and a couple of Shadow Undead.",
+    "The shield is at the end of that room."
+   ],
+   "es": [
+    "Es el arma Carian Thrusting Shield con otra afinidad: consigue Carian Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): empieza en la gracia Storehouse, Back Section (Specimen Storehouse).",
+    "Ve al oeste a una sala abierta vigilada por un Fire Knight y un par de Shadow Undead.",
+    "El escudo está al fondo de esa sala."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62510200": {
+   "n": "Keen Carian Thrusting Shield",
+   "en": [
+    "This is the Carian Thrusting Shield with another affinity: get the Carian Thrusting Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): start at the Storehouse, Back Section grace (Specimen Storehouse).",
+    "Head west into an open room guarded by a Fire Knight and a couple of Shadow Undead.",
+    "The shield is at the end of that room."
+   ],
+   "es": [
+    "Es el arma Carian Thrusting Shield con otra afinidad: consigue Carian Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): empieza en la gracia Storehouse, Back Section (Specimen Storehouse).",
+    "Ve al oeste a una sala abierta vigilada por un Fire Knight y un par de Shadow Undead.",
+    "El escudo está al fondo de esa sala."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62510300": {
+   "n": "Quality Carian Thrusting Shield",
+   "en": [
+    "This is the Carian Thrusting Shield with another affinity: get the Carian Thrusting Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): start at the Storehouse, Back Section grace (Specimen Storehouse).",
+    "Head west into an open room guarded by a Fire Knight and a couple of Shadow Undead.",
+    "The shield is at the end of that room."
+   ],
+   "es": [
+    "Es el arma Carian Thrusting Shield con otra afinidad: consigue Carian Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): empieza en la gracia Storehouse, Back Section (Specimen Storehouse).",
+    "Ve al oeste a una sala abierta vigilada por un Fire Knight y un par de Shadow Undead.",
+    "El escudo está al fondo de esa sala."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62510400": {
+   "n": "Fire Carian Thrusting Shield",
+   "en": [
+    "This is the Carian Thrusting Shield with another affinity: get the Carian Thrusting Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): start at the Storehouse, Back Section grace (Specimen Storehouse).",
+    "Head west into an open room guarded by a Fire Knight and a couple of Shadow Undead.",
+    "The shield is at the end of that room."
+   ],
+   "es": [
+    "Es el arma Carian Thrusting Shield con otra afinidad: consigue Carian Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): empieza en la gracia Storehouse, Back Section (Specimen Storehouse).",
+    "Ve al oeste a una sala abierta vigilada por un Fire Knight y un par de Shadow Undead.",
+    "El escudo está al fondo de esa sala."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62510500": {
+   "n": "Flame Art Carian Thrusting Shield",
+   "en": [
+    "This is the Carian Thrusting Shield with another affinity: get the Carian Thrusting Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): start at the Storehouse, Back Section grace (Specimen Storehouse).",
+    "Head west into an open room guarded by a Fire Knight and a couple of Shadow Undead.",
+    "The shield is at the end of that room."
+   ],
+   "es": [
+    "Es el arma Carian Thrusting Shield con otra afinidad: consigue Carian Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): empieza en la gracia Storehouse, Back Section (Specimen Storehouse).",
+    "Ve al oeste a una sala abierta vigilada por un Fire Knight y un par de Shadow Undead.",
+    "El escudo está al fondo de esa sala."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62510600": {
+   "n": "Lightning Carian Thrusting Shield",
+   "en": [
+    "This is the Carian Thrusting Shield with another affinity: get the Carian Thrusting Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): start at the Storehouse, Back Section grace (Specimen Storehouse).",
+    "Head west into an open room guarded by a Fire Knight and a couple of Shadow Undead.",
+    "The shield is at the end of that room."
+   ],
+   "es": [
+    "Es el arma Carian Thrusting Shield con otra afinidad: consigue Carian Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): empieza en la gracia Storehouse, Back Section (Specimen Storehouse).",
+    "Ve al oeste a una sala abierta vigilada por un Fire Knight y un par de Shadow Undead.",
+    "El escudo está al fondo de esa sala."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62510700": {
+   "n": "Sacred Carian Thrusting Shield",
+   "en": [
+    "This is the Carian Thrusting Shield with another affinity: get the Carian Thrusting Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): start at the Storehouse, Back Section grace (Specimen Storehouse).",
+    "Head west into an open room guarded by a Fire Knight and a couple of Shadow Undead.",
+    "The shield is at the end of that room."
+   ],
+   "es": [
+    "Es el arma Carian Thrusting Shield con otra afinidad: consigue Carian Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): empieza en la gracia Storehouse, Back Section (Specimen Storehouse).",
+    "Ve al oeste a una sala abierta vigilada por un Fire Knight y un par de Shadow Undead.",
+    "El escudo está al fondo de esa sala."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62510800": {
+   "n": "Magic Carian Thrusting Shield",
+   "en": [
+    "This is the Carian Thrusting Shield with another affinity: get the Carian Thrusting Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): start at the Storehouse, Back Section grace (Specimen Storehouse).",
+    "Head west into an open room guarded by a Fire Knight and a couple of Shadow Undead.",
+    "The shield is at the end of that room."
+   ],
+   "es": [
+    "Es el arma Carian Thrusting Shield con otra afinidad: consigue Carian Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): empieza en la gracia Storehouse, Back Section (Specimen Storehouse).",
+    "Ve al oeste a una sala abierta vigilada por un Fire Knight y un par de Shadow Undead.",
+    "El escudo está al fondo de esa sala."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62510900": {
+   "n": "Cold Carian Thrusting Shield",
+   "en": [
+    "This is the Carian Thrusting Shield with another affinity: get the Carian Thrusting Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): start at the Storehouse, Back Section grace (Specimen Storehouse).",
+    "Head west into an open room guarded by a Fire Knight and a couple of Shadow Undead.",
+    "The shield is at the end of that room."
+   ],
+   "es": [
+    "Es el arma Carian Thrusting Shield con otra afinidad: consigue Carian Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): empieza en la gracia Storehouse, Back Section (Specimen Storehouse).",
+    "Ve al oeste a una sala abierta vigilada por un Fire Knight y un par de Shadow Undead.",
+    "El escudo está al fondo de esa sala."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62511000": {
+   "n": "Poison Carian Thrusting Shield",
+   "en": [
+    "This is the Carian Thrusting Shield with another affinity: get the Carian Thrusting Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): start at the Storehouse, Back Section grace (Specimen Storehouse).",
+    "Head west into an open room guarded by a Fire Knight and a couple of Shadow Undead.",
+    "The shield is at the end of that room."
+   ],
+   "es": [
+    "Es el arma Carian Thrusting Shield con otra afinidad: consigue Carian Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): empieza en la gracia Storehouse, Back Section (Specimen Storehouse).",
+    "Ve al oeste a una sala abierta vigilada por un Fire Knight y un par de Shadow Undead.",
+    "El escudo está al fondo de esa sala."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62511100": {
+   "n": "Blood Carian Thrusting Shield",
+   "en": [
+    "This is the Carian Thrusting Shield with another affinity: get the Carian Thrusting Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): start at the Storehouse, Back Section grace (Specimen Storehouse).",
+    "Head west into an open room guarded by a Fire Knight and a couple of Shadow Undead.",
+    "The shield is at the end of that room."
+   ],
+   "es": [
+    "Es el arma Carian Thrusting Shield con otra afinidad: consigue Carian Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): empieza en la gracia Storehouse, Back Section (Specimen Storehouse).",
+    "Ve al oeste a una sala abierta vigilada por un Fire Knight y un par de Shadow Undead.",
+    "El escudo está al fondo de esa sala."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62511200": {
+   "n": "Occult Carian Thrusting Shield",
+   "en": [
+    "This is the Carian Thrusting Shield with another affinity: get the Carian Thrusting Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): start at the Storehouse, Back Section grace (Specimen Storehouse).",
+    "Head west into an open room guarded by a Fire Knight and a couple of Shadow Undead.",
+    "The shield is at the end of that room."
+   ],
+   "es": [
+    "Es el arma Carian Thrusting Shield con otra afinidad: consigue Carian Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): empieza en la gracia Storehouse, Back Section (Specimen Storehouse).",
+    "Ve al oeste a una sala abierta vigilada por un Fire Knight y un par de Shadow Undead.",
+    "El escudo está al fondo de esa sala."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30200000": {
+   "n": "Coil Shield",
+   "en": [
+    "Start at the Volcano Cave grace (Mt. Gelmir).",
+    "Where the cave splits, take the right path.",
+    "Drop down one ledge, then turn around instead of dropping further.",
+    "Follow that path to a small section: the shield is there with 3 Arteria Leaves."
+   ],
+   "es": [
+    "Empieza en la gracia Volcano Cave (Mt. Gelmir).",
+    "Donde se divide la cueva, coge el camino de la derecha.",
+    "Baja un saliente y date la vuelta en vez de seguir bajando.",
+    "Sigue ese camino hasta una zona pequeña: el escudo está allí con 3 Arteria Leaves."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32200000": {
+   "n": "Crossed-Tree Towershield",
+   "en": [
+    "Go to the Forest-Spanning Greatbridge grace (central Altus Plateau): the Nomadic Merchant is there.",
+    "Buy it for 3,800 runes (only one)."
+   ],
+   "es": [
+    "Ve a la gracia Forest-Spanning Greatbridge (centro de Altus Plateau): allí está the Nomadic Merchant.",
+    "Cómpralo por 3,800 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32030000": {
+   "n": "Crucible Hornshield",
+   "en": [
+    "Go to the Aqueduct-Facing Cliffs grace (Siofra Aqueduct).",
+    "Defeat the Crucible Knight with the axe nearby: you get the shield."
+   ],
+   "es": [
+    "Ve a la gracia Aqueduct-Facing Cliffs (Siofra Aqueduct).",
+    "Derrota al Crucible Knight del hacha que hay cerca: te da el escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32250000": {
+   "n": "Cuckoo Greatshield",
+   "en": [
+    "4% drop from Cuckoo Knights.",
+    "Start at the East Raya Lucaria Gate grace (Liurnia).",
+    "Follow the road northeast toward Bellum Church: four knights are on and beside it. Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 4 % el Cuckoo Knight.",
+    "Empieza en la gracia East Raya Lucaria Gate (Liurnia).",
+    "Sigue el camino al noreste hacia Bellum Church: hay cuatro caballeros en él y a los lados. Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32020000": {
+   "n": "Distinguished Greatshield",
+   "en": [
+    "Go to the Hermit Merchant's Shack (Capital Outskirts): the Hermit Merchant is there.",
+    "Buy it for 5,500 runes (only one)."
+   ],
+   "es": [
+    "Ve a Hermit Merchant's Shack (Capital Outskirts): allí está the Hermit Merchant.",
+    "Cómpralo por 5,500 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32000000": {
+   "n": "Dragon Towershield",
+   "en": [
+    "Crumbling Farum Azula: start at the Dragon Temple Rooftop grace.",
+    "Run down to the nearby Ancient Dragon.",
+    "To its left (northeast), look over the cliff edge: drop down a series of floating rocks to a building.",
+    "A Banished Knight guards the chest with the shield."
+   ],
+   "es": [
+    "Crumbling Farum Azula: empieza en la gracia Dragon Temple Rooftop.",
+    "Baja corriendo hasta el Ancient Dragon cercano.",
+    "A su izquierda (noreste), asómate al borde: baja por una serie de rocas flotantes hasta un edificio.",
+    "Un Banished Knight vigila el cofre con el escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32040000": {
+   "n": "Dragonclaw Shield",
+   "en": [
+    "Capital Outskirts: go to the main entrance to Leyndell.",
+    "Defeat the Draconic Tree Sentinel guarding it: it drops the shield."
+   ],
+   "es": [
+    "Capital Outskirts: ve a la entrada principal de Leyndell.",
+    "Derrota al Draconic Tree Sentinel que la guarda: suelta el escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32240000": {
+   "n": "Eclipse Crest Greatshield",
+   "en": [
+    "4% drop from Mausoleum Knights with greatswords.",
+    "Easy farm: one stands with its back to you just outside Black Knife Catacombs (Liurnia).",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 4 % el Mausoleum Knight con mandoble.",
+    "Fácil: hay uno de espaldas justo fuera de Black Knife Catacombs (Liurnia).",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31310000": {
+   "n": "Eclipse Crest Heater Shield",
+   "en": [
+    "Weeping Peninsula: go to the Minor Erdtree (nearest grace: Tombsward).",
+    "Northwest of the tree, halfway down a stone pillar, two stone hexagons are joined by a stone bridge.",
+    "Drop down the northwest side of the northern hexagon to a ledge.",
+    "The shield is on a corpse there, on a big stone archway sticking out of the cliff."
+   ],
+   "es": [
+    "Weeping Peninsula: ve al Minor Erdtree (gracia más cercana: Tombsward).",
+    "Al noroeste del árbol, a media altura de un pilar de piedra, hay dos hexágonos de piedra unidos por un puente.",
+    "Déjate caer por el lado noroeste del hexágono norte a un saliente.",
+    "El escudo está en un cadáver, sobre un gran arco de piedra que sale del acantilado."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32080000": {
+   "n": "Erdtree Greatshield",
+   "en": [
+    "Altus Plateau: go to the southern gate into the Capital Outskirts.",
+    "Defeat the Tree Sentinel duo guarding it: you get the greatshield."
+   ],
+   "es": [
+    "Altus Plateau: ve a la puerta sur hacia Capital Outskirts.",
+    "Derrota al dúo de Tree Sentinels que la guarda: te dan el gran escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32130000": {
+   "n": "Fingerprint Stone Shield",
+   "en": [
+    "Defeat Morgott, the Omen King first (until then a golden seal blocks the way).",
+    "Subterranean Shunning-Grounds: head toward the Frenzied Flame Proscription through the platforming section.",
+    "The shield is in a chest in that platforming section."
+   ],
+   "es": [
+    "Derrota antes a Morgott, the Omen King (hasta entonces un sello dorado corta el paso).",
+    "Subterranean Shunning-Grounds: ve hacia la Frenzied Flame Proscription por la zona de saltos de plataformas.",
+    "El escudo está en un cofre de esa zona."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31260000": {
+   "n": "Flame Crest Wooden Shield",
+   "en": [
+    "Weeping Peninsula: start at the Ailing Village Outskirts grace.",
+    "Go into Ailing Village.",
+    "The shield is on a corpse in the easternmost cabin."
+   ],
+   "es": [
+    "Weeping Peninsula: empieza en la gracia Ailing Village Outskirts.",
+    "Entra en Ailing Village.",
+    "El escudo está en un cadáver en la cabaña más al este."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "24050000": {
+   "n": "Ghostflame Torch",
+   "en": [
+    "Defeat Starscourge Radahn: a crater opens in Limgrave.",
+    "Go down through the crater to Nokron, Eternal City.",
+    "Near the entrance, on the rooftops (only reachable this way), the torch is on a corpse."
+   ],
+   "es": [
+    "Derrota a Starscourge Radahn: se abre un cráter en Limgrave.",
+    "Baja por el cráter hasta Nokron, Eternal City.",
+    "Cerca de la entrada, en los tejados (solo se llega así), la antorcha está en un cadáver."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32270000": {
+   "n": "Gilded Greatshield",
+   "en": [
+    "4% drop from Godrick Knights.",
+    "Gatefront Ruins (by the Gatefront grace, Limgrave): one with a spear.",
+    "Or two with greatswords in the Godrick Soldier camp between Warmaster's Shack and Deathtouched Catacombs. Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 4 % el Godrick Knight.",
+    "Gatefront Ruins (junto a la gracia Gatefront, Limgrave): uno con lanza.",
+    "O dos con mandoble en el campamento de soldados de Godrick entre Warmaster's Shack y Deathtouched Catacombs. Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30130000": {
+   "n": "Gilded Iron Shield",
+   "en": [
+    "Weeping Peninsula: start at the Church of Pilgrimage grace.",
+    "From the Sacred Tear in the church, walk almost straight west to a small graveyard.",
+    "The shield is on a corpse on the westernmost grave."
+   ],
+   "es": [
+    "Weeping Peninsula: empieza en la gracia Church of Pilgrimage.",
+    "Desde la Sacred Tear de la iglesia, camina casi recto al oeste hasta un cementerio pequeño.",
+    "El escudo está en un cadáver sobre la tumba más al oeste."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32090000": {
+   "n": "Golden Beast Crest Shield",
+   "en": [
+    "Drop from the Grafted Scion at the Chapel of Anticipation (with the Ornamental Straight Sword).",
+    "Beat it in the first fight of the game, or come back later through The Four Belfries (western Liurnia): the second waygate from the top, \"Precipice of Anticipation\"."
+   ],
+   "es": [
+    "Lo suelta el Grafted Scion de la Chapel of Anticipation (con la Ornamental Straight Sword).",
+    "Gánale en el primer combate del juego, o vuelve más tarde por The Four Belfries (oeste de Liurnia): el segundo portal desde arriba, «Precipice of Anticipation»."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32260000": {
+   "n": "Golden Greatshield",
+   "en": [
+    "4% drop from Leyndell Knights (not the ones with greatbows).",
+    "Earliest: one wanders alone just south of the Artist's Shack in Liurnia.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 4 % el Leyndell Knight (no los de gran arco).",
+    "Lo antes posible: uno solo deambula justo al sur de la Artist's Shack de Liurnia.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31530000": {
+   "n": "Golden Lion Shield",
+   "en": [
+    "Realm of Shadow (DLC): give Sir Ansbach the Secret Rite Scroll; he gives you the Letter for Freyja.",
+    "Go to the Storehouse, Seventh Floor grace (Specimen Storehouse): Redmane Freyja is there.",
+    "Give her the letter: she gives you the shield."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): dale a Sir Ansbach el Secret Rite Scroll; te da la Letter for Freyja.",
+    "Ve a la gracia Storehouse, Seventh Floor (Specimen Storehouse): allí está Redmane Freyja.",
+    "Dale la carta: te da el escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31140000": {
+   "n": "Great Turtle Shell",
+   "en": [
+    "Weeping Peninsula: go to the Castle Morne Rampart grace (the Nomadic Merchant is there).",
+    "Use the spiritspring next to the merchant to jump up.",
+    "Land on top of the tower to the south of Oridys's Rise: the shell is there."
+   ],
+   "es": [
+    "Weeping Peninsula: ve a la gracia Castle Morne Rampart (allí está el Nomadic Merchant).",
+    "Usa el spiritspring de al lado del mercader para saltar.",
+    "Cae en lo alto de la torre al sur de Oridys's Rise: el caparazón está allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32280000": {
+   "n": "Haligtree Crest Greatshield",
+   "en": [
+    "Start at the Drainage Channel grace (Elphael, Brace of the Haligtree).",
+    "Go on to the chapel beyond it.",
+    "One Haligtree Knight stands on the north side of the chapel: 4% drop. Kill, rest and repeat."
+   ],
+   "es": [
+    "Empieza en la gracia Drainage Channel (Elphael, Brace of the Haligtree).",
+    "Sigue hasta la capilla de más allá.",
+    "Un Haligtree Knight está en el lado norte de la capilla: 4 %. Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31270000": {
+   "n": "Hawk Crest Wooden Shield",
+   "en": [
+    "Stormveil Castle: start at the Rampart Tower grace. You need 1 Stonesword Key.",
+    "Take the elevator shortcut down: the room with the roaming Grafted Scion is next to it.",
+    "Open the fog wall there with the key: the shield is in that room (with the Miséricorde and the Iron Whetblade)."
+   ],
+   "es": [
+    "Stormveil Castle: empieza en la gracia Rampart Tower. Necesitas 1 Stonesword Key.",
+    "Baja por el ascensor de atajo: al lado está la sala por la que deambula el Grafted Scion.",
+    "Abre allí el muro de niebla con la llave: el escudo está en esa sala (con la Miséricorde y la Iron Whetblade)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31330000": {
+   "n": "Heater Shield",
+   "en": [
+    "Starting shield of the Vagabond class.",
+    "Otherwise buy it from the Twin Maiden Husks (Roundtable Hold) for 1,500 runes (only one)."
+   ],
+   "es": [
+    "Escudo inicial del Vagabundo.",
+    "Si no, cómpraselo a las Twin Maiden Husks (Roundtable Hold) por 1.500 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31240000": {
+   "n": "Horse Crest Wooden Shield",
+   "en": [
+    "Buy it from Patches for 1,000 runes (only one).",
+    "He is in Murkwater Cave (Limgrave), later at the Scenic Isle grace (southern Liurnia) and in Volcano Manor."
+   ],
+   "es": [
+    "Cómpraselo a Patches por 1.000 runas (solo uno).",
+    "Está en Murkwater Cave (Limgrave), luego en la gracia Scenic Isle (sur de Liurnia) y en Volcano Manor."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30140000": {
+   "n": "Ice Crest Shield",
+   "en": [
+    "Caria Manor (Liurnia): go in through the main gate.",
+    "Follow the right-hand wall past a small staircase (a large Fingercreeper ambushes you).",
+    "Keep following the wall instead of going up the stairs.",
+    "You reach a rocky outcrop with a Sorcery Scarab and several Fingercreepers: the lone item there is the shield."
+   ],
+   "es": [
+    "Caria Manor (Liurnia): entra por la puerta principal.",
+    "Sigue la pared de la derecha pasada una escalera pequeña (te embosca un Fingercreeper grande).",
+    "Sigue pegado a la pared en vez de subir la escalera.",
+    "Llegas a un saliente rocoso con un escarabajo de hechizo y varios Fingercreepers: el objeto suelto es el escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32140000": {
+   "n": "Icon Shield",
+   "en": [
+    "Altus Plateau: go to Woodfolk Ruins.",
+    "Go into the northernmost building.",
+    "The shield is on the right side inside."
+   ],
+   "es": [
+    "Altus Plateau: ve a Woodfolk Ruins.",
+    "Entra en el edificio más al norte.",
+    "El escudo está a la derecha, dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31320000": {
+   "n": "Inverted Hawk Heater Shield",
+   "en": [
+    "Siofra River: start at the Siofra River Bank grace.",
+    "Go east to the foot of the hill next to it.",
+    "Climb the hill westward to the top: the shield is there."
+   ],
+   "es": [
+    "Siofra River: empieza en la gracia Siofra River Bank.",
+    "Ve al este hasta el pie de la colina de al lado.",
+    "Sube la colina hacia el oeste hasta arriba: el escudo está allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32210000": {
+   "n": "Inverted Hawk Towershield",
+   "en": [
+    "1% drop from Fallen Hawk Soldiers with greatshields.",
+    "Start at the Nokron, Eternal City grace: three are at the gazebo just east.",
+    "A fourth is at the tree in a corner northeast of the gazebo, a fifth by the narrow path down to the Mimic Tear. Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 1 % el Fallen Hawk Soldier con gran escudo.",
+    "Empieza en la gracia Nokron, Eternal City: hay tres en el cenador justo al este.",
+    "Un cuarto junto al árbol de la esquina al noreste del cenador y un quinto junto al paso estrecho que baja al Mimic Tear. Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30120000": {
+   "n": "Iron Roundshield",
+   "en": [
+    "Go to the collapsed structure just southeast of Coastal Cave (Limgrave): the Nomadic Merchant is there.",
+    "Buy it for 900 runes (only one)."
+   ],
+   "es": [
+    "Ve a la estructura derrumbada justo al sureste de Coastal Cave (Limgrave): allí está the Nomadic Merchant.",
+    "Cómpralo por 900 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30121100": {
+   "n": "Bloody Iron Roundshield",
+   "en": [
+    "This is the Iron Roundshield with another affinity: get the Iron Roundshield and change its affinity with an Ash of War.",
+    "Go to the collapsed structure just southeast of Coastal Cave (Limgrave): the Nomadic Merchant is there.",
+    "Buy it for 900 runes (only one)."
+   ],
+   "es": [
+    "Es el arma Iron Roundshield con otra afinidad: consigue Iron Roundshield y cámbiale la afinidad con una Ash of War.",
+    "Ve a la estructura derrumbada justo al sureste de Coastal Cave (Limgrave): allí está the Nomadic Merchant.",
+    "Cómpralo por 900 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32120000": {
+   "n": "Jellyfish Shield",
+   "en": [
+    "Liurnia: start at the Foot of the Four Belfries grace.",
+    "Head north.",
+    "The shield is on a body with four jellyfish around it."
+   ],
+   "es": [
+    "Liurnia: empieza en la gracia Foot of the Four Belfries.",
+    "Ve al norte.",
+    "El escudo está en un cadáver rodeado de cuatro medusas."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31000000": {
+   "n": "Kite Shield",
+   "en": [
+    "Go to the Liurnia Lake Shore grace (south end of the lake): the Nomadic Merchant is there.",
+    "Buy it for 1,000 runes (only one)."
+   ],
+   "es": [
+    "Ve a la gracia Liurnia Lake Shore (extremo sur del lago): allí está the Nomadic Merchant.",
+    "Cómpralo por 1,000 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "24510000": {
+   "n": "Lamenting Visage",
+   "en": [
+    "Realm of Shadow (DLC), Lamenter's Gaol: get the Gaol Lower Level Key in the pit with the Living Jar Warriors.",
+    "Climb back up the way into the pit and take the first door on the left.",
+    "Go through the illusory wall at the end of the small corridor.",
+    "Open the locked door with the key: the item is behind it."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC), Lamenter's Gaol: coge la Gaol Lower Level Key en el foso de los Living Jar Warriors.",
+    "Vuelve a subir por donde entraste al foso y coge la primera puerta a la izquierda.",
+    "Atraviesa el muro ilusorio del final del pasillo pequeño.",
+    "Abre la puerta cerrada con la llave: el objeto está detrás."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31230000": {
+   "n": "Large Leather Shield",
+   "en": [
+    "Starting shield of the Hero class. Otherwise:",
+    "Go to the Church of Elleh (Limgrave): Merchant Kalé is there.",
+    "Buy it for 600 runes (only one)."
+   ],
+   "es": [
+    "Escudo inicial del Héroe. Si no:",
+    "Ve a la Church of Elleh (Limgrave): allí está Merchant Kalé.",
+    "Cómpralo por 600 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31231100": {
+   "n": "Bloody Large Leather Shield",
+   "en": [
+    "This is the Large Leather Shield with another affinity: get the Large Leather Shield and change its affinity with an Ash of War.",
+    "Starting shield of the Hero class. Otherwise:",
+    "Go to the Church of Elleh (Limgrave): Merchant Kalé is there.",
+    "Buy it for 600 runes (only one)."
+   ],
+   "es": [
+    "Es el arma Large Leather Shield con otra afinidad: consigue Large Leather Shield y cámbiale la afinidad con una Ash of War.",
+    "Escudo inicial del Héroe. Si no:",
+    "Ve a la Church of Elleh (Limgrave): allí está Merchant Kalé.",
+    "Cómpralo por 600 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32300000": {
+   "n": "Lordsworn's Shield",
+   "en": [
+    "2% drop from soldiers with spear and greatshield.",
+    "Gatefront Ruins (Limgrave): several, one standing just south of the Gatefront grace.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 2 % el soldado con lanza y gran escudo.",
+    "Gatefront Ruins (Limgrave): hay varios, uno justo al sur de la gracia Gatefront.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30020000": {
+   "n": "Man-Serpent's Shield",
+   "en": [
+    "4% drop from Man-Serpents with sword and shield in Volcano Manor (3% from those with a Magma Blade).",
+    "One is just outside the Guest Hall grace.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 4 % el Man-Serpent de espada y escudo de Volcano Manor (3 % los de Magma Blade).",
+    "Hay uno justo fuera de la gracia Guest Hall.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32190000": {
+   "n": "Manor Towershield",
+   "en": [
+    "Stormveil Castle: start at the Secluded Cell grace.",
+    "Head back toward the Living Jars.",
+    "Turn right and, on the next level up the ramp, follow the wall to a wooden scaffolding.",
+    "At its end, jump up to a ledge and follow it right to a door: the shield is there."
+   ],
+   "es": [
+    "Stormveil Castle: empieza en la gracia Secluded Cell.",
+    "Vuelve hacia las Living Jars.",
+    "Gira a la derecha y, en el nivel siguiente subiendo la rampa, sigue la pared hasta un andamio de madera.",
+    "Al final, salta a un saliente y síguelo a la derecha hasta una puerta: el escudo está allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31010000": {
+   "n": "Marred Leather Shield",
+   "en": [
+    "Stormveil Castle: start at the Stormveil Cliffside grace (the side path Gostoc recommends).",
+    "Go up the wooden walkway toward the castle's side entrance.",
+    "The shield is halfway up the walkway."
+   ],
+   "es": [
+    "Stormveil Castle: empieza en la gracia Stormveil Cliffside (el camino lateral que recomienda Gostoc).",
+    "Sube la pasarela de madera hacia la entrada lateral del castillo.",
+    "El escudo está a mitad de la pasarela."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31020000": {
+   "n": "Marred Wooden Shield",
+   "en": [
+    "Stormveil Castle: start at the Rampart Tower grace and go north along the wall.",
+    "At the tower on the left, drop down its north side.",
+    "Keep dropping down until you reach a broken tower covered in thorns: the shield is there."
+   ],
+   "es": [
+    "Stormveil Castle: empieza en la gracia Rampart Tower y ve al norte por la muralla.",
+    "En la torre de la izquierda, déjate caer por su lado norte.",
+    "Sigue bajando hasta una torre rota cubierta de espinas: el escudo está allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31500000": {
+   "n": "Messmer Soldier Shield",
+   "en": [
+    "Realm of Shadow (DLC): 2% drop from Messmer Soldiers that carry it.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): lo suelta con un 2 % el Messmer Soldier que lo lleva.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31500100": {
+   "n": "Heavy Messmer Soldier Shield",
+   "en": [
+    "This is the Messmer Soldier Shield with another affinity: get the Messmer Soldier Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): 2% drop from Messmer Soldiers that carry it.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier Shield con otra afinidad: consigue Messmer Soldier Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): lo suelta con un 2 % el Messmer Soldier que lo lleva.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31500200": {
+   "n": "Keen Messmer Soldier Shield",
+   "en": [
+    "This is the Messmer Soldier Shield with another affinity: get the Messmer Soldier Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): 2% drop from Messmer Soldiers that carry it.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier Shield con otra afinidad: consigue Messmer Soldier Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): lo suelta con un 2 % el Messmer Soldier que lo lleva.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31500300": {
+   "n": "Quality Messmer Soldier Shield",
+   "en": [
+    "This is the Messmer Soldier Shield with another affinity: get the Messmer Soldier Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): 2% drop from Messmer Soldiers that carry it.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier Shield con otra afinidad: consigue Messmer Soldier Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): lo suelta con un 2 % el Messmer Soldier que lo lleva.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31500400": {
+   "n": "Fire Messmer Soldier Shield",
+   "en": [
+    "This is the Messmer Soldier Shield with another affinity: get the Messmer Soldier Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): 2% drop from Messmer Soldiers that carry it.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier Shield con otra afinidad: consigue Messmer Soldier Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): lo suelta con un 2 % el Messmer Soldier que lo lleva.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31500500": {
+   "n": "Flame Art Messmer Soldier Shield",
+   "en": [
+    "This is the Messmer Soldier Shield with another affinity: get the Messmer Soldier Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): 2% drop from Messmer Soldiers that carry it.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier Shield con otra afinidad: consigue Messmer Soldier Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): lo suelta con un 2 % el Messmer Soldier que lo lleva.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31500600": {
+   "n": "Lightning Messmer Soldier Shield",
+   "en": [
+    "This is the Messmer Soldier Shield with another affinity: get the Messmer Soldier Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): 2% drop from Messmer Soldiers that carry it.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier Shield con otra afinidad: consigue Messmer Soldier Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): lo suelta con un 2 % el Messmer Soldier que lo lleva.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31500700": {
+   "n": "Sacred Messmer Soldier Shield",
+   "en": [
+    "This is the Messmer Soldier Shield with another affinity: get the Messmer Soldier Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): 2% drop from Messmer Soldiers that carry it.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier Shield con otra afinidad: consigue Messmer Soldier Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): lo suelta con un 2 % el Messmer Soldier que lo lleva.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31500800": {
+   "n": "Magic Messmer Soldier Shield",
+   "en": [
+    "This is the Messmer Soldier Shield with another affinity: get the Messmer Soldier Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): 2% drop from Messmer Soldiers that carry it.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier Shield con otra afinidad: consigue Messmer Soldier Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): lo suelta con un 2 % el Messmer Soldier que lo lleva.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31500900": {
+   "n": "Cold Messmer Soldier Shield",
+   "en": [
+    "This is the Messmer Soldier Shield with another affinity: get the Messmer Soldier Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): 2% drop from Messmer Soldiers that carry it.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier Shield con otra afinidad: consigue Messmer Soldier Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): lo suelta con un 2 % el Messmer Soldier que lo lleva.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31501000": {
+   "n": "Poison Messmer Soldier Shield",
+   "en": [
+    "This is the Messmer Soldier Shield with another affinity: get the Messmer Soldier Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): 2% drop from Messmer Soldiers that carry it.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier Shield con otra afinidad: consigue Messmer Soldier Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): lo suelta con un 2 % el Messmer Soldier que lo lleva.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31501100": {
+   "n": "Blood Messmer Soldier Shield",
+   "en": [
+    "This is the Messmer Soldier Shield with another affinity: get the Messmer Soldier Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): 2% drop from Messmer Soldiers that carry it.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier Shield con otra afinidad: consigue Messmer Soldier Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): lo suelta con un 2 % el Messmer Soldier que lo lleva.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31501200": {
+   "n": "Occult Messmer Soldier Shield",
+   "en": [
+    "This is the Messmer Soldier Shield with another affinity: get the Messmer Soldier Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): 2% drop from Messmer Soldiers that carry it.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Messmer Soldier Shield con otra afinidad: consigue Messmer Soldier Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): lo suelta con un 2 % el Messmer Soldier que lo lleva.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "24500000": {
+   "n": "Nanaya's Torch",
+   "en": [
+    "Realm of Shadow (DLC), Midra's Manse: start at the Midra's Library grace.",
+    "Head west, jumping across the rafters and bookcases to the northern wall.",
+    "Keep going west; at the end pull a lever to raise a bookcase.",
+    "The torch is on a body there."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC), Midra's Manse: empieza en la gracia Midra's Library.",
+    "Ve al oeste saltando por las vigas y estanterías hasta la pared norte.",
+    "Sigue al oeste; al final tira de una palanca para subir una estantería.",
+    "La antorcha está en un cadáver."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32150000": {
+   "n": "One-Eyed Shield",
+   "en": [
+    "Go to Guardians' Garrison (Mountaintops of the Giants).",
+    "Defeat Chief Guardian Arghanthy: he always drops the shield."
+   ],
+   "es": [
+    "Ve a Guardians' Garrison (Mountaintops of the Giants).",
+    "Derrota a Chief Guardian Arghanthy: siempre suelta el escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30010000": {
+   "n": "Perfumer's Shield",
+   "en": [
+    "Drop from Perfumers (2% base game, 4% in the DLC). Perfumer's Grotto (Altus Plateau) has several.",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta el Perfumista (2 % en el juego base, 4 % en el DLC). En Perfumer's Grotto (Altus Plateau) hay varios.",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30040000": {
+   "n": "Pillory Shield",
+   "en": [
+    "Gaol Cave (Caelid). You need 1 Stonesword Key to get in.",
+    "Pull the lever that opens all the cages.",
+    "Drop down forward from the lever platform and turn left.",
+    "The open cage on the left has the shield and an Old Fang."
+   ],
+   "es": [
+    "Gaol Cave (Caelid). Necesitas 1 Stonesword Key para entrar.",
+    "Tira de la palanca que abre todas las jaulas.",
+    "Déjate caer de frente desde la plataforma de la palanca y gira a la izquierda.",
+    "La jaula abierta de la izquierda tiene el escudo y un Old Fang."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31290000": {
+   "n": "Red Crest Heater Shield",
+   "en": [
+    "Go to the Forest-Spanning Greatbridge grace (Altus Plateau), just north of it: the Nomadic Merchant is there.",
+    "Buy it for 2,500 runes (only one)."
+   ],
+   "es": [
+    "Ve a la gracia Forest-Spanning Greatbridge (Altus Plateau), justo al norte: allí está the Nomadic Merchant.",
+    "Cómpralo por 2,500 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30070000": {
+   "n": "Red Thorn Roundshield",
+   "en": [
+    "Starting shield of the Samurai class. Otherwise:",
+    "Go to the Castle Morne Rampart grace (Weeping Peninsula): the Nomadic Merchant is there.",
+    "Buy it for 600 runes (only one)."
+   ],
+   "es": [
+    "Escudo inicial del Samurái. Si no:",
+    "Ve a la gracia Castle Morne Rampart (Weeping Peninsula): allí está the Nomadic Merchant.",
+    "Cómpralo por 600 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30071100": {
+   "n": "Bloody Red Thorn Roundshield",
+   "en": [
+    "This is the Red Thorn Roundshield with another affinity: get the Red Thorn Roundshield and change its affinity with an Ash of War.",
+    "Starting shield of the Samurai class. Otherwise:",
+    "Go to the Castle Morne Rampart grace (Weeping Peninsula): the Nomadic Merchant is there.",
+    "Buy it for 600 runes (only one)."
+   ],
+   "es": [
+    "Es el arma Red Thorn Roundshield con otra afinidad: consigue Red Thorn Roundshield y cámbiale la afinidad con una Ash of War.",
+    "Escudo inicial del Samurái. Si no:",
+    "Ve a la gracia Castle Morne Rampart (Weeping Peninsula): allí está the Nomadic Merchant.",
+    "Cómpralo por 600 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32230000": {
+   "n": "Redmane Greatshield",
+   "en": [
+    "4% drop from Redmane Knights (not the greatbow ones).",
+    "One alone is in a small camp a bit southwest of the Smoldering Wall grace (Caelid).",
+    "Three are on top of Fort Gael. Kill, rest and repeat."
+   ],
+   "es": [
+    "Lo suelta con un 4 % el Redmane Knight (no los de gran arco).",
+    "Uno solo está en un campamento pequeño un poco al suroeste de la gracia Smoldering Wall (Caelid).",
+    "Tres en lo alto de Fort Gael. Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30030000": {
+   "n": "Rickety Shield",
+   "en": [
+    "Starting shield of the Prophet class. Otherwise 2% drop from Demi-Humans with sword and shield (Limgrave and other regions).",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Escudo inicial del Profeta. Si no, 2 % de los Demi-Humans con espada y escudo (Limgrave y otras regiones).",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30031100": {
+   "n": "Bloody Rickety Shield",
+   "en": [
+    "This is the Rickety Shield with another affinity: get the Rickety Shield and change its affinity with an Ash of War.",
+    "Starting shield of the Prophet class. Otherwise 2% drop from Demi-Humans with sword and shield (Limgrave and other regions).",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Es el arma Rickety Shield con otra afinidad: consigue Rickety Shield y cámbiale la afinidad con una Ash of War.",
+    "Escudo inicial del Profeta. Si no, 2 % de los Demi-Humans con espada y escudo (Limgrave y otras regiones).",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30110000": {
+   "n": "Rift Shield",
+   "en": [
+    "Starting shield of the Prisoner class. Otherwise:",
+    "Go to Bellum Church (northern Liurnia), a bit north of it: the Nomadic Merchant is there.",
+    "Buy it for 1,800 runes (only one)."
+   ],
+   "es": [
+    "Escudo inicial del Prisionero. Si no:",
+    "Ve a Bellum Church (norte de Liurnia), un poco al norte: allí está the Nomadic Merchant.",
+    "Cómpralo por 1,800 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62520000": {
+   "n": "Ritual Thrusting Shield",
+   "en": [
+    "Lower Siofra River: go to the Below the Well grace. You need 2 Stonesword Keys.",
+    "Use the keys to activate the elevator there and ride it up to the Caelid Colosseum.",
+    "Inside, the shield is on a corpse just behind the Great Jar."
+   ],
+   "es": [
+    "Parte baja de Siofra River: ve a la gracia Below the Well. Necesitas 2 Stonesword Keys.",
+    "Activa con ellas el ascensor de allí y súbelo hasta el Caelid Colosseum.",
+    "Dentro, el escudo está en un cadáver justo detrás de la Great Jar."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62520100": {
+   "n": "Heavy Ritual Thrusting Shield",
+   "en": [
+    "This is the Ritual Thrusting Shield with another affinity: get the Ritual Thrusting Shield and change its affinity with an Ash of War.",
+    "Lower Siofra River: go to the Below the Well grace. You need 2 Stonesword Keys.",
+    "Use the keys to activate the elevator there and ride it up to the Caelid Colosseum.",
+    "Inside, the shield is on a corpse just behind the Great Jar."
+   ],
+   "es": [
+    "Es el arma Ritual Thrusting Shield con otra afinidad: consigue Ritual Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Parte baja de Siofra River: ve a la gracia Below the Well. Necesitas 2 Stonesword Keys.",
+    "Activa con ellas el ascensor de allí y súbelo hasta el Caelid Colosseum.",
+    "Dentro, el escudo está en un cadáver justo detrás de la Great Jar."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62520200": {
+   "n": "Keen Ritual Thrusting Shield",
+   "en": [
+    "This is the Ritual Thrusting Shield with another affinity: get the Ritual Thrusting Shield and change its affinity with an Ash of War.",
+    "Lower Siofra River: go to the Below the Well grace. You need 2 Stonesword Keys.",
+    "Use the keys to activate the elevator there and ride it up to the Caelid Colosseum.",
+    "Inside, the shield is on a corpse just behind the Great Jar."
+   ],
+   "es": [
+    "Es el arma Ritual Thrusting Shield con otra afinidad: consigue Ritual Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Parte baja de Siofra River: ve a la gracia Below the Well. Necesitas 2 Stonesword Keys.",
+    "Activa con ellas el ascensor de allí y súbelo hasta el Caelid Colosseum.",
+    "Dentro, el escudo está en un cadáver justo detrás de la Great Jar."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62520300": {
+   "n": "Quality Ritual Thrusting Shield",
+   "en": [
+    "This is the Ritual Thrusting Shield with another affinity: get the Ritual Thrusting Shield and change its affinity with an Ash of War.",
+    "Lower Siofra River: go to the Below the Well grace. You need 2 Stonesword Keys.",
+    "Use the keys to activate the elevator there and ride it up to the Caelid Colosseum.",
+    "Inside, the shield is on a corpse just behind the Great Jar."
+   ],
+   "es": [
+    "Es el arma Ritual Thrusting Shield con otra afinidad: consigue Ritual Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Parte baja de Siofra River: ve a la gracia Below the Well. Necesitas 2 Stonesword Keys.",
+    "Activa con ellas el ascensor de allí y súbelo hasta el Caelid Colosseum.",
+    "Dentro, el escudo está en un cadáver justo detrás de la Great Jar."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62520400": {
+   "n": "Fire Ritual Thrusting Shield",
+   "en": [
+    "This is the Ritual Thrusting Shield with another affinity: get the Ritual Thrusting Shield and change its affinity with an Ash of War.",
+    "Lower Siofra River: go to the Below the Well grace. You need 2 Stonesword Keys.",
+    "Use the keys to activate the elevator there and ride it up to the Caelid Colosseum.",
+    "Inside, the shield is on a corpse just behind the Great Jar."
+   ],
+   "es": [
+    "Es el arma Ritual Thrusting Shield con otra afinidad: consigue Ritual Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Parte baja de Siofra River: ve a la gracia Below the Well. Necesitas 2 Stonesword Keys.",
+    "Activa con ellas el ascensor de allí y súbelo hasta el Caelid Colosseum.",
+    "Dentro, el escudo está en un cadáver justo detrás de la Great Jar."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62520500": {
+   "n": "Flame Art Ritual Thrusting Shield",
+   "en": [
+    "This is the Ritual Thrusting Shield with another affinity: get the Ritual Thrusting Shield and change its affinity with an Ash of War.",
+    "Lower Siofra River: go to the Below the Well grace. You need 2 Stonesword Keys.",
+    "Use the keys to activate the elevator there and ride it up to the Caelid Colosseum.",
+    "Inside, the shield is on a corpse just behind the Great Jar."
+   ],
+   "es": [
+    "Es el arma Ritual Thrusting Shield con otra afinidad: consigue Ritual Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Parte baja de Siofra River: ve a la gracia Below the Well. Necesitas 2 Stonesword Keys.",
+    "Activa con ellas el ascensor de allí y súbelo hasta el Caelid Colosseum.",
+    "Dentro, el escudo está en un cadáver justo detrás de la Great Jar."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62520600": {
+   "n": "Lightning Ritual Thrusting Shield",
+   "en": [
+    "This is the Ritual Thrusting Shield with another affinity: get the Ritual Thrusting Shield and change its affinity with an Ash of War.",
+    "Lower Siofra River: go to the Below the Well grace. You need 2 Stonesword Keys.",
+    "Use the keys to activate the elevator there and ride it up to the Caelid Colosseum.",
+    "Inside, the shield is on a corpse just behind the Great Jar."
+   ],
+   "es": [
+    "Es el arma Ritual Thrusting Shield con otra afinidad: consigue Ritual Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Parte baja de Siofra River: ve a la gracia Below the Well. Necesitas 2 Stonesword Keys.",
+    "Activa con ellas el ascensor de allí y súbelo hasta el Caelid Colosseum.",
+    "Dentro, el escudo está en un cadáver justo detrás de la Great Jar."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62520700": {
+   "n": "Sacred Ritual Thrusting Shield",
+   "en": [
+    "This is the Ritual Thrusting Shield with another affinity: get the Ritual Thrusting Shield and change its affinity with an Ash of War.",
+    "Lower Siofra River: go to the Below the Well grace. You need 2 Stonesword Keys.",
+    "Use the keys to activate the elevator there and ride it up to the Caelid Colosseum.",
+    "Inside, the shield is on a corpse just behind the Great Jar."
+   ],
+   "es": [
+    "Es el arma Ritual Thrusting Shield con otra afinidad: consigue Ritual Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Parte baja de Siofra River: ve a la gracia Below the Well. Necesitas 2 Stonesword Keys.",
+    "Activa con ellas el ascensor de allí y súbelo hasta el Caelid Colosseum.",
+    "Dentro, el escudo está en un cadáver justo detrás de la Great Jar."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62520800": {
+   "n": "Magic Ritual Thrusting Shield",
+   "en": [
+    "This is the Ritual Thrusting Shield with another affinity: get the Ritual Thrusting Shield and change its affinity with an Ash of War.",
+    "Lower Siofra River: go to the Below the Well grace. You need 2 Stonesword Keys.",
+    "Use the keys to activate the elevator there and ride it up to the Caelid Colosseum.",
+    "Inside, the shield is on a corpse just behind the Great Jar."
+   ],
+   "es": [
+    "Es el arma Ritual Thrusting Shield con otra afinidad: consigue Ritual Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Parte baja de Siofra River: ve a la gracia Below the Well. Necesitas 2 Stonesword Keys.",
+    "Activa con ellas el ascensor de allí y súbelo hasta el Caelid Colosseum.",
+    "Dentro, el escudo está en un cadáver justo detrás de la Great Jar."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62520900": {
+   "n": "Cold Ritual Thrusting Shield",
+   "en": [
+    "This is the Ritual Thrusting Shield with another affinity: get the Ritual Thrusting Shield and change its affinity with an Ash of War.",
+    "Lower Siofra River: go to the Below the Well grace. You need 2 Stonesword Keys.",
+    "Use the keys to activate the elevator there and ride it up to the Caelid Colosseum.",
+    "Inside, the shield is on a corpse just behind the Great Jar."
+   ],
+   "es": [
+    "Es el arma Ritual Thrusting Shield con otra afinidad: consigue Ritual Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Parte baja de Siofra River: ve a la gracia Below the Well. Necesitas 2 Stonesword Keys.",
+    "Activa con ellas el ascensor de allí y súbelo hasta el Caelid Colosseum.",
+    "Dentro, el escudo está en un cadáver justo detrás de la Great Jar."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62521000": {
+   "n": "Poison Ritual Thrusting Shield",
+   "en": [
+    "This is the Ritual Thrusting Shield with another affinity: get the Ritual Thrusting Shield and change its affinity with an Ash of War.",
+    "Lower Siofra River: go to the Below the Well grace. You need 2 Stonesword Keys.",
+    "Use the keys to activate the elevator there and ride it up to the Caelid Colosseum.",
+    "Inside, the shield is on a corpse just behind the Great Jar."
+   ],
+   "es": [
+    "Es el arma Ritual Thrusting Shield con otra afinidad: consigue Ritual Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Parte baja de Siofra River: ve a la gracia Below the Well. Necesitas 2 Stonesword Keys.",
+    "Activa con ellas el ascensor de allí y súbelo hasta el Caelid Colosseum.",
+    "Dentro, el escudo está en un cadáver justo detrás de la Great Jar."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62521100": {
+   "n": "Blood Ritual Thrusting Shield",
+   "en": [
+    "This is the Ritual Thrusting Shield with another affinity: get the Ritual Thrusting Shield and change its affinity with an Ash of War.",
+    "Lower Siofra River: go to the Below the Well grace. You need 2 Stonesword Keys.",
+    "Use the keys to activate the elevator there and ride it up to the Caelid Colosseum.",
+    "Inside, the shield is on a corpse just behind the Great Jar."
+   ],
+   "es": [
+    "Es el arma Ritual Thrusting Shield con otra afinidad: consigue Ritual Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Parte baja de Siofra River: ve a la gracia Below the Well. Necesitas 2 Stonesword Keys.",
+    "Activa con ellas el ascensor de allí y súbelo hasta el Caelid Colosseum.",
+    "Dentro, el escudo está en un cadáver justo detrás de la Great Jar."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "62521200": {
+   "n": "Occult Ritual Thrusting Shield",
+   "en": [
+    "This is the Ritual Thrusting Shield with another affinity: get the Ritual Thrusting Shield and change its affinity with an Ash of War.",
+    "Lower Siofra River: go to the Below the Well grace. You need 2 Stonesword Keys.",
+    "Use the keys to activate the elevator there and ride it up to the Caelid Colosseum.",
+    "Inside, the shield is on a corpse just behind the Great Jar."
+   ],
+   "es": [
+    "Es el arma Ritual Thrusting Shield con otra afinidad: consigue Ritual Thrusting Shield y cámbiale la afinidad con una Ash of War.",
+    "Parte baja de Siofra River: ve a la gracia Below the Well. Necesitas 2 Stonesword Keys.",
+    "Activa con ellas el ascensor de allí y súbelo hasta el Caelid Colosseum.",
+    "Dentro, el escudo está en un cadáver justo detrás de la Great Jar."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30090000": {
+   "n": "Riveted Wooden Shield",
+   "en": [
+    "Starting shield of the Warrior class. Otherwise:",
+    "Go to the Mistwood (east Limgrave): the Nomadic Merchant is there.",
+    "Buy it for 600 runes (only one)."
+   ],
+   "es": [
+    "Escudo inicial del Guerrero. Si no:",
+    "Ve a Mistwood (este de Limgrave): allí está the Nomadic Merchant.",
+    "Cómpralo por 600 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31070000": {
+   "n": "Round Shield",
+   "en": [
+    "Go to the Castle Morne Rampart grace (Weeping Peninsula): the Nomadic Merchant is there.",
+    "Buy it for 1,000 runes (only one)."
+   ],
+   "es": [
+    "Ve a la gracia Castle Morne Rampart (Weeping Peninsula): allí está the Nomadic Merchant.",
+    "Cómpralo por 1,000 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31080000": {
+   "n": "Scorpion Kite Shield",
+   "en": [
+    "Go to the Forest-Spanning Greatbridge grace (Altus Plateau), just north of it: the Nomadic Merchant is there.",
+    "Buy it for 2,000 runes (only one)."
+   ],
+   "es": [
+    "Ve a la gracia Forest-Spanning Greatbridge (Altus Plateau), justo al norte: allí está the Nomadic Merchant.",
+    "Cómpralo por 2,000 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30080000": {
+   "n": "Scripture Wooden Shield",
+   "en": [
+    "Starting shield of the Astrologer class. Otherwise 2% drop from small Skeletons with shields (Limgrave and other regions).",
+    "Kill, rest and repeat."
+   ],
+   "es": [
+    "Escudo inicial del Astrólogo. Si no, 2 % de los esqueletos pequeños con escudo (Limgrave y otras regiones).",
+    "Mata, descansa y repite."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "24070000": {
+   "n": "Sentry's Torch",
+   "en": [
+    "Go to the Hermit Merchant's Shack (Capital Outskirts, north of the first rampart, by the northern wall): the Hermit Merchant is there.",
+    "Buy it for 7,000 runes (only one)."
+   ],
+   "es": [
+    "Ve a Hermit Merchant's Shack (Capital Outskirts, al norte de la primera muralla, junto a la pared norte): allí está the Hermit Merchant.",
+    "Cómpralo por 7,000 runas (solo uno)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31520000": {
+   "n": "Serpent Crest Shield",
+   "en": [
+    "Realm of Shadow (DLC): go to the Artist's Shack on the cliffs southeast of Prospect Town.",
+    "Examine the \"Incursion\" painting inside.",
+    "Go to the place it shows: the shield is the reward there."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): ve a la Artist's Shack de los acantilados al sureste de Prospect Town.",
+    "Mira el cuadro «Incursion» de dentro.",
+    "Ve al sitio que muestra: el escudo es la recompensa."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31520100": {
+   "n": "Heavy Serpent Crest Shield",
+   "en": [
+    "This is the Serpent Crest Shield with another affinity: get the Serpent Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to the Artist's Shack on the cliffs southeast of Prospect Town.",
+    "Examine the \"Incursion\" painting inside.",
+    "Go to the place it shows: the shield is the reward there."
+   ],
+   "es": [
+    "Es el arma Serpent Crest Shield con otra afinidad: consigue Serpent Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a la Artist's Shack de los acantilados al sureste de Prospect Town.",
+    "Mira el cuadro «Incursion» de dentro.",
+    "Ve al sitio que muestra: el escudo es la recompensa."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31520200": {
+   "n": "Keen Serpent Crest Shield",
+   "en": [
+    "This is the Serpent Crest Shield with another affinity: get the Serpent Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to the Artist's Shack on the cliffs southeast of Prospect Town.",
+    "Examine the \"Incursion\" painting inside.",
+    "Go to the place it shows: the shield is the reward there."
+   ],
+   "es": [
+    "Es el arma Serpent Crest Shield con otra afinidad: consigue Serpent Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a la Artist's Shack de los acantilados al sureste de Prospect Town.",
+    "Mira el cuadro «Incursion» de dentro.",
+    "Ve al sitio que muestra: el escudo es la recompensa."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31520300": {
+   "n": "Quality Serpent Crest Shield",
+   "en": [
+    "This is the Serpent Crest Shield with another affinity: get the Serpent Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to the Artist's Shack on the cliffs southeast of Prospect Town.",
+    "Examine the \"Incursion\" painting inside.",
+    "Go to the place it shows: the shield is the reward there."
+   ],
+   "es": [
+    "Es el arma Serpent Crest Shield con otra afinidad: consigue Serpent Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a la Artist's Shack de los acantilados al sureste de Prospect Town.",
+    "Mira el cuadro «Incursion» de dentro.",
+    "Ve al sitio que muestra: el escudo es la recompensa."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31520400": {
+   "n": "Fire Serpent Crest Shield",
+   "en": [
+    "This is the Serpent Crest Shield with another affinity: get the Serpent Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to the Artist's Shack on the cliffs southeast of Prospect Town.",
+    "Examine the \"Incursion\" painting inside.",
+    "Go to the place it shows: the shield is the reward there."
+   ],
+   "es": [
+    "Es el arma Serpent Crest Shield con otra afinidad: consigue Serpent Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a la Artist's Shack de los acantilados al sureste de Prospect Town.",
+    "Mira el cuadro «Incursion» de dentro.",
+    "Ve al sitio que muestra: el escudo es la recompensa."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31520500": {
+   "n": "Flame Art Serpent Crest Shield",
+   "en": [
+    "This is the Serpent Crest Shield with another affinity: get the Serpent Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to the Artist's Shack on the cliffs southeast of Prospect Town.",
+    "Examine the \"Incursion\" painting inside.",
+    "Go to the place it shows: the shield is the reward there."
+   ],
+   "es": [
+    "Es el arma Serpent Crest Shield con otra afinidad: consigue Serpent Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a la Artist's Shack de los acantilados al sureste de Prospect Town.",
+    "Mira el cuadro «Incursion» de dentro.",
+    "Ve al sitio que muestra: el escudo es la recompensa."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31520600": {
+   "n": "Lightning Serpent Crest Shield",
+   "en": [
+    "This is the Serpent Crest Shield with another affinity: get the Serpent Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to the Artist's Shack on the cliffs southeast of Prospect Town.",
+    "Examine the \"Incursion\" painting inside.",
+    "Go to the place it shows: the shield is the reward there."
+   ],
+   "es": [
+    "Es el arma Serpent Crest Shield con otra afinidad: consigue Serpent Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a la Artist's Shack de los acantilados al sureste de Prospect Town.",
+    "Mira el cuadro «Incursion» de dentro.",
+    "Ve al sitio que muestra: el escudo es la recompensa."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31520700": {
+   "n": "Sacred Serpent Crest Shield",
+   "en": [
+    "This is the Serpent Crest Shield with another affinity: get the Serpent Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to the Artist's Shack on the cliffs southeast of Prospect Town.",
+    "Examine the \"Incursion\" painting inside.",
+    "Go to the place it shows: the shield is the reward there."
+   ],
+   "es": [
+    "Es el arma Serpent Crest Shield con otra afinidad: consigue Serpent Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a la Artist's Shack de los acantilados al sureste de Prospect Town.",
+    "Mira el cuadro «Incursion» de dentro.",
+    "Ve al sitio que muestra: el escudo es la recompensa."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31520800": {
+   "n": "Magic Serpent Crest Shield",
+   "en": [
+    "This is the Serpent Crest Shield with another affinity: get the Serpent Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to the Artist's Shack on the cliffs southeast of Prospect Town.",
+    "Examine the \"Incursion\" painting inside.",
+    "Go to the place it shows: the shield is the reward there."
+   ],
+   "es": [
+    "Es el arma Serpent Crest Shield con otra afinidad: consigue Serpent Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a la Artist's Shack de los acantilados al sureste de Prospect Town.",
+    "Mira el cuadro «Incursion» de dentro.",
+    "Ve al sitio que muestra: el escudo es la recompensa."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31520900": {
+   "n": "Cold Serpent Crest Shield",
+   "en": [
+    "This is the Serpent Crest Shield with another affinity: get the Serpent Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to the Artist's Shack on the cliffs southeast of Prospect Town.",
+    "Examine the \"Incursion\" painting inside.",
+    "Go to the place it shows: the shield is the reward there."
+   ],
+   "es": [
+    "Es el arma Serpent Crest Shield con otra afinidad: consigue Serpent Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a la Artist's Shack de los acantilados al sureste de Prospect Town.",
+    "Mira el cuadro «Incursion» de dentro.",
+    "Ve al sitio que muestra: el escudo es la recompensa."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31521000": {
+   "n": "Poison Serpent Crest Shield",
+   "en": [
+    "This is the Serpent Crest Shield with another affinity: get the Serpent Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to the Artist's Shack on the cliffs southeast of Prospect Town.",
+    "Examine the \"Incursion\" painting inside.",
+    "Go to the place it shows: the shield is the reward there."
+   ],
+   "es": [
+    "Es el arma Serpent Crest Shield con otra afinidad: consigue Serpent Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a la Artist's Shack de los acantilados al sureste de Prospect Town.",
+    "Mira el cuadro «Incursion» de dentro.",
+    "Ve al sitio que muestra: el escudo es la recompensa."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31521100": {
+   "n": "Blood Serpent Crest Shield",
+   "en": [
+    "This is the Serpent Crest Shield with another affinity: get the Serpent Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to the Artist's Shack on the cliffs southeast of Prospect Town.",
+    "Examine the \"Incursion\" painting inside.",
+    "Go to the place it shows: the shield is the reward there."
+   ],
+   "es": [
+    "Es el arma Serpent Crest Shield con otra afinidad: consigue Serpent Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a la Artist's Shack de los acantilados al sureste de Prospect Town.",
+    "Mira el cuadro «Incursion» de dentro.",
+    "Ve al sitio que muestra: el escudo es la recompensa."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31521200": {
+   "n": "Occult Serpent Crest Shield",
+   "en": [
+    "This is the Serpent Crest Shield with another affinity: get the Serpent Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): go to the Artist's Shack on the cliffs southeast of Prospect Town.",
+    "Examine the \"Incursion\" painting inside.",
+    "Go to the place it shows: the shield is the reward there."
+   ],
+   "es": [
+    "Es el arma Serpent Crest Shield con otra afinidad: consigue Serpent Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): ve a la Artist's Shack de los acantilados al sureste de Prospect Town.",
+    "Mira el cuadro «Incursion» de dentro.",
+    "Ve al sitio que muestra: el escudo es la recompensa."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "21550000": {
+   "n": "Shield of Night",
+   "en": [
+    "Realm of Shadow (DLC): start at the Bonny Gaol grace (Scadu Altus).",
+    "Go through the dungeon until you reach a jar-elevator that is already moving on its own.",
+    "It leads to a somewhat hidden floor: the shield is on a body lying on a guillotine table."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): empieza en la gracia Bonny Gaol (Scadu Altus).",
+    "Avanza por la mazmorra hasta un ascensor-tinaja que ya se mueve solo.",
+    "Lleva a un piso algo escondido: el escudo está en un cuerpo tumbado en una mesa-guillotina."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "273525456": {
+   "n": "Helm of Night",
+   "en": [
+    "This is the Shield of Night with another affinity: get the Shield of Night and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): start at the Bonny Gaol grace (Scadu Altus).",
+    "Go through the dungeon until you reach a jar-elevator that is already moving on its own.",
+    "It leads to a somewhat hidden floor: the shield is on a body lying on a guillotine table."
+   ],
+   "es": [
+    "Es el arma Shield of Night con otra afinidad: consigue Shield of Night y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): empieza en la gracia Bonny Gaol (Scadu Altus).",
+    "Avanza por la mazmorra hasta un ascensor-tinaja que ya se mueve solo.",
+    "Lleva a un piso algo escondido: el escudo está en un cuerpo tumbado en una mesa-guillotina."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "273525556": {
+   "n": "Armor of Night",
+   "en": [
+    "This is the Shield of Night with another affinity: get the Shield of Night and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): start at the Bonny Gaol grace (Scadu Altus).",
+    "Go through the dungeon until you reach a jar-elevator that is already moving on its own.",
+    "It leads to a somewhat hidden floor: the shield is on a body lying on a guillotine table."
+   ],
+   "es": [
+    "Es el arma Shield of Night con otra afinidad: consigue Shield of Night y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): empieza en la gracia Bonny Gaol (Scadu Altus).",
+    "Avanza por la mazmorra hasta un ascensor-tinaja que ya se mueve solo.",
+    "Lleva a un piso algo escondido: el escudo está en un cuerpo tumbado en una mesa-guillotina."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "273525656": {
+   "n": "Gauntlets of Night",
+   "en": [
+    "This is the Shield of Night with another affinity: get the Shield of Night and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): start at the Bonny Gaol grace (Scadu Altus).",
+    "Go through the dungeon until you reach a jar-elevator that is already moving on its own.",
+    "It leads to a somewhat hidden floor: the shield is on a body lying on a guillotine table."
+   ],
+   "es": [
+    "Es el arma Shield of Night con otra afinidad: consigue Shield of Night y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): empieza en la gracia Bonny Gaol (Scadu Altus).",
+    "Avanza por la mazmorra hasta un ascensor-tinaja que ya se mueve solo.",
+    "Lleva a un piso algo escondido: el escudo está en un cuerpo tumbado en una mesa-guillotina."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "273525756": {
+   "n": "Greaves of Night",
+   "en": [
+    "This is the Shield of Night with another affinity: get the Shield of Night and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC): start at the Bonny Gaol grace (Scadu Altus).",
+    "Go through the dungeon until you reach a jar-elevator that is already moving on its own.",
+    "It leads to a somewhat hidden floor: the shield is on a body lying on a guillotine table."
+   ],
+   "es": [
+    "Es el arma Shield of Night con otra afinidad: consigue Shield of Night y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC): empieza en la gracia Bonny Gaol (Scadu Altus).",
+    "Avanza por la mazmorra hasta un ascensor-tinaja que ya se mueve solo.",
+    "Lleva a un piso algo escondido: el escudo está en un cuerpo tumbado en una mesa-guillotina."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31170000": {
+   "n": "Shield of the Guilty",
+   "en": [
+    "Go to Demi-Human Forest Ruins (Weeping Peninsula), to the southernmost ruin.",
+    "Through a hole in a wall behind some branches you can see the cellar entrance.",
+    "Jump over the wall (easiest with Torrent; or climb the northwest wall) into that part of the building.",
+    "Go down to the cellar: the shield is in the chest."
+   ],
+   "es": [
+    "Ve a Demi-Human Forest Ruins (Weeping Peninsula), a la ruina más al sur.",
+    "Por un agujero en una pared detrás de unas ramas se ve la entrada al sótano.",
+    "Salta el muro (más fácil con Torrent; o trepa por la pared noroeste) a esa parte del edificio.",
+    "Baja al sótano: el escudo está en el cofre."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31060000": {
+   "n": "Silver Mirrorshield",
+   "en": [
+    "Start at the Apostate Derelict grace (Consecrated Snowfield).",
+    "Go to the back of the building, next to Phillia, Towering Little Sister.",
+    "The shield is in the chest there."
+   ],
+   "es": [
+    "Empieza en la gracia Apostate Derelict (Consecrated Snowfield).",
+    "Ve a la parte de atrás del edificio, junto a Phillia, Towering Little Sister.",
+    "El escudo está en el cofre."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30510000": {
+   "n": "Smithscript Shield",
+   "en": [
+    "Realm of Shadow (DLC): go into Taylew's Ruined Forge (Rauh Base).",
+    "Run up the raised stone pillar and jump off to the right at the top.",
+    "Go through the doorway and run up the ramp on the right.",
+    "The shield is on a platform guarded by a Golem Smith with a great pot, with a Molten Tear falling."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): entra en Taylew's Ruined Forge (Rauh Base).",
+    "Sube corriendo por el pilar de piedra levantado y salta a la derecha al llegar arriba.",
+    "Cruza el umbral y sube la rampa de la derecha.",
+    "El escudo está en una plataforma vigilada por un Golem Smith con una gran olla, y cae una Molten Tear."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30150000": {
+   "n": "Smoldering Shield",
+   "en": [
+    "Volcano Manor: start at the Prison Town Church grace and go out into Prison Town.",
+    "On the first rooftop, drop down on the left side.",
+    "Keep going down near the bottom of Prison Town to a cave in front of gravestones.",
+    "The shield is on a corpse inside."
+   ],
+   "es": [
+    "Volcano Manor: empieza en la gracia Prison Town Church y sal a Prison Town.",
+    "En el primer tejado, déjate caer por el lado izquierdo.",
+    "Sigue bajando hasta cerca del fondo de Prison Town, a una cueva delante de unas lápidas.",
+    "El escudo está en un cadáver dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32170000": {
+   "n": "Spiked Palisade Shield",
+   "en": [
+    "Caelid: take the path from Deep Siofra Well toward the Caelid Colosseum.",
+    "Where the first Golem Archer stands, the shield is on a small rock nearby."
+   ],
+   "es": [
+    "Caelid: coge el camino de Deep Siofra Well hacia el Caelid Colosseum.",
+    "Donde está el primer Golem Archer, el escudo está en una roca pequeña cerca."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "30190000": {
+   "n": "Spiralhorn Shield",
+   "en": [
+    "Liurnia: start at the Ruined Labyrinth grace (Uld Palace Ruins area).",
+    "Head north to the nearby Wandering Mausoleum, then go left.",
+    "After a short ride, on the left, the shield is on a corpse hanging off the cliff south of the mausoleum's pond."
+   ],
+   "es": [
+    "Liurnia: empieza en la gracia Ruined Labyrinth.",
+    "Ve al norte hasta el Wandering Mausoleum cercano y luego a la izquierda.",
+    "Tras un trecho a caballo, a la izquierda, el escudo está en un cadáver colgado del acantilado al sur del estanque del mausoleo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "24040000": {
+   "n": "St. Trina's Torch",
+   "en": [
+    "Start at the Consecrated Snowfield grace.",
+    "Head northeast to two carriages pulled by trolls (west of the Consecrated Snowfield Catacombs).",
+    "The torch is in one of them (the other has the Flowing Curved Sword). At night two Night's Cavalry guard them."
+   ],
+   "es": [
+    "Empieza en la gracia Consecrated Snowfield.",
+    "Ve al noreste hasta dos carruajes tirados por trols (al oeste de Consecrated Snowfield Catacombs).",
+    "La antorcha está en uno (el otro tiene la Flowing Curved Sword). De noche los vigilan dos Night's Cavalry."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "24020000": {
+   "n": "Steel-Wire Torch",
+   "en": [
+    "Castle Morne (Weeping Peninsula): start at the Castle Morne Lift grace and enter the castle.",
+    "Run up the pile of bodies in the courtyard into a room.",
+    "Climb the ladder on the other side up to the top level of the castle's northern side.",
+    "At the end of a narrow path guarded by two Misbegotten, the torch is on a body."
+   ],
+   "es": [
+    "Castle Morne (Weeping Peninsula): empieza en la gracia Castle Morne Lift y entra en el castillo.",
+    "Sube corriendo la pila de cadáveres del patio hasta una sala.",
+    "Sube la escalera de mano del otro lado hasta el nivel superior del lado norte del castillo.",
+    "Al final de un camino estrecho vigilado por dos Misbegotten, la antorcha está en un cadáver."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31050000": {
+   "n": "Sun Realm Shield",
+   "en": [
+    "2% drop from red-caped Skeletons and Beast Skeletons with shields.",
+    "Start at the Saintsbridge grace (Limgrave): two are beside the road to Summonwater Village.",
+    "Kill, rest and repeat (the Summonwater Village Outskirts grace also works)."
+   ],
+   "es": [
+    "Lo suelta con un 2 % el esqueleto de capa roja y el esqueleto bestia con escudo.",
+    "Empieza en la gracia Saintsbridge (Limgrave): hay dos junto al camino a Summonwater Village.",
+    "Mata, descansa y repite (también vale la gracia Summonwater Village Outskirts)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "24000000": {
+   "n": "Torch",
+   "en": [
+    "Go to the Church of Elleh (Limgrave): Merchant Kalé is there.",
+    "Buy it for 200 runes."
+   ],
+   "es": [
+    "Ve a la Church of Elleh (Limgrave): allí está Merchant Kalé.",
+    "Cómpralo por 200 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31090000": {
+   "n": "Twinbird Kite Shield",
+   "en": [
+    "Capital Outskirts, at night: go to the Hermit Merchant's Shack.",
+    "Head east up the hill, to its eastern top (just west of the nearby Minor Erdtree).",
+    "A Deathbird appears there at night with Skeletal Snails: defeat it and you get the shield."
+   ],
+   "es": [
+    "Capital Outskirts, de noche: ve a Hermit Merchant's Shack.",
+    "Sube al este por la colina hasta su parte alta del este (justo al oeste del Minor Erdtree cercano).",
+    "De noche aparece un Deathbird con caracoles esqueléticos: derrótalo y te da el escudo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32160000": {
+   "n": "Visage Shield",
+   "en": [
+    "Caelid: go to the Caelem Ruins grace (northeast Caelid).",
+    "Go down into the ruins and defeat the Mad Pumpkin Head duo.",
+    "Open the chest after the fight: the shield is inside."
+   ],
+   "es": [
+    "Caelid: ve a la gracia Caelem Ruins (noreste de Caelid).",
+    "Baja a las ruinas y derrota al dúo de Mad Pumpkin Heads.",
+    "Abre el cofre tras el combate: el escudo está dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31510000": {
+   "n": "Wolf Crest Shield",
+   "en": [
+    "Realm of Shadow (DLC), Castle Ensis: go to the courtyard where you fight Moonrithyll, Carian Knight.",
+    "West of the courtyard, go down some stairs to a hidden room.",
+    "The shield is in the chest there. (You can also drop down from the ledge with the Glintblade Trio.)"
+   ],
+   "es": [
+    "Reino de las Sombras (DLC), Castle Ensis: ve al patio donde luchas contra Moonrithyll, Carian Knight.",
+    "Al oeste del patio, baja unas escaleras hasta una sala escondida.",
+    "El escudo está en el cofre. (También se llega dejándose caer desde el saliente del Glintblade Trio.)"
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31510100": {
+   "n": "Heavy Wolf Crest Shield",
+   "en": [
+    "This is the Wolf Crest Shield with another affinity: get the Wolf Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC), Castle Ensis: go to the courtyard where you fight Moonrithyll, Carian Knight.",
+    "West of the courtyard, go down some stairs to a hidden room.",
+    "The shield is in the chest there. (You can also drop down from the ledge with the Glintblade Trio.)"
+   ],
+   "es": [
+    "Es el arma Wolf Crest Shield con otra afinidad: consigue Wolf Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC), Castle Ensis: ve al patio donde luchas contra Moonrithyll, Carian Knight.",
+    "Al oeste del patio, baja unas escaleras hasta una sala escondida.",
+    "El escudo está en el cofre. (También se llega dejándose caer desde el saliente del Glintblade Trio.)"
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31510200": {
+   "n": "Keen Wolf Crest Shield",
+   "en": [
+    "This is the Wolf Crest Shield with another affinity: get the Wolf Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC), Castle Ensis: go to the courtyard where you fight Moonrithyll, Carian Knight.",
+    "West of the courtyard, go down some stairs to a hidden room.",
+    "The shield is in the chest there. (You can also drop down from the ledge with the Glintblade Trio.)"
+   ],
+   "es": [
+    "Es el arma Wolf Crest Shield con otra afinidad: consigue Wolf Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC), Castle Ensis: ve al patio donde luchas contra Moonrithyll, Carian Knight.",
+    "Al oeste del patio, baja unas escaleras hasta una sala escondida.",
+    "El escudo está en el cofre. (También se llega dejándose caer desde el saliente del Glintblade Trio.)"
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31510300": {
+   "n": "Quality Wolf Crest Shield",
+   "en": [
+    "This is the Wolf Crest Shield with another affinity: get the Wolf Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC), Castle Ensis: go to the courtyard where you fight Moonrithyll, Carian Knight.",
+    "West of the courtyard, go down some stairs to a hidden room.",
+    "The shield is in the chest there. (You can also drop down from the ledge with the Glintblade Trio.)"
+   ],
+   "es": [
+    "Es el arma Wolf Crest Shield con otra afinidad: consigue Wolf Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC), Castle Ensis: ve al patio donde luchas contra Moonrithyll, Carian Knight.",
+    "Al oeste del patio, baja unas escaleras hasta una sala escondida.",
+    "El escudo está en el cofre. (También se llega dejándose caer desde el saliente del Glintblade Trio.)"
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31510400": {
+   "n": "Fire Wolf Crest Shield",
+   "en": [
+    "This is the Wolf Crest Shield with another affinity: get the Wolf Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC), Castle Ensis: go to the courtyard where you fight Moonrithyll, Carian Knight.",
+    "West of the courtyard, go down some stairs to a hidden room.",
+    "The shield is in the chest there. (You can also drop down from the ledge with the Glintblade Trio.)"
+   ],
+   "es": [
+    "Es el arma Wolf Crest Shield con otra afinidad: consigue Wolf Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC), Castle Ensis: ve al patio donde luchas contra Moonrithyll, Carian Knight.",
+    "Al oeste del patio, baja unas escaleras hasta una sala escondida.",
+    "El escudo está en el cofre. (También se llega dejándose caer desde el saliente del Glintblade Trio.)"
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31510500": {
+   "n": "Flame Art Wolf Crest Shield",
+   "en": [
+    "This is the Wolf Crest Shield with another affinity: get the Wolf Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC), Castle Ensis: go to the courtyard where you fight Moonrithyll, Carian Knight.",
+    "West of the courtyard, go down some stairs to a hidden room.",
+    "The shield is in the chest there. (You can also drop down from the ledge with the Glintblade Trio.)"
+   ],
+   "es": [
+    "Es el arma Wolf Crest Shield con otra afinidad: consigue Wolf Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC), Castle Ensis: ve al patio donde luchas contra Moonrithyll, Carian Knight.",
+    "Al oeste del patio, baja unas escaleras hasta una sala escondida.",
+    "El escudo está en el cofre. (También se llega dejándose caer desde el saliente del Glintblade Trio.)"
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31510600": {
+   "n": "Lightning Wolf Crest Shield",
+   "en": [
+    "This is the Wolf Crest Shield with another affinity: get the Wolf Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC), Castle Ensis: go to the courtyard where you fight Moonrithyll, Carian Knight.",
+    "West of the courtyard, go down some stairs to a hidden room.",
+    "The shield is in the chest there. (You can also drop down from the ledge with the Glintblade Trio.)"
+   ],
+   "es": [
+    "Es el arma Wolf Crest Shield con otra afinidad: consigue Wolf Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC), Castle Ensis: ve al patio donde luchas contra Moonrithyll, Carian Knight.",
+    "Al oeste del patio, baja unas escaleras hasta una sala escondida.",
+    "El escudo está en el cofre. (También se llega dejándose caer desde el saliente del Glintblade Trio.)"
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31510700": {
+   "n": "Sacred Wolf Crest Shield",
+   "en": [
+    "This is the Wolf Crest Shield with another affinity: get the Wolf Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC), Castle Ensis: go to the courtyard where you fight Moonrithyll, Carian Knight.",
+    "West of the courtyard, go down some stairs to a hidden room.",
+    "The shield is in the chest there. (You can also drop down from the ledge with the Glintblade Trio.)"
+   ],
+   "es": [
+    "Es el arma Wolf Crest Shield con otra afinidad: consigue Wolf Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC), Castle Ensis: ve al patio donde luchas contra Moonrithyll, Carian Knight.",
+    "Al oeste del patio, baja unas escaleras hasta una sala escondida.",
+    "El escudo está en el cofre. (También se llega dejándose caer desde el saliente del Glintblade Trio.)"
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31510800": {
+   "n": "Magic Wolf Crest Shield",
+   "en": [
+    "This is the Wolf Crest Shield with another affinity: get the Wolf Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC), Castle Ensis: go to the courtyard where you fight Moonrithyll, Carian Knight.",
+    "West of the courtyard, go down some stairs to a hidden room.",
+    "The shield is in the chest there. (You can also drop down from the ledge with the Glintblade Trio.)"
+   ],
+   "es": [
+    "Es el arma Wolf Crest Shield con otra afinidad: consigue Wolf Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC), Castle Ensis: ve al patio donde luchas contra Moonrithyll, Carian Knight.",
+    "Al oeste del patio, baja unas escaleras hasta una sala escondida.",
+    "El escudo está en el cofre. (También se llega dejándose caer desde el saliente del Glintblade Trio.)"
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31510900": {
+   "n": "Cold Wolf Crest Shield",
+   "en": [
+    "This is the Wolf Crest Shield with another affinity: get the Wolf Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC), Castle Ensis: go to the courtyard where you fight Moonrithyll, Carian Knight.",
+    "West of the courtyard, go down some stairs to a hidden room.",
+    "The shield is in the chest there. (You can also drop down from the ledge with the Glintblade Trio.)"
+   ],
+   "es": [
+    "Es el arma Wolf Crest Shield con otra afinidad: consigue Wolf Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC), Castle Ensis: ve al patio donde luchas contra Moonrithyll, Carian Knight.",
+    "Al oeste del patio, baja unas escaleras hasta una sala escondida.",
+    "El escudo está en el cofre. (También se llega dejándose caer desde el saliente del Glintblade Trio.)"
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31511000": {
+   "n": "Poison Wolf Crest Shield",
+   "en": [
+    "This is the Wolf Crest Shield with another affinity: get the Wolf Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC), Castle Ensis: go to the courtyard where you fight Moonrithyll, Carian Knight.",
+    "West of the courtyard, go down some stairs to a hidden room.",
+    "The shield is in the chest there. (You can also drop down from the ledge with the Glintblade Trio.)"
+   ],
+   "es": [
+    "Es el arma Wolf Crest Shield con otra afinidad: consigue Wolf Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC), Castle Ensis: ve al patio donde luchas contra Moonrithyll, Carian Knight.",
+    "Al oeste del patio, baja unas escaleras hasta una sala escondida.",
+    "El escudo está en el cofre. (También se llega dejándose caer desde el saliente del Glintblade Trio.)"
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31511100": {
+   "n": "Blood Wolf Crest Shield",
+   "en": [
+    "This is the Wolf Crest Shield with another affinity: get the Wolf Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC), Castle Ensis: go to the courtyard where you fight Moonrithyll, Carian Knight.",
+    "West of the courtyard, go down some stairs to a hidden room.",
+    "The shield is in the chest there. (You can also drop down from the ledge with the Glintblade Trio.)"
+   ],
+   "es": [
+    "Es el arma Wolf Crest Shield con otra afinidad: consigue Wolf Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC), Castle Ensis: ve al patio donde luchas contra Moonrithyll, Carian Knight.",
+    "Al oeste del patio, baja unas escaleras hasta una sala escondida.",
+    "El escudo está en el cofre. (También se llega dejándose caer desde el saliente del Glintblade Trio.)"
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "31511200": {
+   "n": "Occult Wolf Crest Shield",
+   "en": [
+    "This is the Wolf Crest Shield with another affinity: get the Wolf Crest Shield and change its affinity with an Ash of War.",
+    "Realm of Shadow (DLC), Castle Ensis: go to the courtyard where you fight Moonrithyll, Carian Knight.",
+    "West of the courtyard, go down some stairs to a hidden room.",
+    "The shield is in the chest there. (You can also drop down from the ledge with the Glintblade Trio.)"
+   ],
+   "es": [
+    "Es el arma Wolf Crest Shield con otra afinidad: consigue Wolf Crest Shield y cámbiale la afinidad con una Ash of War.",
+    "Reino de las Sombras (DLC), Castle Ensis: ve al patio donde luchas contra Moonrithyll, Carian Knight.",
+    "Al oeste del patio, baja unas escaleras hasta una sala escondida.",
+    "El escudo está en el cofre. (También se llega dejándose caer desde el saliente del Glintblade Trio.)"
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "32290000": {
+   "n": "Wooden Greatshield",
+   "en": [
+    "Stormveil Castle: come in through the main gate into the courtyard.",
+    "Go into the guardhouse on the right, opposite the room with the \"Prophecy\" painting.",
+    "The greatshield is on its upper floor."
+   ],
+   "es": [
+    "Stormveil Castle: entra por la puerta principal al patio.",
+    "Entra en la caseta de guardia de la derecha, enfrente de la sala del cuadro «Prophecy».",
+    "El gran escudo está en su piso de arriba."
    ],
    "status": "draft",
    "date": "2026-12-20"

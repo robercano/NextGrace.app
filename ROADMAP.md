@@ -24,6 +24,11 @@ qué falló (eso abre el arreglo).
   «Ver en el mapa»: se abre con el filtro Armas, el pin con el icono del martillo y su popup abierto. Prueba también
   Pendiente/Hecho con varios tipos y que el mapa no queda demasiado cargado con «Todo».
 
+- [x] **Claw Talisman paso a paso** (`tl-v238`, 2026-12-20, confirmado por Rob en el juego; texto marcado ok). Ruta nueva desde
+  Rampart Tower por el tejado del pilar roto (la de la wiki no llevaba allí).
+- [ ] **Guía: rutas paso a paso, escudos y armas a distancia** (`tl-v238`, 2026-12-20). 150 textos (231 objetos): arcos,
+  ballestas, bastones, sellos, escudos y antorchas. Sin texto propio aún: Dueling Shield y Verdigris Greatshield (texto de la
+  wiki cortado) y Silver Grooved Shield (datos de la wiki dudosos). **Mira**: unas cuantas al azar en modo borradores.
 - [ ] **Haligdrake Talisman (+0, +1, +2) paso a paso** (`tl-v237`, 2026-12-20, Rob: «tampoco está bien explicado»). Pasos
   numerados desde una gracia: +0 desde Seaside Ruins bajando a la playa con Torrent por la corriente de viento; +1 desde
   Leyndell Catacombs (ascensor, dos muros ilusorios); +2 desde Dynasty Mausoleum Entrance (tumbas junto al lago de sangre,
@@ -750,7 +755,9 @@ from R2 under `/gamedata/`, like the icons):
   lookups in this batch. Batch 1 cost ~1 % of Rob's usage meter; he approved the format and more batches (report every
   few batches with usage). Batch 2 done (tl-v233): Envoy's Long Horn → Leontiel's Greatsword, 100 texts / 131 items.
   Batch 3 done (tl-v236): rest of the melee weapons, 136 texts / 185 items (Sword of Milos skipped: truncated wiki text).
-  Next: shields and ranged weapons, then spells, ashes, armour by set, key items.
+  Batch 4 done (tl-v238): shields, ranged weapons, catalysts and torches, 150 texts / 231 items (skipped: Dueling
+  Shield, Verdigris Greatshield, Silver Grooved Shield). Rob's meter: 16 % after batches 1–3. Next: spells, ashes of war,
+  armour by set, key items.
 - [~] Own guide / wiki built from the game data (proposal doc 2026-12-12). Decided by Rob on 2026-12-12: publishing option B
   (our text + the official item description on each item page, served from the bucket; no full dialogue transcripts),
   moving to C (full dialogue + search) later if all goes well; our own text under CC BY-SA 4.0 in the public repo; drafts
