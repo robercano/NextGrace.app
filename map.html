@@ -189,7 +189,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   const wl = (name, text) => `<a href="${WIKI}${encodeURIComponent(name.replace(/ /g, "_"))}" target="_blank" rel="noopener">${text || esc(name)}</a>`;
   const W = 9645, H = 9119;
 
-  const [DB, P, F, MAPMETA, GPOS, PK, BPL, QD0, QLOCKS, BPOS, BLS] = await Promise.all(["data/items.json", "data/places.json", "data/flags.json", "data/map.json", "gamedata/graces_pos.json", "gamedata/pickups_pos.json", "data/overrides/boss_places.json", "gamedata/quests.json", "gamedata/quest_locks.json", "gamedata/bosses_pos.json", "gamedata/blessings_pos.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)).concat(I18N.loadLoc()));
+  const [DB, P, F, MAPMETA, GPOS, PK, BPL, QD0, QLOCKS, BPOS, BLS, NPCG] = await Promise.all(["data/items.json", "data/places.json", "data/flags.json", "data/map.json", "gamedata/graces_pos.json", "gamedata/pickups_pos.json", "data/overrides/boss_places.json", "gamedata/quests.json", "gamedata/quest_locks.json", "gamedata/bosses_pos.json", "gamedata/blessings_pos.json", "gamedata/npcguide.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)).concat(I18N.loadLoc()));
   const PICKUPS = PK && PK.pickups ? PK.pickups : null; // exact item spots extracted from the game (private assets repo → R2); null until the owner extracts them
   // items that have a game-extracted spot: the place-based markers (wiki location text) cover only the rest (boss drops, shops,
   // treasures in maps without calibration), so nothing disappears from the map once pickups_pos.json is published
@@ -198,6 +198,14 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   if (GPOS && GPOS.graces) { // a grace named like a region label (Deeproot Depths, Altus Plateau, Consecrated Snowfield) gets its own pin; the region label stays a label
     const have = new Set(P.places.filter(p => !p.region).map(p => p.name.toLowerCase())), regions = new Set(P.places.filter(p => p.region).map(p => p.name.toLowerCase()));
     for (const g of GPOS.graces) { const k = g.name.toLowerCase(); const p = P.places.find(p => p.name.toLowerCase() === k && !p.region); if (p) { p.x = g.x; p.y = g.y; p.layer = g.layer; } else if (!have.has(k)) { P.places.push({ id: 100000 + g.flag, name: g.name, x: g.x, y: g.y, layer: g.layer, group: "SiteofGrace", article: g.name, region: false, asRegion: regions.has(k) }); have.add(k); } } }
+  // shop items: pin them at the merchant who sells them (gamedata/npcguide.json spot) instead of the place their wiki text names
+  // ("north-west of Fort Haight" used to pin the fort). Only when exactly one NPC named in the text sells it and stands at one spot.
+  if (NPCG && NPCG.npcs) { const byName = new Map(), extra = new Map();
+    for (const [k, n] of Object.entries(NPCG.npcs)) if (n.shop && n.spots && n.spots.length === 1 && n.n && n.n.en) for (const r of n.shop) { const id = String(r[0]); (byName.get(id) || byName.set(id, []).get(id)).push([k, n]); }
+    for (const it of DB.items ? Object.entries(DB.items) : []) { const [id, v] = it, sellers = (byName.get(id) || []).filter(([, n]) => (v.loc || "").includes(n.n.en)); if (sellers.length !== 1) continue;
+      const [k, n] = sellers[0], [x, y, layer] = n.spots[0];
+      if (!extra.has(k)) { extra.set(k, P.places.length); P.places.push({ id: 200000 + P.places.length, name: n.n.en + (n.near ? " (" + n.near + ")" : ""), x, y, layer, group: "Merchant", article: n.n.en, region: false }); }
+      P.items[id] = [extra.get(k)]; } }
   let community = []; try { community = await fetch("data/user_markers.json").then(r => r.ok ? r.json() : []); } catch (e) {}
   await Cloud.init();
 

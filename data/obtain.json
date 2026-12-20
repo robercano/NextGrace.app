@@ -19601,6 +19601,21 @@
    ],
    "status": "draft",
    "date": "2026-12-20"
+  },
+  "1073751152": {
+   "n": "Armorer's Cookbook [3]",
+   "en": [
+    "Travel to the Fort Haight West grace (eastern Limgrave).",
+    "Head north, a little to the west: the Nomadic Merchant is a short ride from the grace (the map pin shows his exact spot).",
+    "Buy it from him for 2,000 runes."
+   ],
+   "es": [
+    "Viaja a la gracia Fort Haight West (este de Limgrave).",
+    "Ve hacia el norte, un poco al oeste: el Nomadic Merchant está a poca distancia a caballo de la gracia (el pin del mapa marca su sitio exacto).",
+    "Cómpraselo por 2,000 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
   }
  }
 }
