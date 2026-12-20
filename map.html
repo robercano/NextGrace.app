@@ -132,6 +132,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   <button class="btn" id="addBtn" data-i18n="+ Añadir">+ Añadir</button>
 </div>
 <div class="tools sub" id="placeTypes" hidden></div>
+<div class="tools sub" id="missTypes" hidden></div>
 <div class="tools sub" id="spoilBar" hidden><span id="spoilNote" class="muted small"></span><button class="chip" id="spoilShow" data-i18n="Mostrar todo">Mostrar todo</button></div>
 <div class="tools sub" id="questBar" hidden><select id="questSel" aria-label="Misión"></select><span id="questNote" class="muted small"></span></div>
 <div class="wrap">
@@ -299,6 +300,10 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   // label for one place in a popup: regions (wiki groups PlaceName*) say "Region"; unknown groups fall back to "Other"
   const placeKind = p => p.group === "Boss" ? p.where || T("Jefe") : p.region || /^PlaceName/.test(p.group || "") ? T("Región") : KIND_ES[GROUP_KIND[p.group]] || KIND_ES.place;
   let placeKinds = null; // null = all
+  // missing items: filter by item type (chips under "Me faltan"); MISS_OF maps a catalogue category to its chip
+  const MISS_TYPES = [["weapon", "Armas", "weapon"], ["shield", "Escudos", "armor"], ["armor", "Armadura", "armor"], ["talisman", "Talismanes", "talisman"], ["aow", "Cenizas de guerra", "aow"], ["ashes", "Cenizas de espíritu", "aow"], ["spell", "Hechizos", "spell"], ["key", "Objetos clave", "key"]];
+  const MISS_OF = { melee_armaments: "weapon", ranged_and_catalysts: "weapon", shields: "shield", head: "armor", chest: "armor", arms: "armor", legs: "armor", talismans: "talisman", ashes_of_war: "aow", ashes: "ashes", sorceries: "spell", incantations: "spell", key_items: "key" };
+  let missKinds = null; // null = all
   const glyph = (k, size) => `<svg viewBox="0 0 16 16" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">${G[k] || G.place}</svg>`;
   const pin = (cls, kind, label) => { const big = cls.includes("miss") || cls.includes("todo"); const s = big ? 26 : 18;
     return L.divIcon({ className: "", html: `<div class="pin ${cls}" style="width:${s}px;height:${s}px">${glyph(kind, big ? 16 : 11)}${label ? `<b>${label}</b>` : ""}</div>`, iconSize: [s, s], iconAnchor: [s / 2, s / 2] }); };
@@ -407,6 +412,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
       L.marker(at(p), { icon: pin("place " + st, GROUP_KIND[p.group] || "place") }).bindPopup(`<div class="popup"><h4>${wl(p.article || p.name, esc(p.name))}</h4><div class="m">${esc(placeKind(p))}${seen.has(k) ? " · " + T("visitado (según el save)") : man ? " · " + T("visitado (marcado a mano)") : st === "todo" ? " · " + T("pendiente") : ""}</div>${CUR ? `<button class="chip" data-mark="place|${p.id}" aria-pressed="${man}" style="margin-top:6px">${man ? T("✓ Visitado") : T("Marcar como visitado")}</button>` : ""}</div>`).addTo(layers.place); }
     // missing items grouped by place
     const kindOf = list => { const n = {}; for (const it of list) { const k = CAT_KIND[it.cat] || "item"; n[k] = (n[k] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1])[0][0]; };
+    const missCnt = {}, missSeen = new Set(); // per type, unique items missing on this layer (before the type filter): shown on the chips
+    const missOk = it => { const k = MISS_OF[it.cat]; if (!missSeen.has(it.id)) { missSeen.add(it.id); missCnt[k] = (missCnt[k] || 0) + 1; } return !missKinds || missKinds.has(k); };
     const missLi = it => `<li>${wl(it.name)} <button class="chip" data-mark="item|${it.id}" aria-pressed="false" style="font-size:.72rem;padding:1px 7px" title="${T("Marcar a mano que ya lo tienes (si el save no lo refleja)")}">✓ ${T("marcar conseguido")}</button></li>`;
     if (have && PICKUPS) {
       // exact spots: one marker per treasure (chest, corpse, ground) that still holds something this character lacks
@@ -414,7 +421,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
       const entr = new Map();
       for (const pk of PICKUPS) {
         if (layerFromName(pk.layer) !== layer || (pk.flag && pickedFlags.has(pk.flag))) continue;
-        const list = pk.items.map(x => catById.get(x.id)).filter(it => it && !have.has(baseKey({ name: it.name, kind: it.kind })) && !picked.has(it.id) && !manual.has("item:" + it.id) && (match(it.name) || !q));
+        const list = pk.items.map(x => catById.get(x.id)).filter(it => it && !have.has(baseKey({ name: it.name, kind: it.kind })) && !picked.has(it.id) && !manual.has("item:" + it.id) && (match(it.name) || !q)).filter(missOk);
         if (!list.length || hid(pk)) continue;
         // treasures inside a cave/catacomb/tower without its own calibration sit at the entrance pin: one marker per entrance
         if (pk.entrance) { const g = entr.get(pk.entrance) || entr.set(pk.entrance, { pk, list: [] }).get(pk.entrance); for (const it of list) if (!g.list.includes(it)) g.list.push(it); continue; }
@@ -426,10 +433,12 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     if (have) {
       const byPlace = new Map();
       for (const it of CATALOG) { if ((PICK_IDS && PICK_IDS.has(it.id)) || have.has(baseKey({ name: it.name, kind: it.kind })) || picked.has(it.id) || manual.has("item:" + it.id)) continue; const pls = P.items[it.id]; if (!pls) continue;
-        for (const pi of pls) { const p = P.places[pi]; if (p.region || layerOf(p) !== layer) continue; if (!match(it.name) && !match(p.name)) continue; (byPlace.get(pi) || byPlace.set(pi, []).get(pi)).push(it); } }
+        for (const pi of pls) { const p = P.places[pi]; if (p.region || layerOf(p) !== layer) continue; if (!match(it.name) && !match(p.name)) continue; if (!missOk(it)) continue; (byPlace.get(pi) || byPlace.set(pi, []).get(pi)).push(it); } }
       for (const [pi, list] of byPlace) { const p = P.places[pi]; if (hid(p)) continue;
         L.marker(at(p), { icon: pin("miss", (() => { const n = {}; for (const it of list) { const k = CAT_KIND[it.cat] || "item"; n[k] = (n[k] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1])[0][0]; })(), list.length), zIndexOffset: 500 }).bindPopup(`<div class="popup"><h4>${wl(p.article || p.name, esc(p.name))}</h4><div class="m">${T("{0} objeto{1} que te faltan", list.length, list.length > 1 ? "s" : "")}</div><ul>${list.map(it => `<li>${wl(it.name)} <button class="chip" data-mark="item|${it.id}" aria-pressed="false" style="font-size:.72rem;padding:1px 7px" title="${T("Marcar a mano que ya lo tienes (si el save no lo refleja)")}">✓ ${T("marcar conseguido")}</button><div class="m">${esc(it.loc.replace(/\s*\[\s*Map Link\s*\]\s*;?/g, ""))}</div></li>`).join("")}</ul></div>`, { maxWidth: 320 }).addTo(layers.miss); }
     }
+    { const box = $("#missTypes"); box.hidden = !vis.miss || !have; // counts follow the layer, search and spoiler fog
+      for (const c of box.querySelectorAll("[data-mk]")) { const n = c.dataset.mk === "*" ? missSeen.size : missCnt[c.dataset.mk] || 0; c.querySelector("span").textContent = n; c.hidden = c.dataset.mk !== "*" && !n && !(missKinds && missKinds.has(c.dataset.mk)); } }
     // DLC blessings: one pin per Scadutree Fragment / Revered Spirit Ash source, gold = still there, dim = picked up (progress.bless
     // from the save, or marked by hand). Sources without a placed treasure (enemy drops) sit at an approximate spot and say so.
     if (BLS && BLS.spots && layer === "sote") { const got = new Set(CUR && CUR.progress ? CUR.progress.bless || [] : []), known = !!(CUR && CUR.progress && Array.isArray(CUR.progress.bless));
@@ -521,6 +530,14 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     box.onclick = e => { const b = e.target.closest("[data-pk]"); if (!b) return; const k = b.dataset.pk;
       if (k === "*") placeKinds = null; else { placeKinds = placeKinds || new Set(); if (placeKinds.has(k)) placeKinds.delete(k); else placeKinds.add(k); if (!placeKinds.size) placeKinds = null; }
       for (const c of box.querySelectorAll("[data-pk]")) c.setAttribute("aria-pressed", c.dataset.pk === "*" ? !placeKinds : !!(placeKinds && placeKinds.has(c.dataset.pk)));
+      render(); };
+  })();
+  (function buildMissTypes() {
+    const box = $("#missTypes");
+    box.innerHTML = `<button class="chip" data-mk="*" aria-pressed="true">${T("Todos")} <span style="opacity:.6"></span></button>` + MISS_TYPES.map(([k, t, g]) => `<button class="chip" data-mk="${k}" aria-pressed="false">${glyph(g, 12)}${T(t)} <span style="opacity:.6"></span></button>`).join("");
+    box.onclick = e => { const b = e.target.closest("[data-mk]"); if (!b) return; const k = b.dataset.mk;
+      if (k === "*") missKinds = null; else { missKinds = missKinds || new Set(); if (missKinds.has(k)) missKinds.delete(k); else missKinds.add(k); if (!missKinds.size) missKinds = null; }
+      for (const c of box.querySelectorAll("[data-mk]")) c.setAttribute("aria-pressed", c.dataset.mk === "*" ? !missKinds : !!(missKinds && missKinds.has(c.dataset.mk)));
       render(); };
   })();
   document.addEventListener("click", e => { const b = e.target.closest("[data-mark]"); if (!b || !CUR) return; const [k, id] = b.dataset.mark.split("|"); const on = Marks.toggle(Marks.charKey(CUR), k, id); if (Cloud.user()) (on ? Cloud.syncMarks(Marks.charKey(CUR)) : Cloud.removeMark(Marks.charKey(CUR), k, id)); map.closePopup(); render(); });

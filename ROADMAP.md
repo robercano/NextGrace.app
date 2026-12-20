@@ -18,6 +18,10 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Filtrar "Me faltan" por tipo** (`tl-v219`, 2026-12-20). En el mapa, con "Me faltan" activo sale una fila de chips debajo:
+  Todos, Armas, Escudos, Armadura, Talismanes, Cenizas de guerra, Cenizas de espíritu, Hechizos, Objetos clave, cada uno con
+  cuántos te faltan en esa capa. Toca uno (o varios) y solo quedan los pines y las líneas de popup de esos tipos; "Todos" lo
+  quita. **Mira**: que los números cuadran con lo que ves y que los chips sin nada en la capa desaparecen.
 - [ ] **¿Dónde estoy?** (`tl-v207`, 2026-12-19). Deja que el companion suba el save (o vuelve a abrirlo) y abre el mapa:
   botón "📍 ¿Dónde estoy?" junto a "+ Añadir". Llévalo al sitio de la última gracia en la que descansaste, con un pin blanco
   que late y un popup "Tu última gracia"; cambia de capa sola si estás en el Subsuelo o en el DLC. En la ficha, fila nueva
@@ -429,6 +433,10 @@ qué falló (eso abre el arreglo).
    and a pulsing pin on that grace (`#here=1` opens on it; a grace with no pin falls back to its region, none at all says so),
    the sheet a "Última gracia" row linking there, the advisor names it (PROMPT_VERSION 14, so cached reports refresh).
    Status: shipped, pending Rob's check (whether +1000 is right is only proven with a real save).
+
+26. Missing items by type (20 Dec 2026, `tl-v219`, asked by Rob): a chip row under "Me faltan" on the map (`#missTypes`,
+   `MISS_TYPES`/`MISS_OF` in map.html) filters treasure pins and place pins by item type, several at once, with per-layer counts
+   (after search and spoiler fog). Status: shipped, pending Rob's check.
 
 ## Public beta: legal review and plan (1 Nov 2026)
 
