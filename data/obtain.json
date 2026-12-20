@@ -285,10 +285,23 @@
   },
   "536871914": {
    "n": "Crimson Amber Medallion +2",
-   "en": "Leyndell, Ashen Capital (after Maliketh): corpse on a wooden beam south of the Leyndell, Capital of Ash grace, near the Avenue Balcony grace of the Shunning-Grounds.",
-   "es": "Leyndell, Ashen Capital (tras Maliketh): cadáver en una viga de madera al sur de la gracia Leyndell, Capital of Ash, cerca de la gracia Avenue Balcony de los Shunning-Grounds.",
-   "status": "draft",
-   "date": "2026-12-19"
+   "en": [
+    "Defeat Maliketh, the Black Blade so that Leyndell turns into the Ashen Capital.",
+    "Travel to the Leyndell, Capital of Ash grace.",
+    "Walk a short way southwest to a small dip where the ash has not fully covered the old main avenue. There is an open sewer grate (an opening in the ground).",
+    "Drop through the opening and keep dropping down to the wooden beam below.",
+    "The corpse is on the beam: take the talisman."
+   ],
+   "es": [
+    "Derrota a Maliketh, the Black Blade para que Leyndell se convierta en la Ashen Capital.",
+    "Viaja a la gracia Leyndell, Capital of Ash.",
+    "Camina un poco hacia el suroeste, hasta un pequeño valle donde la ceniza no ha cubierto del todo la antigua avenida principal. Allí hay una rejilla de alcantarilla abierta (una apertura en el suelo).",
+    "Tírate por la apertura y sigue bajando hasta la viga de madera de abajo.",
+    "El cadáver está sobre la viga: coge el talismán."
+   ],
+   "status": "ok",
+   "date": "2026-12-20",
+   "note": "route confirmed by Rob in game, 2026-12-20"
   },
   "536877912": {
    "n": "Crimson Amber Medallion +3",
