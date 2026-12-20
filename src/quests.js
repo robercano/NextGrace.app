@@ -25,10 +25,10 @@
     return Q.quests.map(q => { const steps = q.steps || [];
       const r = resolve(q, steps.map(s => test(s.when, ctx)), steps.map(s => s.miss != null && test(s.miss, ctx)), () => test(q.fail, ctx));
       if (r.failed) r.why = (q.locks || []).filter(l => l.kind === "lock" && l.when != null && test(l.when, ctx)).map(l => l.id); // which locks failed it (texts in quest_locks.json); [] = only the quest's own `fail`
-      if (Array.isArray(q.rewards) && q.rewards.length) { // items the quest gives: got (owned, or its lot flag is set) / lost (can no longer be obtained)
+      if (Array.isArray(q.rewards) && q.rewards.length) { // items the quest gives: got (owned, or its lot flag is set) / lost (can no longer be obtained; `nofail`: a death drop the NPC still carries, not lost by a failed quest)
         const got = q.rewards.filter(w => ctx.item(w.item) || (w.flag != null && ctx.flag(w.flag) === true));
         r.got = got.map(w => w.item);
-        r.lost = q.rewards.filter(w => !got.includes(w) && (r.failed || (w.step && r.missed.includes(w.step)) || (w.lost != null && test(w.lost, ctx)))).map(w => w.item);
+        r.lost = q.rewards.filter(w => !got.includes(w) && ((r.failed && !w.nofail) || (w.step && r.missed.includes(w.step)) || (w.lost != null && test(w.lost, ctx)))).map(w => w.item);
       }
       return r; });
   }

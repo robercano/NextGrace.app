@@ -459,7 +459,7 @@ test("quests: gamedata/quests.json is served, evaluated from flags/bosses/items,
   q = sk([4001, 4009, 4103]); assert.deepEqual([...q.lost], ["Magic Scorpion Charm", "Daedicar's Woe"], "missed step + own lost condition");
   assert.equal(Qs.lostWhy(Q.quests.find(x => x.id === "skip"), q, "Daedicar's Woe", "es"), "Motivo propio");
   q = sk([4001, 4009, 4101], [], ["Daedicar's Woe"]); assert.deepEqual([...q.got], ["Magic Scorpion Charm", "Daedicar's Woe"], "flag or owned = got"); assert.deepEqual([...q.lost], []);
-  { const o = Qs.evaluate(Q, ctx([2002, 2001])).find(r => r.id === "other"); assert.deepEqual([...o.lost], ["Arsenal Charm"], "failed quest: its rewards are lost"); assert.match(Qs.lostWhy(Q.quests.find(x => x.id === "other"), o, "Arsenal Charm", "es"), /Misión de Other NPC fallida/);
+  { const o = Qs.evaluate(Q, ctx([2002, 2001])).find(r => r.id === "other"); assert.deepEqual([...o.lost], ["Arsenal Charm"], "failed quest: its rewards are lost, except a nofail death drop"); assert.match(Qs.lostWhy(Q.quests.find(x => x.id === "other"), o, "Arsenal Charm", "es"), /Misión de Other NPC fallida/);
     assert.deepEqual([...Qs.reconcile(Q, [o]).find(r => r.id === "other").lost], ["Arsenal Charm"], "reconcile keeps the rewards"); }
   const Sk = Qs.summarize(Q, [sk([4001, 4004])]); assert.equal(Sk[0].d, 3); assert.equal(Sk[0].x, 2);
   const rl = await fetch(BASE + "/gamedata/quest_locks.json"); assert.equal(rl.status, 200, "quest locks are public"); const QL = Qs.withLocks(Q, await rl.json());
@@ -483,7 +483,7 @@ test("data: quests.json (nextgrace-assets, when checked out next to this repo) n
   const qids = new Set(Q.quests.map(q => q.id)), lids = QL.locks.map(l => l.id); assert.equal(new Set(lids).size, lids.length, "unique lock ids");
   for (const l of QL.locks) { assert.ok(qids.has(l.quest), "lock " + l.id + " → quest " + l.quest); assert.ok(["lock", "dep", "none"].includes(l.kind), l.id); assert.ok(["game", "community", "rejected"].includes(l.status), l.id); assert.ok(l.t && l.t.es && l.t.en && Array.isArray(l.evidence) && l.evidence.length, l.id); if (l.when != null) walk(l.when); }
   for (const q of Q.quests) { const ids = q.steps.map(s => s.id); assert.equal(new Set(ids).size, ids.length, q.id); for (const s of q.steps) { walk(s.when); if (s.miss != null) walk(s.miss); assert.ok(s.t.es && s.t.en, q.id + "/" + s.id); if (s.at) assert.ok(placeNames.has(s.at.toLowerCase()), "map place " + s.at); } if (q.fail) walk(q.fail);
-    for (const w of q.rewards || []) { assert.ok(names.has(w.item), "reward item " + w.item); walk(w.flag); if (w.step) assert.ok(ids.includes(w.step), q.id + " reward step " + w.step); if (w.lost != null) walk(w.lost); if (w.why) assert.ok(w.why.es && w.why.en, w.item); } }
+    for (const w of q.rewards || []) { assert.ok(names.has(w.item), "reward item " + w.item); if (w.flag != null) walk(w.flag); if (w.step) assert.ok(ids.includes(w.step), q.id + " reward step " + w.step); if (w.lost != null) walk(w.lost); if (w.why) assert.ok(w.why.es && w.why.en, w.item); } }
 });
 
 test("data: boss alt flags are well-formed (Lansseax's two spots, Garris)", () => {

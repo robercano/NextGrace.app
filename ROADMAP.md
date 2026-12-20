@@ -18,6 +18,15 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Armas, armaduras y hechizos perdidos por misiones** (`tl-v245`, 2026-12-20). Lo mismo que los talismanes, ahora con
+  138 recompensas en 35 misiones (armas, armaduras, hechizos y cenizas). Vuelve a leer el save de Arcano. **Mira**: en No
+  tengo deben salir como perdidos Goldmask's Rags, Gold Bracelets y Gold Waistwrap (Goldmask), Diallos's Mask (Diallos),
+  Nepheli Loux Puppet y Dung Eater Puppet (Seluvis), Sword of Night (elegiste las cenizas de Jolán), Queelign's Greatsword
+  (elegiste sus cenizas) y Dragonbolt of Florissax y Ancient Dragon Florissax (te quedaste el Flowerstone Gavel). En
+  Progreso → Misiones salen con ○ las que aún puedes recoger: sets de Lusat y Azur (Sellen), set de Spellblade (Rogier),
+  Magma Whip Candlestick (Patches, tras Tragoth), Cherishing Fingers (Ymir) y lo de Ansbach y Thiollier tras Radahn.
+  Dudoso: Diallos (las guías no dicen qué pasa con su máscara si muere fuera de cámara).
+
 - [ ] **Talismanes perdidos por misiones** (`tl-v241`, 2026-12-20). Cada misión sabe ahora qué talismanes da; si falla (o se
   salta el paso que lo da), el talismán pasa a «ya no se puede conseguir» con el motivo. Vuelve a leer el save de Arcano (o
   deja que suba el companion). **Mira**: Inventario → No tengo → Talismanes: Magic Scorpion Charm (Seluvis), Daedicar's Woe
@@ -544,6 +553,10 @@ qué falló (eso abre el arreglo).
    still counts as received). `Quests.evaluate` adds `got`/`lost`; `pipeline.js` merges `lost` into `c.gone` with
    `Quests.lostWhy` (failure locks, else the reward's own `why`); the quest row shows "Recompensas:". 19 talismans linked
    across 11 quests (every talisman given by a quest NPC; the remembrance trades and invader drops are not quests).
+   `tl-v245` (Rob: "sí"): weapons, armour, spells and spirit ashes too, 138 rewards in 35 quests (assets 06c32cb), from the
+   400xxx item lots of gamesrc/itemlots.json. `nofail: true` = an NPC death drop that a failed quest does not lose (the NPC can
+   still be killed); exclusive endings (Jolán, Queelign, Florissax) use `lost` with the other ending's flag. Left out: Yura's
+   Ronin set and Nagakiba (whether they are lost depends on how Yura died; not decoded), Dolores puppet, Jolán and Anna.
    Status: shipped, pending Rob's check.
 
 ## Public beta: legal review and plan (1 Nov 2026)

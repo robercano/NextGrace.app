@@ -1,5 +1,5 @@
 // Service worker: app shell offline. Bump VERSION when files change.
-const VERSION = "tl-v244";
+const VERSION = "tl-v245";
 const SHELL = ["./", "index.html", "map.html", "about.html", "guide.html", "privacy.html", "src/site.js", "src/ersave.js", "src/rules.js", "src/pipeline.js", "src/ar.js", "src/build.js", "src/icons.js", "src/app.js", "src/i18n.js", "src/shell.css", "src/shell.js", "src/glossary.js", "src/marks.js", "src/cloud.js", "src/drive.js", "src/quests.js", "src/spoilers.js", "data/items.json", "data/flags.json", "data/places.json", "data/map.json", "data/progression.json", "data/reqs.json", "data/unobtainable.json", "data/achievements.json", "data/user_markers.json", "data/overrides/boss_places.json", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "vendor/fonts/fonts.css", "vendor/fonts/cinzel-latin.woff2", "vendor/fonts/ebgaramond-latin.woff2", "vendor/fonts/ebgaramond-italic-latin.woff2", "manifest.webmanifest", "favicon.svg"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
