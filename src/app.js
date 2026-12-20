@@ -805,7 +805,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
           const h = sec => (sec / 3600).toLocaleString(I18N.locale(), { maximumFractionDigits: 1 });
           const st = r.stale[0], at = st.updated_at ? new Date(st.updated_at.replace(" ", "T") + "Z").toLocaleString(I18N.locale(), { dateStyle: "medium", timeStyle: "short" }) : "";
           $("#msg").innerHTML = `<span class="err">${esc(T("Esta partida es más antigua que la de tu cuenta ({0}: {1} h aquí, {2} h en la cuenta, subida el {3}). Se muestra, pero no se guarda en la cuenta; recarga la página para volver a la de tu cuenta.", r.stale.map(x => x.name).join(", "), h(st.playtime), h(st.stored), at))}</span>`;
-          sheetsAt = 0; // the account's newer sheet wins on the next check
+          SHEETS.soon(); // the account's newer sheet wins on the next check
         } else if (r && !r.error) note(T("Resumen de personajes guardado en tu cuenta."));
         if (r && !r.error) { DIARY.cache = {}; if (CUR) renderDiary(CUR); } else if (r && r.error) note(T("No se pudo guardar el resumen en tu cuenta: {0}", r.error)); });
       const when = new Date().toLocaleString(I18N.locale(), { dateStyle: "medium", timeStyle: "short" });
@@ -1127,23 +1127,15 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   }
   // ---- the account's copy of the sheet (/api/sheet): what another device (the PC's browser or the desktop companion) uploaded.
   // A character whose stored sheet has more playtime than the one on screen is downloaded and replaces it, here and in tl.last.
-  let sheetsAt = 0;
-  async function syncSheets() {
-    if (!Cloud.user() || busyView() || Date.now() - sheetsAt < 30e3) return; sheetsAt = Date.now();
-    let last = null; try { last = JSON.parse(localStorage.getItem("tl.last") || "null"); } catch (e) {}
-    const f = await Cloud.freshSheets(last); if (!f) return;
-    if (busyView()) { sheetsAt = 0; return; } // started typing meanwhile: try again on the next tick
-    const { chars, at, got } = f;
-    const when = at ? new Date(at.replace(" ", "T") + "Z").toLocaleString(I18N.locale(), { dateStyle: "medium", timeStyle: "short" }) : "";
-    try { localStorage.setItem("tl.last", JSON.stringify({ name: T("tu cuenta"), when, account: true, chars })); } catch (e) {}
-    for (const c of chars) P.restore(c);
-    if (CUR && SAVE && !$("#app").hidden) refreshInPlace(chars); else showSave({ chars }, T("tu cuenta"), when);
-    $("#foot").textContent = T("Ficha de tu cuenta, subida el {0}", when);
-    note(T("Ficha actualizada con lo último subido a tu cuenta ({0}).", got.map(c => c.name).join(", ")), true);
-  }
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") syncSheets().catch(() => {}); });
-  // live refresh: while the tab is on screen, look for a newer upload (the companion pushes one on every game save) once a minute
-  setInterval(() => { if (document.visibilityState === "visible") syncSheets().catch(() => {}); }, 60e3);
+  // Shared with the map (Cloud.watchSheets): one light check for every open tab, 1 → 5 min while nothing changes; a newer
+  // upload found here or in another tab (tl.last via the storage event) re-paints the sheet in place.
+  const SHEETS = Cloud.watchSheets({ busy: busyView, onFresh: (last, names) => {
+    const chars = last.chars || []; for (const c of chars) P.restore(c);
+    if (CUR && SAVE && !$("#app").hidden) refreshInPlace(chars); else showSave({ chars }, last.name, last.when);
+    $("#foot").textContent = last.account ? T("Ficha de tu cuenta, subida el {0}", last.when) : `${last.name} · ${last.when} · ${T("última partida abierta en este navegador; usa \"Abrir otro .sl2\" para actualizar")}`;
+    if (names.length) note(T("Ficha actualizada con lo último subido a tu cuenta ({0}).", names.join(", ")), true);
+  } });
+  const syncSheets = () => SHEETS.now();
   // the user is typing in a field or has the account/Drive sheet open: a refresh now would get in the way, so it waits
   function busyView() {
     const a = document.activeElement; if (a && a !== document.body && a.matches("input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select")) return true;

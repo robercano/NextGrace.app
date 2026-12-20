@@ -85,6 +85,39 @@
       for (const c of got) have.set(Marks.charKey(c), c);
       return { chars: [...have.values()].sort((a, b) => a.slot - b.slot), at: newer.map(s => s.updated_at).sort().pop(), got };
     },
+    // Live refresh shared by every open tab (sheet and map): while a tab is on screen, ask /api/sheets (metadata only) after
+    // 1 min, then 2, 4… up to 5 min while nothing changes, back to 1 min after an upload. One check covers every tab of this
+    // browser: the poll state lives in localStorage tl.sheetsPoll, and a tab that downloads a newer sheet writes tl.last, which
+    // the other tabs see through the `storage` event (no network). opts.busy() → true holds the update (typing, a sheet open)
+    // until a later tick; opts.onFresh(last, names) gets the new tl.last ({ name, when, account, chars }) and the characters
+    // that changed (empty when the change came from a file opened in another tab).
+    watchSheets(opts) {
+      const MIN = 60e3, MAX = 300e3, KEY = "tl.sheetsPoll";
+      const rd = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+      const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+      let pending = null, running = false;
+      const apply = () => { if (!pending || (opts.busy && opts.busy())) return; const p = pending; pending = null; opts.onFresh(p.last, p.names); };
+      async function check(now) {
+        if (!me || running || document.visibilityState !== "visible") return;
+        const st = rd(KEY) || { at: 0, gap: MIN };
+        if (!now && Date.now() - st.at < st.gap) return;
+        if (now && Date.now() - st.at < 30e3) return; // another tab (or this one) just looked
+        running = true; wr(KEY, { at: Date.now(), gap: st.gap });
+        try {
+          const f = await Cloud.freshSheets(rd("tl.last"));
+          wr(KEY, { at: Date.now(), gap: f ? MIN : Math.min((st.gap || MIN) * 2, MAX) });
+          if (!f) return;
+          const when = f.at ? new Date(f.at.replace(" ", "T") + "Z").toLocaleString(root.I18N ? root.I18N.locale() : undefined, { dateStyle: "medium", timeStyle: "short" }) : "";
+          const last = { name: root.T ? root.T("tu cuenta") : "tu cuenta", when, account: true, chars: f.chars };
+          wr("tl.last", last);
+          pending = { last, names: f.got.map(c => c.name) }; apply();
+        } catch (e) {} finally { running = false; }
+      }
+      addEventListener("storage", e => { if (e.key !== "tl.last" || !e.newValue) return; try { pending = { last: JSON.parse(e.newValue), names: [] }; apply(); } catch (x) {} });
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { apply(); check(true); } });
+      setInterval(() => { apply(); check(false); }, 15e3); // local tick: the network is only used when the shared gap has passed
+      return { now: () => check(true), soon: () => wr(KEY, { at: 0, gap: MIN }) }; // soon: look again on the next tick
+    },
     pushCharacters(chars) {
       if (!me) return Promise.resolve(null);
       // ar.json first (when published) so the summary carries the weapons' attack rating; a missing file just leaves it out

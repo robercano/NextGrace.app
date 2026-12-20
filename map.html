@@ -602,6 +602,22 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   if (self.Icons) Icons.load().then(() => { if (Icons.size()) render(); }); // item icons for the markers (site icons + browser pack)
   syncMarks();
   loadRoute(new URLSearchParams(location.hash.slice(1)).get("route") === "1"); // #route=1 (from the report): open on the route
+  // live refresh (Cloud.watchSheets, shared with the sheet): when the companion uploads a newer save, or another tab of this
+  // browser opens one, swap the character data and re-paint without touching zoom, position, layer, filters or the chosen quest.
+  // Waits while a popup or a panel is open, a field has the focus or a marker is being placed.
+  let popupOpen = false; map.on("popupopen", () => { popupOpen = true; }); map.on("popupclose", () => { popupOpen = false; });
+  const mapBusy = () => { const a = document.activeElement;
+    return popupOpen || adding || (a && a !== document.body && a.matches("input:not([type=checkbox]):not([type=radio]), textarea")) || ["#sheet", "#acctSheet", "#userSheet"].some(id => { const el = $(id); return !!(el && !el.hidden); }); };
+  Cloud.watchSheets({ busy: mapBusy, onFresh: (nl, names) => {
+    const fresh = (nl.chars || []).filter(c => !c.error); if (!fresh.length) return;
+    if (QD && self.Quests) for (const c of fresh) if (c.quests) c.quests = Quests.reconcile(QD, c.quests);
+    const slot = CUR ? CUR.slot : null; chars.splice(0, chars.length, ...fresh);
+    sel.innerHTML = chars.map((c, i) => `<option value="${i}">${esc(c.name)} · ${c.level}</option>`).join("");
+    CUR = chars.find(c => c.slot === slot) || chars[0]; sel.value = String(chars.indexOf(CUR));
+    fillQuestSel(); render();
+    if (names.length) { let t = $("#liveNote"); if (!t) { t = document.createElement("div"); t.id = "liveNote"; t.className = "hint"; t.setAttribute("role", "status"); $("#map").parentElement.appendChild(t); }
+      t.textContent = T("Mapa actualizado con tu última partida ({0}).", names.join(", ")); t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 6000); }
+  } });
   // #focus=<name>: centre on a place (from the report or the progress lists); bosses and graces resolve to their place
   (function focus() {
     const h = new URLSearchParams(location.hash.slice(1));

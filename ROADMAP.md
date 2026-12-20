@@ -18,6 +18,12 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **El mapa se actualiza solo con tu último save** (`tl-v230`, 2026-12-20). Recarga una vez (https://nextgrace.app/sw.js debe
+  decir `tl-v230`). Con la sesión de Steam iniciada, deja el mapa abierto en la capa "Me faltan" y coge un talismán en
+  Frostbite hasta que el juego guarde: en 1 minuto como mucho (hasta 5 si llevabas rato sin cambios) sale arriba «Mapa
+  actualizado con tu última partida…» y su pin desaparece, sin que se muevan el zoom, la posición, la capa ni los filtros. Si
+  tienes un popup abierto o estás escribiendo en el buscador, espera a que lo cierres. Con la ficha y el mapa abiertos a la
+  vez en el mismo navegador, se actualizan los dos (solo uno de ellos pregunta al servidor).
 - [ ] **Búsqueda por palabras sueltas** (`tl-v228`, 2026-12-20). En la guía (objetos y personajes), el mapa, el inventario y los
   listados de Progreso, escribe `Carian Sword` (o `sword carian`, o `sorc sw`): debe salir Carian Sorcery Sword. Todas las
   palabras tienen que estar en el nombre, en cualquier orden; no importan mayúsculas ni tildes (`hechiceria` = `hechicería`).
@@ -476,6 +482,16 @@ qué falló (eso abre el arreglo).
    and the MCP tools owned_items / missing_items / find_places match when every typed word appears in the name, in any order
    and as part of a word ("Carian Sword" → Carian Sorcery Sword); case and accents ignored. `I18N.matcher(q)(...texts)` in
    src/i18n.js (same logic copied into functions/mcp.js). No typo tolerance (not asked). Status: shipped, pending Rob's check.
+
+28. Live map refresh (20 Dec 2026, `tl-v230`, asked by Rob: picked-up talismans stayed on the map until a reload; the map only
+   asked for the account's sheet on load). `Cloud.watchSheets` (src/cloud.js) is shared by the sheet and the map: while a tab
+   is visible it asks `/api/sheets` (metadata only) after 1 min, then 2, 4… up to 5 min while nothing changes, back to 1 min
+   after an upload. The poll state lives in localStorage `tl.sheetsPoll`, so one check covers every tab of the browser; the tab
+   that downloads a newer sheet writes `tl.last` and the others pick it up through the `storage` event (no network). The map
+   swaps the character data and re-paints (zoom, position, layer, filters, search and chosen quest kept; toast "Mapa
+   actualizado…"); it waits while a popup or panel is open, a field has the focus or a marker is being placed. The sheet keeps
+   `refreshInPlace`. Push (Durable Object + WebSocket) considered and left out: ~30 s gain for more moving parts. Status:
+   shipped, pending Rob's check.
 
 ## Public beta: legal review and plan (1 Nov 2026)
 
