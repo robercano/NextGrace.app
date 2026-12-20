@@ -96,8 +96,9 @@ test("fonts are self-hosted: no Google Fonts requests from the pages", async () 
 });
 
 test("gamedata and icons are served from the bucket, with the asset fallback", async () => {
-  const g = await fetch(BASE + "/gamedata/graces_pos.json"); assert.equal(g.status, 200); assert.equal(g.headers.get("x-source"), "r2"); assert.match(g.headers.get("cache-control"), /max-age=600/);
-  const edge = await fetch(BASE + "/gamedata/graces_pos.json"); assert.ok(["edge", "r2"].includes(edge.headers.get("x-source")));
+  const g = await fetch(BASE + "/gamedata/graces_pos.json"); assert.equal(g.status, 200); assert.equal(g.headers.get("x-source"), "r2"); assert.match(g.headers.get("cache-control"), /no-cache/, "game data is replaced in place: always revalidated");
+  const again = await fetch(BASE + "/gamedata/graces_pos.json"); assert.equal(again.headers.get("x-source"), "r2", "game data never comes from the edge cache");
+  const nm = await fetch(BASE + "/gamedata/graces_pos.json", { headers: { "if-none-match": g.headers.get("etag") } }); assert.equal(nm.status, 304);
   const miss = await fetch(BASE + "/gamedata/nope.json"); assert.equal(miss.status, 404);
   const txt = await fetch(BASE + "/gamedata/itemtext_en.json"); assert.equal(txt.status, 200, "item descriptions (guide, option B) are public"); assert.equal((await txt.json())["1000000"].n, "Dagger");
   const gd = await fetch(BASE + "/gamedata/itemguide.json"); assert.equal(gd.status, 200, "guide facts are public"); assert.deepEqual((await gd.json())["1000000"].shop, [400]);

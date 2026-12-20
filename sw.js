@@ -11,5 +11,7 @@ self.addEventListener("fetch", e => {
     e.respondWith(caches.open(VERSION + "-icons").then(async c => (await c.match(e.request)) || fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; })));
     return;
   }
-  e.respondWith(fetch(e.request).then(r => { if (r.ok) caches.open(VERSION).then(c => c.put(e.request, r.clone())); return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+  // game data and site data change in place: always revalidate with the server (etag → 304), never trust the HTTP cache
+  const req = /^\/(gamedata|data)\//.test(url.pathname) ? new Request(e.request, { cache: "no-cache" }) : e.request;
+  e.respondWith(fetch(req).then(r => { if (r.ok) caches.open(VERSION).then(c => c.put(e.request, r.clone())); return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
 });

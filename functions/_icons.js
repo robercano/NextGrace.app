@@ -19,7 +19,9 @@ export async function listIcons(env) {
 /** GET /icons/* → edge cache, else R2 object, else the static asset. */
 export async function serveIcon(request, env, url, ctx) {
   const key = url.pathname.slice(1); // "icons/x.webp" | "icons/map/tlb.webp" | "icons/index.json" | "gamedata/graces_pos.json"
-  const ttl = key.startsWith("gamedata/") || key.endsWith("/manifest.json") ? "public, max-age=600" : "public, max-age=2592000, immutable"; // data files get replaced in place: ten minutes at the edge and in the browser
+  // data files get replaced in place: game data is never kept at the edge and the browser revalidates it every time (etag → 304),
+  // because a stale copy (pickups_pos.json before the tl-v220 id fix, 20 Dec 2026) broke "Ver en el mapa" for hours
+  const data = key.startsWith("gamedata/"), ttl = data ? "no-cache" : key.endsWith("/manifest.json") ? "public, max-age=600" : "public, max-age=2592000, immutable";
   if (key === "icons/index.json") {
     if (Date.now() - indexCache.at > INDEX_TTL_MS || !indexCache.body) {
       // union of the bucket and whatever the static assets still carry (during the migration both exist; after the purge only R2)
@@ -32,7 +34,7 @@ export async function serveIcon(request, env, url, ctx) {
     return new Response(indexCache.body || "[]", { headers: { "content-type": "application/json", "cache-control": "public, max-age=300" } }); // empty bucket (local dev) → no icons, not a 404
   }
   const cache = caches.default, cacheKey = new Request(url.toString(), { method: "GET" });
-  const hit = await cache.match(cacheKey);
+  const hit = data ? null : await cache.match(cacheKey);
   if (hit) {
     if (request.headers.get("if-none-match") === hit.headers.get("etag")) return new Response(null, { status: 304, headers: hit.headers });
     const h = new Headers(hit.headers); h.set("x-source", "edge");
@@ -43,7 +45,7 @@ export async function serveIcon(request, env, url, ctx) {
     const ext = key.split(".").pop().toLowerCase();
     const h = new Headers({ "content-type": obj.httpMetadata && obj.httpMetadata.contentType || TYPES[ext] || "application/octet-stream", "cache-control": ttl, etag: obj.httpEtag, "x-source": "r2" });
     const res = new Response(obj.body, { headers: h });
-    const put = cache.put(cacheKey, res.clone()); if (ctx && ctx.waitUntil) ctx.waitUntil(put); else await put;
+    if (!data) { const put = cache.put(cacheKey, res.clone()); if (ctx && ctx.waitUntil) ctx.waitUntil(put); else await put; }
     if (request.headers.get("if-none-match") === obj.httpEtag) return new Response(null, { status: 304, headers: h });
     return new Response(request.method === "HEAD" ? null : res.body, { headers: h });
   }

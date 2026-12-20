@@ -18,16 +18,23 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+<<<<<<< Updated upstream
 - [ ] **Búsqueda por palabras sueltas** (`tl-v228`, 2026-12-20). En la guía (objetos y personajes), el mapa, el inventario y los
   listados de Progreso, escribe `Carian Sword` (o `sword carian`, o `sorc sw`): debe salir Carian Sorcery Sword. Todas las
   palabras tienen que estar en el nombre, en cualquier orden; no importan mayúsculas ni tildes (`hechiceria` = `hechicería`).
 - [ ] **"Ver en el mapa" de la guía abre la capa correcta** (`tl-v224`–`tl-v227`, 2026-12-20). Antes, con un objeto del DLC (p. ej.
+=======
+- [ ] **"Ver en el mapa" de la guía abre la capa correcta** (`tl-v224`–`tl-v228`, 2026-12-20). Antes, con un objeto del DLC (p. ej.
+>>>>>>> Stashed changes
   Carian Sorcery Sword), el mapa se abría en las Tierras Intermedias y no salía nada. Ahora cambia solo a la capa donde está el
   pin (Reino de las Sombras o Subsuelo) y se acerca a él. `tl-v225`: si el modo sin spoilers lo tapaba, la búsqueda lo
   destapa en esa visita; si tu partida dice que ese cofre ya se abrió (o no queda pin pendiente), el mapa va igualmente a su
   sitio exacto con un popup que lo explica. `tl-v227`: el enlace de la guía usa ahora `map.html#item=<id>` (el mismo que
   Progreso): abre la capa y el cofre/sitio exacto con su popup («conseguido» o «pendiente»), lo tengas o no.
-  **Mira**: Guía → Carian Sorcery Sword → «Ver en el mapa».
+  `tl-v228`: la causa real era una copia caducada de `pickups_pos.json` (la de antes del arreglo de ids de tl-v220) en la caché
+  del navegador y del edge (antes hasta 4 h). Ahora `/gamedata/` no pasa por la caché del edge, se sirve con `no-cache` (etag →
+  304) y el service worker pide `/gamedata/` y `/data/` revalidando siempre.
+  **Mira**: Guía → Carian Sorcery Sword → «Ver en el mapa» (cierra y abre la app antes).
 
 - [ ] **Guía: rutas paso a paso, lote 1 de armas** (`tl-v223`, 2026-12-20). Abre https://nextgrace.app/guide.html con el
   modo «✎ Borradores» activado, filtra armas y mira de Alabaster Lord's Sword a Envoy's Horn (por orden alfabético; p. ej.
