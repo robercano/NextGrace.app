@@ -455,7 +455,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
 
   function markBtn(k, id) { const on = CUR && Marks.has(Marks.charKey(CUR), k, id); return `<button class="btn mk" data-mark="${k}|${id}" aria-pressed="${!!on}" title="${T("Marcar a mano")}">${on ? T("✓ marcado") : T("marcar")}</button>`; }
   function markName(e) { if (e.k === "boss") { const b = FLAGS.bosses.find(x => String(x.id) === e.id); return b ? b.name : e.id; } if (e.k === "grace") { const g = FLAGS.graces.find(x => String(x.id) === e.id); return g ? g.name : e.id; } if (e.k === "item") { const it = DB.items[e.id]; return it ? it.n : e.id; }
-    if (e.k === "bless") for (const [id, xs] of Object.entries(FLAGS.blessings || {})) { const b = xs.find(x => String(x[0]) === e.id); if (b) return `${(DB.items[id] || {}).n || id} · ${b[2]}`; } return e.id; }
+    if (e.k === "bless") for (const [id, xs] of Object.entries(Object.assign({}, FLAGS.blessings, FLAGS.flask))) { const b = xs.find(x => String(x[0]) === e.id); if (b) return `${(DB.items[id] || {}).n || id} · ${b[2]}`; } return e.id; }
   document.addEventListener("click", e => { const b = e.target.closest("[data-mark]"); if (b && CUR) { const [k, id] = b.dataset.mark.split("|"); const on = Marks.toggle(Marks.charKey(CUR), k, id); cloudMark(Marks.charKey(CUR), k, id, on); renderProgress(CUR); return; }
     const u = e.target.closest("[data-unmark]"); if (u && CUR) { const [k, id] = u.dataset.unmark.split("|"); Marks.set(Marks.charKey(CUR), k, id, false); cloudMark(Marks.charKey(CUR), k, id, false); renderProgress(CUR); return; }
     if (e.target.id === "marksExport") { const txt = Marks.export(); navigator.clipboard.writeText(txt).then(() => { e.target.textContent = T("Copiado"); setTimeout(() => e.target.textContent = T("Exportar"), 1500); }).catch(() => { prompt(T("Copia este JSON:"), txt); }); } });
@@ -523,19 +523,22 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   // DLC blessings: every Scadutree Fragment / Revered Spirit Ash source (FLAGS.blessings: [flag, count, nearest grace, how], from
   // tools/game/blessings_from_lots.py); picked up = its flag in progress.bless (sheets read before tl-v192 have none: "?").
   // A row opens the map on the spot (map.html#bless=<flag>, gamedata/blessings_pos.json); counts add up the items (some give 2).
-  const FRAG = 1075751824, ASH = 1075751924, GRACE_BY_NAME = new Map(FLAGS.graces.map(g => [g.name, g]));
+  // Golden Seeds / Sacred Tears (tl-v249) use the same rows: FLAGS.flask, progress.flask, map.html#bless=<flag> (marks kind "bless").
+  const FRAG = 1075751824, ASH = 1075751924, SEED = 1073751834, TEAR = 1073751844, GRACE_BY_NAME = new Map(FLAGS.graces.map(g => [g.name, g]));
   function blessSet(c, id, name, key, manual, fog) {
-    const got = new Set(c.progress.bless || []), known = Array.isArray(c.progress.bless);
-    const items = ((FLAGS.blessings || {})[id] || []).map(([f, n, near, how, es, en, ok]) => ({ id: f, n, near, how, txt: I18N.lang === "en" ? en : es, ok: ok !== 0, name: near + " " + (es || ""), item: id }));
-    const lvl = id === FRAG ? c.scadutree : c.revered, inv = c.all.filter(i => i.id === id).reduce((a, i) => a + (i.qty || 1), 0);
+    const flask = id === SEED || id === TEAR, P = flask ? c.progress.flask : c.progress.bless;
+    const got = new Set(P || []), known = Array.isArray(P);
+    const items = (((flask ? FLAGS.flask : FLAGS.blessings) || {})[id] || []).map(([f, n, near, how, es, en, ok]) => ({ id: f, n, near, how, txt: I18N.lang === "en" ? en : es, ok: ok !== 0, name: near + " " + (es || ""), item: id }));
+    const lvl = id === FRAG ? c.scadutree : id === ASH ? c.revered : undefined, inv = c.all.filter(i => i.id === id).reduce((a, i) => a + (i.qty || 1), 0);
     return { title: name + "s", items, k: "bless", sum: true, known, got, map: "l=bless&b=" + key, done: x => got.has(x.id) || manual.has("bless:" + x.id),
       group: x => ((GRACE_BY_NAME.get(x.near) || {}).region || T("Otros")).replace(/^Shadow of the Erdtree( \(DLC\))? — /, ""),
       seen: fog && (x => { const g = GRACE_BY_NAME.get(x.near); return g ? fog.grace(g) : false; }),
       help: (known ? "" : T("Vuelve a abrir el .sl2 (o deja que el companion lo suba) para saber cuáles has cogido.") + " ")
         + T("Cada fila es un sitio donde hay uno (×2 si da dos); toca el título para verlo en el mapa.")
-        + (lvl !== undefined ? " " + T("Bendición actual: {0}/{1}.", lvl, id === FRAG ? 20 : 10) : "") + (inv ? " " + T("Tienes {0} sin usar: se aplican en una gracia.", inv) : "") };
+        + (lvl !== undefined ? " " + T("Bendición actual: {0}/{1}.", lvl, id === FRAG ? 20 : 10) : "")
+        + (id === SEED ? " " + T("Con 30 semillas tienes las 14 cargas; el resto sobra.") : id === TEAR ? " " + T("Con 12 lágrimas el frasco llega a +12; la que sobra no se usa.") : "") + (inv ? " " + T("Tienes {0} sin usar: se aplican en una gracia.", inv) : "") };
   }
-  const HOW = { cross: "Cruz de Miquella", statue: "Estatua", altar: "Altar", corpse: "Cadáver", chalice: "Scadutree Chalice", chest: "Cofre", ground: "En el suelo", drop: "Lo suelta un enemigo", boss: "Al vencer al jefe" };
+  const HOW = { sapling: "Retoño dorado", npc: "Te lo da un PNJ", cross: "Cruz de Miquella", statue: "Estatua", altar: "Altar", corpse: "Cadáver", chalice: "Scadutree Chalice", chest: "Cofre", ground: "En el suelo", drop: "Lo suelta un enemigo", boss: "Al vencer al jefe" };
   // a video search for the spot (item + nearest grace): the quickest way to see a tricky one
   const blessVideo = x => "https://www.youtube.com/results?search_query=" + encodeURIComponent(`Elden Ring ${(DB.items[x.item] || {}).n || ""} ${x.near || ""}`);
   function blessRow(S, x) {
@@ -559,6 +562,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
       rem: { title: T("Remembranzas"), items: rem, done: bossDone, group: b => b.region, k: "boss", map: "l=boss&t=rem", seen: fog && fog.boss, help: T("Jefes que dejan una remembranza al morir.") },
       world: { title: T("Objetos únicos del mundo"), items: world, done: worldDone, group: x => CAT_ES[x.e.c] || x.e.c || T("Otros"), k: "item", map: "l=miss", seen: fog && (x => fog.item(x.id)), help: T("Notas, mapas, cartas, lágrimas, recetarios, llaves… que existen una sola vez y aún no has cogido.") },
       frag: blessSet(c, FRAG, "Scadutree Fragment", "frag", manual, fog), ash: blessSet(c, ASH, "Revered Spirit Ash", "ash", manual, fog),
+      seed: blessSet(c, SEED, "Golden Seed", "seed", manual, fog), tear: blessSet(c, TEAR, "Sacred Tear", "tear", manual, fog),
     };
     const cnt = key => { const S = SETS[key]; if (S.sum) return S.known ? `${S.items.filter(S.done).reduce((a, x) => a + x.n, 0)} / ${S.items.reduce((a, x) => a + x.n, 0)}` : `? / ${S.items.reduce((a, x) => a + x.n, 0)}`;
       const d = S.items.filter(S.done).length; return `${d} / ${S.items.length}`; };
@@ -594,7 +598,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     const S2 = k => ({ done: SETS[k].items.filter(SETS[k].done).length, total: SETS[k].items.length });
     const parts = [{ label: T("Gracias"), ...S2("graces") }, { label: T("Jefes"), done: FLAGS.bosses.filter(bossDone).length, total: FLAGS.bosses.length }, { label: T("Objetos únicos"), ...S2("world") },
       { label: T("Zonas de mapa"), done: (c.progress.regions || []).length, total: Object.keys(FLAGS.mapRegions || {}).length }, { label: T("Misiones"), ...qs }, { label: T("Colección"), done: collXs.filter(i => haveKeys.has(baseKey(i))).length, total: collXs.length }];
-    el.innerHTML = `<div id="diary"></div>${completionPane(parts)}<div class="kv tiles">${tile("graces", T("Gracias"))}${tile("main", T("Jefes principales"))}${tile("field", T("Jefes de campo"))}${tile("rem", T("Remembranzas"))}${tile("world", T("Objetos únicos"))}${hasDLC || (c.progress.bless || []).length ? tile("frag", "Scadutree Fragments") + tile("ash", "Revered Spirit Ashes") : ""}<div><b>${(c.progress.regions || []).length} / ${Object.keys(FLAGS.mapRegions || {}).length}</b><span>${T("Zonas de mapa")}</span></div></div>
+    el.innerHTML = `<div id="diary"></div>${completionPane(parts)}<div class="kv tiles">${tile("graces", T("Gracias"))}${tile("main", T("Jefes principales"))}${tile("field", T("Jefes de campo"))}${tile("rem", T("Remembranzas"))}${tile("world", T("Objetos únicos"))}${tile("seed", "Golden Seeds")}${tile("tear", "Sacred Tears")}${hasDLC || (c.progress.bless || []).length ? tile("frag", "Scadutree Fragments") + tile("ash", "Revered Spirit Ashes") : ""}<div><b>${(c.progress.regions || []).length} / ${Object.keys(FLAGS.mapRegions || {}).length}</b><span>${T("Zonas de mapa")}</span></div></div>
       ${panel || `<p class="help">${T("Toca una casilla para ver la lista de pendientes y hechos.")}</p>`}
       ${questPane(c, hasDLC)}
       ${coll}

@@ -18,6 +18,14 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Golden Seeds y Sacred Tears en el mapa** (`tl-v249`, 2026-12-20, lo pediste). Vuelve a leer el save (o deja que
+  suba el companion). **Mira**: en el mapa, el chip «Mejoras» (antes «Bendiciones») pinta en las Tierras Intermedias un pin
+  por cada Golden Seed (42) y Sacred Tear (13): dorado si sigue ahí, apagado si ya lo cogiste. Comprueba un par que sepas que
+  cogiste (p. ej. la de la Fourth Church of Marika o la del camino a Stormhill Shack) y que salgan apagados. En Progreso hay
+  dos casillas nuevas, Golden Seeds y Sacred Tears, con la lista por región. Seis salen con «posición aproximada» (semillas
+  de Stormveil, Leyndell ×2, Ainsel/Lake of Rot y Haligtree, y la lágrima de Ruin-Strewn Precipice):
+  si ves alguna lejos de su sitio, márcala en el mapa y la corrijo.
+
 - [ ] **Mapa: objetos que ya no se pueden conseguir** (`tl-v247`, 2026-12-20, Rob vio talismanes perdidos en el mapa sin
   aviso). En los pines de objetos, lo que ya no puedes conseguir sale en gris con borde rojo discontinuo y, en el popup,
   «✕ ya no se puede conseguir» con el motivo, sin el texto de dónde se consigue ni el botón de marcar. **Mira**: Magic
@@ -565,6 +573,16 @@ qué falló (eso abre el arreglo).
    still be killed); exclusive endings (Jolán, Queelign, Florissax) use `lost` with the other ending's flag. Left out: Yura's
    Ronin set and Nagakiba (whether they are lost depends on how Yura died; not decoded), Dolores puppet, Jolán and Anna.
    Status: shipped, pending Rob's check.
+31. Golden Seeds and Sacred Tears on the map (20 Dec 2026, `tl-v249`, asked by Rob). `tools/game/blessings_from_lots.py`
+   now also lists every Golden Seed (42 sources) and Sacred Tear (13) from ItemLotParam_map/_enemy `getItemFlagId`, placed
+   like the DLC blessings (treasure positions, boss rewards, m60 tile fit / legacy-dungeon centroid when unplaced: 6
+   `approx`). Roderika's seed (lot 101910, flag 400191, talk script t320…) sits at Stormhill Shack; lot 112200 (flag
+   400220) is referenced by nothing and is left out. Same file `gamedata/blessings_pos.json` (assets → R2), new
+   `data/flags.json` `flask`, `progress.flask` in the summary (`prep`). The map layer "Bendiciones" is now "Mejoras" and draws
+   seeds/tears on the Lands Between (`#b=seed|tear`, `#bless=<flag>` switches layer); Progress has two more tiles (Golden
+   Seeds, Sacred Tears) with the list by region; MCP `missing_items` answers category "golden seed" / "sacred tear".
+   No own-words step texts yet (rows say "Retoño dorado · cerca de <grace>"). Summaries read before this show "?" until the
+   save is read again. Status: shipped, pending Rob's check.
 
 ## Public beta: legal review and plan (1 Nov 2026)
 

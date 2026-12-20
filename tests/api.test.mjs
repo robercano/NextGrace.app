@@ -142,7 +142,8 @@ test("oauth + mcp: registration, consent, PKCE, tools, revocation", async () => 
   const foreign = await rpc("tools/call", { name: "get_route", arguments: { char_key: CK2 } }); assert.equal(foreign.result.isError, true);
   const bosses = await rpc("tools/call", { name: "pending_bosses", arguments: { char_key: CK, region: "Limgrave" } }); assert.match(bosses.result.content[0].text, /Tree Sentinel|Agheel/);
   const miss = await rpc("tools/call", { name: "missing_items", arguments: { char_key: CK, category: "talisman", limit: 3 } }); assert.match(miss.result.content[0].text, /missing/);
-  const bl = await rpc("tools/call", { name: "missing_items", arguments: { char_key: CK, category: "scadutree fragment" } }); assert.match(bl.result.content[0].text, /predates blessing tracking|Scadutree Fragment: \d+\/50/);
+  const bl = await rpc("tools/call", { name: "missing_items", arguments: { char_key: CK, category: "scadutree fragment" } }); assert.match(bl.result.content[0].text, /Scadutree Fragment: (this character's summary predates|\d+\/50)/); assert.doesNotMatch(bl.result.content[0].text, /Golden Seed/);
+  const sd = await rpc("tools/call", { name: "missing_items", arguments: { char_key: CK, category: "golden seed" } }); assert.match(sd.result.content[0].text, /Golden Seed: (this character's summary predates|\d+\/42)/); assert.doesNotMatch(sd.result.content[0].text, /Sacred Tear|Scadutree/);
   const own = await rpc("tools/call", { name: "owned_items", arguments: { char_key: CK, category: "armor" } }); const ot = own.result.content[0].text;
   assert.match(ot, /^2 owned/); assert.match(ot, /Iron Helmet \(helm, weight 3\.8\)/); assert.match(ot, /Kaiden Helm \(helm, weight 4\.6, in the chest\)/);
   const ownW = await rpc("tools/call", { name: "owned_items", arguments: { char_key: CK, category: "weapon" } }); assert.match(ownW.result.content[0].text, /Heavy Dagger \+25 \(weapon\)/);

@@ -71,7 +71,9 @@
             // flags of the world pickups the game data knows (gamedata/pickups_pos.json): lets the map tell a looted spot from an untouched one
             pickedFlags: PICKUPS && PICKUPS.pickups ? [...new Set(PICKUPS.pickups.map(p => p.flag).filter(f => f && flag(f)))] : [],
             // Scadutree Fragments and Revered Spirit Ashes already picked up (FLAGS.blessings: [flag, count, nearest grace, how] per source)
-            bless: [...new Set(Object.values(FLAGS.blessings || {}).flat().map(b => b[0]).filter(f => flag(f) === true))] };
+            bless: [...new Set(Object.values(FLAGS.blessings || {}).flat().map(b => b[0]).filter(f => flag(f) === true))],
+            // Golden Seeds and Sacred Tears picked up, same shape (FLAGS.flask, since tl-v249)
+            flask: [...new Set(Object.values(FLAGS.flask || {}).flat().map(b => b[0]).filter(f => flag(f) === true))] };
           c.gone = computeGone(c, flag);
           c.spent = computeSpent(c, flag);
           if (QUESTS && root.Quests) { const bossByName = new Map(FLAGS.bosses.map(b => [b.name, b])), haveNames = new Set(c.all.map(i => i.name));

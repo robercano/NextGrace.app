@@ -127,7 +127,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   <button class="chip" data-l="grace" aria-pressed="true"><i style="background:var(--ok)"></i><span data-i18n="Gracias">Gracias</span></button>
   <button class="chip" data-l="boss" aria-pressed="true"><i style="background:#ff3b6b"></i><span data-i18n="Jefes">Jefes</span></button>
   <button class="chip" data-l="place" aria-pressed="false"><i style="background:#8a8577"></i><span data-i18n="Lugares">Lugares</span></button>
-  <button class="chip" data-l="bless" aria-pressed="true"><i style="background:#d4a64a"></i><span data-i18n="Bendiciones">Bendiciones</span></button>
+  <button class="chip" data-l="bless" aria-pressed="true" title="Golden Seeds, Sacred Tears, Scadutree Fragments, Revered Spirit Ashes"><i style="background:#d4a64a"></i><span data-i18n="Mejoras">Mejoras</span></button>
   <button class="chip" data-l="quest" aria-pressed="true"><i style="background:#7fb0ff"></i><span data-i18n="Misiones">Misiones</span></button>
   <button class="chip" data-l="user" aria-pressed="true"><i style="background:var(--user)"></i><span data-i18n="Añadidos">Añadidos</span></button>
   <button class="btn" id="hereBtn" hidden data-i18n="📍 ¿Dónde estoy?">📍 ¿Dónde estoy?</button>
@@ -173,7 +173,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 /*
  * map.html — the interactive map (Leaflet over the wiki's map tiles in icons/map/, coordinates from data/map.json).
  * Shows graces, bosses, places and the items you are missing (data/places.json links items to places by their location
- * text), Scadutree Fragments and Revered Spirit Ashes (gamedata/blessings_pos.json; #b=frag|ash, #bless=<flag> opens one; #item=<id> opens a unique item's spot),
+ * text), Golden Seeds, Sacred Tears, Scadutree Fragments and Revered Spirit Ashes (gamedata/blessings_pos.json; #b=seed|tear|frag|ash,
+ * #bless=<flag> opens one; #item=<id> opens a unique item's spot),
  * community markers (Cloud.markers) and your own ones (localStorage). Hash filters: #l=grace|boss|place|miss|user|quest|bless
  * (miss = the item pins, also "item"), k=weapon,armor,… (item types, see MISS_TYPES), t=main|field|rem (boss type), s=all|todo|done, q=<text>, m=<quest id> (one NPC quest, numbered steps), focus=<name>[&q=item]
  * (centre and open a popup), here=1 (centre on the last grace rested at, the "¿Dónde estoy?" button).
@@ -282,7 +283,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     if (/^(main|field|rem)$/.test(h.get("t") || "")) bossType = h.get("t");
     if (h.get("q")) { hashQ = h.get("q").toLowerCase(); h0q = h.get("q"); }
     if (h.get("m")) questId = h.get("m");
-    if (/^(frag|ash)$/.test(h.get("b") || "")) { blessKind = h.get("b"); $("#layerSel").value = "sote"; setBg("sote"); } // blessings exist only in the Land of Shadow
+    if (/^(frag|ash|seed|tear)$/.test(h.get("b") || "")) { blessKind = h.get("b"); const lay = /^(frag|ash)$/.test(blessKind) ? "sote" : "tlb"; $("#layerSel").value = lay; setBg(lay); } // DLC blessings exist only in the Land of Shadow
   })();
   // Own glyphs (16x16). Keys = marker kinds.
   const G = {
@@ -293,6 +294,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
     fort: '<path d="M2 15V5h2V3h2v2h4V3h2v2h2v10zM7 15v-4h2v4"/>', tower: '<path d="M5 15V4l3-2 3 2v11zM6 6h4M6 9h4"/>', evergaol: '<circle cx="8" cy="8" r="6"/><path d="M8 2v12M2 8h12"/>', colosseum: '<ellipse cx="8" cy="9" rx="6" ry="4"/><path d="M2 9V6.5M14 9V6.5M5 12.5V10M8 13V10.5M11 12.5V10"/>',
     tree: '<path d="M8 15V9M3 9l5-7 5 7z"/>', stream: '<path d="M4 2c4 3-4 5 0 8s-4 5 0 6M10 2c4 3-4 5 0 8s-4 5 0 6"/>', mausoleum: '<path d="M3 15V7l5-4 5 4v8zM6 15v-5h4v5"/>',
     well: '<path d="M3 7h10M4 7v8h8V7M8 3v4M6 3h4"/>', village: '<path d="M1 15V9l3-3 3 3v6M9 15V8l3-3 3 3v7"/>', golem: '<path d="M5 15V8l3-5 3 5v7M6 10h4"/>', pot: '<path d="M5 15h6l1-7H4zM6 8V5h4v3"/>',
+    seed: '<path d="M8 15V9M8 9c-3 0-4-2-4-5 3 0 4 2 4 5zM8 11c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4z"/>', tear: '<path d="M8 2c2.5 3.5 4 6 4 8a4 4 0 0 1-8 0c0-2 1.5-4.5 4-8z"/>',
     frag: '<path d="M8 15V8M8 8C5 8 3 6 3 3c3 0 5 2 5 5zM8 8c3 0 5-2 5-5-3 0-5 2-5 5z"/>', ash: '<path d="M8 2c3 3 4 5 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-7z"/>',
     quest: '<path d="M8 2.5v7.5"/><circle cx="8" cy="13" r="1" fill="currentColor"/>', qdone: '<path d="M3 8.5l3 3 7-7"/>', qfail: '<path d="M4 4l8 8M12 4l-8 8"/>',
     region: '<circle cx="8" cy="8" r="2" fill="currentColor"/>', place: '<circle cx="8" cy="8" r="3"/>',
@@ -481,13 +483,16 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
       for (const c of box.querySelectorAll("[data-mk]")) { const k = c.dataset.mk, n = k === "*" ? missSeen.size : missCnt[k] || 0, sp = c.querySelector("span"); if (sp) sp.textContent = vis.miss ? n : ""; c.hidden = k !== "*" && k !== "-" && vis.miss && !n && !(missKinds && missKinds.has(k)); } }
     // DLC blessings: one pin per Scadutree Fragment / Revered Spirit Ash source, gold = still there, dim = picked up (progress.bless
     // from the save, or marked by hand). Sources without a placed treasure (enemy drops) sit at an approximate spot and say so.
-    if (BLS && BLS.spots && layer === "sote") { const got = new Set(CUR && CUR.progress ? CUR.progress.bless || [] : []), known = !!(CUR && CUR.progress && Array.isArray(CUR.progress.bless));
-      const HOW = { cross: T("Cruz de Miquella"), statue: T("Estatua"), altar: T("Altar"), corpse: T("Cadáver"), chalice: "Scadutree Chalice", chest: T("Cofre"), ground: T("En el suelo"), drop: T("Lo suelta un enemigo"), boss: T("Al vencer al jefe") };
-      const TXT = new Map(Object.values(F.blessings || {}).flat().map(r => [r[0], r])); // own-words location text per flag (data/overrides/blessings.json)
+    // Golden Seeds / Sacred Tears (tl-v249) on the Lands Between the same way (progress.flask).
+    if (BLS && BLS.spots) { const PR = CUR && CUR.progress, got = new Set(PR ? (PR.bless || []).concat(PR.flask || []) : []);
+      const KIND = { 1075751824: "frag", 1075751924: "ash", 1073751834: "seed", 1073751844: "tear" };
+      const HOW = { sapling: T("Retoño dorado"), npc: T("Te lo da un PNJ"), cross: T("Cruz de Miquella"), statue: T("Estatua"), altar: T("Altar"), corpse: T("Cadáver"), chalice: "Scadutree Chalice", chest: T("Cofre"), ground: T("En el suelo"), drop: T("Lo suelta un enemigo"), boss: T("Al vencer al jefe") };
+      const TXT = new Map(Object.values(F.blessings || {}).concat(Object.values(F.flask || {})).flat().map(r => [r[0], r])); // own-words location text per flag (data/overrides/blessings.json)
       const bAt = new Map(); // two sources at one approximate spot: fan them out
-      for (const b of BLS.spots) { if (b.x == null || (blessKind && (b.item === 1075751824) !== (blessKind === "frag"))) continue;
+      for (const b of BLS.spots) { const kind = KIND[b.item] || "frag"; if (b.x == null || layerFromName(b.layer) !== layer || (blessKind && kind !== blessKind)) continue;
+        const known = !!(PR && Array.isArray(kind === "seed" || kind === "tear" ? PR.flask : PR.bless));
         if (!match(b.name, b.near, b.boss)) continue;
-        const done = got.has(b.flag) || manual.has("bless:" + b.flag), man = !got.has(b.flag) && manual.has("bless:" + b.flag), kind = b.item === 1075751824 ? "frag" : "ash";
+        const done = got.has(b.flag) || manual.has("bless:" + b.flag), man = !got.has(b.flag) && manual.has("bless:" + b.flag);
         if (state !== "all" && (state === "done") !== done) continue; if (!done && hid(b)) continue;
         const st = !CUR ? "" : done ? " · " + (man ? T("✓ a mano") : T("cogido")) : known ? " · " + T("pendiente") : " · " + T("vuelve a abrir el .sl2 para saber si lo cogiste");
         const k = b.x + "," + b.y, i = bAt.get(k) || 0; bAt.set(k, i + 1);
@@ -618,7 +623,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   for (const b of document.querySelectorAll(".chip[data-l]")) b.setAttribute("aria-pressed", !!vis[b.dataset.l]);
   if (vis.place) $("#placeTypes").hidden = false;
   if (q) $("#q").value = q;
-  $("#legend").innerHTML = [["here", "grace", "tu última gracia"], ["grace todo", "grace", "gracia pendiente"], ["grace", "grace", "visitada"], ["boss todo", "boss", "jefe pendiente"], ["boss", "boss", "vencido"], ["miss", "weapon", "objetos que te faltan"], ["miss got", "weapon", "objetos conseguidos"], ["place seen", "cave", "lugar visitado"], ["place todo", "cave", "lugar pendiente"], ["place", "cave", "lugar sin datos"], ["bless todo", "frag", "Scadutree Fragment / Revered Spirit Ash"], ["user", "user", "añadido"], ["quest todo", "quest", "siguiente paso de una misión"], ["quest", "quest", "paso de misión pendiente"], ["quest qdone", "qdone", "paso de misión hecho"], ["quest qfail", "qfail", "paso de misión fallido"]].map(([c, k, t0]) => [c, k, T(t0)]).map(([c, k, t]) => `<span><span class="pin ${c}" style="display:inline-flex;width:16px;height:16px;vertical-align:middle;margin-right:5px">${glyph(k, 10)}</span>${t}</span>`).join("");
+  $("#legend").innerHTML = [["here", "grace", "tu última gracia"], ["grace todo", "grace", "gracia pendiente"], ["grace", "grace", "visitada"], ["boss todo", "boss", "jefe pendiente"], ["boss", "boss", "vencido"], ["miss", "weapon", "objetos que te faltan"], ["miss got", "weapon", "objetos conseguidos"], ["place seen", "cave", "lugar visitado"], ["place todo", "cave", "lugar pendiente"], ["place", "cave", "lugar sin datos"], ["bless todo", "seed", "Golden Seed / Sacred Tear"], ["bless todo", "frag", "Scadutree Fragment / Revered Spirit Ash"], ["user", "user", "añadido"], ["quest todo", "quest", "siguiente paso de una misión"], ["quest", "quest", "paso de misión pendiente"], ["quest qdone", "qdone", "paso de misión hecho"], ["quest qfail", "qfail", "paso de misión fallido"]].map(([c, k, t0]) => [c, k, T(t0)]).map(([c, k, t]) => `<span><span class="pin ${c}" style="display:inline-flex;width:16px;height:16px;vertical-align:middle;margin-right:5px">${glyph(k, 10)}</span>${t}</span>`).join("");
   fillQuestSel(); if (questId) pickQuest(questId); else render();
   if (self.Icons) Icons.load().then(() => { if (Icons.size()) render(); }); // item icons for the markers (site icons + browser pack)
   syncMarks();
@@ -669,9 +674,9 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
       if (self.Icons) Icons.load().then(() => { const ip = itemPin({ item: ie.n }, "miss"); if (ip) solo.setIcon(ip); });
       solo.bindPopup(`<div class="popup"><h4>${wl(ie.n)}</h4><div class="m">${T("Objeto")} · ${pk.chest ? T("Cofre") : T("Objeto en el suelo")}${pk.entrance ? " · " + T("en {0}", wl(pk.entrance)) : ""}${pk.provisional ? " · " + T("posición aproximada") : ""}${CUR ? " · " + (got ? T("conseguido") : T("pendiente")) : ""}</div></div>`, { offset: [0, -8] }).openPopup();
       return true; }
-    // #bless=<flag>: one Scadutree Fragment / Revered Spirit Ash source (from Progreso), its popup open
+    // #bless=<flag>: one Scadutree Fragment / Revered Spirit Ash / Golden Seed / Sacred Tear source (from Progreso), its popup open
     const bf = +h.get("bless"), bs = bf && BLS && BLS.spots ? BLS.spots.find(b => b.flag === bf && b.x != null) : null;
-    if (bs) { if ($("#layerSel").value !== "sote") { $("#layerSel").value = "sote"; setBg("sote"); } vis.bless = true; state = "all"; render();
+    if (bs) { const lay = layerFromName(bs.layer); if ($("#layerSel").value !== lay) { $("#layerSel").value = lay; setBg(lay); } vis.bless = true; state = "all"; render();
       map.setView([bs.y, bs.x], 1, { animate: false });
       layers.bless.eachLayer(m => { if (m.options.bflag === bf) m.openPopup(); }); return true; }
     const name = h.get("focus"); if (!name) return false;
