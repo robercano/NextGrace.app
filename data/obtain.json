@@ -550,10 +550,22 @@
   },
   "536873913": {
    "n": "Graven-Mass Talisman",
-   "en": "Albinauric Rise, Consecrated Snowfield: chest at the top.",
-   "es": "Albinauric Rise, Consecrated Snowfield: cofre en lo alto.",
+   "en": [
+    "You need to reach the Consecrated Snowfield: use both halves of the Haligtree Secret Medallion at the Grand Lift of Rold.",
+    "Travel to the Inner Consecrated Snowfield grace and head east to the Albinauric Rise tower.",
+    "The tower door is sealed. Two Fanged Imps patrol outside it, and a statue of two imps fighting each other is the clue to break the seal.",
+    "Make the two imps kill each other: hit one with a Bewitching Branch (it charms it) or with a few Crystal Darts. Another way: kill one imp while your Fanged Imp Ashes are summoned (sold by the Isolated Merchant at the Academy of Raya Lucaria for 2,000 runes). A message tells you the seal is broken.",
+    "Go into the tower and climb to the top floor: the talisman is there."
+   ],
+   "es": [
+    "Necesitas poder llegar a Consecrated Snowfield: usa las dos mitades del Haligtree Secret Medallion en el Grand Lift of Rold.",
+    "Viaja a la gracia Inner Consecrated Snowfield y ve hacia el este, hasta la torre Albinauric Rise.",
+    "La puerta de la torre está sellada. Fuera patrullan dos Fanged Imps, y una estatua de dos diablillos peleando es la pista para romper el sello.",
+    "Haz que los dos diablillos se maten entre ellos: golpea a uno con una Bewitching Branch (lo hechiza) o con unos cuantos Crystal Darts. Otra forma: mata a uno mientras tienes invocadas las Fanged Imp Ashes (las vende el Isolated Merchant de la Academy of Raya Lucaria por 2,000 runas). Un mensaje te avisa de que el sello se ha roto.",
+    "Entra en la torre y sube hasta el último piso: ahí está el talismán."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-20"
   },
   "536873912": {
    "n": "Graven-School Talisman",
