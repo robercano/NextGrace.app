@@ -638,6 +638,10 @@ from R2 under `/gamedata/`, like the icons):
 
 ## Pending / ideas
 
+- [~] Spanish "where to get it" texts (2026-12-20, Rob: the missing-item descriptions on the map are all in English).
+  In progress: translating the 2,289 wiki location texts (`data/items.json` `loc`, CC BY-SA) to Spanish in
+  `data/locations_es.json`; map, inventory and guide will show them with `lang=es`. Own reviewed texts
+  (`data/obtain.json`) still win.
 - [~] Own guide / wiki built from the game data (proposal doc 2026-12-12). Decided by Rob on 2026-12-12: publishing option B
   (our text + the official item description on each item page, served from the bucket; no full dialogue transcripts),
   moving to C (full dialogue + search) later if all goes well; our own text under CC BY-SA 4.0 in the public repo; drafts
