@@ -107,7 +107,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 body.mob #filtBtn{display:inline-block;flex:none;white-space:nowrap}
 body.mob .tools:not(.sub){flex-wrap:nowrap}
 body.mob #q{min-width:0}
-body.mob .fab{display:flex;position:absolute;right:12px;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:850;width:52px;height:52px;border-radius:50%;align-items:center;justify-content:center;font:400 30px/1 var(--body);background:var(--panel);color:var(--accent);border:1px solid var(--accent);box-shadow:0 3px 12px #000b;cursor:pointer;padding:0}
+body.mob .fab{display:flex;position:absolute;right:12px;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:850;width:52px;height:52px;border-radius:50%;align-items:center;justify-content:center;background:var(--panel);color:var(--accent);border:1px solid var(--accent);box-shadow:0 3px 12px #000b;cursor:pointer;padding:0}
 body.mob .fab[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
 body.mob .route{width:calc(100vw - 88px)}
 .ctlbtn{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:860;box-shadow:0 2px 10px #000b;background:#0b0a0ae6;border-color:var(--gold-dim);color:var(--gold-2)}
@@ -166,7 +166,7 @@ body.imm .top,body.imm .tools,body.imm .route,body.imm .fab,body.imm .hint{displ
   <div class="hint" id="hint" hidden data-i18n="Toca el mapa donde está el objeto.">Toca el mapa donde está el objeto</div>
   <div class="legend" id="legend"></div>
   <div class="route" id="route" hidden></div>
-  <button class="fab" id="addFab" aria-pressed="false" title="Añadir marcador" data-i18n-title="Añadir marcador">+</button>
+  <button class="fab" id="addFab" aria-pressed="false" title="Añadir marcador" data-i18n-title="Añadir marcador"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
   <button class="btn ctlbtn" id="ctlBtn" hidden data-i18n="▾ Mostrar controles">▾ Mostrar controles</button>
 </div>
 
@@ -221,6 +221,11 @@ body.imm .top,body.imm .tools,body.imm .route,body.imm .fab,body.imm .hint{displ
   const WIKI = "https://eldenring.wiki.gg/wiki/";
   const wl = (name, text) => `<a href="${WIKI}${encodeURIComponent(name.replace(/ /g, "_"))}" target="_blank" rel="noopener">${text || esc(name)}</a>`;
   const W = 9645, H = 9119;
+  // Leaflet stacks markers by their screen y, which is fractional during a zoom animation: the browser drops a non-integer
+  // z-index, so overlapping pins swapped places and flickered while zooming. Stack them by map position instead (integer,
+  // the same at every zoom; lower on the map = on top, as before; zIndexOffset still lifts route/quest pins above the rest).
+  { const setPos0 = L.Marker.prototype._setPos;
+    L.Marker.include({ _setPos(pos) { setPos0.call(this, pos); this._zIndex = Math.round((H - this._latlng.lat) / 20) + this.options.zIndexOffset; this._resetZIndex(); } }); }
 
   const [DB, P, F, MAPMETA, GPOS, PK, BPL, QD0, QLOCKS, BPOS, BLS, NPCG] = await Promise.all(["data/items.json", "data/places.json", "data/flags.json", "data/map.json", "gamedata/graces_pos.json", "gamedata/pickups_pos.json", "data/overrides/boss_places.json", "gamedata/quests.json", "gamedata/quest_locks.json", "gamedata/bosses_pos.json", "gamedata/blessings_pos.json", "gamedata/npcguide.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)).concat(I18N.loadLoc()));
   const PICKUPS = PK && PK.pickups ? PK.pickups : null; // exact item spots extracted from the game (private assets repo → R2); null until the owner extracts them

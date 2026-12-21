@@ -24,6 +24,8 @@ qué falló (eso abre el arreglo).
   derecha añade marcador (toca el mapa después). Al arrastrar o pellizcar el mapa se esconden la cabecera, la barra y la
   ruta del consejero, y vuelven con «▾ Mostrar controles» arriba; el mapa no debe dar saltos al esconderse o volver. En el
   ordenador todo sigue igual. Dime si prefieres que se escondan también al tocar el mapa, o que no se escondan solos.
+  `tl-v263` (Rob: + descentrado, pines que parpadean al hacer zoom): el + es ahora un icono centrado, y los pines
+  superpuestos ya no se reordenan durante la animación de zoom (también en el ordenador).
 
 - [x] **Golden Seeds y Sacred Tears en el mapa** ✓ 2026-12-21 (`tl-v249`, 2026-12-20, lo pediste). Vuelve a leer el save (o deja que
   suba el companion). **Mira**: en el mapa, el chip «Mejoras» (antes «Bendiciones») pinta en las Tierras Intermedias un pin
