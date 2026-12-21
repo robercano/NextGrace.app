@@ -26,6 +26,9 @@ qué falló (eso abre el arreglo).
   ordenador todo sigue igual. Dime si prefieres que se escondan también al tocar el mapa, o que no se escondan solos.
   `tl-v263` (Rob: + descentrado, pines que parpadean al hacer zoom): el + es ahora un icono centrado, y los pines
   superpuestos ya no se reordenan durante la animación de zoom (también en el ordenador).
+  `tl-v265` (Rob: icono de filtros, hoja caótica): el botón es un embudo con el número de capas; la hoja va por secciones:
+  Región y Mostrar como botones seguidos, Capas con un interruptor por capa y sus opciones justo debajo (tipo de jefe,
+  tipos de lugar, tipos de objeto, misión), y la Leyenda plegada al final.
 
 - [x] **Golden Seeds y Sacred Tears en el mapa** ✓ 2026-12-21 (`tl-v249`, 2026-12-20, lo pediste). Vuelve a leer el save (o deja que
   suba el companion). **Mira**: en el mapa, el chip «Mejoras» (antes «Bendiciones») pinta en las Tierras Intermedias un pin
@@ -611,7 +614,9 @@ qué falló (eso abre el arreglo).
    the quest selector and the legend move (the same nodes, handlers kept) into a bottom sheet; «+ Añadir» becomes a floating
    + button; a drag or pinch hides the header and the controls (`body.imm`, the map stays still on screen) until
    «▾ Mostrar controles». The advisor's route panel was already foldable; it hides too while the controls are hidden.
-   Desktop unchanged. Status: shipped, pending Rob's check.
+   Desktop unchanged. tl-v263: markers stack by map position (Leaflet's fractional zoom-animation z-index flickered), centred
+   + icon. tl-v265: funnel icon with a badge; the sheet is sectioned (Region and Show as segmented buttons driving the hidden
+   selects, layer switch rows each followed by its own options, legend in a <details>). Status: shipped, pending Rob's check.
 
 ## Public beta: legal review and plan (1 Nov 2026)
 

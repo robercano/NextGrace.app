@@ -104,7 +104,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 .chips{display:contents}
 #filtBtn,.fab,body.mob #addBtn,body.mob #hereBtn .lbl{display:none}
 #hereBtn .lbl{margin-left:.35em}
-body.mob #filtBtn{display:inline-block;flex:none;white-space:nowrap}
+body.mob #filtBtn{display:inline-block;flex:none}
 body.mob .tools:not(.sub){flex-wrap:nowrap}
 body.mob #q{min-width:0}
 body.mob .fab{display:flex;position:absolute;right:12px;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:850;width:52px;height:52px;border-radius:50%;align-items:center;justify-content:center;background:var(--panel);color:var(--accent);border:1px solid var(--accent);box-shadow:0 3px 12px #000b;cursor:pointer;padding:0}
@@ -115,13 +115,28 @@ body.imm .top,body.imm .tools,body.imm .route,body.imm .fab,body.imm .hint{displ
 .fshade{position:fixed;inset:0;background:#0008;z-index:1090}
 .fsheet{max-height:78vh;gap:10px;padding-top:10px}
 .fsheet .fhead{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:-10px;background:#121110;padding:4px 0;z-index:1}
-#filtBody{display:flex;flex-direction:column;gap:8px}
-#filtBody .sels,#filtBody .tools{padding:0;background:none;border:0}
-#filtBody .sels{flex-wrap:wrap}#filtBody .sels select{flex:1 1 40%;padding:8px 10px}
-#filtBody .tools.sub{flex-wrap:wrap;overflow:visible;background:none}
-#filtBody .chips{display:flex;flex-wrap:wrap;gap:6px}
-#filtBody .chip{padding:8px 12px}
-#filtBody .legend{position:static;background:none;border:0;border-top:1px solid var(--line);padding:8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+#filtBody{display:flex;flex-direction:column;gap:14px}
+.fsec h5,.fsec summary{margin:0 0 6px;font:600 .7rem/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fsec summary{cursor:pointer;margin:0}.fsec[open] summary{margin-bottom:8px}
+.seg{display:flex;border:1px solid var(--line)}
+.seg button{flex:1 1 0;min-width:0;background:none;border:0;border-left:1px solid var(--line);color:var(--fg-2);font:inherit;font-size:.9rem;padding:8px 4px;line-height:1.15;cursor:pointer}
+.seg button:first-child{border-left:0}.seg button[aria-pressed=true]{background:#c9a44a22;color:var(--accent);font-weight:600}
+#layerList{border-top:1px solid var(--line)}
+.lrow{border-bottom:1px solid var(--line);padding:2px 0}
+.lrow>.chip{display:flex;align-items:center;width:100%;border:0;background:none;padding:10px 0;font-size:.74rem;text-align:left}
+.lrow>.chip[aria-pressed=true]{background:none}.lrow>.chip span{flex:1}
+.lrow>.chip::after{content:"";flex:none;width:34px;height:18px;border-radius:9px;background:#3a352c;box-shadow:inset 0 0 0 1px var(--line-2);background-image:radial-gradient(circle at 9px 9px,#b7ad97 6px,transparent 6.5px)}
+.lrow>.chip[aria-pressed=true]::after{background-color:var(--accent);background-image:radial-gradient(circle at 25px 9px,#1a1508 6px,transparent 6.5px)}
+.lrow.off .lsub,.lrow[hidden]{display:none}
+.lsub{padding:0 0 10px 14px}.lsub:empty{display:none}
+.lsub select{width:100%}
+.lsub .tools.sub{padding:0;background:none;border:0;flex-wrap:wrap;overflow:visible}
+.lsub .chip{padding:6px 10px}
+.lsub #missTypes>span.muted,.lsub #missTypes [data-mk="-"]{display:none}
+#filtBtn{position:relative;padding:5px 9px;line-height:0}
+#filtN{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--accent);color:var(--accent-fg);font:700 11px/18px var(--body)}
+#filtN:empty{display:none}
+#legendBox .legend{position:static;background:none;border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
 </style>
 </head>
 <body>
@@ -147,7 +162,7 @@ body.imm .top,body.imm .tools,body.imm .route,body.imm .fab,body.imm .hint{displ
 </div>
 <div class="tools">
   <input id="q" type="search" placeholder="Buscar lugar, gracia u objeto…" data-i18n-ph="Buscar lugar, gracia u objeto…" autocomplete="off">
-  <button class="btn" id="filtBtn" aria-expanded="false" aria-controls="filtSheet"><span data-i18n="Filtros">Filtros</span> <span id="filtN"></span></button>
+  <button class="btn" id="filtBtn" aria-expanded="false" aria-controls="filtSheet" title="Filtros" data-i18n-title="Filtros" aria-label="Filtros"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 3.5h15l-5.8 7v5.2l-3.4 1.8v-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span id="filtN"></span></button>
   <span class="chips" id="chips"><button class="chip" data-l="grace" aria-pressed="true"><i style="background:var(--ok)"></i><span data-i18n="Gracias">Gracias</span></button>
   <button class="chip" data-l="boss" aria-pressed="true"><i style="background:#ff3b6b"></i><span data-i18n="Jefes">Jefes</span></button>
   <button class="chip" data-l="place" aria-pressed="false"><i style="background:#8a8577"></i><span data-i18n="Lugares">Lugares</span></button>
@@ -174,7 +189,23 @@ body.imm .top,body.imm .tools,body.imm .route,body.imm .fab,body.imm .hint{displ
 <div class="fshade" id="filtShade" hidden></div>
 <div class="sheet fsheet" id="filtSheet" hidden role="dialog" aria-labelledby="filtH">
   <div class="fhead"><h3 id="filtH" data-i18n="Filtros">Filtros</h3><button class="btn primary" id="filtClose" data-i18n="Listo">Listo</button></div>
-  <div id="filtBody"></div>
+  <div id="filtBody">
+    <section class="fsec"><h5 data-i18n="Región">Región</h5><div class="seg" id="segLayer">
+      <button data-v="tlb" data-i18n="Tierras Intermedias">Tierras Intermedias</button><button data-v="gugr" data-i18n="Subsuelo">Subsuelo</button><button data-v="sote" data-i18n="Sombras">Sombras</button></div></section>
+    <section class="fsec"><h5 data-i18n="Mostrar">Mostrar</h5><div class="seg" id="segState">
+      <button data-v="all" data-i18n="Todo">Todo</button><button data-v="todo" data-i18n="Pendiente">Pendiente</button><button data-v="done" data-i18n="Hecho">Hecho</button></div></section>
+    <section class="fsec"><h5 data-i18n="Capas">Capas</h5><div id="layerList">
+      <div class="lrow" data-row="grace"></div>
+      <div class="lrow" data-row="boss"><div class="lsub" data-sub="#bossSel"></div></div>
+      <div class="lrow" data-row="place"><div class="lsub" data-sub="#placeTypes"></div></div>
+      <div class="lrow" data-row="miss"><button class="chip" id="missChip" aria-pressed="true"><i style="background:#b8322a"></i><span data-i18n="Objetos">Objetos</span></button><div class="lsub" data-sub="#missTypes"></div></div>
+      <div class="lrow" data-row="bless"></div>
+      <div class="lrow" data-row="quest"><div class="lsub" data-sub="#questBar"></div></div>
+      <div class="lrow" data-row="user"></div>
+    </div></section>
+    <details class="fsec" id="legendBox"><summary data-i18n="Leyenda">Leyenda</summary></details>
+    <div id="selsHold" hidden></div>
+  </div>
 </div>
 
 <div class="sheet" id="sheet" hidden>
@@ -578,7 +609,7 @@ body.imm .top,body.imm .tools,body.imm .route,body.imm .fab,body.imm .hint{displ
       return p ? `<button data-qgo="${i}">${txt} ${T("(en {0})", layerName(layerOf(p)))}</button>` : `<span>${txt}</span>`; }).join(" · ") : "";
     $("#questNote").onclick = e => { const b = e.target.closest("[data-qgo]"); if (!b) return; const n = qNote.find(x => x.i === +b.dataset.qgo); if (!n || !n.p) return; const lay = layerOf(n.p); $("#layerSel").value = lay; setBg(lay); render(); drawRoute(); map.setView(at(n.p), 0, { animate: true }); };
     for (const k in layers) { if (vis[k]) map.addLayer(layers[k]); else map.removeLayer(layers[k]); }
-    $("#filtN").textContent = `(${Object.values(vis).filter(Boolean).length})`; // layers on (mobile "Filtros (n)" button)
+    $("#filtN").textContent = Object.values(vis).filter(Boolean).length; syncSheet(); // layers on (badge on the mobile filter button)
   }
   // ---- Route: ordered stops from the account (advisor / user / agent), pinned by name and listed in a panel (functions/_routes.js)
   let ROUTE = null, routeMin = false; try { routeMin = localStorage.getItem("tl.routeMin") === "1"; } catch (e) {}
@@ -653,8 +684,21 @@ body.imm .top,body.imm .tools,body.imm .route,body.imm .fab,body.imm .hint{displ
   // ---- mobile layout (≤700px): the top bar keeps search, "Filtros (n)" and 📍; region, state, layers, item and place types, the
   // quest selector and the legend move into a bottom sheet (moved, not copied: their handlers stay); "+ Añadir" becomes a floating
   // button; panning or pinching the map hides the header and the controls (body.imm) until "Mostrar controles". Desktop unchanged.
-  const MOB = matchMedia("(max-width:700px)"), toSheet = [".sels", "#chips", "#placeTypes", "#missTypes", "#questBar", "#legend"].map(s => $(s));
+  // where each control goes in the sheet: the layer chips become switch rows, each followed by its own options
+  const MOB = matchMedia("(max-width:700px)"), moves = [[".sels", "#selsHold"], ["#legend", "#legendBox"]];
+  for (const r of document.querySelectorAll("#layerList .lrow")) { const k = r.dataset.row, c = document.querySelector(`#chips .chip[data-l="${k}"]`); if (c) moves.push([c, r, true]);
+    const sub = r.querySelector(".lsub"); if (sub) moves.push([sub.dataset.sub, sub]); }
+  const toSheet = moves.map(([el]) => typeof el === "string" ? $(el) : el);
   const homes = toSheet.map(el => { const c = document.createComment(""); el.before(c); return c; });
+  // sheet state follows the real controls (selects, vis), so links that change layer or filters keep it right
+  function syncSheet() { const lay = $("#layerSel").value;
+    for (const b of $("#segLayer").children) b.setAttribute("aria-pressed", b.dataset.v === lay);
+    for (const b of $("#segState").children) b.setAttribute("aria-pressed", b.dataset.v === state);
+    for (const r of document.querySelectorAll("#layerList .lrow")) r.classList.toggle("off", !vis[r.dataset.row]);
+    $("#missChip").setAttribute("aria-pressed", !!vis.miss); $("#layerList [data-row=miss]").hidden = $("#missTypes").hidden; }
+  $("#segLayer").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; const s = $("#layerSel"); s.value = b.dataset.v; s.dispatchEvent(new Event("change")); syncSheet(); };
+  $("#segState").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; const s = $("#stateSel"); s.value = b.dataset.v; s.dispatchEvent(new Event("change")); };
+  $("#missChip").onclick = () => $(`#missTypes [data-mk="${vis.miss ? "-" : "*"}"]`).click();
   function openFilters(on) { $("#filtSheet").hidden = $("#filtShade").hidden = !on; $("#filtBtn").setAttribute("aria-expanded", on); }
   function setImm(on) { // keeps the map still on screen while the header above it appears or goes away
     if (document.body.classList.contains("imm") === on) return;
@@ -662,7 +706,7 @@ body.imm .top,body.imm .tools,body.imm .route,body.imm .fab,body.imm .hint{displ
     const d = $("#map").getBoundingClientRect().top - t0; map.invalidateSize({ pan: false }); if (d) map.panBy([0, d], { animate: false }); }
   function applyLayout() { const mob = MOB.matches, t0 = $("#map").getBoundingClientRect().top;
     document.body.classList.toggle("mob", mob);
-    toSheet.forEach((el, i) => { if (mob) $("#filtBody").appendChild(el); else homes[i].after(el); });
+    toSheet.forEach((el, i) => { const to = moves[i][1]; if (!mob) homes[i].after(el); else if (moves[i][2]) to.prepend(el); else (typeof to === "string" ? $(to) : to).appendChild(el); });
     if (!mob) { openFilters(false); setImm(false); }
     const d = $("#map").getBoundingClientRect().top - t0; map.invalidateSize({ pan: false }); if (d) map.panBy([0, d], { animate: false }); }
   $("#filtBtn").onclick = () => openFilters(true);
