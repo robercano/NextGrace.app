@@ -31,7 +31,7 @@ qué falló (eso abre el arreglo).
   `tl-v265` (Rob: icono de filtros, hoja caótica): el botón es un embudo con el número de capas; la hoja va por secciones:
   Región y Mostrar como botones seguidos, Capas con un interruptor por capa y sus opciones justo debajo (tipo de jefe,
   tipos de lugar, tipos de objeto, misión), y la Leyenda plegada al final.
-  `tl-v267` (Rob: al cargar se veían un momento los filtros antiguos): el diseño móvil se aplica con CSS desde el
+  `tl-v268` (Rob: al cargar se veían un momento los filtros antiguos): el diseño móvil se aplica con CSS desde el
   primer pintado, sin esperar a que carguen los datos. **Mira**: al abrir el mapa ya no aparece la barra vieja.
 
 - [x] **Golden Seeds y Sacred Tears en el mapa** ✓ 2026-12-21 (`tl-v249`, 2026-12-20, lo pediste). Vuelve a leer el save (o deja que
