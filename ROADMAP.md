@@ -13,8 +13,8 @@ Owner: Rob (moderator). Developed against two of his characters: a high-level As
 ## Por probar (Rob)
 
 Lo que ya está publicado y falta comprobar con un save real, ordenado por prioridad. Cada hilo que publique algo que necesite
-tu prueba añade aquí una línea con la versión, qué abrir y qué mirar. Al probarlo: marca `[x]` con la fecha, o escribe debajo
-qué falló (eso abre el arreglo).
+tu prueba añade aquí una línea con la versión, qué abrir y qué mirar. Al probarlo: marca `[x]` con la fecha y muévelo a «Ya comprobado»,
+o escribe debajo qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
