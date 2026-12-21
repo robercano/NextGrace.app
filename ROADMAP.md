@@ -25,7 +25,7 @@ qué falló (eso abre el arreglo).
   ruta del consejero, y vuelven con «▾ Mostrar controles» arriba; el mapa no debe dar saltos al esconderse o volver. En el
   ordenador todo sigue igual. Dime si prefieres que se escondan también al tocar el mapa, o que no se escondan solos.
 
-- [ ] **Golden Seeds y Sacred Tears en el mapa** (`tl-v249`, 2026-12-20, lo pediste). Vuelve a leer el save (o deja que
+- [x] **Golden Seeds y Sacred Tears en el mapa** ✓ 2026-12-21 (`tl-v249`, 2026-12-20, lo pediste). Vuelve a leer el save (o deja que
   suba el companion). **Mira**: en el mapa, el chip «Mejoras» (antes «Bendiciones») pinta en las Tierras Intermedias un pin
   por cada Golden Seed (42) y Sacred Tear (13): dorado si sigue ahí, apagado si ya lo cogiste. Comprueba un par que sepas que
   cogiste (p. ej. la de la Fourth Church of Marika o la del camino a Stormhill Shack) y que salgan apagados. En Progreso hay
@@ -33,7 +33,7 @@ qué falló (eso abre el arreglo).
   de Stormveil, Leyndell ×2, Ainsel/Lake of Rot y Haligtree, y la lágrima de Ruin-Strewn Precipice):
   si ves alguna lejos de su sitio, márcala en el mapa y la corrijo.
 
-- [ ] **Mapa: objetos que ya no se pueden conseguir** (`tl-v247`, 2026-12-20, Rob vio talismanes perdidos en el mapa sin
+- [x] **Mapa: objetos que ya no se pueden conseguir** ✓ 2026-12-21 (`tl-v247`, 2026-12-20, Rob vio talismanes perdidos en el mapa sin
   aviso). En los pines de objetos, lo que ya no puedes conseguir sale en gris con borde rojo discontinuo y, en el popup,
   «✕ ya no se puede conseguir» con el motivo, sin el texto de dónde se consigue ni el botón de marcar. **Mira**: Magic
   Scorpion Charm o Daedicar's Woe en el mapa con Arcano (tras volver a leer el save).
@@ -73,8 +73,8 @@ qué falló (eso abre el arreglo).
 - [ ] **Guía: rutas paso a paso, armaduras (3)** (`tl-v254`, 2026-12-20). 96 textos (158 piezas): Confessor, Preceptor, Bandit, Battlemage, Snow Witch, cabezas de diablillo, soldados… **Mira**: unas cuantas en borradores.
 - [ ] **Guía: rutas paso a paso, armaduras (2)** (`tl-v253`, 2026-12-20). 96 textos (162 piezas): sets de Enia (Godfrey, Radahn, Malenia…), Crucible, Lusat/Azur, Academia (coronas), Volcano Manor. **Mira**: unas cuantas en borradores.
 - [ ] **Guía: rutas paso a paso, armaduras (1)** (`tl-v252`, 2026-12-20). 100 textos (177 piezas): primeros sets (Kaiden, Drake Knight, Alberich, Black Knife, Banished Knight, Nox, Aristocrat…); las piezas alteradas llevan el paso de alterar. **Mira**: unas cuantas en borradores.
-- [ ] **Pines de los Minor Erdtree** (`tl-v251`, 2026-12-20, Rob: Leaden Hardtear / Cerulean Hidden Tear). La wiki llama igual a los 11 Minor Erdtree y todos caían en el de Limgrave; ahora cada objeto va al árbol de la región que nombra su texto (44 objetos). Las dos lágrimas de Mt. Gelmir con pasos desde la gracia Road of Iniquity (al este). **Mira**: las dos lágrimas en Mt. Gelmir, y alguna de Caelid/Liurnia en su árbol.
-- [ ] **Objetos de tienda en el mapa, en el comerciante** (`tl-v250`, 2026-12-20, Rob: Armorer's Cookbook [3] mal situado). Los objetos que vende un solo NPC nombrado en el texto (404) ahora salen en el sitio exacto del comerciante (gamedata/npcguide.json), no en el lugar del texto (antes Fort Haight). Armorer's Cookbook [3] con pasos desde la gracia Fort Haight West. **Mira**: Me faltan → Armorer's Cookbook [3] al norte de la gracia, no en el fuerte.
+- [x] **Pines de los Minor Erdtree** ✓ 2026-12-21 (`tl-v251`, 2026-12-20, Rob: Leaden Hardtear / Cerulean Hidden Tear). La wiki llama igual a los 11 Minor Erdtree y todos caían en el de Limgrave; ahora cada objeto va al árbol de la región que nombra su texto (44 objetos). Las dos lágrimas de Mt. Gelmir con pasos desde la gracia Road of Iniquity (al este). **Mira**: las dos lágrimas en Mt. Gelmir, y alguna de Caelid/Liurnia en su árbol.
+- [x] **Objetos de tienda en el mapa, en el comerciante** ✓ 2026-12-21 (`tl-v250`, 2026-12-20, Rob: Armorer's Cookbook [3] mal situado). Los objetos que vende un solo NPC nombrado en el texto (404) ahora salen en el sitio exacto del comerciante (gamedata/npcguide.json), no en el lugar del texto (antes Fort Haight). Armorer's Cookbook [3] con pasos desde la gracia Fort Haight West. **Mira**: Me faltan → Armorer's Cookbook [3] al norte de la gracia, no en el fuerte.
 - [ ] **Ruta Ritual Shield Talisman** (`tl-v248`, 2026-12-20): pasos desde la gracia West Capital Rampart (escalinata al sur-suroeste, Valiant Gargoyle, puerta del Royal Colosseum). **Mira**: si la ruta lleva al cadáver.
 - [ ] **Ruta Graven-Mass Talisman** (`tl-v246`, 2026-12-20): pasos desde la gracia Inner Consecrated Snowfield, con cómo romper el sello de Albinauric Rise (Bewitching Branch o Crystal Darts sobre un Fanged Imp). **Mira**: si se abre el sello y está arriba.
 - [ ] **Ruta Erdtree's Favor +2** (`tl-v244`, 2026-12-20, Rob: «muy vago»): pasos desde la gracia Forbidden Lands (ascensor a la ciudad, puerta oeste, ascensor de madera, patio con tres Ulcerated Tree Spirits, rama en el suelo). **Mira**: si la ruta lleva al talismán.
@@ -93,7 +93,7 @@ qué falló (eso abre el arreglo).
   (en) + `data/locations_es.json` (es) + `data/obtain.json`; datos contrastados con Fextralife (solo hechos). En el mapa, los
   textos con pasos «1. … 2. …» salen ahora uno por línea. **Mira**: que los pasos cuadran con el juego.
 
-- [ ] **El mapa se actualiza solo con tu último save** (`tl-v230`, 2026-12-20). Recarga una vez (https://nextgrace.app/sw.js debe
+- [x] **El mapa se actualiza solo con tu último save** ✓ 2026-12-21 (`tl-v230`, 2026-12-20). Recarga una vez (https://nextgrace.app/sw.js debe
   decir `tl-v230`). Con la sesión de Steam iniciada, deja el mapa abierto en la capa "Me faltan" y coge un talismán en
   Frostbite hasta que el juego guarde: en 1 minuto como mucho (hasta 5 si llevabas rato sin cambios) sale arriba «Mapa
   actualizado con tu última partida…» y su pin desaparece, sin que se muevan el zoom, la posición, la capa ni los filtros. Si
@@ -143,7 +143,7 @@ qué falló (eso abre el arreglo).
   Todos, Armas, Escudos, Armadura, Talismanes, Cenizas de guerra, Cenizas de espíritu, Hechizos, Objetos clave, cada uno con
   cuántos te faltan en esa capa. Toca uno (o varios) y solo quedan los pines y las líneas de popup de esos tipos; "Todos" lo
   quita. **Mira**: que los números cuadran con lo que ves y que los chips sin nada en la capa desaparecen.
-- [ ] **¿Dónde estoy?** (`tl-v207`, 2026-12-19). Deja que el companion suba el save (o vuelve a abrirlo) y abre el mapa:
+- [x] **¿Dónde estoy?** ✓ 2026-12-21 (`tl-v207`, 2026-12-19). Deja que el companion suba el save (o vuelve a abrirlo) y abre el mapa:
   botón "📍 ¿Dónde estoy?" junto a "+ Añadir". Llévalo al sitio de la última gracia en la que descansaste, con un pin blanco
   que late y un popup "Tu última gracia"; cambia de capa sola si estás en el Subsuelo o en el DLC. En la ficha, fila nueva
   "Última gracia" debajo de Muertes: tócala y abre el mapa ahí. **Lo que hay que confirmar**: que la gracia que sale es
@@ -158,7 +158,7 @@ qué falló (eso abre el arreglo).
   Erdtree's Favor, Cerulean Amber Medallion +2). Arriba sale nuestro texto (etiqueta «borrador») y el de la wiki plegado
   debajo. Dime si el formato y la longitud te valen (en español y con `?lang=en`) y si ves algún dato mal; si te convence,
   los marco como revisados y sigo con armas, hechizos, armaduras y objetos.
-- [ ] **Scadutree Fragments y Revered Spirit Ashes** (`tl-v193`, 2026-12-17). Deja que el companion suba el save (o vuelve a
+- [x] **Scadutree Fragments y Revered Spirit Ashes** ✓ 2026-12-21 (`tl-v193`, 2026-12-17). Deja que el companion suba el save (o vuelve a
   abrirlo) → Progreso: dos casillas nuevas, "Scadutree Fragments X / 50" y "Revered Spirit Ashes Y / 25". Tócalas: lista de
   los que faltan por zona, cada uno "Cofre / En el suelo / Lo suelta un enemigo · cerca de <gracia>", con tu bendición actual
   y los que tienes sin usar. Toca una fila: abre el mapa del DLC con su popup. En el mapa, capa "Bendiciones": dorado =
@@ -193,7 +193,7 @@ qué falló (eso abre el arreglo).
   que las recompensas de los recuerdos solo salen de Enia (si tienes el Carian Regal Scepter, elegiste eso en vez de Rennala's
   Full Moon). Pide un informe nuevo de Gabriell (*Otra opinión* o al abrir el save): no debe mandarte a ese cofre.
 
-- [ ] **Progreso → mapa: gracias, jefes y objetos** (`tl-v191` + `tl-v194`, 2026-12-18). En la ficha → Progreso, el nombre de
+- [x] **Progreso → mapa: gracias, jefes y objetos** ✓ 2026-12-21 (Rob confirmó las gracias) (`tl-v191` + `tl-v194`, 2026-12-18). En la ficha → Progreso, el nombre de
   una gracia, un jefe (principales, de campo, remembranzas) o un objeto único ya no abre la wiki: abre el mapa centrado en él
   con su popup ("Gracia · zona · visitada/pendiente", "Jefe · zona · vencido/pendiente", "Objeto · Cofre/en el suelo ·
   conseguido/pendiente"); el título del popup es el que lleva a la wiki. Mira en concreto Margit y Godrick (hay gracias con
@@ -206,7 +206,7 @@ qué falló (eso abre el arreglo).
   visitaste). Se aplica al volver a leer el save (el companion lo hace solo en cuanto el juego guarda). Mira Progreso →
   Gracias → Pendientes: no debe quedar ninguna de "Leyndell, Royal Capital".
 
-- [ ] **% de completado y logros de Steam** (`tl-v187`, 2026-12-17). Con la sesión de Steam iniciada, abre la ficha →
+- [x] **% de completado y logros de Steam** ✓ 2026-12-21 (Rob ya estaba al 100%) (`tl-v187`, 2026-12-17). Con la sesión de Steam iniciada, abre la ficha →
   Progreso. Arriba, "Completado": un % global del personaje (media de gracias, jefes, objetos únicos, zonas de mapa,
   misiones y colección, todas con el mismo peso) con su desglose. Abajo del todo, "Logros de Steam": X / 42 y el %, los
   pendientes de más a menos comunes (con el % de jugadores de Steam que lo tienen), los ocultos plegados (spoilers) y los
@@ -433,7 +433,7 @@ qué falló (eso abre el arreglo).
 - [ ] **Ficha y progreso tras el cambio interno de lectura** (`tl-v150`). Abre el .sl2 en la web como siempre: la hoja,
   Progreso (jefes, gracias, misiones de NPC) y "No tengo" (objetos ya imposibles) salen igual que antes.
 
-- [ ] **Modo sin spoilers** (`tl-v188`, 2026-12-17). Menú (☰) → "Modo sin spoilers" → activado. En Progreso, abre Jefes
+- [ ] **Modo sin spoilers** (`tl-v188`, 2026-12-17). Rob (21 dic): no puede probarlo con el mapa ya descubierto entero; pendiente de un personaje nuevo o de una prueba aquí con un save sintético. Menú (☰) → "Modo sin spoilers" → activado. En Progreso, abre Jefes
   principales y Jefes de campo: los pendientes de zonas a las que aún no has llegado no deben salir (en su lugar "🔒 N
   pendientes ocultos" con "Mostrar"); los de zonas donde ya has tocado una gracia sí. Lo mismo en Gracias y Objetos únicos.
   En el mapa, los pines pendientes lejos de tus gracias desaparecen (barra "Modo sin spoilers: N ocultos" con "Mostrar
