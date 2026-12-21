@@ -30663,6 +30663,1053 @@
    ],
    "status": "draft",
    "date": "2026-12-20"
+  },
+  "1073750765": {
+   "n": "Rogier's Bell Bearing",
+   "en": [
+    "Sorcerer Rogier (Roundtable Hold) drops it when he dies, whether you kill him or he dies during his quest.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Sorcerer Rogier (Roundtable Hold) la suelta al morir, tanto si lo matas como si muere durante su misión.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750766": {
+   "n": "Blackguard's Bell Bearing",
+   "en": [
+    "Blackguard Big Boggart (Boilprawn Shack, Liurnia) drops it when he dies, whether you kill him or he dies during his quest.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Blackguard Big Boggart (Boilprawn Shack, Liurnia) la suelta al morir, tanto si lo matas como si muere durante su misión.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750767": {
+   "n": "Corhyn's Bell Bearing",
+   "en": [
+    "Brother Corhyn (Roundtable Hold, later Altus Plateau) drops it when he dies, whether you kill him or he dies during his quest.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Brother Corhyn (Roundtable Hold, después Altus Plateau) la suelta al morir, tanto si lo matas como si muere durante su misión.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750768": {
+   "n": "Gowry's Bell Bearing",
+   "en": [
+    "Sage Gowry (Gowry's Shack, Caelid) drops it when he dies, whether you kill him or he dies during his quest.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Sage Gowry (Gowry's Shack, Caelid) la suelta al morir, tanto si lo matas como si muere durante su misión.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750769": {
+   "n": "Bone Peddler's Bell Bearing",
+   "en": [
+    "Travel to the Warmaster's Shack grace and rest there until night (Pass time → Until nightfall).",
+    "Walk to the shack next to the grace (Stormhill, Limgrave): at night the Bell Bearing Hunter appears there instead of the merchant.",
+    "Defeat him: he drops the bell bearing.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Viaja a la gracia Warmaster's Shack y descansa hasta la noche (Pasar el tiempo → Hasta el anochecer).",
+    "Ve a la choza junto a la gracia (Stormhill, Limgrave): de noche aparece el Bell Bearing Hunter en lugar del comerciante.",
+    "Derrótalo: suelta la campana.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750770": {
+   "n": "Meat Peddler's Bell Bearing",
+   "en": [
+    "Travel to the Church of Vows grace and rest there until night (Pass time → Until nightfall).",
+    "Walk to the inside of the church (Liurnia): at night the Bell Bearing Hunter appears there instead of the merchant.",
+    "Defeat him: he drops the bell bearing.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Viaja a la gracia Church of Vows y descansa hasta la noche (Pasar el tiempo → Hasta el anochecer).",
+    "Ve a el interior de la iglesia (Liurnia): de noche aparece el Bell Bearing Hunter en lugar del comerciante.",
+    "Derrótalo: suelta la campana.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750771": {
+   "n": "Medicine Peddler's Bell Bearing",
+   "en": [
+    "Travel to the Hermit Merchant's Shack grace and rest there until night (Pass time → Until nightfall).",
+    "Walk to the front of the Hermit Merchant's shack (Capital Outskirts): at night the Bell Bearing Hunter appears there instead of the merchant.",
+    "Defeat him: he drops the bell bearing.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Viaja a la gracia Hermit Merchant's Shack y descansa hasta la noche (Pasar el tiempo → Hasta el anochecer).",
+    "Ve a la puerta de la choza del Hermit Merchant (Capital Outskirts): de noche aparece el Bell Bearing Hunter en lugar del comerciante.",
+    "Derrótalo: suelta la campana.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750772": {
+   "n": "Gravity Stone Peddler's Bell Bearing",
+   "en": [
+    "Travel to the Isolated Merchant's Shack grace and rest there until night (Pass time → Until nightfall).",
+    "Walk to the front of the Isolated Merchant's shack (Dragonbarrow, Caelid): at night the Bell Bearing Hunter appears there instead of the merchant.",
+    "Defeat him: he drops the bell bearing.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Viaja a la gracia Isolated Merchant's Shack y descansa hasta la noche (Pasar el tiempo → Hasta el anochecer).",
+    "Ve a la puerta de la choza del Isolated Merchant (Dragonbarrow, Caelid): de noche aparece el Bell Bearing Hunter en lugar del comerciante.",
+    "Derrótalo: suelta la campana.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750775": {
+   "n": "Smithing-Stone Miner's Bell Bearing [1]",
+   "en": [
+    "Liurnia, northeast of the lake: go through the Raya Lucaria Crystal Tunnel mine.",
+    "Defeat the Crystalian at the end: it drops the bell bearing.",
+    "Give it to the Twin Maiden Husks (Roundtable Hold): they then sell that tier of smithing stones."
+   ],
+   "es": [
+    "Liurnia, al noreste del lago: recorre la mina Raya Lucaria Crystal Tunnel.",
+    "Derrota a the Crystalian al final: suelta la campana.",
+    "Dásela a las Twin Maiden Husks (Roundtable Hold): entonces venden ese nivel de piedras de forja."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750776": {
+   "n": "Smithing-Stone Miner's Bell Bearing [2]",
+   "en": [
+    "Capital Outskirts: go into the Sealed Tunnel, at the southern end of the lake in the outskirts.",
+    "A treasure chest inside holds it.",
+    "Give it to the Twin Maiden Husks (Roundtable Hold): they then sell that tier of smithing stones."
+   ],
+   "es": [
+    "Capital Outskirts: entra en el Sealed Tunnel, en el extremo sur del lago de las afueras.",
+    "Un cofre dentro la tiene.",
+    "Dásela a las Twin Maiden Husks (Roundtable Hold): entonces venden ese nivel de piedras de forja."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750777": {
+   "n": "Smithing-Stone Miner's Bell Bearing [3]",
+   "en": [
+    "Mountaintops of the Giants: go to the Zamor Ruins (grace of the same name).",
+    "Go down to the basement near the south end of the ruins: a chest holds it.",
+    "Give it to the Twin Maiden Husks (Roundtable Hold): they then sell that tier of smithing stones."
+   ],
+   "es": [
+    "Mountaintops of the Giants: ve a Zamor Ruins (gracia del mismo nombre).",
+    "Baja al sótano cerca del extremo sur de las ruinas: un cofre la tiene.",
+    "Dásela a las Twin Maiden Husks (Roundtable Hold): entonces venden ese nivel de piedras de forja."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750778": {
+   "n": "Smithing-Stone Miner's Bell Bearing [4]",
+   "en": [
+    "Crumbling Farum Azula: defeat the Godskin Duo.",
+    "They drop it.",
+    "Give it to the Twin Maiden Husks (Roundtable Hold): they then sell that tier of smithing stones."
+   ],
+   "es": [
+    "Crumbling Farum Azula: derrota al Godskin Duo.",
+    "La sueltan.",
+    "Dásela a las Twin Maiden Husks (Roundtable Hold): entonces venden ese nivel de piedras de forja."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750779": {
+   "n": "Somberstone Miner's Bell Bearing [1]",
+   "en": [
+    "Caelid: go through the Sellia Crystal Tunnel mine.",
+    "Defeat the Fallingstar Beast at the end: it drops the bell bearing.",
+    "Give it to the Twin Maiden Husks (Roundtable Hold): they then sell that tier of somber smithing stones."
+   ],
+   "es": [
+    "Caelid: recorre la mina Sellia Crystal Tunnel.",
+    "Derrota a the Fallingstar Beast al final: suelta la campana.",
+    "Dásela a las Twin Maiden Husks (Roundtable Hold): entonces venden ese nivel de piedras de forja sombrías."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750780": {
+   "n": "Somberstone Miner's Bell Bearing [2]",
+   "en": [
+    "Altus Plateau: go through the Altus Tunnel.",
+    "Defeat the two Crystalians (Ringblade and Spear) at the end: it drops the bell bearing.",
+    "Give it to the Twin Maiden Husks (Roundtable Hold): they then sell that tier of somber smithing stones."
+   ],
+   "es": [
+    "Altus Plateau: recorre el Altus Tunnel.",
+    "Derrota a the two Crystalians (Ringblade and Spear) al final: suelta la campana.",
+    "Dásela a las Twin Maiden Husks (Roundtable Hold): entonces venden ese nivel de piedras de forja sombrías."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750781": {
+   "n": "Somberstone Miner's Bell Bearing [3]",
+   "en": [
+    "Mountaintops of the Giants: travel to the First Church of Marika grace.",
+    "It lies inside the church, next to the grace.",
+    "Give it to the Twin Maiden Husks (Roundtable Hold): they then sell that tier of somber smithing stones."
+   ],
+   "es": [
+    "Mountaintops of the Giants: viaja a la gracia First Church of Marika.",
+    "Está dentro de la iglesia, junto a la gracia.",
+    "Dásela a las Twin Maiden Husks (Roundtable Hold): entonces venden ese nivel de piedras de forja sombrías."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750782": {
+   "n": "Somberstone Miner's Bell Bearing [4]",
+   "en": [
+    "Crumbling Farum Azula: travel to the Tempest-Facing Balcony grace.",
+    "It lies on the cliff edge just past the grace.",
+    "Give it to the Twin Maiden Husks (Roundtable Hold): they then sell that tier of somber smithing stones."
+   ],
+   "es": [
+    "Crumbling Farum Azula: viaja a la gracia Tempest-Facing Balcony.",
+    "Está al borde del precipicio, justo pasada la gracia.",
+    "Dásela a las Twin Maiden Husks (Roundtable Hold): entonces venden ese nivel de piedras de forja sombrías."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750783": {
+   "n": "Somberstone Miner's Bell Bearing [5]",
+   "en": [
+    "Crumbling Farum Azula: travel to the Beside the Great Bridge grace.",
+    "Take the lift next to the grace down.",
+    "Go down the stairs to the altar with the Beastmen: it lies in front of the altar.",
+    "Give it to the Twin Maiden Husks (Roundtable Hold): they then sell that tier of somber smithing stones."
+   ],
+   "es": [
+    "Crumbling Farum Azula: viaja a la gracia Beside the Great Bridge.",
+    "Baja en el ascensor que hay junto a la gracia.",
+    "Baja las escaleras hasta el altar con los Beastmen: está delante del altar.",
+    "Dásela a las Twin Maiden Husks (Roundtable Hold): entonces venden ese nivel de piedras de forja sombrías."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750784": {
+   "n": "Glovewort Picker's Bell Bearing [1]",
+   "en": [
+    "Mountaintops of the Giants: go through the Wyndham Catacombs.",
+    "Defeat the Erdtree Burial Watchdog (lightning) at the end: it drops the bell bearing.",
+    "Give it to the Twin Maiden Husks (Roundtable Hold): they then sell those gloveworts."
+   ],
+   "es": [
+    "Mountaintops of the Giants: recorre Wyndham Catacombs.",
+    "Derrota a the Erdtree Burial Watchdog (lightning) al final: suelta la campana.",
+    "Dásela a las Twin Maiden Husks (Roundtable Hold): entonces venden esas gloveworts."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750785": {
+   "n": "Glovewort Picker's Bell Bearing [2]",
+   "en": [
+    "Mountaintops of the Giants: go through the Giants' Mountaintop Catacombs.",
+    "Defeat the Ulcerated Tree Spirit at the end: it drops the bell bearing.",
+    "Give it to the Twin Maiden Husks (Roundtable Hold): they then sell those gloveworts."
+   ],
+   "es": [
+    "Mountaintops of the Giants: recorre Giants' Mountaintop Catacombs.",
+    "Derrota a the Ulcerated Tree Spirit al final: suelta la campana.",
+    "Dásela a las Twin Maiden Husks (Roundtable Hold): entonces venden esas gloveworts."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750786": {
+   "n": "Glovewort Picker's Bell Bearing [3]",
+   "en": [
+    "Crumbling Farum Azula: travel to the Tempest-Facing Balcony grace.",
+    "Take the lift near the grace down.",
+    "Find the pond with several Wormfaces: it lies in the gazebo in the pond.",
+    "Give it to the Twin Maiden Husks (Roundtable Hold): they then sell those gloveworts."
+   ],
+   "es": [
+    "Crumbling Farum Azula: viaja a la gracia Tempest-Facing Balcony.",
+    "Baja en el ascensor que hay cerca de la gracia.",
+    "Busca el estanque con varios Wormfaces: está en el cenador del estanque.",
+    "Dásela a las Twin Maiden Husks (Roundtable Hold): entonces venden esas gloveworts."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750787": {
+   "n": "Ghost-Glovewort Picker's Bell Bearing [1]",
+   "en": [
+    "Nokron, Eternal City: enter from the big crater in Limgrave and travel to the Nokron, Eternal City grace.",
+    "It lies in a gazebo just past the grace.",
+    "Give it to the Twin Maiden Husks (Roundtable Hold): they then sell those ghost gloveworts."
+   ],
+   "es": [
+    "Nokron, Eternal City: entra por el gran cráter de Limgrave y viaja a la gracia Nokron, Eternal City.",
+    "Está en un cenador justo pasada la gracia.",
+    "Dásela a las Twin Maiden Husks (Roundtable Hold): entonces venden esas ghost gloveworts."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750788": {
+   "n": "Ghost-Glovewort Picker's Bell Bearing [2]",
+   "en": [
+    "Nokstella, Eternal City: travel to the Nokstella, Eternal City grace.",
+    "Go down the two flights of stairs near the grace.",
+    "It is in a side room full of Silver Tears.",
+    "Give it to the Twin Maiden Husks (Roundtable Hold): they then sell those ghost gloveworts."
+   ],
+   "es": [
+    "Nokstella, Eternal City: viaja a la gracia Nokstella, Eternal City.",
+    "Baja los dos tramos de escaleras cerca de la gracia.",
+    "Está en una sala lateral llena de Silver Tears.",
+    "Dásela a las Twin Maiden Husks (Roundtable Hold): entonces venden esas ghost gloveworts."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750789": {
+   "n": "Ghost-Glovewort Picker's Bell Bearing [3]",
+   "en": [
+    "Elphael, Brace of the Haligtree: travel to the Drainage Channel grace.",
+    "Walk along the outer branches until you can drop down to the church.",
+    "Drop down behind the church to the graveyard; watch out for the Kindred of Rot and Larvae of Rot.",
+    "It lies at the northwest end of the graveyard, on a lower part of the cliffside.",
+    "Give it to the Twin Maiden Husks (Roundtable Hold): they then sell those ghost gloveworts."
+   ],
+   "es": [
+    "Elphael, Brace of the Haligtree: viaja a la gracia Drainage Channel.",
+    "Avanza por las ramas exteriores hasta que puedas bajar a la iglesia.",
+    "Déjate caer detrás de la iglesia hasta el cementerio; cuidado con los Kindred of Rot y Larva of Rot.",
+    "Está en el extremo noroeste del cementerio, en una parte baja del acantilado.",
+    "Dásela a las Twin Maiden Husks (Roundtable Hold): entonces venden esas ghost gloveworts."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750794": {
+   "n": "Iron Whetblade",
+   "en": [
+    "Stormveil Castle: travel to the Rampart Tower grace and go to the room with the Grafted Scion.",
+    "Leave it through the doorway in the northwest corner into a small courtyard.",
+    "On your right is a room sealed by an imp statue: open it with a Stonesword Key.",
+    "Two large Exile Soldiers with axes guard it; the whetblade is inside."
+   ],
+   "es": [
+    "Stormveil Castle: viaja a la gracia Rampart Tower y ve a la sala del Grafted Scion.",
+    "Sal por la puerta de la esquina noroeste a un patio pequeño.",
+    "A tu derecha hay una sala sellada por una estatua de diablillo: ábrela con una Stonesword Key.",
+    "La guardan dos Exile Soldiers grandes con hachas; la piedra de afilar está dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750795": {
+   "n": "Red-Hot Whetblade",
+   "en": [
+    "Caelid, Redmane Castle: travel to the Chamber Outside the Plaza grace.",
+    "Go into the building northwest of the grace, past the Abductor Virgin: it is inside."
+   ],
+   "es": [
+    "Caelid, Redmane Castle: viaja a la gracia Chamber Outside the Plaza.",
+    "Entra en el edificio al noroeste de la gracia, pasada la Abductor Virgin: está dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750796": {
+   "n": "Sanctified Whetblade",
+   "en": [
+    "Leyndell, Royal Capital: travel to the Fortified Manor, First Floor grace.",
+    "Go up to the second floor of the manor: it lies where Smithing Master Hewg would sit, next to his hammer.",
+    "Get it before you defeat Maliketh: after that it is gone until the next journey."
+   ],
+   "es": [
+    "Leyndell, Royal Capital: viaja a la gracia Fortified Manor, First Floor.",
+    "Sube al segundo piso de la mansión: está donde se sentaría Smithing Master Hewg, junto a su martillo.",
+    "Cógela antes de derrotar a Maliketh: después desaparece hasta el siguiente ciclo."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750797": {
+   "n": "Glintstone Whetblade",
+   "en": [
+    "Academy of Raya Lucaria: travel to the Debate Parlor grace.",
+    "Head north and, as soon as you enter the large courtyard, turn west.",
+    "Go up the broken staircase: it is on a corpse in the room below two Glintstone Sorcerers."
+   ],
+   "es": [
+    "Academy of Raya Lucaria: viaja a la gracia Debate Parlor.",
+    "Ve al norte y, nada más entrar en el gran patio, gira al oeste.",
+    "Sube la escalera rota: está en un cadáver en la sala que hay debajo de dos Glintstone Sorcerers."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750798": {
+   "n": "Black Whetblade",
+   "en": [
+    "Nokron, Eternal City: travel to the Night's Sacred Ground grace.",
+    "It is on a corpse next to the altar that overlooks a Giant Silver Tear."
+   ],
+   "es": [
+    "Nokron, Eternal City: viaja a la gracia Night's Sacred Ground.",
+    "Está en un cadáver junto al altar que da a una Giant Silver Tear."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750020": {
+   "n": "Unalloyed Gold Needle",
+   "en": [
+    "Caelid, Swamp of Aeonia: defeat Commander O'Neil at the Heart of Aeonia.",
+    "He drops the broken needle.",
+    "Give it to Sage Gowry (Gowry's Shack, Caelid) to have it repaired (Millicent's quest)."
+   ],
+   "es": [
+    "Caelid, Swamp of Aeonia: derrota a Commander O'Neil en el Heart of Aeonia.",
+    "Suelta la aguja rota.",
+    "Dásela a Sage Gowry (Gowry's Shack, Caelid) para que la repare (misión de Millicent)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750799": {
+   "n": "Unalloyed Gold Needle",
+   "en": [
+    "Caelid, Swamp of Aeonia: defeat Commander O'Neil at the Heart of Aeonia.",
+    "He drops the broken needle.",
+    "Give it to Sage Gowry (Gowry's Shack, Caelid) to have it repaired (Millicent's quest)."
+   ],
+   "es": [
+    "Caelid, Swamp of Aeonia: derrota a Commander O'Neil en el Heart of Aeonia.",
+    "Suelta la aguja rota.",
+    "Dásela a Sage Gowry (Gowry's Shack, Caelid) para que la repare (misión de Millicent)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750800": {
+   "n": "Unalloyed Gold Needle",
+   "en": [
+    "Caelid, Swamp of Aeonia: defeat Commander O'Neil at the Heart of Aeonia.",
+    "He drops the broken needle.",
+    "Give it to Sage Gowry (Gowry's Shack, Caelid) to have it repaired (Millicent's quest)."
+   ],
+   "es": [
+    "Caelid, Swamp of Aeonia: derrota a Commander O'Neil en el Heart of Aeonia.",
+    "Suelta la aguja rota.",
+    "Dásela a Sage Gowry (Gowry's Shack, Caelid) para que la repare (misión de Millicent)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750801": {
+   "n": "Valkyrie's Prosthesis",
+   "en": [
+    "Altus Plateau, Shaded Castle: travel to the Shaded Castle Inner Gate grace.",
+    "Follow the inner wall west to the northwest corner of the castle.",
+    "A Cleanrot Knight guards a treasure chest there: the prosthesis is inside."
+   ],
+   "es": [
+    "Altus Plateau, Shaded Castle: viaja a la gracia Shaded Castle Inner Gate.",
+    "Sigue la muralla interior hacia el oeste hasta la esquina noroeste del castillo.",
+    "Un Cleanrot Knight guarda allí un cofre: la prótesis está dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750803": {
+   "n": "Beast Eye",
+   "en": [
+    "Bestial Sanctum: give Gurranq, Beast Clergyman his first Deathroot.",
+    "He gives you the Beast Eye."
+   ],
+   "es": [
+    "Bestial Sanctum: dale a Gurranq, Beast Clergyman su primera Deathroot.",
+    "Te da el Beast Eye."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750804": {
+   "n": "Weathered Dagger",
+   "en": [
+    "Follow Fia's quest (Roundtable Hold): she gives it to you; it belonged to D, Hunter of the Dead."
+   ],
+   "es": [
+    "Sigue la misión de Fia (Roundtable Hold): te la da; era de D, Hunter of the Dead."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751124": {
+   "n": "Nomadic Warrior's Cookbook [1]",
+   "en": [
+    "Limgrave, Church of Elleh: buy it from Merchant Kalé for 500 runes (he also sells Cookbook [2] for 500).",
+    "If Kalé is dead, give his bell bearing to the Twin Maiden Husks."
+   ],
+   "es": [
+    "Limgrave, Church of Elleh: cómpraselo a Merchant Kalé por 500 runas (también vende el Cookbook [2] por 500).",
+    "Si Kalé ha muerto, da su campana a las Twin Maiden Husks."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751135": {
+   "n": "Nomadic Warrior's Cookbook [2]",
+   "en": [
+    "Limgrave, Church of Elleh: buy it from Merchant Kalé for 500 runes (he also sells Cookbook [2] for 500).",
+    "If Kalé is dead, give his bell bearing to the Twin Maiden Husks."
+   ],
+   "es": [
+    "Limgrave, Church of Elleh: cómpraselo a Merchant Kalé por 500 runas (también vende el Cookbook [2] por 500).",
+    "Si Kalé ha muerto, da su campana a las Twin Maiden Husks."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751125": {
+   "n": "Nomadic Warrior's Cookbook [3]",
+   "en": [
+    "Travel to the Saintsbridge grace: the Nomadic Merchant is nearby.",
+    "Buy it from him for 500 runes."
+   ],
+   "es": [
+    "Viaja a la gracia Saintsbridge: el Nomadic Merchant está cerca.",
+    "Cómpraselo por 500 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751126": {
+   "n": "Nomadic Warrior's Cookbook [6]",
+   "en": [
+    "Limgrave: travel to the Fort Haight West grace and go into Fort Haight.",
+    "It is on a corpse in a room on the lower level of the fort."
+   ],
+   "es": [
+    "Limgrave: viaja a la gracia Fort Haight West y entra en Fort Haight.",
+    "Está en un cadáver en una sala del nivel inferior del fuerte."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751127": {
+   "n": "Nomadic Warrior's Cookbook [10]",
+   "en": [
+    "Stormveil Castle: go up to the ramparts above the central courtyard.",
+    "It is on a corpse there."
+   ],
+   "es": [
+    "Stormveil Castle: sube a las murallas que dan al patio central.",
+    "Está en un cadáver allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751129": {
+   "n": "Nomadic Warrior's Cookbook [7]",
+   "en": [
+    "Stormhill: go to the collapsed bridge just east of Stormveil Castle, where the Finger Reader Crone sits.",
+    "Walk to the broken end of that bridge: it is on a corpse there."
+   ],
+   "es": [
+    "Stormhill: ve al puente derrumbado justo al este de Stormveil Castle, donde está la Finger Reader Crone.",
+    "Camina hasta el extremo roto de ese puente: está en un cadáver allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751130": {
+   "n": "Nomadic Warrior's Cookbook [12]",
+   "en": [
+    "Liurnia: go to the Rose Church.",
+    "It is inside the church."
+   ],
+   "es": [
+    "Liurnia: ve a la Rose Church.",
+    "Está dentro de la iglesia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751131": {
+   "n": "Nomadic Warrior's Cookbook [19]",
+   "en": [
+    "Altus Plateau: go to the Woodfolk Ruins.",
+    "Enter the building just north of the Minor Erdtree: it is inside."
+   ],
+   "es": [
+    "Altus Plateau: ve a Woodfolk Ruins.",
+    "Entra en el edificio justo al norte del Minor Erdtree: está dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751132": {
+   "n": "Nomadic Warrior's Cookbook [13]",
+   "en": [
+    "Travel to the The Ravine grace: the Nomadic Merchant is nearby.",
+    "Buy it from him for 2,000 runes."
+   ],
+   "es": [
+    "Viaja a la gracia The Ravine: el Nomadic Merchant está cerca.",
+    "Cómpraselo por 2,000 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751133": {
+   "n": "Nomadic Warrior's Cookbook [23]",
+   "en": [
+    "Consecrated Snowfield: travel to the Consecrated Snowfield grace.",
+    "Head north from the grace: it is there."
+   ],
+   "es": [
+    "Consecrated Snowfield: viaja a la gracia Consecrated Snowfield.",
+    "Ve al norte desde la gracia: está allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751134": {
+   "n": "Nomadic Warrior's Cookbook [17]",
+   "en": [
+    "Siofra River: travel to the Worshippers' Woods grace; the Abandoned Merchant is nearby.",
+    "Buy Cookbook [17] for 1,000 runes and Cookbook [18] for 6,000 runes."
+   ],
+   "es": [
+    "Siofra River: viaja a la gracia Worshippers' Woods; el Abandoned Merchant está cerca.",
+    "Compra el Cookbook [17] por 1,000 runas y el [18] por 6,000 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751151": {
+   "n": "Nomadic Warrior's Cookbook [18]",
+   "en": [
+    "Siofra River: travel to the Worshippers' Woods grace; the Abandoned Merchant is nearby.",
+    "Buy Cookbook [17] for 1,000 runes and Cookbook [18] for 6,000 runes."
+   ],
+   "es": [
+    "Siofra River: viaja a la gracia Worshippers' Woods; el Abandoned Merchant está cerca.",
+    "Compra el Cookbook [17] por 1,000 runas y el [18] por 6,000 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751136": {
+   "n": "Nomadic Warrior's Cookbook [21]",
+   "en": [
+    "Volcano Manor: travel to the Volcano Manor grace.",
+    "In the empty room, hit the wall to reveal an illusory wall.",
+    "It is in the corridor behind it."
+   ],
+   "es": [
+    "Volcano Manor: viaja a la gracia Volcano Manor.",
+    "En la sala vacía, golpea la pared para descubrir un muro ilusorio.",
+    "Está en el pasillo de detrás."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751137": {
+   "n": "Missionary's Cookbook [6]",
+   "en": [
+    "Volcano Manor: go to the dark prison tower in the southeast, the one with an open window guarded by an Abductor Virgin.",
+    "Climb down the ladder inside to the lower levels, full of First-Generation Albinaurics.",
+    "It is in a cell at the bottom of the tower."
+   ],
+   "es": [
+    "Volcano Manor: ve a la torre-prisión oscura del sureste, la de la ventana abierta que vigila una Abductor Virgin.",
+    "Baja por la escalera de mano de dentro hasta los niveles inferiores, llenos de First-Generation Albinaurics.",
+    "Está en una celda al fondo de la torre."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751144": {
+   "n": "Armorer's Cookbook [1]",
+   "en": [
+    "Limgrave: travel to the Murkwater Coast grace.",
+    "Head south-southwest to a small camp of Kaiden Sellswords (northeast of the Agheel Lake North grace).",
+    "It lies in the middle of the camp."
+   ],
+   "es": [
+    "Limgrave: viaja a la gracia Murkwater Coast.",
+    "Ve al sur-suroeste hasta un pequeño campamento de Kaiden Sellswords (al noreste de la gracia Agheel Lake North).",
+    "Está en el centro del campamento."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751145": {
+   "n": "Armorer's Cookbook [2]",
+   "en": [
+    "Western Limgrave: go to Coastal Cave.",
+    "The Nomadic Merchant sits southeast of the cave, under the collapsed structure: buy it from him for 600 runes."
+   ],
+   "es": [
+    "Oeste de Limgrave: ve a Coastal Cave.",
+    "El Nomadic Merchant está al sureste de la cueva, bajo la estructura derrumbada: cómpraselo por 600 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751146": {
+   "n": "Nomadic Warrior's Cookbook [11]",
+   "en": [
+    "Travel to the Liurnia Lake Shore grace: the Nomadic Merchant is nearby.",
+    "Buy it from him for 1,500 runes."
+   ],
+   "es": [
+    "Viaja a la gracia Liurnia Lake Shore: el Nomadic Merchant está cerca.",
+    "Cómpraselo por 1,500 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751147": {
+   "n": "Nomadic Warrior's Cookbook [20]",
+   "en": [
+    "Travel to the Ninth Mt. Gelmir Campsite grace: the Nomadic Merchant is nearby.",
+    "Buy it from him for 3,000 runes."
+   ],
+   "es": [
+    "Viaja a la gracia Ninth Mt. Gelmir Campsite: el Nomadic Merchant está cerca.",
+    "Cómpraselo por 3,000 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751148": {
+   "n": "Armorer's Cookbook (5)",
+   "en": [
+    "Caelid, Redmane Castle: go to the shortcut room by the back door, on the southern side of the castle.",
+    "It is on a corpse there."
+   ],
+   "es": [
+    "Caelid, Redmane Castle: ve a la sala del atajo de la puerta trasera, en el lado sur del castillo.",
+    "Está en un cadáver allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751155": {
+   "n": "Armorer's Cookbook [5]",
+   "en": [
+    "Caelid, Redmane Castle: go to the shortcut room by the back door, on the southern side of the castle.",
+    "It is on a corpse there."
+   ],
+   "es": [
+    "Caelid, Redmane Castle: ve a la sala del atajo de la puerta trasera, en el lado sur del castillo.",
+    "Está en un cadáver allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751149": {
+   "n": "Armorer's Cookbook [7]",
+   "en": [
+    "Mt. Gelmir: go to Fort Laiedd.",
+    "Defeat the Fire Prelate and go through the door past him: it is inside."
+   ],
+   "es": [
+    "Mt. Gelmir: ve a Fort Laiedd.",
+    "Derrota al Fire Prelate y cruza la puerta que hay pasado él: está dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751150": {
+   "n": "Armorer's Cookbook [4]",
+   "en": [
+    "Caelid, Redmane Castle: travel to the Chamber Outside the Plaza grace.",
+    "Go to the gatehouse on the western side of the castle: it is inside."
+   ],
+   "es": [
+    "Caelid, Redmane Castle: viaja a la gracia Chamber Outside the Plaza.",
+    "Ve a la caseta de la puerta del lado oeste del castillo: está dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751153": {
+   "n": "Nomadic Warrior's Cookbook [16]",
+   "en": [
+    "Ainsel River: travel to the Ainsel River Downstream grace; the Hermit Merchant is nearby.",
+    "Buy Cookbook [16] for 2,500 runes (he also sells Perfumer's Cookbook [4] for 3,000)."
+   ],
+   "es": [
+    "Ainsel River: viaja a la gracia Ainsel River Downstream; el Hermit Merchant está cerca.",
+    "Compra el Cookbook [16] por 2,500 runas (también vende el Perfumer's Cookbook [4] por 3,000)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751216": {
+   "n": "Perfumer's Cookbook [4]",
+   "en": [
+    "Ainsel River: travel to the Ainsel River Downstream grace; the Hermit Merchant is nearby.",
+    "Buy Cookbook [16] for 2,500 runes (he also sells Perfumer's Cookbook [4] for 3,000)."
+   ],
+   "es": [
+    "Ainsel River: viaja a la gracia Ainsel River Downstream; el Hermit Merchant está cerca.",
+    "Compra el Cookbook [16] por 2,500 runas (también vende el Perfumer's Cookbook [4] por 3,000)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751154": {
+   "n": "Armorer's Cookbook [6]",
+   "en": [
+    "Siofra River: travel to the Siofra River Bank grace.",
+    "Head northwest to the ledge guarded by Ancestral Followers: it is there."
+   ],
+   "es": [
+    "Siofra River: viaja a la gracia Siofra River Bank.",
+    "Ve al noroeste hasta la cornisa que guardan los Ancestral Followers: está allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751164": {
+   "n": "Glintstone Craftsman's Cookbook [4]",
+   "en": [
+    "Liurnia: travel to the Academy Gate Town grace.",
+    "Go to the tower northwest of the grace: a chest inside holds it."
+   ],
+   "es": [
+    "Liurnia: viaja a la gracia Academy Gate Town.",
+    "Ve a la torre al noroeste de la gracia: un cofre dentro lo tiene."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751165": {
+   "n": "Glintstone Craftsman's Cookbook [1]",
+   "en": [
+    "Liurnia: travel to the Lake-Facing Cliffs grace.",
+    "Head northwest to a soldier camp: it is on a corpse there."
+   ],
+   "es": [
+    "Liurnia: viaja a la gracia Lake-Facing Cliffs.",
+    "Ve al noroeste hasta un campamento de soldados: está en un cadáver allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751166": {
+   "n": "Glintstone Craftsman's Cookbook [5]",
+   "en": [
+    "Academy of Raya Lucaria: travel to the Schoolhouse Classroom grace.",
+    "Go through the door after the grace and enter the room on the left: a chest holds it."
+   ],
+   "es": [
+    "Academy of Raya Lucaria: viaja a la gracia Schoolhouse Classroom.",
+    "Cruza la puerta que hay tras la gracia y entra en la sala de la izquierda: un cofre lo tiene."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751167": {
+   "n": "Nomadic Warrior's Cookbook [9]",
+   "en": [
+    "Weeping Peninsula: go into the Tombsward Catacombs.",
+    "Open the imp statue seal nearby with a Stonesword Key.",
+    "Behind the fog wall a skeleton guards it."
+   ],
+   "es": [
+    "Weeping Peninsula: entra en Tombsward Catacombs.",
+    "Abre con una Stonesword Key el sello de la estatua de diablillo cercana.",
+    "Tras el muro de niebla lo guarda un esqueleto."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751168": {
+   "n": "Glintstone Craftsman's Cookbook [8]",
+   "en": [
+    "Consecrated Snowfield: go to Albinauric Rise.",
+    "Head southwest from it: it is there."
+   ],
+   "es": [
+    "Consecrated Snowfield: ve a Albinauric Rise.",
+    "Ve al suroeste desde allí: está allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751169": {
+   "n": "Glintstone Craftsman's Cookbook [2]",
+   "en": [
+    "Liurnia: travel to the Laskyar Ruins grace.",
+    "It is on a corpse right next to the grace."
+   ],
+   "es": [
+    "Liurnia: viaja a la gracia Laskyar Ruins.",
+    "Está en un cadáver justo al lado de la gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751170": {
+   "n": "Glintstone Craftsman's Cookbook [6]",
+   "en": [
+    "Liurnia, Caria Manor: go to the southeastern wall of the manor.",
+    "It is in a room in that wall, on the ground level."
+   ],
+   "es": [
+    "Liurnia, Caria Manor: ve a la muralla sureste de la mansión.",
+    "Está en una sala de esa muralla, a nivel del suelo."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751171": {
+   "n": "Glintstone Craftsman's Cookbook [7]",
+   "en": [
+    "Buy it from Pidia, Carian Servant for 2,500 runes."
+   ],
+   "es": [
+    "Cómpraselo a Pidia, Carian Servant por 2,500 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751172": {
+   "n": "Glintstone Craftsman's Cookbook [3]",
+   "en": [
+    "Liurnia: go to the Highway Lookout Tower.",
+    "A chest inside the tower holds it."
+   ],
+   "es": [
+    "Liurnia: ve a la Highway Lookout Tower.",
+    "Un cofre dentro de la torre lo tiene."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751184": {
+   "n": "Missionary's Cookbook [2]",
+   "en": [
+    "Buy it from Patches for 800 runes: at Murkwater Cave (Limgrave), later near the Scenic Isle grace (Liurnia) and finally at Volcano Manor (Mt. Gelmir)."
+   ],
+   "es": [
+    "Cómpraselo a Patches por 800 runas: en Murkwater Cave (Limgrave), después cerca de la gracia Scenic Isle (Liurnia) y por último en Volcano Manor (Mt. Gelmir)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751185": {
+   "n": "Missionary's Cookbook [1]",
+   "en": [
+    "Limgrave, Church of Elleh: buy it from Merchant Kalé for 1,000 runes."
+   ],
+   "es": [
+    "Limgrave, Church of Elleh: cómpraselo a Merchant Kalé por 1,000 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751186": {
+   "n": "Missionary's Cookbook (3)",
+   "en": [
+    "Limgrave: go to the Smoldering Church.",
+    "It is on a corpse there."
+   ],
+   "es": [
+    "Limgrave: ve a la Smoldering Church.",
+    "Está en un cadáver allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751189": {
+   "n": "Missionary's Cookbook [3]",
+   "en": [
+    "Limgrave: go to the Smoldering Church.",
+    "It is on a corpse there."
+   ],
+   "es": [
+    "Limgrave: ve a la Smoldering Church.",
+    "Está en un cadáver allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751187": {
+   "n": "Missionary's Cookbook [5]",
+   "en": [
+    "Siofra Aqueduct: cross the bridge patrolled by a Crucible Knight.",
+    "It is in the round room on the other side."
+   ],
+   "es": [
+    "Siofra Aqueduct: cruza el puente que patrulla un Crucible Knight.",
+    "Está en la sala circular del otro lado."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751188": {
+   "n": "Missionary's Cookbook [4]",
+   "en": [
+    "Capital Outskirts: travel to the Minor Erdtree Church grace.",
+    "It is inside the church."
+   ],
+   "es": [
+    "Capital Outskirts: viaja a la gracia Minor Erdtree Church.",
+    "Está dentro de la iglesia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751204": {
+   "n": "Nomadic Warrior's Cookbook [4]",
+   "en": [
+    "Limgrave, Mistwood: find the Lesser Runebear scratching a large tree, near the map stele of Map: Limgrave, East.",
+    "It is on a corpse next to it."
+   ],
+   "es": [
+    "Limgrave, Mistwood: busca el Lesser Runebear que araña un árbol grande, cerca de la estela del Map: Limgrave, East.",
+    "Está en un cadáver a su lado."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
   }
  }
 }
