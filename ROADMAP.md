@@ -17,6 +17,11 @@ tu prueba añade aquí una línea con la versión, qué abrir y qué mirar. Al p
 qué falló (eso abre el arreglo).
 
 ### Prioridad alta
+
+- [ ] **Filtros del mapa en el PC como en el móvil** (`tl-v269`, 2026-12-21, opción 1 a dos columnas). Abre el mapa en el
+  ordenador. **Mira**: arriba solo quedan la búsqueda, el embudo con el número de capas, «📍 ¿Dónde estoy?» y «+ Añadir».
+  El embudo despliega un panel bajo el botón con Región, Mostrar y Leyenda a la izquierda y las Capas (con sus opciones)
+  a la derecha. Se cierra con un clic fuera, Esc o «Listo». En el móvil sigue igual (hoja desde abajo).
 - [ ] **Guía: páginas propias de jefes, lugares y PNJ, piloto de Limgrave** (`tl-v267`, 2026-12-21, lo pediste). Abre https://nextgrace.app/guide.html con «✎ Borradores» activado. Hay dos listas nuevas, **Jefes** (154) y **Lugares** (220), con buscador. Las páginas con texto propio llevan ✎. Piloto en borrador: PNJ Kalé, Varré, Boc, Roderika y Sellen; jefes Margit, Godrick, Tree Sentinel, Grafted Scion y Leonine Misbegotten; lugares Stormveil Castle, Church of Elleh, Murkwater Cave, Stormfoot Catacombs y Fort Haight. **Mira**: que los pasos «Cómo llegar» cuadran con el juego (sobre todo el arbusto de Boc al este de Agheel Lake North y la entrada de Murkwater Cave), que las gracias, jefes y personajes de cada lugar son los que tocan, y si el formato te vale para hacer el resto. Con «Sin spoilers» activo, las listas solo enseñan lo que ya has tocado.
 - [ ] **Tick verde de conseguido en los objetos del mapa** (`tl-v266`, 2026-12-21, lo pediste). En el mapa, capa de objetos, abre el popup de un sitio con algo que ya tienes. **Mira**: «✓ conseguido» sale en verde (antes gris), y los marcados a mano («✓ marcado a mano») también en verde.
 
@@ -621,6 +626,8 @@ qué falló (eso abre el arreglo).
    Desktop unchanged. tl-v263: markers stack by map position (Leaflet's fractional zoom-animation z-index flickered), centred
    + icon. tl-v265: funnel icon with a badge; the sheet is sectioned (Region and Show as segmented buttons driving the hidden
    selects, layer switch rows each followed by its own options, legend in a <details>). Status: done, tested by Rob 21 Dec.
+   tl-v269: desktop uses the same panel (controls always live in #filtSheet), dropping from the funnel button in two
+   columns (region, state, legend | layers); legend no longer on the map. Status: shipped, pending Rob's check.
 
 ## Public beta: legal review and plan (1 Nov 2026)
 

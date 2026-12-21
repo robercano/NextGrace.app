@@ -103,14 +103,15 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 /* mobile layout (≤700px media query; body.mob from JS only moves nodes): one top row (search, Filtros, 📍), filters in a bottom sheet, + as a floating
    button, and the controls hide while the map is panned or zoomed (body.imm) until "Mostrar controles" */
 .chips{display:contents}
-#filtBtn,.fab{display:none}
+.fab{display:none}
+#filtBtn{flex:none}
+#hereBtn{flex:none;white-space:nowrap}
+#addBtn{flex:none}
+/* the filter controls live in the panel on every screen (applyLayout moves them): their desktop places stay empty */
+body>.sels,.tools>#chips,body>#placeTypes,body>#missTypes,body>#questBar,.wrap>.legend{display:none!important}
 #hereBtn .lbl{margin-left:.35em}
 @media (max-width:700px){ /* CSS, not body.mob: applies from the first paint, before the script has loaded its data */
 body #addBtn,body #hereBtn .lbl{display:none}
-/* controls still in their desktop place until applyLayout moves them into the sheet: hidden, no flash of the old bar */
-body>.sels,.tools>#chips,body>#placeTypes,body>#missTypes,body>#questBar,.wrap>.legend{display:none!important}
-body #filtBtn{display:inline-block;flex:none}
-body .tools:not(.sub){flex-wrap:nowrap}
 body #q{min-width:0}
 body .fab{display:flex;position:absolute;right:12px;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:850;width:52px;height:52px;border-radius:50%;align-items:center;justify-content:center;background:var(--panel);color:var(--accent);border:1px solid var(--accent);box-shadow:0 3px 12px #000b;cursor:pointer;padding:0}
 body .fab[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
@@ -119,6 +120,16 @@ body .route{width:calc(100vw - 88px)}
 .ctlbtn{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:860;box-shadow:0 2px 10px #000b;background:#0b0a0ae6;border-color:var(--gold-dim);color:var(--gold-2)}
 body.imm .top,body.imm .tools,body.imm .route,body.imm .fab,body.imm .hint{display:none!important}
 .fshade{position:fixed;inset:0;background:#0008;z-index:1090}
+.tools:not(.sub){flex-wrap:nowrap}
+/* desktop: the same panel drops down from the filter button (top/right set by openFilters), two columns: region, state and
+   legend on the left, the layers with their options on the right */
+@media (min-width:701px){
+.fshade{background:transparent}
+body .fsheet{inset:var(--ft,120px) var(--fr,12px) auto auto;width:min(700px,calc(100vw - 24px));max-height:calc(100vh - var(--ft,120px) - 16px);border:1px solid var(--accent);box-shadow:0 10px 30px #000c}
+body #filtBody{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"reg lay" "show lay" "leg lay";grid-template-rows:auto auto 1fr;gap:14px 22px;align-items:start}
+#fsReg{grid-area:reg}#fsShow{grid-area:show}#fsLayers{grid-area:lay}#legendBox{grid-area:leg}
+body #legendBox .legend{grid-template-columns:1fr}
+}
 .fsheet{max-height:78vh;gap:10px;padding-top:10px}
 .fsheet .fhead{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:-10px;background:#121110;padding:4px 0;z-index:1}
 #filtBody{display:flex;flex-direction:column;gap:14px}
@@ -196,11 +207,11 @@ body.imm .top,body.imm .tools,body.imm .route,body.imm .fab,body.imm .hint{displ
 <div class="sheet fsheet" id="filtSheet" hidden role="dialog" aria-labelledby="filtH">
   <div class="fhead"><h3 id="filtH" data-i18n="Filtros">Filtros</h3><button class="btn primary" id="filtClose" data-i18n="Listo">Listo</button></div>
   <div id="filtBody">
-    <section class="fsec"><h5 data-i18n="Región">Región</h5><div class="seg" id="segLayer">
+    <section class="fsec" id="fsReg"><h5 data-i18n="Región">Región</h5><div class="seg" id="segLayer">
       <button data-v="tlb" data-i18n="Tierras Intermedias">Tierras Intermedias</button><button data-v="gugr" data-i18n="Subsuelo">Subsuelo</button><button data-v="sote" data-i18n="Sombras">Sombras</button></div></section>
-    <section class="fsec"><h5 data-i18n="Mostrar">Mostrar</h5><div class="seg" id="segState">
+    <section class="fsec" id="fsShow"><h5 data-i18n="Mostrar">Mostrar</h5><div class="seg" id="segState">
       <button data-v="all" data-i18n="Todo">Todo</button><button data-v="todo" data-i18n="Pendiente">Pendiente</button><button data-v="done" data-i18n="Hecho">Hecho</button></div></section>
-    <section class="fsec"><h5 data-i18n="Capas">Capas</h5><div id="layerList">
+    <section class="fsec" id="fsLayers"><h5 data-i18n="Capas">Capas</h5><div id="layerList">
       <div class="lrow" data-row="grace"></div>
       <div class="lrow" data-row="boss"><div class="lsub" data-sub="#bossSel"></div></div>
       <div class="lrow" data-row="place"><div class="lsub" data-sub="#placeTypes"></div></div>
@@ -695,7 +706,6 @@ body.imm .top,body.imm .tools,body.imm .route,body.imm .fab,body.imm .hint{displ
   for (const r of document.querySelectorAll("#layerList .lrow")) { const k = r.dataset.row, c = document.querySelector(`#chips .chip[data-l="${k}"]`); if (c) moves.push([c, r, true]);
     const sub = r.querySelector(".lsub"); if (sub) moves.push([sub.dataset.sub, sub]); }
   const toSheet = moves.map(([el]) => typeof el === "string" ? $(el) : el);
-  const homes = toSheet.map(el => { const c = document.createComment(""); el.before(c); return c; });
   // sheet state follows the real controls (selects, vis), so links that change layer or filters keep it right
   function syncSheet() { const lay = $("#layerSel").value;
     for (const b of $("#segLayer").children) b.setAttribute("aria-pressed", b.dataset.v === lay);
@@ -705,15 +715,19 @@ body.imm .top,body.imm .tools,body.imm .route,body.imm .fab,body.imm .hint{displ
   $("#segLayer").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; const s = $("#layerSel"); s.value = b.dataset.v; s.dispatchEvent(new Event("change")); syncSheet(); };
   $("#segState").onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; const s = $("#stateSel"); s.value = b.dataset.v; s.dispatchEvent(new Event("change")); };
   $("#missChip").onclick = () => $(`#missTypes [data-mk="${vis.miss ? "-" : "*"}"]`).click();
-  function openFilters(on) { $("#filtSheet").hidden = $("#filtShade").hidden = !on; $("#filtBtn").setAttribute("aria-expanded", on); }
+  function placeFilters() { const r = $("#filtBtn").getBoundingClientRect(), sh = $("#filtSheet").style; // desktop: hang below the button
+    sh.setProperty("--ft", Math.round(r.bottom + 6) + "px"); sh.setProperty("--fr", Math.max(12, Math.round(innerWidth - r.right)) + "px"); }
+  function openFilters(on) { if (on) placeFilters(); $("#filtSheet").hidden = $("#filtShade").hidden = !on; $("#filtBtn").setAttribute("aria-expanded", on); }
+  addEventListener("resize", () => { if (!$("#filtSheet").hidden) placeFilters(); });
   function setImm(on) { // keeps the map still on screen while the header above it appears or goes away
     if (document.body.classList.contains("imm") === on) return;
     const t0 = $("#map").getBoundingClientRect().top; document.body.classList.toggle("imm", on); $("#ctlBtn").hidden = !on;
     const d = $("#map").getBoundingClientRect().top - t0; map.invalidateSize({ pan: false }); if (d) map.panBy([0, d], { animate: false }); }
   function applyLayout() { const mob = MOB.matches, t0 = $("#map").getBoundingClientRect().top;
     document.body.classList.toggle("mob", mob);
-    toSheet.forEach((el, i) => { const to = moves[i][1]; if (!mob) homes[i].after(el); else if (moves[i][2]) to.prepend(el); else (typeof to === "string" ? $(to) : to).appendChild(el); });
-    if (!mob) { openFilters(false); setImm(false); }
+    if (!applyLayout.done) { applyLayout.done = true; // the controls move into the panel once (desktop and mobile alike)
+      toSheet.forEach((el, i) => { const to = moves[i][1]; if (moves[i][2]) to.prepend(el); else (typeof to === "string" ? $(to) : to).appendChild(el); }); }
+    if (!mob) setImm(false);
     const d = $("#map").getBoundingClientRect().top - t0; map.invalidateSize({ pan: false }); if (d) map.panBy([0, d], { animate: false }); }
   $("#filtBtn").onclick = () => openFilters(true);
   $("#filtClose").onclick = $("#filtShade").onclick = () => openFilters(false);
