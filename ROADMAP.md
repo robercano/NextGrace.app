@@ -75,15 +75,15 @@ qué falló (eso abre el arreglo).
 - [ ] **Guía: rutas paso a paso, armaduras (1)** (`tl-v252`, 2026-12-20). 100 textos (177 piezas): primeros sets (Kaiden, Drake Knight, Alberich, Black Knife, Banished Knight, Nox, Aristocrat…); las piezas alteradas llevan el paso de alterar. **Mira**: unas cuantas en borradores.
 - [x] **Pines de los Minor Erdtree** ✓ 2026-12-21 (`tl-v251`, 2026-12-20, Rob: Leaden Hardtear / Cerulean Hidden Tear). La wiki llama igual a los 11 Minor Erdtree y todos caían en el de Limgrave; ahora cada objeto va al árbol de la región que nombra su texto (44 objetos). Las dos lágrimas de Mt. Gelmir con pasos desde la gracia Road of Iniquity (al este). **Mira**: las dos lágrimas en Mt. Gelmir, y alguna de Caelid/Liurnia en su árbol.
 - [x] **Objetos de tienda en el mapa, en el comerciante** ✓ 2026-12-21 (`tl-v250`, 2026-12-20, Rob: Armorer's Cookbook [3] mal situado). Los objetos que vende un solo NPC nombrado en el texto (404) ahora salen en el sitio exacto del comerciante (gamedata/npcguide.json), no en el lugar del texto (antes Fort Haight). Armorer's Cookbook [3] con pasos desde la gracia Fort Haight West. **Mira**: Me faltan → Armorer's Cookbook [3] al norte de la gracia, no en el fuerte.
-- [ ] **Ruta Ritual Shield Talisman** (`tl-v248`, 2026-12-20): pasos desde la gracia West Capital Rampart (escalinata al sur-suroeste, Valiant Gargoyle, puerta del Royal Colosseum). **Mira**: si la ruta lleva al cadáver.
-- [ ] **Ruta Graven-Mass Talisman** (`tl-v246`, 2026-12-20): pasos desde la gracia Inner Consecrated Snowfield, con cómo romper el sello de Albinauric Rise (Bewitching Branch o Crystal Darts sobre un Fanged Imp). **Mira**: si se abre el sello y está arriba.
-- [ ] **Ruta Erdtree's Favor +2** (`tl-v244`, 2026-12-20, Rob: «muy vago»): pasos desde la gracia Forbidden Lands (ascensor a la ciudad, puerta oeste, ascensor de madera, patio con tres Ulcerated Tree Spirits, rama en el suelo). **Mira**: si la ruta lleva al talismán.
+- [x] **Ruta Ritual Shield Talisman** ✓ 2026-12-21 (`tl-v248`, 2026-12-20): pasos desde la gracia West Capital Rampart (escalinata al sur-suroeste, Valiant Gargoyle, puerta del Royal Colosseum). **Mira**: si la ruta lleva al cadáver.
+- [x] **Ruta Graven-Mass Talisman** ✓ 2026-12-21 (`tl-v246`, 2026-12-20): pasos desde la gracia Inner Consecrated Snowfield, con cómo romper el sello de Albinauric Rise (Bewitching Branch o Crystal Darts sobre un Fanged Imp). **Mira**: si se abre el sello y está arriba.
+- [x] **Ruta Erdtree's Favor +2** ✓ 2026-12-21 (`tl-v244`, 2026-12-20, Rob: «muy vago»): pasos desde la gracia Forbidden Lands (ascensor a la ciudad, puerta oeste, ascensor de madera, patio con tres Ulcerated Tree Spirits, rama en el suelo). **Mira**: si la ruta lleva al talismán.
 - [ ] **Guía: rutas paso a paso, Ashes of War** (`tl-v240`, 2026-12-20). 114 textos (229 objetos, con las variantes): todas las
   Ashes of War, con un último paso para duplicarlas con Hewg. **Mira**: unas cuantas al azar en el modo borrador.
 - [ ] **Guía: rutas paso a paso, escudos y armas a distancia** (`tl-v238`, 2026-12-20). 150 textos (231 objetos): arcos,
   ballestas, bastones, sellos, escudos y antorchas. Sin texto propio aún: Dueling Shield y Verdigris Greatshield (texto de la
   wiki cortado) y Silver Grooved Shield (datos de la wiki dudosos). **Mira**: unas cuantas al azar en modo borradores.
-- [ ] **Haligdrake Talisman (+0, +1, +2) paso a paso** (`tl-v237`, 2026-12-20, Rob: «tampoco está bien explicado»). Pasos
+- [x] **Haligdrake Talisman (+0, +1, +2) paso a paso** ✓ 2026-12-21 (`tl-v237`, 2026-12-20, Rob: «tampoco está bien explicado»). Pasos
   numerados desde una gracia: +0 desde Seaside Ruins bajando a la playa con Torrent por la corriente de viento; +1 desde
   Leyndell Catacombs (ascensor, dos muros ilusorios; **confirmada por Rob** el 20-12, tl-v243: salida sureste y a la derecha); +2 desde Dynasty Mausoleum Entrance (tumbas junto al lago de sangre,
   bajo un cuervo gigante). En la guía y en el popup del mapa. **Mira**: que los pasos cuadran con el juego.
@@ -99,7 +99,7 @@ qué falló (eso abre el arreglo).
   actualizado con tu última partida…» y su pin desaparece, sin que se muevan el zoom, la posición, la capa ni los filtros. Si
   tienes un popup abierto o estás escribiendo en el buscador, espera a que lo cierres. Con la ficha y el mapa abiertos a la
   vez en el mismo navegador, se actualizan los dos (solo uno de ellos pregunta al servidor).
-- [ ] **Búsqueda por palabras sueltas** (`tl-v228`, 2026-12-20). En la guía (objetos y personajes), el mapa, el inventario y los
+- [x] **Búsqueda por palabras sueltas** ✓ 2026-12-21 (`tl-v228`, 2026-12-20). En la guía (objetos y personajes), el mapa, el inventario y los
   listados de Progreso, escribe `Carian Sword` (o `sword carian`, o `sorc sw`): debe salir Carian Sorcery Sword. Todas las
   palabras tienen que estar en el nombre, en cualquier orden; no importan mayúsculas ni tildes (`hechiceria` = `hechicería`).
 - [ ] **"Ver en el mapa" de la guía abre la capa correcta** (`tl-v224`–`tl-v229`, 2026-12-20). Antes, con un objeto del DLC (p. ej.
@@ -459,7 +459,7 @@ qué falló (eso abre el arreglo).
   está junto al ascensor) y pin en esa gracia en la capa "Misiones" (tu marcador "ansbach" cae ahí; el MSB del juego lo pone
   en el mismo sitio). Mira que el pin y el texto cuadran con lo que ves.
 
-- [ ] **Textos de ubicación que solo puedes dar tú** (hilo "Review unsure location texts"): dónde se consigue cada uno de
+- [x] **Textos de ubicación que solo puedes dar tú** (resuelto con Rob el 17 dic: Erdtree Prayerbook, The Carian Oath y Fugitive Warrior's Recipe [5] son contenido recortado; Meeting Place Map, en la entrada de Raya Lucaria; ya en data/overrides/locations.json) (hilo "Review unsure location texts"): dónde se consigue cada uno de
   estos 12: Erdtree
   Prayerbook, The Carian Oath, Fugitive Warrior's Recipe [5],
   Meeting Place Map.
