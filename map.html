@@ -100,17 +100,22 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 .route.min ol,.route.min .rt{display:none}
 .rpin{width:24px;height:24px;border-radius:50%;background:var(--gold);color:#000;font:700 12px/24px var(--body);text-align:center;border:2px solid #000c;box-shadow:0 0 0 1px #fff6}
 .rpin.done{background:#6b6657;color:#000}
-/* mobile layout (body.mob, set from JS at ≤700px): one top row (search, Filtros, 📍), filters in a bottom sheet, + as a floating
+/* mobile layout (≤700px media query; body.mob from JS only moves nodes): one top row (search, Filtros, 📍), filters in a bottom sheet, + as a floating
    button, and the controls hide while the map is panned or zoomed (body.imm) until "Mostrar controles" */
 .chips{display:contents}
-#filtBtn,.fab,body.mob #addBtn,body.mob #hereBtn .lbl{display:none}
+#filtBtn,.fab{display:none}
 #hereBtn .lbl{margin-left:.35em}
-body.mob #filtBtn{display:inline-block;flex:none}
-body.mob .tools:not(.sub){flex-wrap:nowrap}
-body.mob #q{min-width:0}
-body.mob .fab{display:flex;position:absolute;right:12px;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:850;width:52px;height:52px;border-radius:50%;align-items:center;justify-content:center;background:var(--panel);color:var(--accent);border:1px solid var(--accent);box-shadow:0 3px 12px #000b;cursor:pointer;padding:0}
-body.mob .fab[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
-body.mob .route{width:calc(100vw - 88px)}
+@media (max-width:700px){ /* CSS, not body.mob: applies from the first paint, before the script has loaded its data */
+body #addBtn,body #hereBtn .lbl{display:none}
+/* controls still in their desktop place until applyLayout moves them into the sheet: hidden, no flash of the old bar */
+body>.sels,.tools>#chips,body>#placeTypes,body>#missTypes,body>#questBar,.wrap>.legend{display:none!important}
+body #filtBtn{display:inline-block;flex:none}
+body .tools:not(.sub){flex-wrap:nowrap}
+body #q{min-width:0}
+body .fab{display:flex;position:absolute;right:12px;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:850;width:52px;height:52px;border-radius:50%;align-items:center;justify-content:center;background:var(--panel);color:var(--accent);border:1px solid var(--accent);box-shadow:0 3px 12px #000b;cursor:pointer;padding:0}
+body .fab[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
+body .route{width:calc(100vw - 88px)}
+}
 .ctlbtn{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:860;box-shadow:0 2px 10px #000b;background:#0b0a0ae6;border-color:var(--gold-dim);color:var(--gold-2)}
 body.imm .top,body.imm .tools,body.imm .route,body.imm .fab,body.imm .hint{display:none!important}
 .fshade{position:fixed;inset:0;background:#0008;z-index:1090}
