@@ -18,7 +18,7 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
-- [ ] **Mapa en el móvil más despejado** (`tl-v258`, 2026-12-21, opciones 1+3). Abre el mapa en el móvil. **Mira**: arriba
+- [x] **Mapa en el móvil más despejado** ✓ 2026-12-21 (Rob: «me encanta») (`tl-v258`, 2026-12-21, opciones 1+3). Abre el mapa en el móvil. **Mira**: arriba
   solo quedan la búsqueda, «Filtros (n)» y 📍. «Filtros» abre una hoja desde abajo con región, estado, tipo de jefe, capas,
   tipos de objeto, el selector de misión y la leyenda; se cierra con «Listo» o tocando fuera. El + redondo abajo a la
   derecha añade marcador (toca el mapa después). Al arrastrar o pellizcar el mapa se esconden la cabecera, la barra y la
@@ -616,7 +616,7 @@ qué falló (eso abre el arreglo).
    «▾ Mostrar controles». The advisor's route panel was already foldable; it hides too while the controls are hidden.
    Desktop unchanged. tl-v263: markers stack by map position (Leaflet's fractional zoom-animation z-index flickered), centred
    + icon. tl-v265: funnel icon with a badge; the sheet is sectioned (Region and Show as segmented buttons driving the hidden
-   selects, layer switch rows each followed by its own options, legend in a <details>). Status: shipped, pending Rob's check.
+   selects, layer switch rows each followed by its own options, legend in a <details>). Status: done, tested by Rob 21 Dec.
 
 ## Public beta: legal review and plan (1 Nov 2026)
 
