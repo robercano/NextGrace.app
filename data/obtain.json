@@ -32508,6 +32508,963 @@
    ],
    "status": "draft",
    "date": "2026-12-21"
+  },
+  "1075749827": {
+   "n": "Igon's Furled Finger",
+   "en": [
+    "Follow Igon's quest (Gravesite Plain, then Jagged Peak) and do not kill him: he gives it to you.",
+    "It lets you summon him for the fight against Bayle the Dread."
+   ],
+   "es": [
+    "Sigue la misión de Igon (Gravesite Plain y después Jagged Peak) sin matarlo: te lo da.",
+    "Sirve para invocarlo en el combate contra Bayle the Dread."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749828": {
+   "n": "Well Depths Key",
+   "en": [
+    "Belurat, Tower Settlement: go up to the rooftops guarded by Gravebirds.",
+    "From the southeast corner of the northernmost roof, drop onto a hanging cloth.",
+    "Follow it to a covered bridge, which leads to a room with two enemies: the key is there."
+   ],
+   "es": [
+    "Belurat, Tower Settlement: sube a los tejados que vigilan los Gravebirds.",
+    "Desde la esquina sureste del tejado más al norte, déjate caer sobre una tela colgada.",
+    "Síguela hasta un puente cubierto que lleva a una sala con dos enemigos: la llave está allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749832": {
+   "n": "Hole-Laden Necklace",
+   "en": [
+    "Talk to Count Ymir (Cathedral of Manus Metyr) and follow his quest: he gives it to you."
+   ],
+   "es": [
+    "Habla con Count Ymir (Cathedral of Manus Metyr) y sigue su misión: te lo da."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749835": {
+   "n": "Heart of Bayle",
+   "en": [
+    "Jagged Peak: defeat Bayle the Dread at the top.",
+    "He drops it."
+   ],
+   "es": [
+    "Jagged Peak: derrota a Bayle the Dread en la cima.",
+    "Lo suelta."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749836": {
+   "n": "New Cross Map",
+   "en": [
+    "Follow Hornsent's quest: he gives it to you."
+   ],
+   "es": [
+    "Sigue la misión de Hornsent: te lo da."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749838": {
+   "n": "Secret Rite Scroll",
+   "en": [
+    "Shadow Keep: travel to the Storehouse, Fourth Floor grace.",
+    "Go outside and take the stairs on your left; watch out for the Fire Knight on the second flight.",
+    "Before you reach the Giant Bats, take the staircase on your left down.",
+    "Go through the doorway: the scroll is on a table near the ledge, on your right."
+   ],
+   "es": [
+    "Shadow Keep: viaja a la gracia Storehouse, Fourth Floor.",
+    "Sal y sube las escaleras de tu izquierda; cuidado con el Fire Knight del segundo tramo.",
+    "Antes de llegar a los Giant Bats, baja por la escalera de tu izquierda.",
+    "Cruza la puerta: el pergamino está en una mesa junto al borde, a tu derecha."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749843": {
+   "n": "Black Syrup",
+   "en": [
+    "Meet Thiollier at the Pillar Path Cross grace.",
+    "Then talk to Moore: he gives it to you."
+   ],
+   "es": [
+    "Conoce a Thiollier en la gracia Pillar Path Cross.",
+    "Después habla con Moore: te lo da."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749845": {
+   "n": "Messmer's Kindling",
+   "en": [
+    "Shadow Keep: defeat Messmer the Impaler at the top of the keep.",
+    "He drops it."
+   ],
+   "es": [
+    "Shadow Keep: derrota a Messmer the Impaler en lo alto del castillo.",
+    "Lo suelta."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749860": {
+   "n": "Prayer Room Key",
+   "en": [
+    "Scadu Altus: Fire Knight Queelign invades you a second time at the Church of the Crusade.",
+    "Defeat him there: he drops the key."
+   ],
+   "es": [
+    "Scadu Altus: Fire Knight Queelign te invade por segunda vez en la Church of the Crusade.",
+    "Derrótalo allí: suelta la llave."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075750726": {
+   "n": "Herbalist's Bell Bearing",
+   "en": [
+    "Gravesite Plain, Pillar Path: go to the channel that runs south to the Dragon's Pit, where the Ancient Dragon-Man can invade.",
+    "Look for a pot hanging from a rope on the rock wall on the west side of the channel.",
+    "Break it with a ranged attack (arrow, bolt, throwing knife or sorcery): the bell bearing falls and you can pick it up.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Gravesite Plain, Pillar Path: ve al cauce que baja hacia el sur hasta el Dragon's Pit, donde puede invadirte el Ancient Dragon-Man.",
+    "Busca una tinaja colgada de una cuerda en la pared de roca del lado oeste del cauce.",
+    "Rómpela con un ataque a distancia (flecha, virote, cuchillo arrojadizo o hechizo): la campana cae y puedes recogerla.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075750727": {
+   "n": "Mushroom-Seller's Bell Bearing [1]",
+   "en": [
+    "Gravesite Plain, Ellac River: go to the entrance of Rivermouth Cave.",
+    "Look for a pot hanging from a rope on the rock wall facing the cliffs west of the cave entrance.",
+    "Break it with a ranged attack (arrow, bolt, throwing knife or sorcery): the bell bearing falls and you can pick it up.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Gravesite Plain, Ellac River: ve a la entrada de Rivermouth Cave.",
+    "Busca una tinaja colgada de una cuerda en la pared de roca frente a los acantilados al oeste de la entrada de la cueva.",
+    "Rómpela con un ataque a distancia (flecha, virote, cuchillo arrojadizo o hechizo): la campana cae y puedes recogerla.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075750728": {
+   "n": "Mushroom-Seller's Bell Bearing [2]",
+   "en": [
+    "Gravesite Plain: travel to the Ellac River Downstream grace and head southeast, down the waterfall.",
+    "Look for a pot hanging from a rope from a stalactite on the way down.",
+    "Break it with a ranged attack (arrow, bolt, throwing knife or sorcery): the bell bearing falls and you can pick it up.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Gravesite Plain: viaja a la gracia Ellac River Downstream y ve al sureste, bajando la cascada.",
+    "Busca una tinaja colgada de una cuerda de una estalactita durante la bajada.",
+    "Rómpela con un ataque a distancia (flecha, virote, cuchillo arrojadizo o hechizo): la campana cae y puedes recogerla.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075750729": {
+   "n": "Greasemonger's Bell Bearing",
+   "en": [
+    "Scadu Altus: follow the road between the Bridge Leading to Village grace and the Church District Highroad grace.",
+    "Look for a pot hanging from a rope on the rock wall west of the road, below a ledge with a pack of wolves.",
+    "Break it with a ranged attack (arrow, bolt, throwing knife or sorcery): the bell bearing falls and you can pick it up.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Scadu Altus: sigue el camino entre la gracia Bridge Leading to Village y la gracia Church District Highroad.",
+    "Busca una tinaja colgada de una cuerda en la pared de roca al oeste del camino, bajo una cornisa con una manada de lobos.",
+    "Rómpela con un ataque a distancia (flecha, virote, cuchillo arrojadizo o hechizo): la campana cae y puedes recogerla.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075750730": {
+   "n": "Moldmonger's Bell Bearing",
+   "en": [
+    "Scadu Altus: travel to the Recluses' River Downstream grace.",
+    "Look for a pot hanging from a rope on the rock wall directly east of the grace.",
+    "Break it with a ranged attack (arrow, bolt, throwing knife or sorcery): the bell bearing falls and you can pick it up.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Scadu Altus: viaja a la gracia Recluses' River Downstream.",
+    "Busca una tinaja colgada de una cuerda en la pared de roca justo al este de la gracia.",
+    "Rómpela con un ataque a distancia (flecha, virote, cuchillo arrojadizo o hechizo): la campana cae y puedes recogerla.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075750731": {
+   "n": "Igon's Bell Bearing",
+   "en": [
+    "Igon drops it if you kill him (Gravesite Plain or Jagged Peak), or you get it by completing his quest.",
+    "Killing him at the Gravesite Plain loses you Igon's Furled Finger and his help against Bayle the Dread.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Igon la suelta si lo matas (Gravesite Plain o Jagged Peak), o la consigues completando su misión.",
+    "Si lo matas en Gravesite Plain pierdes Igon's Furled Finger y su ayuda contra Bayle the Dread.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075750732": {
+   "n": "Spellmachinist's Bell Bearing",
+   "en": [
+    "Scadu Altus: go to the cliffs southeast of Shaman Village.",
+    "Climb down them onto Rabbath's Rise from above.",
+    "It is in a secret chamber in the tower over the study.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Scadu Altus: ve a los acantilados al sureste de Shaman Village.",
+    "Desciende por ellos hasta Rabbath's Rise desde arriba.",
+    "Está en una cámara secreta de la torre, encima del estudio.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075750733": {
+   "n": "String-Seller's Bell Bearing",
+   "en": [
+    "Gravesite Plain: travel to the Cliffroad Terminus grace.",
+    "Look for a pot hanging from a rope southwest of the grace, on the west side of the rocky hill where Prospect Town stands.",
+    "Break it with a ranged attack (arrow, bolt, throwing knife or sorcery): the bell bearing falls and you can pick it up.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Gravesite Plain: viaja a la gracia Cliffroad Terminus.",
+    "Busca una tinaja colgada de una cuerda al suroeste de la gracia, en el lado oeste del cerro rocoso donde está Prospect Town.",
+    "Rómpela con un ataque a distancia (flecha, virote, cuchillo arrojadizo o hechizo): la campana cae y puedes recogerla.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751125": {
+   "n": "Forager Brood Cookbook [6]",
+   "en": [
+    "Scadu Altus: travel to the Church District Highroad grace. Southwest of the tunnel that leads to the Shadow Keep, Church District, climb the slope to a forager brood by the walls of the keep.",
+    "Talk to it: it gives you the cookbook."
+   ],
+   "es": [
+    "Scadu Altus: viaja a la gracia Church District Highroad. Al suroeste del túnel que lleva a Shadow Keep, Church District, sube la cuesta hasta un forager brood junto a las murallas.",
+    "Habla con él: te da el recetario."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751126": {
+   "n": "Forager Brood Cookbook [1]",
+   "en": [
+    "Scadu Altus: go to the cliffs northwest of the Ruined Forge of Starfall Past, by the walls of Castle Ensis: a forager brood is there.",
+    "Talk to it: it gives you the cookbook."
+   ],
+   "es": [
+    "Scadu Altus: ve a los acantilados al noroeste de la Ruined Forge of Starfall Past, junto a las murallas de Castle Ensis: allí hay un forager brood.",
+    "Habla con él: te da el recetario."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751127": {
+   "n": "Forager Brood Cookbook [2]",
+   "en": [
+    "Gravesite Plain: go to the small hill by the cliffs east of Prospect Town: a forager brood is there.",
+    "Talk to it: it gives you the cookbook."
+   ],
+   "es": [
+    "Gravesite Plain: ve a la colina pequeña junto a los acantilados al este de Prospect Town: allí hay un forager brood.",
+    "Habla con él: te da el recetario."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751128": {
+   "n": "Forager Brood Cookbook [3]",
+   "en": [
+    "Gravesite Plain: from the Cerulean Coast grace head northeast, past the small wood with the lightning sheep, to the cliffs north of it: a forager brood is there.",
+    "Talk to it: it gives you the cookbook."
+   ],
+   "es": [
+    "Gravesite Plain: desde la gracia Cerulean Coast ve al noreste, pasado el bosquecillo de las ovejas del rayo, hasta los acantilados al norte: allí hay un forager brood.",
+    "Habla con él: te da el recetario."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751129": {
+   "n": "Forager Brood Cookbook [4]",
+   "en": [
+    "Scadu Altus: go to the cliffs north of the Church of the Crusade: a forager brood is shivering there.",
+    "Place a Warming Stone or a Sunwarmth Stone next to it and wait until it starts digging like the others.",
+    "Talk to it: it gives you the cookbook."
+   ],
+   "es": [
+    "Scadu Altus: ve a los acantilados al norte de la Church of the Crusade: allí tirita un forager brood.",
+    "Pon a su lado una Warming Stone o una Sunwarmth Stone y espera a que empiece a cavar como los demás.",
+    "Habla con él: te da el recetario."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751130": {
+   "n": "Forager Brood Cookbook [5]",
+   "en": [
+    "Scadu Altus: take the cave north of the Moorth Ruins to the poison swamp on the cliffs above the Castle Watering Hole: a forager brood is there.",
+    "Talk to it: it gives you the cookbook."
+   ],
+   "es": [
+    "Scadu Altus: entra en la cueva al norte de Moorth Ruins y llega al pantano venenoso de los acantilados sobre el Castle Watering Hole: allí hay un forager brood.",
+    "Habla con él: te da el recetario."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751131": {
+   "n": "Igon's Cookbook [2]",
+   "en": [
+    "Jagged Peak: travel to the Jagged Peak Mountainside grace.",
+    "Go to the end of the cliffs east of the grace: it is on a corpse there."
+   ],
+   "es": [
+    "Jagged Peak: viaja a la gracia Jagged Peak Mountainside.",
+    "Ve al final de los acantilados al este de la gracia: está en un cadáver allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751132": {
+   "n": "Finger-Weaver's Cookbook [2]",
+   "en": [
+    "Scadu Altus: go down into the Finger Ruins of Miyr, under the Cathedral of Manus Metyr.",
+    "It is on a corpse on the path to the hanging bell."
+   ],
+   "es": [
+    "Scadu Altus: baja a las Finger Ruins of Miyr, bajo la Cathedral of Manus Metyr.",
+    "Está en un cadáver en el camino a la campana colgada."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751133": {
+   "n": "Greater Potentate's Cookbook [1]",
+   "en": [
+    "Gravesite Plain: go to the Scorched Ruins.",
+    "In the eastern part of the ruins, a corpse sitting on some stone stairs holds it."
+   ],
+   "es": [
+    "Gravesite Plain: ve a Scorched Ruins.",
+    "En la parte este de las ruinas, un cadáver sentado en unas escaleras de piedra lo tiene."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751134": {
+   "n": "Greater Potentate's Cookbook [4]",
+   "en": [
+    "Scadu Altus: go to the lake around the Cathedral of Manus Metyr.",
+    "It is on a corpse on the eastern shore."
+   ],
+   "es": [
+    "Scadu Altus: ve al lago que rodea la Cathedral of Manus Metyr.",
+    "Está en un cadáver en la orilla este."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751135": {
+   "n": "Greater Potentate's Cookbook [5]",
+   "en": [
+    "Gravesite Plain: go to the wood with the herd of Lightning Sheep, southeast of Prospect Town.",
+    "It is on a corpse in the wood."
+   ],
+   "es": [
+    "Gravesite Plain: ve al bosque con el rebaño de Lightning Sheep, al sureste de Prospect Town.",
+    "Está en un cadáver en el bosque."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751136": {
+   "n": "Greater Potentate's Cookbook [12]",
+   "en": [
+    "Gravesite Plain: travel to the Ellac River Cave grace and head south, past the first waterfall downstream.",
+    "It is on a corpse on one of the stone pillars."
+   ],
+   "es": [
+    "Gravesite Plain: viaja a la gracia Ellac River Cave y ve al sur, pasada la primera cascada río abajo.",
+    "Está en un cadáver sobre una de las columnas de piedra."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751137": {
+   "n": "Greater Potentate's Cookbook [7]",
+   "en": [
+    "Gravesite Plain: follow the road to the Elder's Hovel along the poison swamp.",
+    "A seated corpse by the swamp holds it; a Miranda Blossom and some Miranda Sprouts are nearby."
+   ],
+   "es": [
+    "Gravesite Plain: sigue el camino al Elder's Hovel junto al pantano venenoso.",
+    "Un cadáver sentado junto al pantano lo tiene; cerca hay una Miranda Blossom y unas Miranda Sprouts."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751138": {
+   "n": "Greater Potentate's Cookbook [9]",
+   "en": [
+    "Ancient Ruins of Rauh, west half: cross the indoor scarlet rot swamp and go past its northeastern part.",
+    "On the large stone balcony that overlooks the invisible bridge to the Altar of Light, a corpse sits by the wall with it."
+   ],
+   "es": [
+    "Ancient Ruins of Rauh, mitad oeste: cruza el pantano de podredumbre escarlata interior y sigue más allá de su parte noreste.",
+    "En el gran balcón de piedra que da al puente invisible del Altar of Light, un cadáver sentado junto a la pared lo tiene."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751139": {
+   "n": "Greater Potentate's Cookbook [10]",
+   "en": [
+    "Gravesite Plain: go to the northwestern corner of the Abandoned Ailing Village, at the foot of the cliffs.",
+    "It is on a corpse inside a ruined house there."
+   ],
+   "es": [
+    "Gravesite Plain: ve a la esquina noroeste de Abandoned Ailing Village, al pie de los acantilados.",
+    "Está en un cadáver dentro de una casa en ruinas allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751140": {
+   "n": "Greater Potentate's Cookbook [11]",
+   "en": [
+    "Gravesite Plain: go through Belurat Gaol to its second half.",
+    "It is on a corpse in the maze of jars."
+   ],
+   "es": [
+    "Gravesite Plain: recorre Belurat Gaol hasta su segunda mitad.",
+    "Está en un cadáver en el laberinto de tinajas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751141": {
+   "n": "Mad Craftsman's Cookbook [2]",
+   "en": [
+    "Abyssal Woods: go to the hill east of the channel that leads to Midra's Manse.",
+    "It is on a corpse next to a giant tree."
+   ],
+   "es": [
+    "Abyssal Woods: ve a la colina al este del cauce que lleva a Midra's Manse.",
+    "Está en un cadáver junto a un árbol gigante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751142": {
+   "n": "Greater Potentate's Cookbook [8]",
+   "en": [
+    "Rauh Base, Scorpion River: travel to the Ravine North grace and head west, north of the entrance to the Scorpion River Catacombs.",
+    "It is on a corpse on top of a large pile of dung."
+   ],
+   "es": [
+    "Rauh Base, Scorpion River: viaja a la gracia Ravine North y ve al oeste, al norte de la entrada de Scorpion River Catacombs.",
+    "Está en un cadáver encima de un gran montón de excrementos."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751143": {
+   "n": "Greater Potentate's Cookbook [3]",
+   "en": [
+    "Scadu Altus: go to the Fog Rift Fort.",
+    "Cross the wooden bridge west of the fort: it is on a corpse by a small cliff edge."
+   ],
+   "es": [
+    "Scadu Altus: ve a Fog Rift Fort.",
+    "Cruza el puente de madera al oeste del fuerte: está en un cadáver junto a un pequeño borde de acantilado."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751144": {
+   "n": "Greater Potentate's Cookbook [13]",
+   "en": [
+    "Gravesite Plain: go into the Ruined Forge Lava Intake, to the room with the giant stove and hanging chains.",
+    "On the lower floor, in the corner right under the room's entrance, a corpse holds it."
+   ],
+   "es": [
+    "Gravesite Plain: entra en Ruined Forge Lava Intake, en la sala de la estufa gigante y las cadenas colgando.",
+    "En el piso de abajo, en la esquina justo debajo de la entrada de la sala, un cadáver lo tiene."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751145": {
+   "n": "Greater Potentate's Cookbook [14]",
+   "en": [
+    "Charo's Hidden Grave: travel to the grace of the same name and head west along the southern cliffs.",
+    "It is on a corpse lying on a wooden platform half sunk in the pond."
+   ],
+   "es": [
+    "Charo's Hidden Grave: viaja a la gracia del mismo nombre y ve al oeste siguiendo los acantilados del sur.",
+    "Está en un cadáver tumbado en una plataforma de madera medio hundida en el estanque."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751146": {
+   "n": "Greater Potentate's Cookbook [6]",
+   "en": [
+    "Foot of the Jagged Peak: go to the base of the first spiritspring up to the Jagged Peak.",
+    "North of it, a corpse sits by the cliffs with it, guarded by Skeletal Beastmen."
+   ],
+   "es": [
+    "Foot of the Jagged Peak: ve a la base del primer spiritspring que sube al Jagged Peak.",
+    "Al norte, un cadáver sentado junto a los acantilados lo tiene, guardado por Skeletal Beastmen."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751147": {
+   "n": "Greater Potentate's Cookbook [2]",
+   "en": [
+    "Gravesite Plain: go to the Run-Down Traveler's Rest.",
+    "A corpse sitting against a wall inside the shack holds it."
+   ],
+   "es": [
+    "Gravesite Plain: ve al Run-Down Traveler's Rest.",
+    "Un cadáver sentado contra una pared dentro de la choza lo tiene."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751148": {
+   "n": "Ancient Dragon Knight's Cookbook [1]",
+   "en": [
+    "Gravesite Plain: go into the Fog Rift Catacombs.",
+    "Go past the hall with the arched stone bridge watched by a Catacomb Conjurer, then the two-storey room with a Bigmouth Imp on a ledge.",
+    "Take the hall on the right of that room: two imps guard it, and the cookbook is on a corpse at its end."
+   ],
+   "es": [
+    "Gravesite Plain: entra en Fog Rift Catacombs.",
+    "Pasa la sala del puente de piedra en arco que vigila un Catacomb Conjurer y después la sala de dos pisos con un Bigmouth Imp en una cornisa.",
+    "Coge el pasillo a la derecha de esa sala: lo guardan dos diablillos y el recetario está en un cadáver al final."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751149": {
+   "n": "Mad Craftsman's Cookbook [1]",
+   "en": [
+    "Abyssal Woods: travel to the Divided Falls grace and head southwest.",
+    "Further south, a gentle slope by the rock wall leads up to a cliff over the swampy water: it is on a corpse there."
+   ],
+   "es": [
+    "Abyssal Woods: viaja a la gracia Divided Falls y ve al suroeste.",
+    "Más al sur, una cuesta suave junto a la pared de roca sube a un acantilado sobre el agua pantanosa: está en un cadáver allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751150": {
+   "n": "St. Trina Disciple's Cookbook [1]",
+   "en": [
+    "Cerulean Coast: travel to the Cerulean Coast Cross grace.",
+    "Climb the rocky hill north of it: it is on a corpse next to a tree."
+   ],
+   "es": [
+    "Cerulean Coast: viaja a la gracia Cerulean Coast Cross.",
+    "Sube al cerro rocoso al norte: está en un cadáver junto a un árbol."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751151": {
+   "n": "Fire Knight's Cookbook [1]",
+   "en": [
+    "Gravesite Plain: travel to the Moorth Ruins grace.",
+    "Cross the road just west of it to a small military camp: it is on a corpse in a tent."
+   ],
+   "es": [
+    "Gravesite Plain: viaja a la gracia Moorth Ruins.",
+    "Cruza el camino justo al oeste hasta un pequeño campamento militar: está en un cadáver en una tienda."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751152": {
+   "n": "Ancient Dragon Knight's Cookbook [2]",
+   "en": [
+    "Rauh Base: go into the Scorpion River Catacombs.",
+    "Go on to the hallway patrolled by a pair of moving basilisk eyes, with an open room in the middle with two crossing stone bridges over a pit.",
+    "A hall nearby, guarded by two imps (the eyes pass by too), holds a treasure chest with the cookbook."
+   ],
+   "es": [
+    "Rauh Base: entra en Scorpion River Catacombs.",
+    "Sigue hasta el pasillo que patrullan un par de ojos de basilisco móviles, con una sala abierta en medio con dos puentes de piedra cruzados sobre un abismo.",
+    "Una sala cercana, guardada por dos diablillos (los ojos también pasan por ella), tiene un cofre con el recetario."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751153": {
+   "n": "Loyal Knight's Cookbook",
+   "en": [
+    "Castle Ensis: go to the building with the Castle Ensis Checkpoint grace (Miquella's Cross is on its roof).",
+    "A chest inside holds it."
+   ],
+   "es": [
+    "Castle Ensis: ve al edificio de la gracia Castle Ensis Checkpoint (con la Miquella's Cross en el tejado).",
+    "Un cofre dentro lo tiene."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751154": {
+   "n": "Battlefield Priest's Cookbook [1]",
+   "en": [
+    "Shadow Keep, Church District: go into the church in the northernmost corner.",
+    "It is on a corpse on a balcony above the entrance to the Tree-Worship Passage."
+   ],
+   "es": [
+    "Shadow Keep, Church District: entra en la iglesia de la esquina más al norte.",
+    "Está en un cadáver en un balcón sobre la entrada del Tree-Worship Passage."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751155": {
+   "n": "Igon's Cookbook [1]",
+   "en": [
+    "Foot of the Jagged Peak: go to the Grand Altar of Dragon Communion.",
+    "Enter the ruined tower north of it: it is on a corpse inside."
+   ],
+   "es": [
+    "Foot of the Jagged Peak: ve al Grand Altar of Dragon Communion.",
+    "Entra en la torre en ruinas al norte: está en un cadáver dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751156": {
+   "n": "Battlefield Priest's Cookbook [2]",
+   "en": [
+    "Scadu Altus: go to the Fort of Reprimand.",
+    "Past Black Knight Edredd, take the stairs and the ladder up to the rooftops.",
+    "Climb a second ladder to the top of the southernmost tower: a treasure chest there holds it."
+   ],
+   "es": [
+    "Scadu Altus: ve a Fort of Reprimand.",
+    "Pasado Black Knight Edredd, sube por las escaleras y la escalera de mano hasta los tejados.",
+    "Sube una segunda escalera de mano a lo alto de la torre más al sur: un cofre allí lo tiene."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751157": {
+   "n": "Forager Brood Cookbook [7]",
+   "en": [
+    "Help the shivering forager brood north of the Church of the Crusade (Forager Brood Cookbook [4]).",
+    "Then talk to Moore at the Main Gate Cross grace: he gives it to you."
+   ],
+   "es": [
+    "Ayuda al forager brood que tirita al norte de la Church of the Crusade (Forager Brood Cookbook [4]).",
+    "Después habla con Moore en la gracia Main Gate Cross: te lo da."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751158": {
+   "n": "St. Trina Disciple's Cookbook [3]",
+   "en": [
+    "Stone Coffin Fissure: go down to the Garden of Deep Purple.",
+    "It lies by a cave wall next to St. Trina."
+   ],
+   "es": [
+    "Stone Coffin Fissure: baja al Garden of Deep Purple.",
+    "Está junto a una pared de la cueva, al lado de St. Trina."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751159": {
+   "n": "Grave Keeper's Cookbook [2]",
+   "en": [
+    "Charo's Hidden Grave: go to the southeastern entrance of the area.",
+    "It is on a corpse by the water."
+   ],
+   "es": [
+    "Charo's Hidden Grave: ve a la entrada sureste de la zona.",
+    "Está en un cadáver junto al agua."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751160": {
+   "n": "Antiquity Scholar's Cookbook [2]",
+   "en": [
+    "Ancient Ruins of Rauh, east half: travel to the Viaduct Minor Tower grace and follow the cliffs north of it westward.",
+    "It is on a corpse in front of a statue on the northern side of the ruins."
+   ],
+   "es": [
+    "Ancient Ruins of Rauh, mitad este: viaja a la gracia Viaduct Minor Tower y sigue hacia el oeste los acantilados al norte.",
+    "Está en un cadáver delante de una estatua en el lado norte de las ruinas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751161": {
+   "n": "Tibia's Cookbook",
+   "en": [
+    "Charo's Hidden Grave: find the Tibia Mariner rowing through the middle of the area.",
+    "Defeat it: it drops the cookbook."
+   ],
+   "es": [
+    "Charo's Hidden Grave: busca al Tibia Mariner que rema por el centro de la zona.",
+    "Derrótalo: suelta el recetario."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751162": {
+   "n": "Mad Craftsman's Cookbook [3]",
+   "en": [
+    "Abyssal Woods, Midra's Manse: go to the eastern half of the manse, second floor.",
+    "It is on a corpse in a dark room full of rats."
+   ],
+   "es": [
+    "Abyssal Woods, Midra's Manse: ve a la mitad este de la mansión, segundo piso.",
+    "Está en un cadáver en una sala oscura llena de ratas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751163": {
+   "n": "Battlefield Priest's Cookbook [3]",
+   "en": [
+    "Scadu Altus: go to the military camp just southwest of the Shadow Keep Main Gate.",
+    "It is on a corpse in a tent on the northern edge of the camp."
+   ],
+   "es": [
+    "Scadu Altus: ve al campamento militar justo al suroeste de la Shadow Keep Main Gate.",
+    "Está en un cadáver en una tienda del borde norte del campamento."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751164": {
+   "n": "Fire Knight's Cookbook [2]",
+   "en": [
+    "Gravesite Plain: go to the Castle Front military camp, northwest of the Ellac Greatbridge.",
+    "It is on a corpse in a tent."
+   ],
+   "es": [
+    "Gravesite Plain: ve al campamento militar de Castle Front, al noroeste del Ellac Greatbridge.",
+    "Está en un cadáver en una tienda."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751165": {
+   "n": "Antiquity Scholar's Cookbook [1]",
+   "en": [
+    "Rauh Base: travel to the Temple Town Ruins grace and go north to a cave in the eastern rock walls.",
+    "A Shadow Undead carrying a pot is in the cave: kill it and it drops the cookbook."
+   ],
+   "es": [
+    "Rauh Base: viaja a la gracia Temple Town Ruins y ve al norte hasta una cueva en las paredes de roca del este.",
+    "En la cueva hay un Shadow Undead que lleva una tinaja: mátalo y suelta el recetario."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751166": {
+   "n": "Finger-Weaver's Cookbook [1]",
+   "en": [
+    "Cerulean Coast: go to the Finger Ruins of Rhia and climb the slope in their southwest corner to the Finger-Weaver's Hovel.",
+    "It is on a corpse inside the hovel."
+   ],
+   "es": [
+    "Cerulean Coast: ve a las Finger Ruins of Rhia y sube la cuesta de su esquina suroeste hasta el Finger-Weaver's Hovel.",
+    "Está en un cadáver dentro de la choza."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751167": {
+   "n": "Battlefield Priest's Cookbook [4]",
+   "en": [
+    "Shadow Keep: travel to the Storehouse, First Floor grace.",
+    "Take the lift northwest of the grace down.",
+    "West of the Specimen Storehouse, hit the wall to reveal an illusory wall: the cookbook is on a corpse behind it."
+   ],
+   "es": [
+    "Shadow Keep: viaja a la gracia Storehouse, First Floor.",
+    "Baja en el ascensor al noroeste de la gracia.",
+    "Al oeste del Specimen Storehouse, golpea la pared para descubrir un muro ilusorio: el recetario está en un cadáver detrás."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751168": {
+   "n": "Grave Keeper's Cookbook [1]",
+   "en": [
+    "Cerulean Coast: travel to the Cerulean Coast West grace and head southeast.",
+    "It is on a corpse behind a tree facing the southern water."
+   ],
+   "es": [
+    "Cerulean Coast: viaja a la gracia Cerulean Coast West y ve al sureste.",
+    "Está en un cadáver detrás de un árbol, mirando al agua del sur."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075751169": {
+   "n": "St. Trina Disciple's Cookbook [2]",
+   "en": [
+    "Cerulean Coast: go to the cliff east of The Fissure.",
+    "A corpse sitting by the cliff, overlooking the rocky water, holds it."
+   ],
+   "es": [
+    "Cerulean Coast: ve al acantilado al este de The Fissure.",
+    "Un cadáver sentado junto al acantilado, mirando al agua entre rocas, lo tiene."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075752824": {
+   "n": "Viridian Hidden Tear",
+   "en": [
+    "Gravesite Plain: travel to the Ellac River Downstream grace and head south on the path to the Cerulean Coast.",
+    "Defeat the Furnace Golem there: it drops this tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Gravesite Plain: viaja a la gracia Ellac River Downstream y ve al sur por el camino a Cerulean Coast.",
+    "Derrota al Furnace Golem de allí: suelta esta lágrima.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075752834": {
+   "n": "Crimsonburst Dried Tear",
+   "en": [
+    "Scadu Altus: go to the Messmer Soldier camp just outside the Shadow Keep, in the north of Scadu Altus.",
+    "Defeat the Furnace Golem there: it drops this tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Scadu Altus: ve al campamento de Messmer Soldiers justo fuera del Shadow Keep, al norte de Scadu Altus.",
+    "Derrota al Furnace Golem de allí: suelta esta lágrima.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075752844": {
+   "n": "Crimson-Sapping Cracked Tear",
+   "en": [
+    "Find the Furnace Golem in the Ancient Ruins of Rauh.",
+    "Defeat the Furnace Golem there: it drops this tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Busca el Furnace Golem de las Ancient Ruins of Rauh.",
+    "Derrota al Furnace Golem de allí: suelta esta lágrima.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075752854": {
+   "n": "Cerulean-Sapping Cracked Tear",
+   "en": [
+    "Scadu Altus: travel to the Bridge Leading to Village grace and head northwest.",
+    "Defeat the Furnace Golem there: it drops this tear.",
+    "Its legs are armoured: throw Hefty Fire Pots or Hefty Furnace Pots into the basket on its head.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Scadu Altus: viaja a la gracia Bridge Leading to Village y ve al noroeste.",
+    "Derrota al Furnace Golem de allí: suelta esta lágrima.",
+    "Tiene las piernas blindadas: lanza Hefty Fire Pots o Hefty Furnace Pots a la cesta de su cabeza.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075752864": {
+   "n": "Oil-Soaked Tear",
+   "en": [
+    "Scadu Altus: travel to the Castle Watering Hole grace; the Furnace Golem walks in the water nearby.",
+    "Defeat the Furnace Golem there: it drops this tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Scadu Altus: viaja a la gracia Castle Watering Hole; el Furnace Golem anda por el agua cercana.",
+    "Derrota al Furnace Golem de allí: suelta esta lágrima.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075752874": {
+   "n": "Bloodsucking Cracked Tear",
+   "en": [
+    "Scadu Altus: go to the Ruins of Unte; a Furnace Golem blocks the entrance.",
+    "Defeat the Furnace Golem there: it drops this tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Scadu Altus: ve a Ruins of Unte; un Furnace Golem bloquea la entrada.",
+    "Derrota al Furnace Golem de allí: suelta esta lágrima.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075752884": {
+   "n": "Glovewort Crystal Tear",
+   "en": [
+    "Charo's Hidden Grave: go to the western cliffs.",
+    "Defeat the Furnace Golem there: it drops this tear.",
+    "Its legs are armoured: throw Hefty Fire Pots or Hefty Furnace Pots into the basket on its head.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Charo's Hidden Grave: ve a los acantilados del oeste.",
+    "Derrota al Furnace Golem de allí: suelta esta lágrima.",
+    "Tiene las piernas blindadas: lanza Hefty Fire Pots o Hefty Furnace Pots a la cesta de su cabeza.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
   }
  }
 }
