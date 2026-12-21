@@ -17,6 +17,7 @@ tu prueba añade aquí una línea con la versión, qué abrir y qué mirar. Al p
 qué falló (eso abre el arreglo).
 
 ### Prioridad alta
+- [ ] **Tick verde de conseguido en los objetos del mapa** (`tl-v266`, 2026-12-21, lo pediste). En el mapa, capa de objetos, abre el popup de un sitio con algo que ya tienes. **Mira**: «✓ conseguido» sale en verde (antes gris), y los marcados a mano («✓ marcado a mano») también en verde.
 
 - [x] **Mapa en el móvil más despejado** ✓ 2026-12-21 (Rob: «me encanta») (`tl-v258`, 2026-12-21, opciones 1+3). Abre el mapa en el móvil. **Mira**: arriba
   solo quedan la búsqueda, «Filtros (n)» y 📍. «Filtros» abre una hoja desde abajo con región, estado, tipo de jefe, capas,

@@ -76,6 +76,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 .popup .m{color:var(--muted);font-size:.85rem}
 .popup ul{margin:6px 0 0;padding-left:18px}
 .popup li.have{color:var(--muted);text-decoration:line-through}
+.popup .got{color:var(--ok);font-weight:600}.popup .chip[data-mark^="item|"][aria-pressed=true]{background:#7fb06914;color:var(--ok);border-color:var(--ok)} /* obtained items: green tick */
 .sheet{position:fixed;inset:auto 0 0 0;background:#121110;border-top:1px solid var(--accent);padding:12px max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:1100;display:flex;flex-direction:column;gap:8px;box-shadow:0 -6px 24px #000a;max-height:70vh;overflow:auto}
 .sheet h3{margin:0;font-family:var(--display);font-size:1rem}
 .sheet .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -527,7 +528,7 @@ body.imm .top,body.imm .tools,body.imm .route,body.imm .fab,body.imm .hint{displ
     const markBtn = (it, on) => `<button class="chip" data-mark="item|${it.id}" aria-pressed="${on}" style="font-size:.72rem;padding:1px 7px" title="${T("Marcar a mano que ya lo tienes (si el save no lo refleja)")}">✓ ${on ? T("marcado a mano") : T("marcar conseguido")}</button>`;
     // items this playthrough can no longer obtain (Pipeline: unobtainable.json + failed quests' rewards), by name → why
     const goneWhy = new Map(); if (CUR && CUR.gone) for (const [id, why] of (CUR.gone instanceof Map ? [...CUR.gone] : Array.isArray(CUR.gone) ? CUR.gone : [])) { const e = DB.items[id]; if (e) goneWhy.set(e.n, why || ""); }
-    const missLi = ({ it, done, man, gone }) => `<li>${wl(it.name)} ${done && !man ? `<span class="muted small">✓ ${T("conseguido")}</span>` : gone ? `<span class="small gone">✕ ${T("ya no se puede conseguir")}</span>` : markBtn(it, man)}${gone ? `<div class="m gone">${esc(T("Ya no se puede conseguir en esta partida."))}${goneWhy.get(it.name) ? " " + esc(goneWhy.get(it.name)) : ""}</div>` : it.loc && !done ? `<div class="m">${locHtml(it.loc)}</div>` : ""}</li>`;
+    const missLi = ({ it, done, man, gone }) => `<li>${wl(it.name)} ${done && !man ? `<span class="small got">✓ ${T("conseguido")}</span>` : gone ? `<span class="small gone">✕ ${T("ya no se puede conseguir")}</span>` : markBtn(it, man)}${gone ? `<div class="m gone">${esc(T("Ya no se puede conseguir en esta partida."))}${goneWhy.get(it.name) ? " " + esc(goneWhy.get(it.name)) : ""}</div>` : it.loc && !done ? `<div class="m">${locHtml(it.loc)}</div>` : ""}</li>`;
     const countTxt = list => { const x = list.filter(y => !y.done && y.gone).length, n = list.filter(y => !y.done).length - x, g = list.length - n - x;
       return [n ? T("{0} objeto{1} que te faltan", n, n > 1 ? "s" : "") : "", x ? T("{0} ya no se puede{1} conseguir", x, x > 1 ? "n" : "") : "", g ? T("{0} conseguido{1}", g, g > 1 ? "s" : "") : ""].filter(Boolean).join(" · "); };
     const itemMarker = (ll, list, title, note) => { const got = list.every(x => x.done), lost = !got && list.every(x => x.done || x.gone), cls = "miss" + (got ? " got" : lost ? " gone" : "");
