@@ -1,7 +1,7 @@
 /* spoilers.js — spoiler-free mode ("Sin spoilers", menu switch in src/shell.js; guide.html reads it too).
  *
  * When on, what the character has not discovered yet is hidden: pending bosses, graces, unique items and places far from where
- * the save has been, the future steps of NPC quests, and the lore summaries of the guide (behind a "Mostrar" button). What is
+ * the save has been, the future steps of NPC quests, and the gated paragraphs of the guide's lore summaries (sealed folds, data/lore.json `gates`). What is
  * already done always shows, and the counters and percentages stay as they are (numbers spoil nothing).
  *
  * "Discovered" is a fog of war over the map: everything within RADIUS map pixels (the 9645-px map of the Lands Between) of a grace

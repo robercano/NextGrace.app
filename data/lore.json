@@ -1,9 +1,11 @@
 {
-  "_doc": "Lore summaries of the guide (phase 5), written for Next Grace from the game's own texts and published under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). status: draft (only shown with ?draft=1, waiting for Rob's review) or ok (public). sources.items: items.json ids whose descriptions back the summary (linked from the page); sources.talk: TalkMsg ids of the dialogue lines used (kept for review, the lines are not published). Source packs: tools/game/lore_sources.py. Voice (Rob, 2026-12-21): written as a chronicle found inside the world, grave in tone; the text never mentions the game, the player, items or descriptions as sources.",
+  "_doc": "Lore summaries of the guide (phase 5), written for Next Grace from the game's own texts and published under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). status: draft (only shown with ?draft=1, waiting for Rob's review) or ok (public). sources.items: items.json ids whose descriptions back the summary (linked from the page); sources.talk: TalkMsg ids of the dialogue lines used (kept for review, the lines are not published). Source packs: tools/game/lore_sources.py. Voice (Rob, 2026-12-21): written as a chronicle found inside the world, grave in tone; the text never mentions the game, the player, items or descriptions as sources. Spoiler-free mode (Rob, 2026-12-21): gates = one entry per paragraph, null (readable from the start: the general description) or {\"boss\": [flags.json boss ids]} (readable once the character has beaten any of them; until then the paragraph waits in a sealed fold). met = same shape or null: until it holds the page says the character has not been met yet. Early paragraphs must not give away what the gated ones tell.",
   "entries": {
     "godrick": {
       "status": "draft",
       "title": { "es": "Godrick el Injertado", "en": "Godrick the Grafted" },
+      "met": {"boss": [9100, 9101]},
+      "gates": [null, null, null, {"boss": [9101]}],
       "body": {
         "es": [
           "En lo alto de los acantilados de Necrolimbo, donde la tormenta no descansa, se alza el Castillo de Velo Tormentoso, y en él reina Godrick, semidiós y portador de una esquirla. Cuando el Círculo de Elden se hizo pedazos, a sus manos fue a parar la Gran Runa que ocupaba el centro, el ancla que mantenía unidas a todas las demás.",
@@ -26,6 +28,8 @@
     "rennala": {
       "status": "draft",
       "title": { "es": "Rennala, Reina de la Luna Llena", "en": "Rennala, Queen of the Full Moon" },
+      "met": {"boss": [9118]},
+      "gates": [null, {"boss": [9118]}, {"boss": [9118]}, {"boss": [9190]}],
       "body": {
         "es": [
           "Rennala es reina de la casa real de Caria y señora de la Academia de Raya Lucaria, en Liurnia. No corre por sus venas sangre de dioses; lo que fue, lo ganó. Siendo niña halló la luna llena y su hechicería, y con ella hechizó a la academia entera. En su juventud fue una campeona, y a la batalla la seguían caballeros encantados y trolls ligados a ella por juramento.",
@@ -48,6 +52,8 @@
     "ranni": {
       "status": "draft",
       "title": { "es": "Ranni la Bruja", "en": "Ranni the Witch" },
+      "met": null,
+      "gates": [null, {"boss": [9130, 9108]}, {"boss": [9130, 9108]}, {"boss": [9108]}],
       "body": {
         "es": [
           "Ranni es hija de Rennala y Radagon, princesa de Caria y una de los tres Empíreos: los semidioses que los Dos Dedos señalaron como dignos de suceder a la reina Márika y ser el dios de la era venidera. Los otros dos son Miquella y Malenia.",
@@ -70,6 +76,8 @@
     "radahn": {
       "status": "draft",
       "title": { "es": "Radahn, Azote de las Estrellas", "en": "Starscourge Radahn" },
+      "met": {"boss": [9130]},
+      "gates": [null, null, null, {"boss": [9130]}],
       "body": {
         "es": [
           "Radahn es hijo de Rennala y Radagon y portador de una esquirla, y son muchos los que lo tienen por el más fuerte de los semidioses. De su padre heredó el cabello rojo, que llevaba con orgullo. Desde niño veneró a Godfrey, el primer Señor del Círculo, y al león que lo acompañaba; por eso son leones dorados su armadura, sus escudos y su yelmo.",
@@ -92,6 +100,8 @@
     "malenia": {
       "status": "draft",
       "title": { "es": "Malenia, Espada de Miquella", "en": "Malenia, Blade of Miquella" },
+      "met": {"boss": [9120]},
+      "gates": [null, null, {"boss": [9120]}, {"boss": [9120]}],
       "body": {
         "es": [
           "Malenia y Miquella son gemelos, hijos de la reina Márika y de Radagon. Ambos son Empíreos, llamados a la divinidad, y ambos nacieron malditos: Miquella, condenado a no dejar nunca de ser niño; Malenia, con la putrefacción roja dentro del cuerpo. Su Gran Runa debió ser la más sagrada de todas. Está medio podrida.",
@@ -114,6 +124,8 @@
     "morgott": {
       "status": "draft",
       "title": { "es": "Morgott, rey de los Augurios", "en": "Morgott, the Omen King" },
+      "met": {"boss": [9104]},
+      "gates": [null, null, {"boss": [9104]}, {"boss": [9104]}],
       "body": {
         "es": [
           "Morgott nació augurio, con la maldición de quienes vienen al mundo sin la Gracia, y nació también del linaje dorado. A los augurios se los sujetaba con grilletes de magia dorada, y para él y para su gemelo, Mohg, se forjaron unos hechos a su medida, con los que se los mantuvo en el más estricto confinamiento.",
@@ -136,6 +148,8 @@
     "godfrey": {
       "status": "draft",
       "title": { "es": "Godfrey, primer Señor del Círculo", "en": "Godfrey, First Elden Lord" },
+      "met": {"boss": [9105, 9107]},
+      "gates": [{"boss": [9107]}, null, null, {"boss": [9107]}],
       "body": {
         "es": [
           "Antes de llamarse Godfrey fue Hoarah Loux, caudillo de la Tierra Baldía, un guerrero feroz en quien el deseo de batalla no se apagaba nunca. Cuando juró sus votos de señor cargó a su espalda a Serosh, Señor de las Bestias, para que aplacara esa sed. Así nació Godfrey, primer Señor del Círculo, primer esposo de la reina Márika.",
@@ -158,19 +172,23 @@
     "mohg": {
       "status": "draft",
       "title": { "es": "Mohg, Señor de la Sangre", "en": "Mohg, Lord of Blood" },
+      "met": {"boss": [9112, 9125]},
+      "gates": [null, {"boss": [9112]}, null, {"boss": [9112]}, {"boss": [9143]}, {"boss": [9112]}],
       "body": {
         "es": [
           "Mohg es gemelo de Morgott: augurio como él, del linaje dorado como él, y como él sujeto con grilletes hechos a su medida y confinado bajo tierra. Por eso sus Grandes Runas se parecen. Pero donde Morgott rechazó la sangre maldita, Mohg la abrazó, y su runa está empapada en ella.",
           "Allí abajo, en las profundidades, se presentó ante la Madre Informe, un dios exterior que concede poder a la sangre maldita y que solo ansía heridas. Su sangre ardió en llamas, y Mohg quedó prendado para siempre de la profanación en la que había nacido. Su lanza sagrada no es solo un arma: es el instrumento con el que comulga con ella.",
           "Se hace llamar Señor de la Sangre y Corifeo, y prepara una dinastía que llevará su nombre, Mohgwyn. En las profundidades más tenebrosas, donde yace la tumba de una antigua civilización, levanta su palacio y su panteón sobre un pantano de sangre. Le sirven nobles que emergen de charcos de sangre para matar y para predicar el evangelio de la sangre maldita, y cirujanos de guerra a los que raptó; de estos, solo Varré supo domarla. Sus vestiduras son las de un jerarca. O quizá las de un lunático que delira.",
-          "Para su dinastía eligió a Miquella. Quiso hacer del joven Empíreo una deidad de pleno derecho, ser su consorte y coronarse monarca. Empapó de sangre su crisálida y aguardó su despertar, pero Miquella jamás respondió. Ansbach, que sirvió a Mohg como caballero de sangre pura, lo cuenta de otro modo: que su señor estaba hechizado, que Miquella se valió de él para alcanzar el Reino de las Sombras, y que ni muerto lo deja en paz, pues quiere su cadáver vacío como recipiente para su rey consorte.",
+          "Para su dinastía eligió a Miquella. Quiso hacer del joven Empíreo una deidad de pleno derecho, ser su consorte y coronarse monarca. Empapó de sangre su crisálida y aguardó su despertar, pero Miquella jamás respondió.",
+          "Ansbach, que sirvió a Mohg como caballero de sangre pura, lo cuenta de otro modo: que su señor estaba hechizado, que Miquella se valió de él para alcanzar el Reino de las Sombras, y que ni muerto lo deja en paz, pues quiere su cadáver vacío como recipiente para su rey consorte.",
           "Su Gran Runa duerme hasta que se la lleva a la Torre sagrada oriental de Altus."
         ],
         "en": [
           "Mohg is Morgott's twin: an Omen like him, of the golden lineage like him, and like him held in shackles made to his measure and confined beneath the earth. That is why their Great Runes are alike. But where Morgott rejected the cursed blood, Mohg embraced it, and his rune is soaked in it.",
           "Down there, in the depths, he came before the Formless Mother, an outer god who grants power to cursed blood and craves nothing but wounds. His blood burst into flame, and Mohg was besotted for ever with the defilement into which he had been born. His sacred spear is not only a weapon: it is the instrument through which he communes with her.",
           "He calls himself Lord of Blood and Luminary, and he is preparing a dynasty that will bear his name, Mohgwyn. In the darkest depths, where the tomb of an ancient civilisation lies, he raises his palace and his mausoleum over a swamp of blood. He is served by nobles who rise from pools of blood to kill and to preach the gospel of cursed blood, and by war surgeons whom he abducted; of these, only Varré learnt to tame it. His vestments are those of a hierarch. Or perhaps those of a raving lunatic.",
-          "For his dynasty he chose Miquella. He meant to raise the young Empyrean to full godhood, to be his consort and to crown himself monarch. He drenched his cocoon in blood and waited for him to wake, but Miquella never answered. Ansbach, who served Mohg as a pureblood knight, tells it otherwise: that his lord was under a spell, that Miquella used him to reach the Land of Shadow, and that not even in death will he leave him in peace, for he wants his empty corpse as a vessel for his consort king.",
+          "For his dynasty he chose Miquella. He meant to raise the young Empyrean to full godhood, to be his consort and to crown himself monarch. He drenched his cocoon in blood and waited for him to wake, but Miquella never answered.",
+          "Ansbach, who served Mohg as a pureblood knight, tells it otherwise: that his lord was under a spell, that Miquella used him to reach the Land of Shadow, and that not even in death will he leave him in peace, for he wants his empty corpse as a vessel for his consort king.",
           "His Great Rune sleeps until it is carried to the Divine Tower of East Altus."
         ]
       },
@@ -182,6 +200,8 @@
     "maliketh": {
       "status": "draft",
       "title": { "es": "Maliketh, la Hoja Negra", "en": "Maliketh, the Black Blade" },
+      "met": {"boss": [9116]},
+      "gates": [null, null, {"boss": [9116]}, {"boss": [9116]}],
       "body": {
         "es": [
           "Maliketh es una bestia ligada a su Empírea como una sombra: la sombra de la reina Márika, su fiel hermanastro. Empuñaba una hoja negra bañada en la Muerte Escrita, que es otro nombre de la Runa de la Muerte, y no hubo un solo semidiós que no lo temiera.",
@@ -204,6 +224,8 @@
     "rykard": {
       "status": "draft",
       "title": { "es": "Rykard, señor de la Blasfemia", "en": "Rykard, Lord of Blasphemy" },
+      "met": {"boss": [9122]},
+      "gates": [null, {"boss": [9122]}, {"boss": [9122]}, {"boss": [9122]}, {"boss": [9122]}],
       "body": {
         "es": [
           "Rykard es hijo de Rennala y Radagon, hermano de Radahn y de Ranni. Cuando su padre se unió a la reina Márika pasó a ser semidiós por adopción, y fue pretor. Su casa es la Mansión del Volcán, en la cima del monte Gelmir, una tierra de acantilados escarpados que la Devastación volvió aún más peligrosa. Allí descubrió los antiguos maleficios de Gelmir y los convirtió en una hechicería nueva, la del magma.",

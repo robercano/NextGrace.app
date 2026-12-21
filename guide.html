@@ -51,6 +51,7 @@ a{color:var(--gold-2)}
 .shop .p{margin-left:auto;text-align:right;color:var(--fg-2);font-size:.9rem;white-space:nowrap}.shop .c{display:block;color:var(--muted);font-size:.8rem;white-space:normal}
 .draftbtn[aria-pressed="true"]{border-color:var(--gold-2);color:var(--gold-2)}
 .lorelist.scroll{max-height:230px;overflow:auto}
+details.seal{margin:0 0 10px;border:1px dashed var(--line-2);padding:6px 10px}details.seal summary{cursor:pointer;color:var(--muted)}details.seal[open] summary{margin-bottom:8px}
 details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2)}
 </style>
 </head>
@@ -201,14 +202,27 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   // lore summaries (data/lore.json, own text, CC BY-SA 4.0): reviewed ones are public; drafts only in draft mode (admins, Rob's review)
   const LE = Object.entries((LORE && LORE.entries) || {}).filter(([, l]) => l.status === "ok" || DRAFT);
   if (LE.length) { $("#loreBox").hidden = false; $("#loreList").innerHTML = LE.map(([k, l]) => `<a href="#lore=${k}">${esc(l.title[lang] || l.title.en)}${l.status !== "ok" ? ` <span class="tag">${esc(T("borrador"))}</span>` : ""}</a>`).join(""); }
-  // spoiler-free mode (src/spoilers.js, switched in the menu of the sheet or the map): the summary stays behind a button
-  const loreShown = new Set();
+  // spoiler-free mode (src/spoilers.js, switched in the menu of the sheet or the map): each paragraph of a summary can carry a gate
+  // (lore.json `gates`: null, or { boss: [flags.json ids] } = readable once the character has beaten any of them). Paragraphs whose
+  // gate is not met wait in a sealed fold the reader can open anyway; `met` (same shape) says whether the character has been met.
+  // Without a save nothing is met. The gate itself is never named (it would be a spoiler too).
+  const loreDone = new Set(CUR && CUR.progress ? CUR.progress.bosses : []);
+  const gateOk = g => !g || (g.boss || []).some(id => loreDone.has(id));
   function showLore(k, box) {
     const l = LE.find(([x]) => x === k); if (!l) return false; const L = l[1];
-    if (self.Spoilers && Spoilers.on() && !loreShown.has(k)) {
+    if (self.Spoilers && Spoilers.on()) {
       document.title = (L.title[lang] || L.title.en) + " · Next Grace";
-      box.innerHTML = `<section class="lore"><h2>${esc(L.title[lang] || L.title.en)}</h2><p class="warn">🔒 ${esc(T("Modo sin spoilers: este resumen cuenta detalles de la historia del juego. Se desactiva en el menú de la ficha o del mapa."))}</p><button class="btn" id="loreShow">${esc(T("Mostrar"))}</button></section>`;
-      $("#loreShow").onclick = () => { loreShown.add(k); showLore(k, box); };
+      const ps = L.body[lang] || L.body.en, gates = L.gates || [], out = []; let sealed = [], any = false;
+      const flush = () => { if (sealed.length) { any = true; out.push(`<details class="seal"><summary>🔒 ${esc(T("Estas páginas siguen selladas. Toca para leerlas de todos modos."))}</summary>${sealed.join("")}</details>`); sealed = []; } };
+      ps.forEach((p, i) => { if (gateOk(gates[i])) { flush(); out.push(`<p>${esc(p)}</p>`); } else sealed.push(`<p>${esc(p)}</p>`); });
+      flush();
+      const src = (L.sources && L.sources.items || []).map(id => find(id)).filter(Boolean), chips = `<div class="lorelist">${src.map(it => `<a href="#id=${it.id}">${esc(it.name)}</a>`).join("")}</div>`;
+      const note = !gateOk(L.met) ? T("Modo sin spoilers: aún no has conocido a este personaje. Esto es lo que se cuenta de él; el resto se abre según avance tu partida.")
+        : any ? T("Modo sin spoilers: lees lo que tu partida ya ha descubierto; el resto se abre según avances.") : "";
+      box.innerHTML = `<section class="lore"><h2>${esc(L.title[lang] || L.title.en)}${L.status !== "ok" ? `<span class="tag">${esc(T("borrador"))}</span>` : ""}</h2>${note ? `<p class="warn">🔒 ${esc(note)}</p>` : ""}`
+        + out.join("")
+        + (src.length ? (any ? `<details class="seal"><summary>🔒 ${esc(T("Lo cuentan estos objetos"))}</summary>${chips}</details>` : `<h2>${esc(T("Lo cuentan estos objetos"))}</h2>${chips}`) : "")
+        + `<div class="src">${esc(T("Resumen escrito por Next Grace a partir de los textos del juego. Licencia CC BY-SA 4.0."))}</div></section>`;
       box.scrollIntoView({ block: "start" }); return true;
     }
     document.title = (L.title[lang] || L.title.en) + " · Next Grace";

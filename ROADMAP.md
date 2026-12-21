@@ -273,6 +273,11 @@ o escribe debajo qué falló (eso abre el arreglo).
   Segunda tanda (`tl-v273`, borradores): Morgott, Godfrey, Mohg, Maliketh y Rykard. Revísalos; si están bien, se escribe el resto
   de seguido. Los nombres en español siguen los textos del propio juego (Torre sagrada, putrefacción roja, Caballeros
   Imputrescibles, Muerte Escrita…).
+- [ ] **Lore según tu partida, modo sin spoilers** (`tl-v274`). Activa "Sin spoilers" en el menú y abre en la Guía (modo borrador)
+  una ficha de lore: el nombre sale siempre; si no has vencido al personaje avisa de que aún no lo conoces y muestra solo la
+  descripción general; lo demás queda en bloques "Estas páginas siguen selladas" que se pueden desplegar. Con un save que ya
+  venció a Morgott, Rykard, etc., esos párrafos salen abiertos. Sin el modo, todo el texto se ve como antes. Dime si los
+  cortes de cada ficha están donde toca.
 - [ ] **Guía de objetos** (`tl-v148`). Hoja → pie de página "Guía" (o en el detalle de un objeto, "Ver ficha en la guía").
   Busca algo en español y en inglés ("daga", "dagger", "piedra de forja"), prueba el filtro de categoría y "Solo lo que me
   falta". Abre varias fichas (un arma, un hechizo, una ceniza, algo del DLC): nombre y descripción oficiales, requisitos,
@@ -929,7 +934,9 @@ from R2 under `/gamedata/`, like the icons):
     (Rob, 2026-12-21, `tl-v271`): a chronicle found inside the world, grave in tone; never names the game, the player or
     item descriptions as a source. The five pilots were rewritten that way (same facts), still drafts. Second batch `tl-v273` (drafts): Morgott,
     Godfrey, Mohg, Maliketh, Rykard. Spanish names are checked against `gamesrc/text/es` (the game's own wording), never
-    from memory. Next: Rob's
+    from memory. Spoiler-free mode (`tl-v274`, Rob's idea):
+    each paragraph has a gate in `data/lore.json` (`gates`: null or `{boss: [ids]}`, `met` for "not met yet"); unmet
+    paragraphs sit in sealed folds the reader can open; the gate is never named. Next: Rob's
     review, then more characters and regions.
 
 - Collection / checklist (decided 2026-11-05, inspired by CyberGiant's Automatic Checklist; no new tab, no checkboxes — the save decides):

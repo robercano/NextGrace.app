@@ -241,7 +241,9 @@
     "{0} pendientes ocultos: están en zonas que tu partida aún no ha descubierto (modo sin spoilers).": "{0} pending hidden: they are in areas your save has not discovered yet (spoiler-free mode).",
     "{0} pasos más, ocultos por el modo sin spoilers.": "{0} more steps, hidden by spoiler-free mode.",
     "Modo sin spoilers: {0} pendientes ocultos fuera de las zonas que has descubierto.": "Spoiler-free mode: {0} pending hidden outside the areas you have discovered.",
-    "Modo sin spoilers: este resumen cuenta detalles de la historia del juego. Se desactiva en el menú de la ficha o del mapa.": "Spoiler-free mode: this summary tells details of the game's story. Turn it off in the menu of the sheet or the map.",
+    "Estas páginas siguen selladas. Toca para leerlas de todos modos.": "These pages are still sealed. Tap to read them anyway.",
+    "Modo sin spoilers: aún no has conocido a este personaje. Esto es lo que se cuenta de él; el resto se abre según avance tu partida.": "Spoiler-free mode: you have not met this character yet. This is what is told of them; the rest opens as your playthrough moves on.",
+    "Modo sin spoilers: lees lo que tu partida ya ha descubierto; el resto se abre según avances.": "Spoiler-free mode: you are reading what your playthrough has already uncovered; the rest opens as you move on.",
     // place kinds (map)
     "Gracias": "Graces", "Iglesias": "Churches", "Catacumbas": "Catacombs", "Cuevas": "Caves", "Túneles": "Tunnels", "Mazmorras": "Dungeons", "Ruinas": "Ruins", "Fuertes": "Forts", "Torres": "Towers", "Evergaols": "Evergaols", "Pueblos": "Villages", "Puntos de interés": "Points of interest", "Mercaderes": "Merchants", "Cuerpos de agua": "Bodies of water", "Grietas": "Rifts", "Minas": "Mines",
     // DLC blessings (Scadutree Fragments / Revered Spirit Ashes: progress tab and map layer)
