@@ -444,6 +444,14 @@ test("build: the planner spends levels on the most AR, meets requirements first 
   const cmp = Build.compareAffinities(AR, 1000000, 0, Build.effective(base, {}, r.add), false);
   assert.equal(cmp.length, 3); assert.ok(cmp[0].ar >= cmp[1].ar || cmp[0].unmet.length < cmp[1].unmet.length);
   assert.equal(Build.levelsCost(12, 2, l => l), 25);
+  // weapon ranking: every affinity computed, best first; somber weapons use the matching stone tier (+25 ↔ +10, +20 ↔ +8)
+  assert.equal(Build.somberLevel(20), 8); assert.equal(Build.somberLevel(25), 10); assert.equal(Build.regularLevel(7), 18); assert.equal(Build.regularLevel(10), 25);
+  const weak = { strength: 4, dexterity: 4, intelligence: 60, faith: 9, arcane: 9 };
+  const rk = Build.rank(AR, [{ id: 1000000, name: "Dagger", max: 25 }, { id: 999990000, name: "Nothing" }], { stats: weak, level: 0, twoHand: false });
+  assert.equal(rk.length, 1, "weapons without param rows are left out"); assert.equal(rk[0].affs.length, 3); assert.equal(rk[0].lv, 0);
+  assert.ok(rk[0].affs.every((a, i, xs) => !i || xs[i - 1].r.unmet.length < a.r.unmet.length || xs[i - 1].r.unmet.length === a.r.unmet.length && xs[i - 1].r.total >= a.r.total), "met first, then AR");
+  assert.equal(rk[0].best, rk[0].affs[0]);
+  assert.equal(Build.rank(AR, [{ id: 1000000, name: "Dagger", max: 10 }], { stats: weak, level: 25, twoHand: false })[0].lv, 10);
   // armor: served from the bucket; poise and resistances add, negation multiplies (20 % and 10 % → 28 %)
   const ra = await fetch(BASE + "/gamedata/armor.json"); assert.equal(ra.status, 200); const armor = await ra.json();
   const a = Build.armorStats(armor, [268575456, 268575556, null, 999]);

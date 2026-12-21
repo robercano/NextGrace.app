@@ -14,6 +14,12 @@
  *       point (looking ahead up to 10 points, so flat stretches of the curves and integer rounding don't stop it).
  *       Points that no longer raise the AR are left unspent (`left`).
  *   Build.compareAffinities(AR, baseId, level, stats, twoHand) → [{ i, name, id, ar, unmet }] sorted by AR, best first
+ *   Build.somberLevel(level) / Build.regularLevel(level) → the matching upgrade level of a somber (+10) / regular (+25) weapon
+ *                                              (same tier of stones: +25 ↔ +10, +20 ↔ +8, +10 ↔ +4…)
+ *   Build.rank(AR, weapons, opts)            → [{ base, name, sub, dlc, owned, lv, best, affs }] best first
+ *       weapons: [{ id (base row), name, sub, dlc, max, owned }]; opts: { stats, level (regular scale; somber weapons use
+ *       somberLevel), twoHand }. Every affinity of every weapon is computed; `affs` = [{ i, name, id, r: AR.compute result }]
+ *       sorted (requirements met first, then AR) and `best` = affs[0]. Weapons without param rows are left out.
  *   Build.loadArmor()                        → Promise<table|null>: gamedata/armor.json ({fields, rows: {saveItemId: [...]}}, made by
  *                                              tools/game/equip_from_params.py from EquipParamProtector; private repo → R2)
  *   Build.armorStats(table, ids)             → { pieces, weight, poise, neg: {phys…holy}, res: {immunity…vitality} } for the worn
@@ -88,6 +94,18 @@
       .filter(Boolean).sort((x, y) => (x.unmet.length - y.unmet.length) || (y.ar - x.ar));
   }
 
+  const somberLevel = l => Math.max(0, Math.min(10, Math.round((l | 0) * 0.4))), regularLevel = l => Math.max(0, Math.min(25, Math.round((l | 0) * 2.5)));
+  const byAr = (x, y) => (x.r.unmet.length ? 1 : 0) - (y.r.unmet.length ? 1 : 0) || y.r.total - x.r.total;
+  function rank(AR, weapons, o) {
+    const out = [];
+    for (const w of weapons) {
+      const lv = (w.max || 25) <= 10 ? somberLevel(o.level) : Math.min(w.max || 25, Math.max(0, o.level | 0));
+      const affs = affinities(AR, w.id).map(a => Object.assign(a, { r: AR.compute(a.id, lv, o.stats, o.twoHand) })).filter(a => a.r).sort(byAr);
+      if (affs.length) out.push({ base: w.id, name: w.name, sub: w.sub, dlc: w.dlc, owned: w.owned, lv, best: affs[0], affs });
+    }
+    return out.sort((x, y) => byAr(x.best, y.best) || x.name.localeCompare(y.name));
+  }
+
   const ARMOR_SLOTS = ["head", "chest", "arms", "legs"];
   const NEG = ["phys", "strike", "slash", "pierce", "magic", "fire", "lightning", "holy"], RES = ["immunity", "robustness", "focus", "vitality"];
   let armorP = null;
@@ -110,5 +128,5 @@
     return out;
   }
 
-  root.Build = { AFFINITIES, WHETBLADE, STATS, DMG, affinities, effective, levelsCost, optimize, compareAffinities, baseOf, ARMOR_SLOTS, NEG, RES, loadArmor, armorStats };
+  root.Build = { AFFINITIES, WHETBLADE, STATS, DMG, affinities, effective, levelsCost, optimize, compareAffinities, baseOf, somberLevel, regularLevel, rank, ARMOR_SLOTS, NEG, RES, loadArmor, armorStats };
 })(typeof self !== "undefined" ? self : this);

@@ -258,7 +258,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   // runes, armor, talismans) with where to get it. Saved per character in localStorage.
   const BLD = { st: null, key: null, places: null, armor: null };
   const BLD_CATS = new Set(["melee_armaments", "ranged_and_catalysts", "shields"]);
-  const ALL_WEAPONS = Object.entries(DB.items).filter(([id, e]) => e.k === "weapon" && !(+id % 10000) && BLD_CATS.has(e.c)).map(([id, e]) => ({ id: +id, name: e.n, max: e.u || 25, loc: e.loc || "" })).sort((a, b) => a.name.localeCompare(b.name));
+  const ALL_WEAPONS = Object.entries(DB.items).filter(([id, e]) => e.k === "weapon" && !(+id % 10000) && BLD_CATS.has(e.c)).map(([id, e]) => ({ id: +id, name: e.n, max: e.u || 25, loc: e.loc || "", sub: e.s || "", dlc: !!e.dlc })).sort((a, b) => a.name.localeCompare(b.name));
   const bldOwned = c => { const m = new Map(); for (const it of c.all || []) { if (it.kind !== "weapon" || !BLD_CATS.has(it.cat)) continue; const b = Build.baseOf(it.id), o = m.get(b); if (!o || (it.level | 0) > (o.level | 0)) m.set(b, it); } return m; };
   const bldHas = (c, name) => (c.all || []).some(i => i.name === name);
   const bldItem = id => { const e = id && DB.items[id]; return e ? { id: +id, name: e.n, display: e.n, kind: e.k, cat: e.c, sub: e.s || "" } : null; };
@@ -398,11 +398,73 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
         <p class="help">${T("De los talismanes y la armadura solo cuentan aquí el peso, la poise, la absorción, las resistencias, los atributos que suben y la carga máxima (Arsenal Charm, Erdtree's Favor…); el resto de efectos aún no. Lo que suben a los atributos ya está en el AR del plan.")}</p></div>
       <div class="pane frame"><h3>${T("Afinidades con tus atributos del plan")}</h3><div class="list">${affRows}</div></div>
       <div class="pane frame"><h3>${T("Qué te falta")}</h3><div class="need">${miss.length ? miss.join("") : `<div class="yes"><span>${T("✓ Tienes todo lo necesario")}</span><span></span></div>`}</div>
-        ${whet ? `<p class="help">${T("Para cambiar la afinidad también necesitas una ceniza de guerra que la admita.")}</p>` : ""}</div>`;
+        ${whet ? `<p class="help">${T("Para cambiar la afinidad también necesitas una ceniza de guerra que la admita.")}</p>` : ""}</div>
+      ${rkPane(c, own)}`;
     BLD.msg = null;
   }
+  // ---- weapon ranking (Build tab): every weapon and affinity by AR with the character's current effective stats --------
+  // st.rk = { lvl: "best" | "max", all (every affinity as its own row), twoHand, unmet (include unusable), own, dlc, type, q }
+  const RK_SKIP = new Set(["Glintstone Staffs", "Sacred Seals"]); // catalysts: their AR says nothing useful
+  const RK_WEAPONS = ALL_WEAPONS.filter(w => w.sub && !RK_SKIP.has(w.sub)); // no subtype: Unarmed and the throwables (pots, Throwing Dagger)
+  const RK_REQ = { str: "strength", dex: "dexterity", int: "intelligence", fai: "faith", arc: "arcane" };
+  const rkState = st => (st.rk = Object.assign({ lvl: "best", all: false, twoHand: false, unmet: false, own: false, dlc: true, type: "", q: "" }, st.rk || {}));
+  // the regular (+25 scale) level of the character's most upgraded weapon; somber ones count by their stone tier (+10 → +25)
+  const rkBest = own => { let m = 0; for (const [b, it] of own) { const e = DB.items[b]; m = Math.max(m, e && (e.u || 25) <= 10 ? Build.regularLevel(it.level | 0) : it.level | 0); } return m; };
+  function rkData(c, own) {
+    const rk = rkState(BLD.st), level = rk.lvl === "max" ? 25 : rkBest(own), stats = effStats(c);
+    const key = JSON.stringify([Marks.charKey(c), level, rk.twoHand, stats]);
+    if (BLD.rkKey !== key) { BLD.rkKey = key; BLD.rkRows = Build.rank(AR, RK_WEAPONS.map(w => Object.assign({}, w, { owned: own.has(w.id) })), { stats, level, twoHand: rk.twoHand }); }
+    return { level, stats, rows: BLD.rkRows };
+  }
+  // "faltan 4 FUE": points to add to each stat below the requirement (two-handing counts strength × 1.5, as in the game)
+  function rkShort(id, lv, stats, twoHand) {
+    const rq = AR.weaponReq(id, lv, null); if (!rq) return [];
+    return Object.entries(rq.req).filter(([, n]) => n).map(([k, n]) => { const have = stats[RK_REQ[k]] | 0, need = twoHand && k === "str" ? Math.ceil(n / 1.5) : n; return need > have ? T("faltan {0} {1}", need - have, T(AR_S[k])) : null; }).filter(Boolean);
+  }
+  function rkRow(w, a, stats, rk, sub) {
+    const r = a.r, short = r.unmet.length ? rkShort(a.id, w.lv, stats, rk.twoHand) : [];
+    const sc = Object.entries(r.scaling).filter(([, l]) => l !== "-").map(([k, l]) => `${T(AR_S[k])} ${l}`).join(" · ");
+    const tags = (sub ? "" : (w.owned ? `<span class="tag max">${T("la tienes")}</span>` : "") + (w.dlc ? `<span class="tag dlc">DLC</span>` : "")) + short.map(x => `<span class="tag nope">${esc(x)}</span>`).join("")
+      + (!sub && !rk.all && w.affs.length > 1 ? `<button class="tag rkx" data-rk-x="${w.base}" aria-expanded="${BLD.rkOpen && BLD.rkOpen.has(w.base) ? "true" : "false"}">${BLD.rkOpen && BLD.rkOpen.has(w.base) ? "▾" : "▸"} ${T("{0} afinidades", w.affs.length)}</button>` : "");
+    const name = sub ? `<span style="padding-left:38px">${esc(a.name)}</span>` : `${ic({ id: w.base, name: w.name, display: w.name, kind: "weapon" })}<span>${esc(w.name)} <small class="help">${a.i ? esc(a.name) + " " : ""}+${w.lv}${w.sub ? " · " + esc(subEs(w.sub)) : ""}</small></span>`;
+    return `<div class="row click rk${r.unmet.length ? " rkno" : ""}${sub ? " rksub" : ""}" data-rk="${w.base}:${a.i}:${w.lv}" role="button" tabindex="0"><div class="n">${name}</div><div class="q"><b>${r.total}</b></div>
+      <div class="m small"><span>${r.types.map(t => `${T(AR_T[t.k])} ${t.total}`).join(" · ")}</span>${sc ? ` <span class="muted">· ${sc}</span>` : ""}</div>${tags ? `<div class="m tags">${tags}</div>` : ""}</div>`;
+  }
+  function rkList(c) {
+    const own = bldOwned(c), rk = rkState(BLD.st), { stats, rows } = rkData(c, own), q = (rk.q || "").trim().toLowerCase();
+    let xs = rows.filter(w => (!rk.own || w.owned) && (rk.dlc || !w.dlc) && (!rk.type || w.sub === rk.type) && (!q || w.name.toLowerCase().includes(q) || subEs(w.sub || "").toLowerCase().includes(q)));
+    let items = rk.all ? xs.flatMap(w => w.affs.map(a => ({ w, a }))).sort((x, y) => (x.a.r.unmet.length ? 1 : 0) - (y.a.r.unmet.length ? 1 : 0) || y.a.r.total - x.a.r.total) : xs.map(w => ({ w, a: w.best }));
+    if (!rk.unmet) items = items.filter(x => !x.a.r.unmet.length);
+    const n = BLD.rkN || 50, shown = items.slice(0, n);
+    const html = shown.map(({ w, a }, i) => rkRow(w, a, stats, rk, false).replace('<div class="n">', `<div class="n"><span class="help" style="min-width:2em;text-align:right">${i + 1}</span>`)
+      + (!rk.all && BLD.rkOpen && BLD.rkOpen.has(w.base) ? w.affs.filter(x => x !== a && (rk.unmet || !x.r.unmet.length)).map(x => rkRow(w, x, stats, rk, true)).join("") : "")).join("");
+    return (html || `<p class="help">${T("Ninguna arma cumple estos filtros.")}</p>`) + (items.length > n ? `<button class="btn" id="rkMore" style="margin-top:8px">${T("Mostrar más ({0} de {1})", n, items.length)}</button>` : "");
+  }
+  function rkPane(c, own) {
+    const rk = rkState(BLD.st), best = rkBest(own);
+    const types = [...new Set(RK_WEAPONS.map(w => w.sub).filter(Boolean))].sort((a, b) => subEs(a).localeCompare(subEs(b)));
+    const chk = (k, lbl) => `<label class="help b2h"><input type="checkbox" data-rk-opt="${k}"${rk[k] ? " checked" : ""}> ${lbl}</label>`;
+    return `<div class="pane frame" id="bRank"><h3>${T("Ranking de armas")}</h3>
+        <div class="bsel"><input id="rkQ" type="search" placeholder="${T("Buscar arma o tipo…")}" value="${esc(rk.q || "")}" aria-label="${T("Buscar arma o tipo…")}">
+          <select id="rkType" aria-label="${T("Tipo de arma")}"><option value="">${T("Todos los tipos")}</option>${types.map(t => `<option value="${esc(t)}"${t === rk.type ? " selected" : ""}>${esc(subEs(t))}</option>`).join("")}</select></div>
+        <div class="bsel"><select id="rkLvl" aria-label="${T("Nivel de mejora")}"><option value="best"${rk.lvl === "best" ? " selected" : ""}>${T("Como tu arma más mejorada (+{0} / +{1})", best, Build.somberLevel(best))}</option><option value="max"${rk.lvl === "max" ? " selected" : ""}>${T("Máximo (+25 / +10)")}</option></select></div>
+        <div class="bsel" style="flex-wrap:wrap">${chk("twoHand", T("a dos manos"))}${chk("all", T("todas las afinidades como filas"))}${chk("unmet", T("incluir las que no puedo usar"))}${chk("own", T("solo las que tengo"))}${chk("dlc", T("con DLC"))}</div>
+        <div class="list" id="rkList">${rkList(c)}</div>
+        <p class="help">${T("AR con tus atributos actuales, contando los talismanes y la armadura que llevas. Toca un arma para cargarla en el planificador de arriba. No incluye la acumulación de estados (sangrado, veneno, congelación…), el daño de las habilidades ni los buffs.")}</p></div>`;
+  }
+  document.addEventListener("input", e => {
+    if (!CUR || !BLD.st || e.target.id !== "rkQ") return; rkState(BLD.st).q = e.target.value; BLD.rkN = 50; bldSave(); $("#rkList").innerHTML = rkList(CUR);
+  });
+  document.addEventListener("keydown", e => { // rows are role=button: Enter/Space loads them too
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("#bRank [data-rk]")) { e.preventDefault(); e.target.click(); }
+  });
   document.addEventListener("change", e => {
     if (!CUR || !BLD.st || !e.target.closest("#build")) return; const st = BLD.st, t = e.target;
+    if (t.closest("#bRank")) { // ranking options: only the list changes
+      const rk = rkState(st);
+      if (t.dataset.rkOpt) rk[t.dataset.rkOpt] = t.checked; else if (t.id === "rkType") rk.type = t.value; else if (t.id === "rkLvl") rk.lvl = t.value; else return;
+      BLD.rkN = 50; bldSave(); renderBuild(CUR); return;
+    }
     if (t.id === "bWeapon") { const b = +t.value, mine = bldOwned(CUR).get(b); st.base = b; st.aff = mine ? Math.floor((mine.id % 10000) / 100) : 0; st.level = mine ? mine.level | 0 : (DB.items[b].u || 25); }
     else if (t.id === "bAff") st.aff = +t.value;
     else if (t.id === "bLvl") st.level = +t.value || 0;
@@ -416,6 +478,12 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   });
   document.addEventListener("click", e => {
     if (!CUR || !BLD.st || !e.target.closest("#build")) return; const st = BLD.st;
+    const x = e.target.closest("[data-rk-x]"); if (x) { const b = +x.dataset.rkX; BLD.rkOpen = BLD.rkOpen || new Set(); BLD.rkOpen.has(b) ? BLD.rkOpen.delete(b) : BLD.rkOpen.add(b); $("#rkList").innerHTML = rkList(CUR); return; }
+    if (e.target.id === "rkMore") { BLD.rkN = (BLD.rkN || 50) + 50; $("#rkList").innerHTML = rkList(CUR); return; }
+    const rr = e.target.closest("[data-rk]"); if (rr) { // load the ranked weapon into the planner
+      const [b, i, lv] = rr.dataset.rk.split(":").map(Number); st.base = b; st.aff = i; st.level = lv; st.twoHand = !!rkState(st).twoHand;
+      bldSave(); renderBuild(CUR); $("#build").scrollIntoView({ behavior: "smooth", block: "start" }); return;
+    }
     const b = e.target.closest("[data-b-stat]"); if (b) { const k = b.dataset.bStat; st.add[k] = Math.max(0, (st.add[k] || 0) + +b.dataset.d); if (!st.add[k]) delete st.add[k]; bldSave(); renderBuild(CUR); return; }
     const a = e.target.closest("[data-b-aff]"); if (a) { st.aff = +a.dataset.bAff; bldSave(); renderBuild(CUR); return; }
     if (e.target.id === "bReset") { st.add = {}; bldSave(); renderBuild(CUR); return; }

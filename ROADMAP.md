@@ -18,6 +18,14 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Ranking de armas por AR** (`tl-v270`, 2026-12-21, lo pediste). Ficha → Build → «Ranking de armas», al final.
+  Todas las armas (menos bastones y sellos) ordenadas por el AR que tendrían con tus atributos actuales, cada una con su
+  mejor afinidad; «▸ N afinidades» despliega las demás. Por defecto al nivel de tu arma más mejorada (las somber a su
+  equivalente) y a una mano, solo las que puedes usar. **Mira**: que el AR de una arma tuya coincide con el del menú del
+  juego al mismo nivel y afinidad; los interruptores (dos manos, todas las afinidades, las que no puedo usar con «faltan N
+  FUE», solo las que tengo, DLC), el buscador y el tipo; y que al tocar una fila se carga en el planificador de arriba.
+  No incluye sangrado ni otros estados (fase 2).
+
 - [ ] **Filtros del mapa en el PC como en el móvil** (`tl-v269`, 2026-12-21, opción 1 a dos columnas). Abre el mapa en el
   ordenador. **Mira**: arriba solo quedan la búsqueda, el embudo con el número de capas, «📍 ¿Dónde estoy?» y «+ Añadir».
   El embudo despliega un panel bajo el botón con Región, Mostrar y Leyenda a la izquierda y las Capas (con sus opciones)
@@ -1051,8 +1059,13 @@ from R2 under `/gamedata/`, like the icons):
   - [ ] 1. Read Seamless Co-op saves (`.co2`) (high / low; krut, RingWatch, Tarnished's Chronicle, Ghostbroker).
   - [x] 2. "¿Dónde estoy?" button: centre the map on the last grace (`lastGrace`, already read) (high / low; krut).
     Shipped `tl-v207` (19 Dec), pending Rob's check: see Done 25.
-  - [ ] 3. Weapon ranking: every weapon (or only owned ones) sorted by AR for the character's stats, from `ar.json`
-    (high / low; eldenring.tclark.io, krut).
+  - [x] 3. Weapon ranking: every weapon (or only owned ones) sorted by AR for the character's stats, from `ar.json`
+    (high / low; eldenring.tclark.io, krut). Shipped `tl-v270` (21 Dec, Rob approved the proposal): Build tab → "Ranking de
+    armas" (`Build.rank`, `rkPane` in `app.js`); every affinity, level = most upgraded owned weapon (somber by stone tier) or
+    max, one/two hands, unusable ones optional with "N STR short", owned/DLC/type/search filters, tap loads the planner.
+    Pending Rob's check (Por probar).
+    - [ ] Phase 2: status build-up (bleed, poison, frost…) per weapon and affinity with Arcane scaling: needs SpEffectParam
+      extracted into `ar.json` (nextgrace-assets), then a "Bleed" column / sort.
   - [ ] 4. Summon range calculator from level and `matchmakingWpnLvl` (medium / low; ER Companion).
   - [ ] 5. More Collection categories: cookbooks, paintings, gestures, whetblades (medium / low; Ghostbroker, Roundtable).
   - [ ] 6. Share a build or the progress with a link, no personal data (high / medium; = "Sharing" above).

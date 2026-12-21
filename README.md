@@ -2,7 +2,7 @@
 
 **https://nextgrace.app** (public; the advisor needs a one-off approval per account). Formerly "Tarnished Ledger".
 
-A reader for Elden Ring PC saves (`ER0000.sl2`) that runs entirely in the browser: character status, equipment, a build planner (weapon, affinity and levels with the real attack rating), inventory, smithing planner, progress tracker, interactive map and an AI "advisor" for your next session. Built to be used from a phone between sessions.
+A reader for Elden Ring PC saves (`ER0000.sl2`) that runs entirely in the browser: character status, equipment, a build planner (weapon, affinity and levels with the real attack rating, and every weapon ranked by attack rating for your stats), inventory, smithing planner, progress tracker, interactive map and an AI "advisor" for your next session. Built to be used from a phone between sessions.
 
 The save is parsed in the browser and **never uploaded, never modified**. Optionally you can sign in with Steam to keep your manual marks and a per-character summary in your account (Cloudflare D1), propose markers to the community map (moderated) and get the advisor's report. Signed in, the Progress tab also shows your Steam achievements (read live from the Steam Web API, never stored) next to an overall completion % for the character.
 
