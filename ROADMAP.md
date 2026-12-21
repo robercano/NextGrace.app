@@ -269,7 +269,10 @@ o escribe debajo qué falló (eso abre el arreglo).
   Godrick, Rennala, Ranni, Radahn y Malenia, en ES y EN. Revisa que los hechos sean correctos (puedes contrastar con
   Grace Given) y el tono. Dime cuáles apruebas (pasan a públicos) y qué cambiarías.
   Desde `tl-v271` están reescritos como crónica del propio mundo (sin mencionar el juego ni los objetos como fuente) y con
-  tono más grave; la frase de la ropa de Rennala ya no existe. Dime si la voz te convence antes de escribir más personajes.
+  tono más grave; la frase de la ropa de Rennala ya no existe. Voz aprobada por Rob el 21 dic.
+  Segunda tanda (`tl-v273`, borradores): Morgott, Godfrey, Mohg, Maliketh y Rykard. Revísalos; si están bien, se escribe el resto
+  de seguido. Los nombres en español siguen los textos del propio juego (Torre sagrada, putrefacción roja, Caballeros
+  Imputrescibles, Muerte Escrita…).
 - [ ] **Guía de objetos** (`tl-v148`). Hoja → pie de página "Guía" (o en el detalle de un objeto, "Ver ficha en la guía").
   Busca algo en español y en inglés ("daga", "dagger", "piedra de forja"), prueba el filtro de categoría y "Solo lo que me
   falta". Abre varias fichas (un arma, un hechizo, una ceniza, algo del DLC): nombre y descripción oficiales, requisitos,
@@ -924,7 +927,9 @@ from R2 under `/gamedata/`, like the icons):
     only once Rob marks them `ok`, drafts visible with `guide.html?draft=1`. Pilot (tl-v151, drafts): Godrick, Rennala,
     Ranni, Radahn, Malenia. Rob can cross-check facts in the book "Grace Given" (facts only, never copied). Voice
     (Rob, 2026-12-21, `tl-v271`): a chronicle found inside the world, grave in tone; never names the game, the player or
-    item descriptions as a source. The five pilots were rewritten that way (same facts), still drafts. Next: Rob's
+    item descriptions as a source. The five pilots were rewritten that way (same facts), still drafts. Second batch `tl-v273` (drafts): Morgott,
+    Godfrey, Mohg, Maliketh, Rykard. Spanish names are checked against `gamesrc/text/es` (the game's own wording), never
+    from memory. Next: Rob's
     review, then more characters and regions.
 
 - Collection / checklist (decided 2026-11-05, inspired by CyberGiant's Automatic Checklist; no new tab, no checkboxes — the save decides):

@@ -4,5 +4,10 @@
   "rennala": {"en": "Rennala, Queen of the Full Moon", "es": "Rennala, Reina de la Luna Llena", "aliases": ["Rennala", "Queen of the Full Moon", "Caria", "Carian royal"], "speaker": ["^3300\\d{4}$"]},
   "ranni": {"en": "Ranni the Witch", "es": "Ranni la Bruja", "aliases": ["Ranni", "Lunar Princess", "Renna", "Snow Witch", "Age of Stars", "Dark Moon"], "speaker": ["^106\\d{6}$"]},
   "radahn": {"en": "Starscourge Radahn", "es": "Radahn, Azote de las Estrellas", "aliases": ["Radahn", "Starscourge", "Redmane", "Leonard"]},
-  "malenia": {"en": "Malenia, Blade of Miquella", "es": "Malenia, Espada de Miquella", "aliases": ["Malenia", "Blade of Miquella", "Scarlet Rot", "Cleanrot", "Valkyrie"], "speaker": ["^348\\d{5}$", "^349\\d{5}$"]}
+  "malenia": {"en": "Malenia, Blade of Miquella", "es": "Malenia, Espada de Miquella", "aliases": ["Malenia", "Blade of Miquella", "Scarlet Rot", "Cleanrot", "Valkyrie"], "speaker": ["^348\\d{5}$", "^349\\d{5}$"]},
+  "rykard": {"en": "Rykard, Lord of Blasphemy", "es": "Rykard, Señor de la Blasfemia", "aliases": ["Rykard", "Praetor", "Lord of Blasphemy", "God-Devouring Serpent", "Volcano Manor", "Tanith"]},
+  "morgott": {"en": "Morgott, the Omen King", "es": "Morgott, Rey de los Augurios", "aliases": ["Morgott", "Margit", "Omen King", "Fell Omen", "Veiled Monarch"]},
+  "mohg": {"en": "Mohg, Lord of Blood", "es": "Mohg, Señor de la Sangre", "aliases": ["Mohg", "Lord of Blood", "Mohgwyn", "Formless Mother", "Luminary"]},
+  "godfrey": {"en": "Godfrey, First Elden Lord", "es": "Godfrey, primer Señor del Círculo", "aliases": ["Godfrey", "Hoarah Loux", "Serosh", "first Elden Lord", "Long March"]},
+  "maliketh": {"en": "Maliketh, the Black Blade", "es": "Maliketh, la Hoja Negra", "aliases": ["Maliketh", "Black Blade", "Gurranq", "Destined Death", "Rune of Death"]}
 }
