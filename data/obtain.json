@@ -29310,6 +29310,1359 @@
    ],
    "status": "draft",
    "date": "2026-12-20"
+  },
+  "1073741939": {
+   "n": "Memory of Grace",
+   "en": [
+    "You have it from the start of the game."
+   ],
+   "es": [
+    "Lo tienes desde el principio de la partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073741959": {
+   "n": "Phantom Great Rune",
+   "en": [
+    "Defeat Mohg, Lord of Blood, restore Mohg's Great Rune and activate it with a Rune Arc.",
+    "When you then invade another world, you get this rune for that invasion only."
+   ],
+   "es": [
+    "Derrota a Mohg, Lord of Blood, restaura la Gran Runa de Mohg y actívala con un Rune Arc.",
+    "Cuando invadas otro mundo, tendrás esta runa solo durante esa invasión."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073742015": {
+   "n": "Godrick's Great Rune",
+   "en": [
+    "Defeat Godrick the Grafted (Stormveil Castle): you get the Great Rune.",
+    "Restore it at the Divine Tower of Limgrave: take the sending gate past the Limgrave Tower Bridge grace (Stormveil Castle).",
+    "Then equip it at a site of grace; it needs a Rune Arc to take effect."
+   ],
+   "es": [
+    "Derrota a Godrick the Grafted (Stormveil Castle): te da la Gran Runa.",
+    "Restáurala en la Divine Tower of Limgrave: coge el portal pasada la gracia Limgrave Tower Bridge (Stormveil Castle).",
+    "Después equípala en una gracia; necesita un Rune Arc para hacer efecto."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749972": {
+   "n": "Godrick's Great Rune",
+   "en": [
+    "Defeat Godrick the Grafted (Stormveil Castle): you get the Great Rune.",
+    "Restore it at the Divine Tower of Limgrave: take the sending gate past the Limgrave Tower Bridge grace (Stormveil Castle).",
+    "Then equip it at a site of grace; it needs a Rune Arc to take effect."
+   ],
+   "es": [
+    "Derrota a Godrick the Grafted (Stormveil Castle): te da la Gran Runa.",
+    "Restáurala en la Divine Tower of Limgrave: coge el portal pasada la gracia Limgrave Tower Bridge (Stormveil Castle).",
+    "Después equípala en una gracia; necesita un Rune Arc para hacer efecto."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073742016": {
+   "n": "Radahn's Great Rune",
+   "en": [
+    "Defeat Starscourge Radahn (Redmane Castle, Caelid): you get the Great Rune.",
+    "Restore it at the Divine Tower of Caelid, north of the Dragonbarrow West grace.",
+    "Then equip it at a site of grace; it needs a Rune Arc to take effect."
+   ],
+   "es": [
+    "Derrota a Starscourge Radahn (Redmane Castle, Caelid): te da la Gran Runa.",
+    "Restáurala en la Divine Tower of Caelid, al norte de la gracia Dragonbarrow West.",
+    "Después equípala en una gracia; necesita un Rune Arc para hacer efecto."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749973": {
+   "n": "Radahn's Great Rune",
+   "en": [
+    "Defeat Starscourge Radahn (Redmane Castle, Caelid): you get the Great Rune.",
+    "Restore it at the Divine Tower of Caelid, north of the Dragonbarrow West grace.",
+    "Then equip it at a site of grace; it needs a Rune Arc to take effect."
+   ],
+   "es": [
+    "Derrota a Starscourge Radahn (Redmane Castle, Caelid): te da la Gran Runa.",
+    "Restáurala en la Divine Tower of Caelid, al norte de la gracia Dragonbarrow West.",
+    "Después equípala en una gracia; necesita un Rune Arc para hacer efecto."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073742017": {
+   "n": "Morgott's Great Rune",
+   "en": [
+    "Defeat Morgott, the Omen King (Leyndell, Royal Capital): you get the Great Rune.",
+    "Restore it at the Divine Tower of East Altus (reached past the lift that goes down to the Forbidden Lands).",
+    "Then equip it at a site of grace; it needs a Rune Arc to take effect."
+   ],
+   "es": [
+    "Derrota a Morgott, the Omen King (Leyndell, Royal Capital): te da la Gran Runa.",
+    "Restáurala en la Divine Tower of East Altus (se llega pasado el ascensor que baja a Forbidden Lands).",
+    "Después equípala en una gracia; necesita un Rune Arc para hacer efecto."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749974": {
+   "n": "Morgott's Great Rune",
+   "en": [
+    "Defeat Morgott, the Omen King (Leyndell, Royal Capital): you get the Great Rune.",
+    "Restore it at the Divine Tower of East Altus (reached past the lift that goes down to the Forbidden Lands).",
+    "Then equip it at a site of grace; it needs a Rune Arc to take effect."
+   ],
+   "es": [
+    "Derrota a Morgott, the Omen King (Leyndell, Royal Capital): te da la Gran Runa.",
+    "Restáurala en la Divine Tower of East Altus (se llega pasado el ascensor que baja a Forbidden Lands).",
+    "Después equípala en una gracia; necesita un Rune Arc para hacer efecto."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073742018": {
+   "n": "Rykard's Great Rune",
+   "en": [
+    "Defeat Rykard, Lord of Blasphemy (Volcano Manor): you get the Great Rune.",
+    "Restore it at the Divine Tower of West Altus: go through the Sealed Tunnel, southeast of the Outer Wall Phantom Tree grace (Altus Plateau).",
+    "Then equip it at a site of grace; it needs a Rune Arc to take effect."
+   ],
+   "es": [
+    "Derrota a Rykard, Lord of Blasphemy (Volcano Manor): te da la Gran Runa.",
+    "Restáurala en la Divine Tower of West Altus: cruza el Sealed Tunnel, al sureste de la gracia Outer Wall Phantom Tree (Altus Plateau).",
+    "Después equípala en una gracia; necesita un Rune Arc para hacer efecto."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749975": {
+   "n": "Rykard's Great Rune",
+   "en": [
+    "Defeat Rykard, Lord of Blasphemy (Volcano Manor): you get the Great Rune.",
+    "Restore it at the Divine Tower of West Altus: go through the Sealed Tunnel, southeast of the Outer Wall Phantom Tree grace (Altus Plateau).",
+    "Then equip it at a site of grace; it needs a Rune Arc to take effect."
+   ],
+   "es": [
+    "Derrota a Rykard, Lord of Blasphemy (Volcano Manor): te da la Gran Runa.",
+    "Restáurala en la Divine Tower of West Altus: cruza el Sealed Tunnel, al sureste de la gracia Outer Wall Phantom Tree (Altus Plateau).",
+    "Después equípala en una gracia; necesita un Rune Arc para hacer efecto."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073742019": {
+   "n": "Mohg's Great Rune",
+   "en": [
+    "Defeat Mohg, Lord of Blood (Mohgwyn Palace): you get the Great Rune.",
+    "Restore it at the Divine Tower of East Altus (reached past the lift that goes down to the Forbidden Lands).",
+    "Then equip it at a site of grace; it needs a Rune Arc to take effect."
+   ],
+   "es": [
+    "Derrota a Mohg, Lord of Blood (Mohgwyn Palace): te da la Gran Runa.",
+    "Restáurala en la Divine Tower of East Altus (se llega pasado el ascensor que baja a Forbidden Lands).",
+    "Después equípala en una gracia; necesita un Rune Arc para hacer efecto."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749976": {
+   "n": "Mohg's Great Rune",
+   "en": [
+    "Defeat Mohg, Lord of Blood (Mohgwyn Palace): you get the Great Rune.",
+    "Restore it at the Divine Tower of East Altus (reached past the lift that goes down to the Forbidden Lands).",
+    "Then equip it at a site of grace; it needs a Rune Arc to take effect."
+   ],
+   "es": [
+    "Derrota a Mohg, Lord of Blood (Mohgwyn Palace): te da la Gran Runa.",
+    "Restáurala en la Divine Tower of East Altus (se llega pasado el ascensor que baja a Forbidden Lands).",
+    "Después equípala en una gracia; necesita un Rune Arc para hacer efecto."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073742020": {
+   "n": "Malenia's Great Rune",
+   "en": [
+    "Defeat Malenia, Blade of Miquella (Miquella's Haligtree): you get the Great Rune.",
+    "Restore it at the Isolated Divine Tower, reached from the Tower of Return (Weeping Peninsula).",
+    "Then equip it at a site of grace; it needs a Rune Arc to take effect."
+   ],
+   "es": [
+    "Derrota a Malenia, Blade of Miquella (Miquella's Haligtree): te da la Gran Runa.",
+    "Restáurala en la Isolated Divine Tower, a la que se llega desde la Tower of Return (Weeping Peninsula).",
+    "Después equípala en una gracia; necesita un Rune Arc para hacer efecto."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749977": {
+   "n": "Malenia's Great Rune",
+   "en": [
+    "Defeat Malenia, Blade of Miquella (Miquella's Haligtree): you get the Great Rune.",
+    "Restore it at the Isolated Divine Tower, reached from the Tower of Return (Weeping Peninsula).",
+    "Then equip it at a site of grace; it needs a Rune Arc to take effect."
+   ],
+   "es": [
+    "Derrota a Malenia, Blade of Miquella (Miquella's Haligtree): te da la Gran Runa.",
+    "Restáurala en la Isolated Divine Tower, a la que se llega desde la Tower of Return (Weeping Peninsula).",
+    "Después equípala en una gracia; necesita un Rune Arc para hacer efecto."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749834": {
+   "n": "Rusty Key",
+   "en": [
+    "Stormveil Castle, Stormveil Cliffside: climb the stairs to the dark room at the top.",
+    "The key is inside. Careful: unless Gatekeeper Gostoc is dead or at the Godrick the Grafted grace, he locks the door behind you and leaves you with a Banished Knight."
+   ],
+   "es": [
+    "Stormveil Castle, Stormveil Cliffside: sube las escaleras hasta la sala oscura de arriba.",
+    "La llave está dentro. Ojo: salvo que Gatekeeper Gostoc esté muerto o en la gracia Godrick the Grafted, te cierra la puerta y te deja con un Banished Knight."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749929": {
+   "n": "Dectus Medallion (Left)",
+   "en": [
+    "Limgrave: go to Fort Haight (Fort Haight West grace).",
+    "Beat the blood-obsessed Godrick Knight and climb the tower beside him.",
+    "A chest at the top holds the left half."
+   ],
+   "es": [
+    "Limgrave: ve a Fort Haight (gracia Fort Haight West).",
+    "Vence al Godrick Knight obsesionado con la sangre y sube la torre de al lado.",
+    "Un cofre arriba tiene la mitad izquierda."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749930": {
+   "n": "Dectus Medallion (Right)",
+   "en": [
+    "Caelid, Dragonbarrow: go to Fort Faroth.",
+    "Go past the shed and climb to the top of the tower: the right half is there."
+   ],
+   "es": [
+    "Caelid, Dragonbarrow: ve a Fort Faroth.",
+    "Pasa el cobertizo y sube a lo alto de la torre: allí está la mitad derecha."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749931": {
+   "n": "Rold Medallion",
+   "en": [
+    "Leyndell, Royal Capital: after Morgott, try the wall of thorns at the Elden Throne.",
+    "Rest at the grace there: Melina gives you the medallion."
+   ],
+   "es": [
+    "Leyndell, Royal Capital: tras Morgott, toca el muro de espinas del Elden Throne.",
+    "Descansa en la gracia de allí: Melina te da el medallón."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749933": {
+   "n": "Academy Glintstone Key",
+   "en": [
+    "Two keys exist (either one opens the Academy):",
+    "Liurnia, Temple Quarter: north of the grace, on a Glintstone Sorcerer's corpse guarded by Glintstone Dragon Smarag.",
+    "Academy of Raya Lucaria: on the rooftops northeast of the Debate Parlor grace, on top of a chandelier in the Church of the Cuckoo."
+   ],
+   "es": [
+    "Hay dos llaves (cualquiera abre la Academia):",
+    "Liurnia, Temple Quarter: al norte de la gracia, en el cadáver de un Glintstone Sorcerer que guarda Glintstone Dragon Smarag.",
+    "Academy of Raya Lucaria: por los tejados al noreste de la gracia Debate Parlor, encima de una lámpara de la Church of the Cuckoo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749998": {
+   "n": "Academy Glintstone Key",
+   "en": [
+    "Two keys exist (either one opens the Academy):",
+    "Liurnia, Temple Quarter: north of the grace, on a Glintstone Sorcerer's corpse guarded by Glintstone Dragon Smarag.",
+    "Academy of Raya Lucaria: on the rooftops northeast of the Debate Parlor grace, on top of a chandelier in the Church of the Cuckoo."
+   ],
+   "es": [
+    "Hay dos llaves (cualquiera abre la Academia):",
+    "Liurnia, Temple Quarter: al norte de la gracia, en el cadáver de un Glintstone Sorcerer que guarda Glintstone Dragon Smarag.",
+    "Academy of Raya Lucaria: por los tejados al noreste de la gracia Debate Parlor, encima de una lámpara de la Church of the Cuckoo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749935": {
+   "n": "Carian Inverted Statue",
+   "en": [
+    "Follow Ranni the Witch's quest and give her the Fingerslayer Blade.",
+    "She gives you the statue."
+   ],
+   "es": [
+    "Sigue la misión de Ranni the Witch y dale la Fingerslayer Blade.",
+    "Te da la estatua."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749945": {
+   "n": "Dark Moon Ring",
+   "en": [
+    "Get the Discarded Palace Key (Ranni's quest).",
+    "Academy of Raya Lucaria, Raya Lucaria Grand Library: open the locked chest near Rennala with the key."
+   ],
+   "es": [
+    "Consigue la Discarded Palace Key (misión de Ranni).",
+    "Academy of Raya Lucaria, Raya Lucaria Grand Library: abre con la llave el cofre cerrado junto a Rennala."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749950": {
+   "n": "Fingerprint Grape",
+   "en": [
+    "Liurnia, near Frenzied Flame Village Outskirts: Festering Fingerprint Vyke invades you before the Church of Inhibition.",
+    "Defeat him: he drops it with Vyke's War Spear."
+   ],
+   "es": [
+    "Liurnia, cerca de Frenzied Flame Village Outskirts: Festering Fingerprint Vyke te invade antes de la Church of Inhibition.",
+    "Derrótalo: lo suelta junto con Vyke's War Spear."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749952": {
+   "n": "Tonic of Forgetfulness",
+   "en": [
+    "Volcano Manor: defeat Rileigh the Idle and advance Rya's quest.",
+    "Tanith then gives you the tonic.",
+    "If you defeat Rykard first, it lies on Tanith's chair once she moves to Rykard's boss room."
+   ],
+   "es": [
+    "Volcano Manor: derrota a Rileigh the Idle y avanza la misión de Rya.",
+    "Entonces Tanith te da el tónico.",
+    "Si derrotas antes a Rykard, está en la silla de Tanith cuando ella se va a la sala de Rykard."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749953": {
+   "n": "Serpent's Amnion",
+   "en": [
+    "Mt. Gelmir, Volcano Manor: travel to the Temple of Eiglay grace.",
+    "It lies on the altar."
+   ],
+   "es": [
+    "Mt. Gelmir, Volcano Manor: viaja a la gracia Temple of Eiglay.",
+    "Está sobre el altar."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749958": {
+   "n": "Drawing-Room Key",
+   "en": [
+    "Volcano Manor: talk to Tanith and choose to join Volcano Manor.",
+    "She gives you the key."
+   ],
+   "es": [
+    "Volcano Manor: habla con Tanith y elige unirte a Volcano Manor.",
+    "Te da la llave."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749954": {
+   "n": "Rya's Necklace",
+   "en": [
+    "Liurnia: talk to Rya first (Scenic Isle).",
+    "Then go to Blackguard Big Boggart at the Boilprawn Shack and choose 'Give me the necklace' and 'Deal': it costs 1,000 runes (or kill him)."
+   ],
+   "es": [
+    "Liurnia: habla antes con Rya (Scenic Isle).",
+    "Después ve a Blackguard Big Boggart en el Boilprawn Shack y elige 'Give me the necklace' y 'Deal': cuesta 1,000 runas (o mátalo)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749960": {
+   "n": "Rya's Necklace",
+   "en": [
+    "Liurnia: talk to Rya first (Scenic Isle).",
+    "Then go to Blackguard Big Boggart at the Boilprawn Shack and choose 'Give me the necklace' and 'Deal': it costs 1,000 runes (or kill him)."
+   ],
+   "es": [
+    "Liurnia: habla antes con Rya (Scenic Isle).",
+    "Después ve a Blackguard Big Boggart en el Boilprawn Shack y elige 'Give me the necklace' y 'Deal': cuesta 1,000 runas (o mátalo)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749961": {
+   "n": "Volcano Manor Invitation",
+   "en": [
+    "Get Rya's Necklace back from Blackguard Big Boggart (buy it for 1,000 runes or kill him).",
+    "Liurnia: give it to Rya in the gazebo east of the Scenic Isle grace: she gives you the invitation."
+   ],
+   "es": [
+    "Recupera el Rya's Necklace de Blackguard Big Boggart (cómpralo por 1,000 runas o mátalo).",
+    "Liurnia: dáselo a Rya en el cenador al este de la gracia Scenic Isle: te da la invitación."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749966": {
+   "n": "Amber Starlight",
+   "en": [
+    "Altus Plateau: travel to the Altus Highway Junction grace.",
+    "Go northeast to the statue of Malenia and Miquella: it lies at its foot."
+   ],
+   "es": [
+    "Altus Plateau: viaja a la gracia Altus Highway Junction.",
+    "Ve al noreste hasta la estatua de Malenia y Miquella: está a sus pies."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749967": {
+   "n": "Seluvis's Introduction",
+   "en": [
+    "Talk to Blaidd the Half-Wolf in Siofra River.",
+    "Then talk to Preceptor Seluvis at his rise (Liurnia) and choose 'Ask about Nokron'."
+   ],
+   "es": [
+    "Habla con Blaidd the Half-Wolf en Siofra River.",
+    "Después habla con Preceptor Seluvis en su torre (Liurnia) y elige 'Ask about Nokron'."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749968": {
+   "n": "Sellen's Primal Glintstone",
+   "en": [
+    "Defeat Starscourge Radahn and get the Stars of Ruin sorcery.",
+    "Weeping Peninsula: talk to Sellen's imprisoned body in the Witchbane Ruins: she gives it to you."
+   ],
+   "es": [
+    "Derrota a Starscourge Radahn y consigue el hechizo Stars of Ruin.",
+    "Weeping Peninsula: habla con el cuerpo encarcelado de Sellen en Witchbane Ruins: te lo da."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749982": {
+   "n": "Spirit Calling Bell",
+   "en": [
+    "After Melina gives you Torrent, rest at the Church of Elleh grace at night.",
+    "Renna calls you over and gives you the bell.",
+    "If you skip it, the Twin Maiden Husks sell it for 100 runes once you activate any grace in Liurnia."
+   ],
+   "es": [
+    "Cuando Melina te dé a Torrent, descansa de noche en la gracia Church of Elleh.",
+    "Renna te llama y te da la campana.",
+    "Si te la saltas, las Twin Maiden Husks la venden por 100 runas en cuanto actives cualquier gracia de Liurnia."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749983": {
+   "n": "Fingerslayer Blade",
+   "en": [
+    "Nokron, Eternal City: go to the Night's Sacred Ground grace.",
+    "Follow the path full of Silver Tears to its end: a treasure chest holds the blade."
+   ],
+   "es": [
+    "Nokron, Eternal City: ve a la gracia Night's Sacred Ground.",
+    "Sigue el camino lleno de Silver Tears hasta el final: un cofre tiene la espada."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749985": {
+   "n": "Sewing Needle",
+   "en": [
+    "Limgrave: go into Coastal Cave.",
+    "Defeat the two Demi-Human Chiefs at the end: they drop it with the Tailoring Tools."
+   ],
+   "es": [
+    "Limgrave: entra en Coastal Cave.",
+    "Derrota a los dos Demi-Human Chiefs del final: la sueltan junto con las Tailoring Tools."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749986": {
+   "n": "Gold Sewing Needle",
+   "en": [
+    "Liurnia: go to the Church of Vows.",
+    "A chest beside the basin holds it (with the Golden Tailoring Tools)."
+   ],
+   "es": [
+    "Liurnia: ve a la Church of Vows.",
+    "Un cofre junto a la pila la tiene (con las Golden Tailoring Tools)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749987": {
+   "n": "Tailoring Tools",
+   "en": [
+    "Limgrave: go into Coastal Cave.",
+    "Defeat the two Demi-Human Chiefs at the end: they drop them with the Sewing Needle."
+   ],
+   "es": [
+    "Limgrave: entra en Coastal Cave.",
+    "Derrota a los dos Demi-Human Chiefs del final: las sueltan junto con la Sewing Needle."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749988": {
+   "n": "Seluvis's Potion",
+   "en": [
+    "Liurnia: talk to Preceptor Seluvis at his rise and choose 'Accept the task'."
+   ],
+   "es": [
+    "Liurnia: habla con Preceptor Seluvis en su torre y elige 'Accept the task'."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749990": {
+   "n": "Amber Draught",
+   "en": [
+    "Get the Amber Starlight (Altus Plateau) and give it to Preceptor Seluvis.",
+    "He gives you the draught."
+   ],
+   "es": [
+    "Consigue la Amber Starlight (Altus Plateau) y dásela a Preceptor Seluvis.",
+    "Te da el brebaje."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749992": {
+   "n": "Dancer's Castanets",
+   "en": [
+    "Defeat Rykard, Lord of Blasphemy and talk to Patches (Volcano Manor).",
+    "He moves to the hallway before the Castellan's Hall in the Shaded Castle (Altus Plateau): talk to him there and he gives them to you."
+   ],
+   "es": [
+    "Derrota a Rykard, Lord of Blasphemy y habla con Patches (Volcano Manor).",
+    "Se muda al pasillo antes del Castellan's Hall del Shaded Castle (Altus Plateau): habla con él allí y te las da."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749993": {
+   "n": "Sellian Sealbreaker",
+   "en": [
+    "Get the Comet Azur sorcery from Primeval Sorcerer Azur on Mt. Gelmir.",
+    "Limgrave: talk to Sorceress Sellen in the Waypoint Ruins cellar and choose 'Show Azur's sorcery'."
+   ],
+   "es": [
+    "Consigue el hechizo Comet Azur de Primeval Sorcerer Azur en Mt. Gelmir.",
+    "Limgrave: habla con Sorceress Sellen en el sótano de Waypoint Ruins y elige 'Show Azur's sorcery'."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749995": {
+   "n": "Chrysalids' Memento",
+   "en": [
+    "Stormveil Castle: from the Rampart Tower grace, go to the courtyard on the left before the lift that leads back to the grace.",
+    "It is in the room where the Grafted Scion is."
+   ],
+   "es": [
+    "Stormveil Castle: desde la gracia Rampart Tower, ve al patio de la izquierda antes del ascensor que vuelve a la gracia.",
+    "Está en la sala donde está el Grafted Scion."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749996": {
+   "n": "Black Knifeprint",
+   "en": [
+    "Liurnia: go into the Black Knife Catacombs, northeast of the Church of Vows.",
+    "Defeat the Black Knife Assassin: it drops it."
+   ],
+   "es": [
+    "Liurnia: entra en Black Knife Catacombs, al noreste de la Church of Vows.",
+    "Derrota al Black Knife Assassin: lo suelta."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749999": {
+   "n": "Haligtree Secret Medallion (Left)",
+   "en": [
+    "Mountaintops of the Giants, Castle Sol: defeat Commander Niall.",
+    "Climb to the top of the tower past him: the left half is there."
+   ],
+   "es": [
+    "Mountaintops of the Giants, Castle Sol: derrota a Commander Niall.",
+    "Sube a lo alto de la torre pasado él: allí está la mitad izquierda."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750000": {
+   "n": "Haligtree Secret Medallion (Right)",
+   "en": [
+    "Liurnia: go to the Village of the Albinaurics.",
+    "Hit the pot that is really Old Albus to break his disguise.",
+    "Talk to him: he gives you the right half."
+   ],
+   "es": [
+    "Liurnia: ve a la Village of the Albinaurics.",
+    "Golpea la tinaja que en realidad es Old Albus para romper su disfraz.",
+    "Habla con él: te da la mitad derecha."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750006": {
+   "n": "Mending Rune of Perfect Order",
+   "en": [
+    "Complete Goldmask's quest (with Brother Corhyn)."
+   ],
+   "es": [
+    "Completa la misión de Goldmask (con Brother Corhyn)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750007": {
+   "n": "Mending Rune of the Death-Prince",
+   "en": [
+    "Complete Fia's quest (Roundtable Hold)."
+   ],
+   "es": [
+    "Completa la misión de Fia (Roundtable Hold)."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750008": {
+   "n": "Mending Rune of the Fell Curse",
+   "en": [
+    "Give the Dung Eater his fifth and last Seedbed Curse.",
+    "Leyndell, Royal Capital: travel to the Underground Roadside grace and take the rune from his corpse."
+   ],
+   "es": [
+    "Dale al Dung Eater su quinta y última Seedbed Curse.",
+    "Leyndell, Royal Capital: viaja a la gracia Underground Roadside y coge la runa de su cadáver."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750010": {
+   "n": "Imbued Sword Key",
+   "en": [
+    "Two places:",
+    "Liurnia, The Four Belfries: a chest near the grace.",
+    "Academy of Raya Lucaria: on the rooftops northwest of the Debate Parlor grace."
+   ],
+   "es": [
+    "Dos sitios:",
+    "Liurnia, The Four Belfries: un cofre cerca de la gracia.",
+    "Academy of Raya Lucaria: en los tejados al noroeste de la gracia Debate Parlor."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073749970": {
+   "n": "Miniature Ranni",
+   "en": [
+    "Give Ranni the Fingerslayer Blade.",
+    "Ainsel River: on the northernmost upper level, find the coffin: the doll is inside.",
+    "You can talk to it at any Ainsel River Main grace or at Ranni's Chamber in Ranni's Rise."
+   ],
+   "es": [
+    "Dale a Ranni la Fingerslayer Blade.",
+    "Ainsel River: en el nivel superior más al norte, busca el ataúd: la muñeca está dentro.",
+    "Puedes hablar con ella en cualquier gracia Ainsel River Main o en Ranni's Chamber, en Ranni's Rise."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750011": {
+   "n": "Miniature Ranni",
+   "en": [
+    "Give Ranni the Fingerslayer Blade.",
+    "Ainsel River: on the northernmost upper level, find the coffin: the doll is inside.",
+    "You can talk to it at any Ainsel River Main grace or at Ranni's Chamber in Ranni's Rise."
+   ],
+   "es": [
+    "Dale a Ranni la Fingerslayer Blade.",
+    "Ainsel River: en el nivel superior más al norte, busca el ataúd: la muñeca está dentro.",
+    "Puedes hablar con ella en cualquier gracia Ainsel River Main o en Ranni's Chamber, en Ranni's Rise."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750012": {
+   "n": "Golden Tailoring Tools",
+   "en": [
+    "Liurnia: go to the Church of Vows.",
+    "A treasure chest beside the basin holds them, with the Gold Sewing Needle."
+   ],
+   "es": [
+    "Liurnia: ve a la Church of Vows.",
+    "Un cofre junto a la pila las tiene, con la Gold Sewing Needle."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750014": {
+   "n": "Knifeprint Clue",
+   "en": [
+    "Follow Fia's quest (Roundtable Hold): she gives it to you."
+   ],
+   "es": [
+    "Sigue la misión de Fia (Roundtable Hold): te la da."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750015": {
+   "n": "Cursemark of Death",
+   "en": [
+    "Give Ranni the Fingerslayer Blade: she gives you the Carian Inverted Statue.",
+    "Place the statue on the altar at the entrance of the Carian Study Hall (Liurnia) and go up into the Divine Tower of Liurnia.",
+    "At the top, Ranni's original body holds it, with the Stargazer Heirloom."
+   ],
+   "es": [
+    "Dale a Ranni la Fingerslayer Blade: te da la Carian Inverted Statue.",
+    "Pon la estatua en el altar de la entrada del Carian Study Hall (Liurnia) y sube a la Divine Tower of Liurnia.",
+    "Arriba, el cuerpo original de Ranni la tiene, con la Stargazer Heirloom."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750018": {
+   "n": "The Stormhawk King",
+   "en": [
+    "Get an Imbued Sword Key (a chest near The Four Belfries grace has one).",
+    "Use the sending gate of the Precipice of Anticipation at The Four Belfries to go back to the start of the game.",
+    "Past the Grafted Scion, open the door that was locked beside the chapel: the item is on the rooftop."
+   ],
+   "es": [
+    "Consigue una Imbued Sword Key (hay una en un cofre cerca de la gracia The Four Belfries).",
+    "Usa el portal del Precipice of Anticipation en The Four Belfries para volver al inicio del juego.",
+    "Pasado el Grafted Scion, abre la puerta que estaba cerrada junto a la capilla: el objeto está en el tejado."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750021": {
+   "n": "Sewer-Gaol Key",
+   "en": [
+    "Roundtable Hold: talk to the Dung Eater while you carry at least one Seedbed Curse."
+   ],
+   "es": [
+    "Roundtable Hold: habla con el Dung Eater llevando al menos una Seedbed Curse."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750022": {
+   "n": "Meeting Place Map",
+   "en": [
+    "Liurnia: go to the entrance of the Academy of Raya Lucaria.",
+    "A corpse there holds it."
+   ],
+   "es": [
+    "Liurnia: ve a la entrada de la Academy of Raya Lucaria.",
+    "Un cadáver allí lo tiene."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750023": {
+   "n": "Discarded Palace Key",
+   "en": [
+    "Follow Ranni the Witch's quest to Nokstella Waterfall Basin (Ainsel River).",
+    "Defeat the Baleful Shadow: you get the key."
+   ],
+   "es": [
+    "Sigue la misión de Ranni the Witch hasta Nokstella Waterfall Basin (Ainsel River).",
+    "Derrota a la Baleful Shadow: te da la llave."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750046": {
+   "n": "Alexander's Innards",
+   "en": [
+    "Crumbling Farum Azula: from the Dragon Temple Lift grace, take the path southeast.",
+    "Alexander, Warrior Jar is there: his quest ends with him dropping it, with the Shard of Alexander."
+   ],
+   "es": [
+    "Crumbling Farum Azula: desde la gracia Dragon Temple Lift, sigue el camino al sureste.",
+    "Allí está Alexander, Warrior Jar: su misión acaba con él soltándolo, junto con el Shard of Alexander."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750324": {
+   "n": "Crafting Kit",
+   "en": [
+    "Limgrave: buy it from Merchant Kalé at the Church of Elleh for 300 runes.",
+    "If you defeat two Shardbearers first, it moves to the Twin Maiden Husks (Roundtable Hold) for 500 runes."
+   ],
+   "es": [
+    "Limgrave: cómpraselo a Merchant Kalé en la Church of Elleh por 300 runas.",
+    "Si antes derrotas a dos Shardbearers, pasa a las Twin Maiden Husks (Roundtable Hold) por 500 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750414": {
+   "n": "Whetstone Knife",
+   "en": [
+    "Limgrave: go to the Gatefront Ruins and down into the cellar.",
+    "A chest there holds it, with the Ash of War: Storm Stomp.",
+    "If you skip it, the Twin Maiden Husks sell it for 500 runes once you activate any grace in Liurnia."
+   ],
+   "es": [
+    "Limgrave: ve a Gatefront Ruins y baja al sótano.",
+    "Un cofre allí lo tiene, con la Ash of War: Storm Stomp.",
+    "Si te lo saltas, las Twin Maiden Husks lo venden por 500 runas en cuanto actives cualquier gracia de Liurnia."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750484": {
+   "n": "Mirage Riddle",
+   "en": [
+    "Altus Plateau: go west of the Bower of Bounty grace to the Mirage Rise imp statue.",
+    "Read the statue: you get the riddle."
+   ],
+   "es": [
+    "Altus Plateau: ve al oeste de la gracia Bower of Bounty, a la estatua de diablillo de Mirage Rise.",
+    "Léela: te da el acertijo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750674": {
+   "n": "Conspectus Scroll",
+   "en": [
+    "Academy of Raya Lucaria: from the Schoolhouse Classroom grace, go down the hallway.",
+    "Enter the small room right on its left: a corpse holds the scroll."
+   ],
+   "es": [
+    "Academy of Raya Lucaria: desde la gracia Schoolhouse Classroom, sigue por el pasillo.",
+    "Entra en la salita justo a su izquierda: un cadáver tiene el pergamino."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750675": {
+   "n": "Royal House Scroll",
+   "en": [
+    "Limgrave: from the Agheel Lake South grace, go to the hill straight east.",
+    "On top of a small stone ruin (guarded by a Noble Sorcerer and Wandering Nobles), a corpse holds it."
+   ],
+   "es": [
+    "Limgrave: desde la gracia Agheel Lake South, ve a la colina justo al este.",
+    "Encima de una pequeña ruina de piedra (la guardan un Noble Sorcerer y Wandering Nobles), un cadáver lo tiene."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750679": {
+   "n": "Fire Monks' Prayerbook",
+   "en": [
+    "Southern Liurnia: go to the Fire Monk camp on the cliff above Lakeside Crystal Cave.",
+    "A corpse inside the camp holds it."
+   ],
+   "es": [
+    "Sur de Liurnia: ve al campamento de Fire Monks en el acantilado sobre Lakeside Crystal Cave.",
+    "Un cadáver dentro del campamento lo tiene."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750680": {
+   "n": "Giant's Prayerbook",
+   "en": [
+    "Mountaintops of the Giants: go to the top of the Guardians' Garrison tower.",
+    "Chief Guardian Arghanthy guards a chest there: it holds the book."
+   ],
+   "es": [
+    "Mountaintops of the Giants: sube a lo alto de la torre de Guardians' Garrison.",
+    "Allí Chief Guardian Arghanthy guarda un cofre: tiene el libro."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750681": {
+   "n": "Godskin Prayerbook",
+   "en": [
+    "Stormveil Castle: enter by the main gate; the cellar entrance is on the left of the courtyard (some rats guard it).",
+    "Down there, open the imp-statue fog wall with 1 Stonesword Key.",
+    "A chest behind it holds the book."
+   ],
+   "es": [
+    "Stormveil Castle: entra por la puerta principal; la entrada al sótano está a la izquierda del patio (la guardan unas ratas).",
+    "Abajo, abre el muro de niebla de la estatua de diablillo con 1 Stonesword Key.",
+    "Un cofre detrás tiene el libro."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750682": {
+   "n": "Two Fingers' Prayerbook",
+   "en": [
+    "Leyndell, Royal Capital: go to the main hall of the Fortified Manor.",
+    "It lies on the floor next to the fireplace."
+   ],
+   "es": [
+    "Leyndell, Royal Capital: ve al salón principal de la Fortified Manor.",
+    "Está en el suelo junto a la chimenea."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750683": {
+   "n": "Assassin's Prayerbook",
+   "en": [
+    "Roundtable Hold: go down the stairs past Smithing Master Hewg to the cellar.",
+    "Open the first imp-statue fog wall (1 Stonesword Key) and the second one (2 keys): 3 keys in total.",
+    "A chest behind the second holds the book."
+   ],
+   "es": [
+    "Roundtable Hold: baja las escaleras pasado Smithing Master Hewg hasta el sótano.",
+    "Abre el primer muro de niebla de estatua de diablillo (1 Stonesword Key) y el segundo (2 llaves): 3 en total.",
+    "Un cofre detrás del segundo tiene el libro."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750686": {
+   "n": "Golden Order Principia",
+   "en": [
+    "Leyndell, Royal Capital: travel to the Erdtree Sanctuary grace.",
+    "Look up: a corpse sits in a raised chair above the grace with the book hanging from it."
+   ],
+   "es": [
+    "Leyndell, Royal Capital: viaja a la gracia Erdtree Sanctuary.",
+    "Mira arriba: un cadáver sentado en una silla elevada sobre la gracia tiene el libro colgando."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750688": {
+   "n": "Dragon Cult Prayerbook",
+   "en": [
+    "Eastern Liurnia: on the road south of the Artist's Shack, a Leyndell Knight patrols.",
+    "Kill him: he drops it."
+   ],
+   "es": [
+    "Este de Liurnia: por el camino al sur del Artist's Shack patrulla un Leyndell Knight.",
+    "Mátalo: lo suelta."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750689": {
+   "n": "Ancient Dragon Prayerbook",
+   "en": [
+    "Crumbling Farum Azula: go to the large hall between the Crumbling Beast Grave Depths and Tempest-Facing Balcony graces.",
+    "It lies on the floor there."
+   ],
+   "es": [
+    "Crumbling Farum Azula: ve al gran salón entre las gracias Crumbling Beast Grave Depths y Tempest-Facing Balcony.",
+    "Está en el suelo."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750690": {
+   "n": "Academy Scroll",
+   "en": [
+    "Southern Liurnia: travel to the Lake-Facing Cliffs grace (near the Church of Irith).",
+    "Go west to the graveyard: a corpse holds the scroll."
+   ],
+   "es": [
+    "Sur de Liurnia: viaja a la gracia Lake-Facing Cliffs (cerca de la Church of Irith).",
+    "Ve al oeste, al cementerio: un cadáver tiene el pergamino."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750734": {
+   "n": "Pidia's Bell Bearing",
+   "en": [
+    "Pidia, Carian Servant (Caria Manor) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Pidia, Carian Servant (Caria Manor) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750735": {
+   "n": "Seluvis's Bell Bearing",
+   "en": [
+    "Preceptor Seluvis drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Preceptor Seluvis la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750737": {
+   "n": "Sellen's Bell Bearing",
+   "en": [
+    "Sorceress Sellen drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Sorceress Sellen la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750739": {
+   "n": "D's Bell Bearing",
+   "en": [
+    "D, Hunter of the Dead drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "D, Hunter of the Dead la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750740": {
+   "n": "Bernahl's Bell Bearing",
+   "en": [
+    "Knight Bernahl, killed at the Warmaster's Shack (Limgrave), drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Knight Bernahl, si lo matas en el Warmaster's Shack (Limgrave), la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750741": {
+   "n": "Miriel's Bell Bearing",
+   "en": [
+    "Miriel, Pastor of Vows (Church of Vows) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Miriel, Pastor of Vows (Church of Vows) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750742": {
+   "n": "Gostoc's Bell Bearing",
+   "en": [
+    "Gatekeeper Gostoc drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Gatekeeper Gostoc la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750743": {
+   "n": "Thops's Bell Bearing",
+   "en": [
+    "Sorcerer Thops drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Sorcerer Thops la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750744": {
+   "n": "Kalé's Bell Bearing",
+   "en": [
+    "Merchant Kalé (Church of Elleh) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "Merchant Kalé (Church of Elleh) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750745": {
+   "n": "Nomadic Merchant's Bell Bearing [1]",
+   "en": [
+    "The Nomadic Merchant (northern Limgrave) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Nomadic Merchant (norte de Limgrave) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750746": {
+   "n": "Nomadic Merchant's Bell Bearing [2]",
+   "en": [
+    "The Nomadic Merchant (eastern Limgrave) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Nomadic Merchant (este de Limgrave) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750747": {
+   "n": "Nomadic Merchant's Bell Bearing [3]",
+   "en": [
+    "The Nomadic Merchant (western Limgrave) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Nomadic Merchant (oeste de Limgrave) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750748": {
+   "n": "Nomadic Merchant's Bell Bearing [4]",
+   "en": [
+    "The Nomadic Merchant (Castle Morne Rampart) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Nomadic Merchant (Castle Morne Rampart) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750749": {
+   "n": "Nomadic Merchant's Bell Bearing [5]",
+   "en": [
+    "The Nomadic Merchant (Liurnia Lake Shore) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Nomadic Merchant (Liurnia Lake Shore) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750750": {
+   "n": "Isolated Merchant's Bell Bearing [1]",
+   "en": [
+    "The Isolated Merchant (Weeping Peninsula) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Isolated Merchant (Weeping Peninsula) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750751": {
+   "n": "Isolated Merchant's Bell Bearing [2]",
+   "en": [
+    "The Isolated Merchant (Academy of Raya Lucaria) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Isolated Merchant (Academy of Raya Lucaria) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750752": {
+   "n": "Nomadic Merchant's Bell Bearing [6]",
+   "en": [
+    "The Nomadic Merchant (northern Liurnia) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Nomadic Merchant (norte de Liurnia) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750753": {
+   "n": "Hermit Merchant's Bell Bearing [1]",
+   "en": [
+    "The Hermit Merchant (Capital Outskirts) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Hermit Merchant (Capital Outskirts) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750754": {
+   "n": "Nomadic Merchant's Bell Bearing [7]",
+   "en": [
+    "The Nomadic Merchant (Altus Plateau) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Nomadic Merchant (Altus Plateau) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750755": {
+   "n": "Nomadic Merchant's Bell Bearing [8]",
+   "en": [
+    "The Nomadic Merchant (Mt. Gelmir) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Nomadic Merchant (Mt. Gelmir) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750756": {
+   "n": "Nomadic Merchant's Bell Bearing [9]",
+   "en": [
+    "The Nomadic Merchant (Caelid Highway North) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Nomadic Merchant (Caelid Highway North) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750757": {
+   "n": "Nomadic Merchant's Bell Bearing [10]",
+   "en": [
+    "The Nomadic Merchant (southern Caelid) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Nomadic Merchant (sur de Caelid) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750759": {
+   "n": "Isolated Merchant's Bell Bearing [3]",
+   "en": [
+    "The Isolated Merchant (Dragonbarrow) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Isolated Merchant (Dragonbarrow) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750760": {
+   "n": "Hermit Merchant's Bell Bearing [2]",
+   "en": [
+    "The Hermit Merchant (Mountaintops of the Giants) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Hermit Merchant (Mountaintops of the Giants) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750761": {
+   "n": "Abandoned Merchant's Bell Bearing",
+   "en": [
+    "The Abandoned Merchant (Siofra River) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Abandoned Merchant (Siofra River) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750762": {
+   "n": "Hermit Merchant's Bell Bearing [3]",
+   "en": [
+    "The Hermit Merchant (Ainsel River) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Hermit Merchant (Ainsel River) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750763": {
+   "n": "Imprisoned Merchant's Bell Bearing",
+   "en": [
+    "The Imprisoned Merchant (Mohgwyn Dynasty Mausoleum) drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "El Imprisoned Merchant (Mohgwyn Dynasty Mausoleum) la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
+  },
+  "1073750764": {
+   "n": "Iji's Bell Bearing",
+   "en": [
+    "War Counselor Iji drops it when killed.",
+    "Give the Bell Bearing to the Twin Maiden Husks (Roundtable Hold) and they will sell that merchant's wares."
+   ],
+   "es": [
+    "War Counselor Iji la suelta al morir.",
+    "Entrega la Bell Bearing a las Twin Maiden Husks (Roundtable Hold) y venderán lo mismo que ese comerciante."
+   ],
+   "status": "draft",
+   "date": "2026-12-20"
   }
  }
 }
