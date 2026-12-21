@@ -473,7 +473,7 @@ qué falló (eso abre el arreglo).
 
 - [x] Límite de gasto mensual en Anthropic (Rob, 2026-12-21).
 - [x] Regla de rate limiting de Cloudflare en `/api/advice*` (Rob, 2026-12-21: 3 peticiones pasan y la 4.ª da 429).
-- [ ] Hotlink Protection en Cloudflare (lo último antes de abrir el consejero a todos).
+- [x] Hotlink Protection en Cloudflare (Rob, 2026-12-21: activada).
 
 ## Architecture
 
