@@ -48515,7 +48515,7 @@
    "en": [
     "Get the Armorer's Cookbook [5] (its guide page says where): it teaches the recipe.",
     "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials.",
-    "It is also sold by the Nomadic Merchant near the Ravine grace for 2,000 runes."
+    "It is also sold by the Nomadic Merchant near The Ravine grace for 2,000 runes."
    ],
    "es": [
     "Consigue el Armorer's Cookbook [5] (su página de la guía dice dónde): enseña la receta.",
@@ -49230,7 +49230,7 @@
    "en": [
     "Get the Fevor's Cookbook [3] (its guide page says where): it teaches the recipe.",
     "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials.",
-    "It is also sold by the Nomadic Merchant near the Ravine grace for 1,600 runes."
+    "It is also sold by the Nomadic Merchant near The Ravine grace for 1,600 runes."
    ],
    "es": [
     "Consigue el Fevor's Cookbook [3] (su página de la guía dice dónde): enseña la receta.",
@@ -50253,6 +50253,1826 @@
    ],
    "es": [
     "Scadutree Base: derrota al Scadutree Avatar: te la da."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50000000": {
+   "n": "Arrow",
+   "en": [
+    "Buy them from the Abandoned Merchant near the Worshippers' Woods grace for 20 runes each.",
+    "Buy them from the Hermit Merchant near the Ancient Snow Valley Ruins grace for 20 runes each.",
+    "Buy them from the Hermit Merchant near the Hermit Merchant's Shack grace for 20 runes each.",
+    "Many other merchants sell them too (16 in total)."
+   ],
+   "es": [
+    "Cómpraselas al Abandoned Merchant cerca de la gracia Worshippers' Woods por 20 runas cada una.",
+    "Cómpraselas al Hermit Merchant cerca de la gracia Ancient Snow Valley Ruins por 20 runas cada una.",
+    "Cómpraselas al Hermit Merchant cerca de la gracia Hermit Merchant's Shack por 20 runas cada una.",
+    "Muchos otros comerciantes también las venden (16 en total)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "52000000": {
+   "n": "Bolt",
+   "en": [
+    "Buy them from the Abandoned Merchant near the Worshippers' Woods grace for 20 runes each.",
+    "Buy them from the Hermit Merchant near the Ancient Snow Valley Ruins grace for 20 runes each.",
+    "Buy them from the Hermit Merchant near the Hermit Merchant's Shack grace for 20 runes each.",
+    "Many other merchants sell them too (16 in total)."
+   ],
+   "es": [
+    "Cómpraselas al Abandoned Merchant cerca de la gracia Worshippers' Woods por 20 runas cada una.",
+    "Cómpraselas al Hermit Merchant cerca de la gracia Ancient Snow Valley Ruins por 20 runas cada una.",
+    "Cómpraselas al Hermit Merchant cerca de la gracia Hermit Merchant's Shack por 20 runas cada una.",
+    "Muchos otros comerciantes también las venden (16 en total)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50010000": {
+   "n": "Fire Arrow",
+   "en": [
+    "Buy them from the Nomadic Merchant near the Aeonia Swamp Shore grace for 120 runes each."
+   ],
+   "es": [
+    "Cómpraselas al Nomadic Merchant cerca de la gracia Aeonia Swamp Shore por 120 runas cada una."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50020000": {
+   "n": "Serpent Arrow",
+   "en": [
+    "Buy them from the Isolated Merchant near the Isolated Merchant's Shack grace for 120 runes each."
+   ],
+   "es": [
+    "Cómpraselas al Isolated Merchant cerca de la gracia Isolated Merchant's Shack por 120 runas cada una."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50040000": {
+   "n": "St. Trina's Arrow",
+   "en": [
+    "Buy them from the Isolated Merchant near the Schoolhouse Classroom grace for 160 runes each.",
+    "Buy them from the Nomadic Merchant near the Fort Haight West grace for 160 runes each."
+   ],
+   "es": [
+    "Cómpraselas al Isolated Merchant cerca de la gracia Schoolhouse Classroom por 160 runas cada una.",
+    "Cómpraselas al Nomadic Merchant cerca de la gracia Fort Haight West por 160 runas cada una."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50060000": {
+   "n": "Shattershard Arrow (Fletched)",
+   "en": [
+    "Not craftable; only a few pickups.",
+    "For example on a corpse at the foot of the Ainsel River sluice gate, and on a corpse hanging over a railing in Academy Gate Town (Liurnia)."
+   ],
+   "es": [
+    "No se puede fabricar; solo hay unas pocas.",
+    "Por ejemplo en un cadáver al pie de la compuerta de Ainsel River y en un cadáver colgado de una barandilla en Academy Gate Town (Liurnia)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50080000": {
+   "n": "Rainbow Stone Arrow (Fletched)",
+   "en": [
+    "Subterranean Shunning-Grounds: 10 lie among the slugs in the first maze of pipes, before the first shortcut."
+   ],
+   "es": [
+    "Subterranean Shunning-Grounds: hay 10 entre las babosas del primer laberinto de tuberías, antes del primer atajo."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50090000": {
+   "n": "Golden Arrow",
+   "en": [
+    "Buy them from the Hermit Merchant near the Hermit Merchant's Shack grace for 120 runes each."
+   ],
+   "es": [
+    "Cómpraselas al Hermit Merchant cerca de la gracia Hermit Merchant's Shack por 120 runas cada una."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50100000": {
+   "n": "Dwelling Arrow",
+   "en": [
+    "Buy them from the Abandoned Merchant near the Worshippers' Woods grace for 160 runes each.",
+    "Buy them from the Imprisoned Merchant near the Cocoon of the Empyrean grace for 160 runes each."
+   ],
+   "es": [
+    "Cómpraselas al Abandoned Merchant cerca de la gracia Worshippers' Woods por 160 runas cada una.",
+    "Cómpraselas al Imprisoned Merchant cerca de la gracia Cocoon of the Empyrean por 160 runas cada una."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50130000": {
+   "n": "Firebone Arrow (Fletched)",
+   "en": [
+    "Get the Armorer's Cookbook [2] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Armorer's Cookbook [2] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50140000": {
+   "n": "Firebone Arrow",
+   "en": [
+    "Get the Armorer's Cookbook [2] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Armorer's Cookbook [2] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "52100000": {
+   "n": "Firebone Bolt",
+   "en": [
+    "Get the Armorer's Cookbook [2] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Armorer's Cookbook [2] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50150000": {
+   "n": "Poisonbone Arrow (Fletched)",
+   "en": [
+    "Get the Nomadic Warrior's Cookbook [3] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Nomadic Warrior's Cookbook [3] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50160000": {
+   "n": "Poisonbone Arrow",
+   "en": [
+    "Get the Nomadic Warrior's Cookbook [3] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Nomadic Warrior's Cookbook [3] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "52140000": {
+   "n": "Poisonbone Bolt",
+   "en": [
+    "Get the Nomadic Warrior's Cookbook [3] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Nomadic Warrior's Cookbook [3] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50180000": {
+   "n": "Sleepbone Arrow",
+   "en": [
+    "Get the Fevor's Cookbook [2] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Fevor's Cookbook [2] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50190000": {
+   "n": "Stormwing Bone Arrow",
+   "en": [
+    "Get the Nomadic Warrior's Cookbook [10] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Nomadic Warrior's Cookbook [10] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50220000": {
+   "n": "Rainbow Stone Arrow",
+   "en": [
+    "Get the Nomadic Warrior's Cookbook [7] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Nomadic Warrior's Cookbook [7] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50230000": {
+   "n": "Shattershard Arrow",
+   "en": [
+    "Get the Nomadic Warrior's Cookbook [11] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Nomadic Warrior's Cookbook [11] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50270000": {
+   "n": "Magicbone Arrow",
+   "en": [
+    "Get the Glintstone Craftsman's Cookbook [4] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Glintstone Craftsman's Cookbook [4] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50300000": {
+   "n": "Bloodbone Arrow (Fletched)",
+   "en": [
+    "Get the Nomadic Warrior's Cookbook [6] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Nomadic Warrior's Cookbook [6] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50310000": {
+   "n": "Bloodbone Arrow",
+   "en": [
+    "Get the Nomadic Warrior's Cookbook [6] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Nomadic Warrior's Cookbook [6] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "52150000": {
+   "n": "Bloodbone Bolt",
+   "en": [
+    "Get the Nomadic Warrior's Cookbook [6] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Nomadic Warrior's Cookbook [6] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50330000": {
+   "n": "Coldbone Arrow",
+   "en": [
+    "Get the Glintstone Craftsman's Cookbook [7] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Glintstone Craftsman's Cookbook [7] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50340000": {
+   "n": "Rotbone Arrow (Fletched)",
+   "en": [
+    "Get the Nomadic Warrior's Cookbook [15] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Nomadic Warrior's Cookbook [15] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50350000": {
+   "n": "Rotbone Arrow",
+   "en": [
+    "Get the Nomadic Warrior's Cookbook [15] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Nomadic Warrior's Cookbook [15] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "52170000": {
+   "n": "Rotbone Bolt",
+   "en": [
+    "Get the Nomadic Warrior's Cookbook [15] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Nomadic Warrior's Cookbook [15] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50540000": {
+   "n": "Piquebone Arrow (Fletched)",
+   "en": [
+    "Get the Grave Keeper's Cookbook [1] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Grave Keeper's Cookbook [1] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "50550000": {
+   "n": "Piquebone Arrow",
+   "en": [
+    "Get the Grave Keeper's Cookbook [1] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Grave Keeper's Cookbook [1] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "51000000": {
+   "n": "Great Arrow",
+   "en": [
+    "Buy them from Gatekeeper Gostoc for 300 runes each.",
+    "Buy them from the Hermit Merchant near the Ancient Snow Valley Ruins grace for 300 runes each.",
+    "Buy them from the Hermit Merchant near the Hermit Merchant's Shack grace for 300 runes each.",
+    "Many other merchants sell them too (8 in total)."
+   ],
+   "es": [
+    "Cómpraselas a Gatekeeper Gostoc por 300 runas cada una.",
+    "Cómpraselas al Hermit Merchant cerca de la gracia Ancient Snow Valley Ruins por 300 runas cada una.",
+    "Cómpraselas al Hermit Merchant cerca de la gracia Hermit Merchant's Shack por 300 runas cada una.",
+    "Muchos otros comerciantes también las venden (8 en total)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "51020000": {
+   "n": "Golden Great Arrow",
+   "en": [
+    "Buy them from the Hermit Merchant near the Hermit Merchant's Shack grace (Capital Outskirts) for 500 runes each.",
+    "A chest in the Sage's Cave also holds 10."
+   ],
+   "es": [
+    "Cómpraselas al Hermit Merchant cerca de la gracia Hermit Merchant's Shack (Capital Outskirts) por 500 runas cada una.",
+    "Un cofre de Sage's Cave también tiene 10."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "51040000": {
+   "n": "Radahn's Spear",
+   "en": [
+    "Caelid, Wailing Dunes: they lie all over the battlefield where Starscourge Radahn fights.",
+    "After defeating Radahn, Finger Reader Enia (Roundtable Hold) sells them for 800 runes."
+   ],
+   "es": [
+    "Caelid, Wailing Dunes: están por todo el campo de batalla donde lucha Starscourge Radahn.",
+    "Tras derrotar a Radahn, Finger Reader Enia (Roundtable Hold) las vende por 800 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "51050000": {
+   "n": "Bone Great Arrow (Fletched)",
+   "en": [
+    "Get the Nomadic Warrior's Cookbook [13] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Nomadic Warrior's Cookbook [13] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "51060000": {
+   "n": "Bone Great Arrow",
+   "en": [
+    "Get the Nomadic Warrior's Cookbook [13] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Nomadic Warrior's Cookbook [13] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "53030000": {
+   "n": "Bone Ballista Bolt",
+   "en": [
+    "Get the Nomadic Warrior's Cookbook [13] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Nomadic Warrior's Cookbook [13] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "51500000": {
+   "n": "Igon's Harpoon",
+   "en": [
+    "Buy them from the Twin Maiden Husks for 1,000 runes each once you give them the matching bell bearing."
+   ],
+   "es": [
+    "Cómpraselas a las Twin Maiden Husks por 1,000 runas cada una cuando les des la Bell Bearing correspondiente."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "52010000": {
+   "n": "Lightning Bolt",
+   "en": [
+    "Buy them from the Nomadic Merchant near the Forest-Spanning Greatbridge grace for 160 runes each."
+   ],
+   "es": [
+    "Cómpraselas al Nomadic Merchant cerca de la gracia Forest-Spanning Greatbridge por 160 runas cada una."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "52030000": {
+   "n": "Black-Key Bolt",
+   "en": [
+    "Roundtable Hold: open the first imp statue seal with a Stonesword Key: 20 lie behind it, with Crepus's Black-Key Crossbow."
+   ],
+   "es": [
+    "Roundtable Hold: abre con una Stonesword Key el primer sello de estatua de diablillo: detrás hay 20, con la Crepus's Black-Key Crossbow."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "52040000": {
+   "n": "Burred Bolt",
+   "en": [
+    "Buy them from the Imprisoned Merchant near the Cocoon of the Empyrean grace for 200 runes each."
+   ],
+   "es": [
+    "Cómpraselas al Imprisoned Merchant cerca de la gracia Cocoon of the Empyrean por 200 runas cada una."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "52050000": {
+   "n": "Meteor Bolt",
+   "en": [
+    "Buy them from the Isolated Merchant near the Schoolhouse Classroom grace for 120 runes each."
+   ],
+   "es": [
+    "Cómpraselas al Isolated Merchant cerca de la gracia Schoolhouse Classroom por 120 runas cada una."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "52060000": {
+   "n": "Explosive Bolt",
+   "en": [
+    "Buy them from the Nomadic Merchant near the Ninth Mt. Gelmir Campsite grace for 160 runes each."
+   ],
+   "es": [
+    "Cómpraselas al Nomadic Merchant cerca de la gracia Ninth Mt. Gelmir Campsite por 160 runas cada una."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "52070000": {
+   "n": "Golden Bolt",
+   "en": [
+    "Buy them from the Hermit Merchant near the Hermit Merchant's Shack grace for 120 runes each."
+   ],
+   "es": [
+    "Cómpraselas al Hermit Merchant cerca de la gracia Hermit Merchant's Shack por 120 runas cada una."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "52190000": {
+   "n": "Flaming Bolt",
+   "en": [
+    "Buy them from the Nomadic Merchant near the Southern Aeonia Swamp Bank grace for 120 runes each."
+   ],
+   "es": [
+    "Cómpraselas al Nomadic Merchant cerca de la gracia Southern Aeonia Swamp Bank por 120 runas cada una."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "52520000": {
+   "n": "Piquebone Bolt",
+   "en": [
+    "Get the Grave Keeper's Cookbook [1] (its guide page says where): it teaches the recipe.",
+    "Craft it with the Crafting Kit, from the inventory or at a site of grace, once you have the materials."
+   ],
+   "es": [
+    "Consigue el Grave Keeper's Cookbook [1] (su página de la guía dice dónde): enseña la receta.",
+    "Fabrícalo con el Crafting Kit, desde el inventario o en una gracia, cuando tengas los materiales."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "53000000": {
+   "n": "Ballista Bolt",
+   "en": [
+    "Buy them from Gatekeeper Gostoc for 300 runes each.",
+    "Buy them from the Hermit Merchant near the Ancient Snow Valley Ruins grace for 300 runes each.",
+    "Buy them from the Hermit Merchant near the Hermit Merchant's Shack grace for 300 runes each.",
+    "Many other merchants sell them too (8 in total)."
+   ],
+   "es": [
+    "Cómpraselas a Gatekeeper Gostoc por 300 runas cada una.",
+    "Cómpraselas al Hermit Merchant cerca de la gracia Ancient Snow Valley Ruins por 300 runas cada una.",
+    "Cómpraselas al Hermit Merchant cerca de la gracia Hermit Merchant's Shack por 300 runas cada una.",
+    "Muchos otros comerciantes también las venden (8 en total)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "53010000": {
+   "n": "Lightning Greatbolt",
+   "en": [
+    "Buy them from the Hermit Merchant near the Ancient Snow Valley Ruins grace for 500 runes each."
+   ],
+   "es": [
+    "Cómpraselas al Hermit Merchant cerca de la gracia Ancient Snow Valley Ruins por 500 runas cada una."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "53020000": {
+   "n": "Explosive Greatbolt",
+   "en": [
+    "Buy them from the Nomadic Merchant near the Ninth Mt. Gelmir Campsite grace for 800 runes each."
+   ],
+   "es": [
+    "Cómpraselas al Nomadic Merchant cerca de la gracia Ninth Mt. Gelmir Campsite por 800 runas cada una."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "53500000": {
+   "n": "Rabbath's Greatbolt",
+   "en": [
+    "Buy them from the Twin Maiden Husks for 800 runes each once you give them the matching bell bearing."
+   ],
+   "es": [
+    "Cómpraselas a las Twin Maiden Husks por 800 runas cada una cuando les des la Bell Bearing correspondiente."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750824": {
+   "n": "Bow",
+   "en": [
+    "You have it from the start of the game."
+   ],
+   "es": [
+    "La tienes desde el principio de la partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750830": {
+   "n": "Warm Welcome",
+   "en": [
+    "You have it from the start of the game."
+   ],
+   "es": [
+    "La tienes desde el principio de la partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750831": {
+   "n": "Wave",
+   "en": [
+    "You have it from the start of the game."
+   ],
+   "es": [
+    "La tienes desde el principio de la partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750835": {
+   "n": "Point Forwards",
+   "en": [
+    "You have it from the start of the game."
+   ],
+   "es": [
+    "La tienes desde el principio de la partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750836": {
+   "n": "Point Upwards",
+   "en": [
+    "You have it from the start of the game."
+   ],
+   "es": [
+    "La tienes desde el principio de la partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750837": {
+   "n": "Point Downwards",
+   "en": [
+    "You have it from the start of the game."
+   ],
+   "es": [
+    "La tienes desde el principio de la partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750838": {
+   "n": "Beckon",
+   "en": [
+    "You have it from the start of the game."
+   ],
+   "es": [
+    "La tienes desde el principio de la partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750839": {
+   "n": "Wait!",
+   "en": [
+    "You have it from the start of the game."
+   ],
+   "es": [
+    "La tienes desde el principio de la partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750844": {
+   "n": "Rallying Cry",
+   "en": [
+    "You have it from the start of the game."
+   ],
+   "es": [
+    "La tienes desde el principio de la partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750851": {
+   "n": "Jump for Joy",
+   "en": [
+    "You have it from the start of the game."
+   ],
+   "es": [
+    "La tienes desde el principio de la partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750855": {
+   "n": "Dejection",
+   "en": [
+    "You have it from the start of the game."
+   ],
+   "es": [
+    "La tienes desde el principio de la partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750858": {
+   "n": "Rest",
+   "en": [
+    "You have it from the start of the game."
+   ],
+   "es": [
+    "La tienes desde el principio de la partida."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750825": {
+   "n": "Polite Bow",
+   "en": [
+    "Caelid, Redmane Castle: talk to Finger Maiden Therolina inside the castle, before the fight with Starscourge Radahn."
+   ],
+   "es": [
+    "Caelid, Redmane Castle: habla con Finger Maiden Therolina dentro del castillo, antes del combate contra Starscourge Radahn."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750826": {
+   "n": "My Thanks",
+   "en": [
+    "Volcano Manor: after defeating Rykard, it lies where the Volcano Manor apparition stood, at the end of the hallway."
+   ],
+   "es": [
+    "Volcano Manor: tras derrotar a Rykard, está donde estaba la aparición de Volcano Manor, al final del pasillo."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750827": {
+   "n": "Curtsy",
+   "en": [
+    "Roundtable Hold: upgrade any spirit ashes to at least +4 with Roderika, then talk to her again."
+   ],
+   "es": [
+    "Roundtable Hold: mejora unas cenizas al menos a +4 con Roderika y vuelve a hablar con ella."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750828": {
+   "n": "Reverential Bow",
+   "en": [
+    "Roundtable Hold: jump off the balcony into the hall below; Mad Tongue Alberich invades and performs the gesture: defeat him and you get it."
+   ],
+   "es": [
+    "Roundtable Hold: salta desde el balcón a la sala de abajo; Mad Tongue Alberich te invade y hace el gesto: derrótalo y lo recibes."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750829": {
+   "n": "My Lord",
+   "en": [
+    "Give Boc the Seamster the Gold Sewing Needle once you have any alterable demigod attire, and let him call you \"Lord\"."
+   ],
+   "es": [
+    "Dale a Boc the Seamster la Gold Sewing Needle cuando tengas alguna prenda de semidiós alterable y deja que te llame \"Lord\"."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750832": {
+   "n": "Casual Greeting",
+   "en": [
+    "Summon Great Horned Tragoth against Magma Wyrm Makar, the Draconic Tree Sentinel or Starscourge Radahn: he gives it to you."
+   ],
+   "es": [
+    "Invoca a Great Horned Tragoth contra Magma Wyrm Makar, el Draconic Tree Sentinel o Starscourge Radahn: te lo da."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750833": {
+   "n": "Strength!",
+   "en": [
+    "Stranded Graveyard: after beating the Soldier of Godrick in the Cave of Knowledge, it is on a corpse hanging off a ledge past the cave."
+   ],
+   "es": [
+    "Stranded Graveyard: tras vencer al Soldier of Godrick en la Cave of Knowledge, está en un cadáver colgado de una cornisa pasada la cueva."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750834": {
+   "n": "As You Wish",
+   "en": [
+    "Liurnia, near the Lake-Facing Cliffs grace: give Lightseeker Hyetta her first Shabriri Grape."
+   ],
+   "es": [
+    "Liurnia, cerca de la gracia Lake-Facing Cliffs: dale a Lightseeker Hyetta su primera Shabriri Grape."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750841": {
+   "n": "Nod In Thought",
+   "en": [
+    "Limgrave, Waypoint Ruins: become Sorceress Sellen's apprentice."
+   ],
+   "es": [
+    "Limgrave, Waypoint Ruins: hazte aprendiz de Sorceress Sellen."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750842": {
+   "n": "Extreme Repentance",
+   "en": [
+    "Attack Patches while he is friendly and let him bring your health down to about half: he gives you the gesture."
+   ],
+   "es": [
+    "Ataca a Patches mientras es amistoso y deja que te baje la vida a la mitad aproximadamente: te da el gesto."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750843": {
+   "n": "Grovel For Mercy",
+   "en": [
+    "Limgrave, Murkwater Cave: fight Patches and spare him when he begs for his life."
+   ],
+   "es": [
+    "Limgrave, Murkwater Cave: lucha contra Patches y perdónale cuando suplique por su vida."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750845": {
+   "n": "Heartening Cry",
+   "en": [
+    "Caelid, Redmane Castle: talk to Castellan Jerren on the podium when the Radahn Festival starts."
+   ],
+   "es": [
+    "Caelid, Redmane Castle: habla con Castellan Jerren en la tarima al empezar el Radahn Festival."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750846": {
+   "n": "By My Sword",
+   "en": [
+    "Leyndell, Royal Capital: it is in the bedroom of the Fortified Manor."
+   ],
+   "es": [
+    "Leyndell, Royal Capital: está en el dormitorio de la Fortified Manor."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750847": {
+   "n": "Hoslow's Oath",
+   "en": [
+    "Volcano Manor quest: Juno Hoslow, the last assassination target, gives it to you when you invade him by the Shack of the Lofty (Mountaintops of the Giants)."
+   ],
+   "es": [
+    "Misión de Volcano Manor: Juno Hoslow, el último objetivo, te lo da cuando lo invades junto al Shack of the Lofty (Mountaintops of the Giants)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750848": {
+   "n": "Fire Spur Me",
+   "en": [
+    "Liurnia: interact with the braziers in the Fire Monk camp south of the Scenic Isle grace."
+   ],
+   "es": [
+    "Liurnia: interactúa con los braseros del campamento de Fire Monks al sur de la gracia Scenic Isle."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750850": {
+   "n": "Bravo!",
+   "en": [
+    "After you defeat your first demigod and get your first Great Rune, a message appears where White Mask Varré stood at The First Step grace (Limgrave): read it."
+   ],
+   "es": [
+    "Cuando derrotes a tu primer semidiós y consigas tu primera Gran Runa, aparece un mensaje donde estaba White Mask Varré en la gracia The First Step (Limgrave): léelo."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750852": {
+   "n": "Triumphant Delight",
+   "en": [
+    "Help Alexander, Warrior Jar out of the ground, in Stormhill (Limgrave) or in Liurnia: he gives it to you."
+   ],
+   "es": [
+    "Ayuda a Alexander, Warrior Jar a salir del suelo, en Stormhill (Limgrave) o en Liurnia: te lo da."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750853": {
+   "n": "Fancy Spin",
+   "en": [
+    "Mountaintops of the Giants, Stargazers' Ruins: summon Spirit Jellyfish Aurelia next to Aureliette to reunite the sisters: you get it."
+   ],
+   "es": [
+    "Mountaintops of the Giants, Stargazers' Ruins: invoca a Spirit Jellyfish Aurelia junto a Aureliette para reunir a las hermanas: lo recibes."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750854": {
+   "n": "Finger Snap",
+   "en": [
+    "Limgrave, Church of Elleh: ask Merchant Kalé about the howling near the Mistwood Ruins."
+   ],
+   "es": [
+    "Limgrave, Church of Elleh: pregunta a Merchant Kalé por los aullidos cerca de Mistwood Ruins."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750856": {
+   "n": "Patches' Crouch",
+   "en": [
+    "After Patches returns from the Shaded Castle to Murkwater Cave, fight him there until he surrenders: he gives it to you."
+   ],
+   "es": [
+    "Cuando Patches vuelva del Shaded Castle a Murkwater Cave, lucha con él allí hasta que se rinda: te lo da."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750857": {
+   "n": "Crossed Legs",
+   "en": [
+    "Limgrave, Stormhill: it is on a corpse sitting on fallen ruins by the cliffs south of the Stormhill Shack."
+   ],
+   "es": [
+    "Limgrave, Stormhill: está en un cadáver sentado sobre unas ruinas caídas junto a los acantilados al sur del Stormhill Shack."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750859": {
+   "n": "Sitting Sideways",
+   "en": [
+    "Limgrave, Stormhill Shack: talk to the heartbroken maiden there (Roderika): she gives it to you."
+   ],
+   "es": [
+    "Limgrave, Stormhill Shack: habla con la doncella desconsolada (Roderika): te lo da."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750860": {
+   "n": "Dozing Cross-Legged",
+   "en": [
+    "Stormveil Castle: southwest of the Rampart Tower grace, it is on a corpse on a roof, guarded by a Warhawk."
+   ],
+   "es": [
+    "Stormveil Castle: al suroeste de la gracia Rampart Tower, está en un cadáver en un tejado, vigilado por un Warhawk."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750861": {
+   "n": "Spread Out",
+   "en": [
+    "Liurnia, Boilprawn Shack: buy a Boiled Prawn from Blackguard Big Boggart for the first time; you get it when you walk away."
+   ],
+   "es": [
+    "Liurnia, Boilprawn Shack: compra a Blackguard Big Boggart tu primer Boiled Prawn; lo recibes al alejarte."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750863": {
+   "n": "Balled Up",
+   "en": [
+    "After defeating Rennala, use her services (Rebirth or changing your appearance) for the first time."
+   ],
+   "es": [
+    "Tras derrotar a Rennala, usa por primera vez sus servicios (renacer o cambiar de aspecto)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750864": {
+   "n": "What Do You Want?",
+   "en": [
+    "Roundtable Hold: try to talk to Ensha of the Royal Remains, next to Gideon's study."
+   ],
+   "es": [
+    "Roundtable Hold: intenta hablar con Ensha of the Royal Remains, junto al estudio de Gideon."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750865": {
+   "n": "Prayer",
+   "en": [
+    "Roundtable Hold: the first time you meet Brother Corhyn, tell him you can still see the guidance of grace."
+   ],
+   "es": [
+    "Roundtable Hold: la primera vez que veas a Brother Corhyn, dile que aún ves la guía de la gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750867": {
+   "n": "Rapture",
+   "en": [
+    "Roundtable Hold: talk to the Two Fingers (the doors open once you have your first Great Rune)."
+   ],
+   "es": [
+    "Roundtable Hold: habla con los Two Fingers (las puertas se abren cuando tienes tu primera Gran Runa)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750869": {
+   "n": "Erudition",
+   "en": [
+    "Liurnia, Church of Irith: give Thops your spare Academy Glintstone Key."
+   ],
+   "es": [
+    "Liurnia, Church of Irith: dale a Thops tu Academy Glintstone Key de sobra."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750870": {
+   "n": "Outer Order",
+   "en": [
+    "Capital Outskirts, Minor Erdtree Church: talk to Melina there."
+   ],
+   "es": [
+    "Capital Outskirts, Minor Erdtree Church: habla allí con Melina."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750871": {
+   "n": "Inner Order",
+   "en": [
+    "Siofra Aqueduct: near the end, interact with D, Beholder of Death."
+   ],
+   "es": [
+    "Siofra Aqueduct: cerca del final, interactúa con D, Beholder of Death."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750872": {
+   "n": "Golden Order Totality",
+   "en": [
+    "Leyndell, Royal Capital: follow Goldmask's quest and tell him the truth about Radagon: he gives it to you."
+   ],
+   "es": [
+    "Leyndell, Royal Capital: sigue la misión de Goldmask y cuéntale la verdad sobre Radagon: te lo da."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075750825": {
+   "n": "May the Best Win",
+   "en": [
+    "Scadu Altus: it lies on the ground just north of the Highway Cross grace."
+   ],
+   "es": [
+    "Scadu Altus: está en el suelo justo al norte de la gracia Highway Cross."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075750827": {
+   "n": "Let Us Go Together",
+   "en": [
+    "Enir-Ilim: you get it when Promised Consort Radahn kills you with his grab attack; if you beat him without that, it lies on the arena floor."
+   ],
+   "es": [
+    "Enir-Ilim: lo recibes cuando Promised Consort Radahn te mata con su agarre; si le vences sin que pase, está en el suelo de la arena."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075750828": {
+   "n": "O Mother",
+   "en": [
+    "Scadu Altus, Bonny Village: by the cliffs at the northeast edge of the village, a headless corpse under a tree performs it: take it."
+   ],
+   "es": [
+    "Scadu Altus, Bonny Village: junto a los acantilados del borde noreste del pueblo, un cadáver sin cabeza bajo un árbol lo hace: cógelo."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073749951": {
+   "n": "Letter from Volcano Manor",
+   "en": [
+    "Volcano Manor: after joining, open the long room with the Drawing-Room Key: each letter lies on its table."
+   ],
+   "es": [
+    "Volcano Manor: tras unirte, abre la sala alargada con la Drawing-Room Key: cada carta está en su mesa."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073749956": {
+   "n": "Letter from Volcano Manor",
+   "en": [
+    "Volcano Manor: after joining, open the long room with the Drawing-Room Key: each letter lies on its table."
+   ],
+   "es": [
+    "Volcano Manor: tras unirte, abre la sala alargada con la Drawing-Room Key: cada carta está en su mesa."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073749955": {
+   "n": "Irina's Letter",
+   "en": [
+    "Weeping Peninsula, Bridge of Sacrifice: talk to Irina twice and choose to deliver the letter (she also drops it if she dies)."
+   ],
+   "es": [
+    "Weeping Peninsula, Bridge of Sacrifice: habla dos veces con Irina y elige entregar la carta (también la suelta si muere)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073749957": {
+   "n": "Red Letter",
+   "en": [
+    "Volcano Manor: once Rileigh the Idle is dealt with, it lies in the drawing room."
+   ],
+   "es": [
+    "Volcano Manor: cuando acabes con Rileigh the Idle, está en el Drawing Room."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073749991": {
+   "n": "Letter to Patches",
+   "en": [
+    "Volcano Manor: after hunting down Old Knight Istvan for Tanith, talk to Patches."
+   ],
+   "es": [
+    "Volcano Manor: tras cazar a Old Knight Istvan para Tanith, habla con Patches."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073749997": {
+   "n": "Letter to Bernahl",
+   "en": [
+    "Volcano Manor: after hunting down Rileigh the Idle for Tanith, talk to Bernahl."
+   ],
+   "es": [
+    "Volcano Manor: tras cazar a Rileigh the Idle para Tanith, habla con Bernahl."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750024": {
+   "n": "\"Homing Instinct\" Painting",
+   "en": [
+    "Limgrave: go up the hill past the road north of the Waypoint Ruins to the Artist's Shack and interact with the painting inside."
+   ],
+   "es": [
+    "Limgrave: sube la colina pasado el camino al norte de Waypoint Ruins hasta el Artist's Shack e interactúa con el cuadro de dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750025": {
+   "n": "\"Resurrection\" Painting",
+   "en": [
+    "Liurnia: go to the Artist's Shack by a cliff in eastern Liurnia and interact with the painting inside."
+   ],
+   "es": [
+    "Liurnia: ve al Artist's Shack junto a un acantilado del este de Liurnia e interactúa con el cuadro de dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750026": {
+   "n": "\"Champion's Song\" Painting",
+   "en": [
+    "Altus Plateau: north of the Shaded Castle Ramparts grace, interact with the painting in a wooden structure."
+   ],
+   "es": [
+    "Altus Plateau: al norte de la gracia Shaded Castle Ramparts, interactúa con el cuadro de una estructura de madera."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750028": {
+   "n": "\"Prophecy\" Painting",
+   "en": [
+    "Stormveil Castle: in a room west of the heavily barricaded courtyard, interact with the painting."
+   ],
+   "es": [
+    "Stormveil Castle: en una sala al oeste del patio lleno de barricadas, interactúa con el cuadro."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750029": {
+   "n": "\"Flightless Bird\" Painting",
+   "en": [
+    "Leyndell, Royal Capital: interact with the painting in the same room as the Fortified Manor, First Floor grace."
+   ],
+   "es": [
+    "Leyndell, Royal Capital: interactúa con el cuadro de la misma sala que la gracia Fortified Manor, First Floor."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750030": {
+   "n": "\"Redmane\" Painting",
+   "en": [
+    "Caelid, Sellia, Town of Sorcery: interact with the painting half buried in sand under a balcony."
+   ],
+   "es": [
+    "Caelid, Sellia, Town of Sorcery: interactúa con el cuadro medio enterrado en la arena bajo un balcón."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750045": {
+   "n": "Zorayas's Letter",
+   "en": [
+    "After defeating Rykard, neither kill Rya (Zorayas) nor give her the Tonic of Forgetfulness: the letter lies where she last was."
+   ],
+   "es": [
+    "Tras derrotar a Rykard, ni mates a Rya (Zorayas) ni le des el Tonic of Forgetfulness: la carta está donde ella estaba."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750047": {
+   "n": "Rogier's Letter",
+   "en": [
+    "Roundtable Hold: it is on Sorcerer Rogier's body after he dies."
+   ],
+   "es": [
+    "Roundtable Hold: está en el cuerpo de Sorcerer Rogier cuando muere."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750528": {
+   "n": "Note: Wandering Mausoleum",
+   "en": [
+    "Weeping Peninsula: buy it from the Isolated Merchant at the Isolated Merchant's Shack for 600 runes."
+   ],
+   "es": [
+    "Weeping Peninsula: cómprasela al Isolated Merchant del Isolated Merchant's Shack por 600 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750802": {
+   "n": "Sellia's Secret",
+   "en": [
+    "Caelid, Gowry's Shack: give Sage Gowry the broken Unalloyed Gold Needle (dropped by Commander O'Neil): he gives you the note."
+   ],
+   "es": [
+    "Caelid, Gowry's Shack: dale a Sage Gowry la Unalloyed Gold Needle rota (la suelta Commander O'Neil): te da la nota."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750924": {
+   "n": "About Sites of Grace",
+   "en": [
+    "You get this tutorial note automatically the first time you touch a site of grace."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente la primera vez que tocas una gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750927": {
+   "n": "About Crouching",
+   "en": [
+    "You get this tutorial note automatically in the bushy section of the Cave of Knowledge."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente en la zona de arbustos de la Cave of Knowledge."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750928": {
+   "n": "About Stance-Breaking",
+   "en": [
+    "You get this tutorial note automatically near the end of the Cave of Knowledge."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente cerca del final de la Cave of Knowledge."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750929": {
+   "n": "About Stakes of Marika",
+   "en": [
+    "You get this tutorial note automatically when you approach the Stake of Marika near the end of the Cave of Knowledge."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al acercarte a la Stake of Marika cerca del final de la Cave of Knowledge."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750930": {
+   "n": "About Guard Counters",
+   "en": [
+    "You get this tutorial note automatically when you approach the Soldier of Godrick in the Cave of Knowledge."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al acercarte al Soldier of Godrick en la Cave of Knowledge."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750931": {
+   "n": "About the Map",
+   "en": [
+    "You get this tutorial note automatically the first time you open the map."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente la primera vez que abres el mapa."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750932": {
+   "n": "About Guidance of Grace",
+   "en": [
+    "You get this tutorial note automatically the first time you touch a site of grace that shows the guidance of grace."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente la primera vez que tocas una gracia que muestra la guía de la gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750933": {
+   "n": "About Horseback Riding",
+   "en": [
+    "You get this tutorial note automatically when Melina gives you the Spectral Steed Whistle."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente cuando Melina te da el Spectral Steed Whistle."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750934": {
+   "n": "About Death",
+   "en": [
+    "You get this tutorial note automatically the first time you die after reaching the Stranded Graveyard."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente la primera vez que mueres tras llegar al Stranded Graveyard."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750936": {
+   "n": "About Guarding",
+   "en": [
+    "You get this tutorial note automatically early in the Cave of Knowledge."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al principio de la Cave of Knowledge."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750962": {
+   "n": "About Dodging",
+   "en": [
+    "You get this tutorial note automatically early in the Cave of Knowledge."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al principio de la Cave of Knowledge."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750964": {
+   "n": "About Wielding Armaments",
+   "en": [
+    "You get this tutorial note automatically early in the Cave of Knowledge."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al principio de la Cave of Knowledge."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750937": {
+   "n": "About Item Crafting",
+   "en": [
+    "You get this tutorial note automatically when you buy the Crafting Kit from Merchant Kalé."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al comprar el Crafting Kit a Merchant Kalé."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750939": {
+   "n": "About Flask of Wondrous Physick",
+   "en": [
+    "You get this tutorial note automatically when you pick up the Flask of Wondrous Physick at the Third Church of Marika."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al recoger el Flask of Wondrous Physick en la Third Church of Marika."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750940": {
+   "n": "About Adding Skills",
+   "en": [
+    "You get this tutorial note automatically when you get the Whetstone Knife in the Gatefront Ruins cellar."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al conseguir el Whetstone Knife en el sótano de Gatefront Ruins."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750941": {
+   "n": "About Birdseye Telescopes",
+   "en": [
+    "You get this tutorial note automatically the first time you approach a Birdseye Telescope."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente la primera vez que te acercas a un Birdseye Telescope."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750942": {
+   "n": "About Spiritspring Jumping",
+   "en": [
+    "You get this tutorial note automatically when you approach a spiritspring on Torrent."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al acercarte a un spiritspring montado en Torrent."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750943": {
+   "n": "About Vanquishing Enemy Groups",
+   "en": [
+    "You get this tutorial note automatically the first time you clear a group of enemies."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente la primera vez que acabas con un grupo de enemigos."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750944": {
+   "n": "About Teardrop Scarabs",
+   "en": [
+    "You get this tutorial note automatically the first time you approach a Teardrop Scarab."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente la primera vez que te acercas a un Teardrop Scarab."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750946": {
+   "n": "About Cooperative Multiplayer",
+   "en": [
+    "You get this tutorial note automatically when you pick up the Tarnished's Furled Finger in the Stranded Graveyard."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al recoger el Tarnished's Furled Finger en el Stranded Graveyard."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750947": {
+   "n": "About Competitive Multiplayer",
+   "en": [
+    "You get this tutorial note automatically when you pick up the Duelist's Furled Finger by the gate of the Limgrave Colosseum."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al recoger el Duelist's Furled Finger junto a la puerta del Limgrave Colosseum."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750949": {
+   "n": "About Hunter Multiplayer",
+   "en": [
+    "You get this tutorial note automatically when you buy the Blue Cipher Ring from the Twin Maiden Husks."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al comprar el Blue Cipher Ring a las Twin Maiden Husks."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750950": {
+   "n": "About Summoning Pools",
+   "en": [
+    "You get this tutorial note automatically when you pick up the effigies at any summoning pool."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al recoger las efigies en cualquier summoning pool."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750952": {
+   "n": "About Requesting Help from Hunters",
+   "en": [
+    "You get this tutorial note automatically when you buy the White Cipher Ring from the Twin Maiden Husks."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al comprar el White Cipher Ring a las Twin Maiden Husks."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750955": {
+   "n": "About Strengthening Armaments",
+   "en": [
+    "You get this tutorial note automatically when you pick up the Smithing Stone [1] on the anvil at the Church of Elleh."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al recoger la Smithing Stone [1] del yunque de la Church of Elleh."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750956": {
+   "n": "About Roundtable Hold",
+   "en": [
+    "You get this tutorial note automatically the first time Melina takes you to the Roundtable Hold."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente la primera vez que Melina te lleva a Roundtable Hold."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750958": {
+   "n": "About Materials",
+   "en": [
+    "You get this tutorial note automatically the first time you pick up a crafting material."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente la primera vez que recoges un material de fabricación."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750959": {
+   "n": "About Containers",
+   "en": [
+    "You get this tutorial note automatically when you get your first container (Cracked Pot, Ritual Pot or Perfume Bottle)."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al conseguir tu primer recipiente (Cracked Pot, Ritual Pot o Perfume Bottle)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750965": {
+   "n": "About Great Runes",
+   "en": [
+    "You get this tutorial note automatically when you get your first Great Rune."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al conseguir tu primera Gran Runa."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750966": {
+   "n": "About the Cave of Knowledge",
+   "en": [
+    "You get this tutorial note automatically when you approach the hole into the Cave of Knowledge (Stranded Graveyard)."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al acercarte al agujero de la Cave of Knowledge (Stranded Graveyard)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750974": {
+   "n": "About Duels",
+   "en": [
+    "You get this tutorial note automatically the first time you use Marika's Effigy in the Royal Colosseum (Leyndell)."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente la primera vez que usas la efigie de Marika en el Royal Colosseum (Leyndell)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750975": {
+   "n": "About United Combat and Combat Ordeals",
+   "en": [
+    "You get this tutorial note automatically the first time you use Marika's Effigy in the Limgrave Colosseum."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente la primera vez que usas la efigie de Marika en el Limgrave Colosseum."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750976": {
+   "n": "About Combat with Spirit Ashes",
+   "en": [
+    "You get this tutorial note automatically the first time you use Marika's Effigy in the Caelid Colosseum."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente la primera vez que usas la efigie de Marika en el Caelid Colosseum."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749839": {
+   "n": "Letter for Freyja",
+   "en": [
+    "Follow Sir Ansbach's quest: he gives it to you."
+   ],
+   "es": [
+    "Sigue la misión de Sir Ansbach: te la da."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749840": {
+   "n": "Ruins Map",
+   "en": [
+    "Cathedral of Manus Metyr: Count Ymir gives it to you when you meet him (it shows the Finger Ruins of Rhia)."
+   ],
+   "es": [
+    "Cathedral of Manus Metyr: Count Ymir te lo da al conocerlo (muestra las Finger Ruins of Rhia)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749842": {
+   "n": "Ruins Map (3rd)",
+   "en": [
+    "Count Ymir gives it to you after you visit the Finger Ruins of Rhia and Dheo (it shows the Finger Ruins of Miyr)."
+   ],
+   "es": [
+    "Count Ymir te lo da cuando visitas las Finger Ruins of Rhia y Dheo (muestra las Finger Ruins of Miyr)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749849": {
+   "n": "Furnace Keeper's Note",
+   "en": [
+    "Scadu Altus: it is inside a tent by the wall east of the Shadow Keep main gate."
+   ],
+   "es": [
+    "Scadu Altus: está dentro de una tienda junto a la muralla al este de la puerta principal del Shadow Keep."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749851": {
+   "n": "Castle Cross Message",
+   "en": [
+    "Castle Ensis: near the Castle Ensis Checkpoint grace, by the Miquella's Cross next to the lowered gate in the middle of the castle."
+   ],
+   "es": [
+    "Castle Ensis: cerca de la gracia Castle Ensis Checkpoint, junto a la Miquella's Cross al lado de la verja bajada en el centro del castillo."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749854": {
+   "n": "Storehouse Cross Message",
+   "en": [
+    "Shadow Keep: on a table in the storehouse, next to a Miquella's Cross and a site of grace."
+   ],
+   "es": [
+    "Shadow Keep: en una mesa del almacén, junto a una Miquella's Cross y una gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749855": {
+   "n": "Note: Sealed Spiritsprings",
+   "en": [
+    "Buy it from Moore for 1,000 runes (or from the Twin Maiden Husks once you give them Moore's Bell Bearing)."
+   ],
+   "es": [
+    "Cómprasela a Moore por 1,000 runas (o a las Twin Maiden Husks cuando les des la Bell Bearing de Moore)."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749858": {
+   "n": "Message from Leda",
+   "en": [
+    "After defeating Messmer the Impaler, it appears near any Miquella's Cross."
+   ],
+   "es": [
+    "Tras derrotar a Messmer the Impaler, aparece junto a cualquier Miquella's Cross."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075749861": {
+   "n": "Tower of Shadow Message",
+   "en": [
+    "Belurat, Tower Settlement: at the top of the curving bridge northeast of the Theatre of the Divine Beast."
+   ],
+   "es": [
+    "Belurat, Tower Settlement: en lo alto del puente curvo al noreste del Theatre of the Divine Beast."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075750024": {
+   "n": "\"Incursion\" Painting",
+   "en": [
+    "Gravesite Plain: go to the Artist's Shack on the cliffs southeast of Prospect Town and interact with the painting."
+   ],
+   "es": [
+    "Gravesite Plain: ve al Artist's Shack de los acantilados al sureste de Prospect Town e interactúa con el cuadro."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075750025": {
+   "n": "\"The Sacred Tower\" Painting",
+   "en": [
+    "Gravesite Plain: interact with the painting in a cave northeast of the Scorched Ruins."
+   ],
+   "es": [
+    "Gravesite Plain: interactúa con el cuadro de una cueva al noreste de Scorched Ruins."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075750026": {
+   "n": "\"Domain of Dragons\" Painting",
+   "en": [
+    "Shadow Keep: northeast of the Main Gate Plaza grace, a ladder hidden in an opening by the moat leads down to a hidden room: interact with the painting there."
+   ],
+   "es": [
+    "Shadow Keep: al noreste de la gracia Main Gate Plaza, una escalera escondida en una abertura junto al foso baja a una sala oculta: interactúa allí con el cuadro."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075750984": {
+   "n": "About the Scadutree Blessing",
+   "en": [
+    "You get this tutorial note automatically when you get your first Scadutree Fragment."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al conseguir tu primer Scadutree Fragment."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1075750985": {
+   "n": "About the Revered Spirit Ash Blessing",
+   "en": [
+    "You get this tutorial note automatically when you get your first Revered Spirit Ash."
+   ],
+   "es": [
+    "Recibes esta nota de tutorial automáticamente al conseguir tu primera Revered Spirit Ash."
    ],
    "status": "draft",
    "date": "2026-12-21"
