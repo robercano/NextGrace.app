@@ -18,6 +18,13 @@ qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Mapa en el móvil más despejado** (`tl-v258`, 2026-12-21, opciones 1+3). Abre el mapa en el móvil. **Mira**: arriba
+  solo quedan la búsqueda, «Filtros (n)» y 📍. «Filtros» abre una hoja desde abajo con región, estado, tipo de jefe, capas,
+  tipos de objeto, el selector de misión y la leyenda; se cierra con «Listo» o tocando fuera. El + redondo abajo a la
+  derecha añade marcador (toca el mapa después). Al arrastrar o pellizcar el mapa se esconden la cabecera, la barra y la
+  ruta del consejero, y vuelven con «▾ Mostrar controles» arriba; el mapa no debe dar saltos al esconderse o volver. En el
+  ordenador todo sigue igual. Dime si prefieres que se escondan también al tocar el mapa, o que no se escondan solos.
+
 - [ ] **Golden Seeds y Sacred Tears en el mapa** (`tl-v249`, 2026-12-20, lo pediste). Vuelve a leer el save (o deja que
   suba el companion). **Mira**: en el mapa, el chip «Mejoras» (antes «Bendiciones») pinta en las Tierras Intermedias un pin
   por cada Golden Seed (42) y Sacred Tear (13): dorado si sigue ahí, apagado si ya lo cogiste. Comprueba un par que sepas que
@@ -591,6 +598,12 @@ qué falló (eso abre el arreglo).
    Seeds, Sacred Tears) with the list by region; MCP `missing_items` answers category "golden seed" / "sacred tear".
    No own-words step texts yet (rows say "Retoño dorado · cerca de <grace>"). Summaries read before this show "?" until the
    save is read again. Status: shipped, pending Rob's check.
+- **Map on mobile without clutter** (`tl-v258`, 21 Dec, Rob picked options 1+3 of the coordinator's proposal). At ≤700 px the
+   top bar keeps only search, «Filtros (n)» (n = layers on) and 📍; region, state, boss type, layer chips, place and item types,
+   the quest selector and the legend move (the same nodes, handlers kept) into a bottom sheet; «+ Añadir» becomes a floating
+   + button; a drag or pinch hides the header and the controls (`body.imm`, the map stays still on screen) until
+   «▾ Mostrar controles». The advisor's route panel was already foldable; it hides too while the controls are hidden.
+   Desktop unchanged. Status: shipped, pending Rob's check.
 
 ## Public beta: legal review and plan (1 Nov 2026)
 

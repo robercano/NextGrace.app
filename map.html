@@ -99,6 +99,29 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 .route.min ol,.route.min .rt{display:none}
 .rpin{width:24px;height:24px;border-radius:50%;background:var(--gold);color:#000;font:700 12px/24px var(--body);text-align:center;border:2px solid #000c;box-shadow:0 0 0 1px #fff6}
 .rpin.done{background:#6b6657;color:#000}
+/* mobile layout (body.mob, set from JS at ≤700px): one top row (search, Filtros, 📍), filters in a bottom sheet, + as a floating
+   button, and the controls hide while the map is panned or zoomed (body.imm) until "Mostrar controles" */
+.chips{display:contents}
+#filtBtn,.fab,body.mob #addBtn,body.mob #hereBtn .lbl{display:none}
+#hereBtn .lbl{margin-left:.35em}
+body.mob #filtBtn{display:inline-block;flex:none;white-space:nowrap}
+body.mob .tools:not(.sub){flex-wrap:nowrap}
+body.mob #q{min-width:0}
+body.mob .fab{display:flex;position:absolute;right:12px;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:850;width:52px;height:52px;border-radius:50%;align-items:center;justify-content:center;font:400 30px/1 var(--body);background:var(--panel);color:var(--accent);border:1px solid var(--accent);box-shadow:0 3px 12px #000b;cursor:pointer;padding:0}
+body.mob .fab[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
+body.mob .route{width:calc(100vw - 88px)}
+.ctlbtn{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:860;box-shadow:0 2px 10px #000b;background:#0b0a0ae6;border-color:var(--gold-dim);color:var(--gold-2)}
+body.imm .top,body.imm .tools,body.imm .route,body.imm .fab,body.imm .hint{display:none!important}
+.fshade{position:fixed;inset:0;background:#0008;z-index:1090}
+.fsheet{max-height:78vh;gap:10px;padding-top:10px}
+.fsheet .fhead{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:-10px;background:#121110;padding:4px 0;z-index:1}
+#filtBody{display:flex;flex-direction:column;gap:8px}
+#filtBody .sels,#filtBody .tools{padding:0;background:none;border:0}
+#filtBody .sels{flex-wrap:wrap}#filtBody .sels select{flex:1 1 40%;padding:8px 10px}
+#filtBody .tools.sub{flex-wrap:wrap;overflow:visible;background:none}
+#filtBody .chips{display:flex;flex-wrap:wrap;gap:6px}
+#filtBody .chip{padding:8px 12px}
+#filtBody .legend{position:static;background:none;border:0;border-top:1px solid var(--line);padding:8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
 </style>
 </head>
 <body>
@@ -124,13 +147,14 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 </div>
 <div class="tools">
   <input id="q" type="search" placeholder="Buscar lugar, gracia u objeto…" data-i18n-ph="Buscar lugar, gracia u objeto…" autocomplete="off">
-  <button class="chip" data-l="grace" aria-pressed="true"><i style="background:var(--ok)"></i><span data-i18n="Gracias">Gracias</span></button>
+  <button class="btn" id="filtBtn" aria-expanded="false" aria-controls="filtSheet"><span data-i18n="Filtros">Filtros</span> <span id="filtN"></span></button>
+  <span class="chips" id="chips"><button class="chip" data-l="grace" aria-pressed="true"><i style="background:var(--ok)"></i><span data-i18n="Gracias">Gracias</span></button>
   <button class="chip" data-l="boss" aria-pressed="true"><i style="background:#ff3b6b"></i><span data-i18n="Jefes">Jefes</span></button>
   <button class="chip" data-l="place" aria-pressed="false"><i style="background:#8a8577"></i><span data-i18n="Lugares">Lugares</span></button>
   <button class="chip" data-l="bless" aria-pressed="true" title="Golden Seeds, Sacred Tears, Scadutree Fragments, Revered Spirit Ashes"><i style="background:#d4a64a"></i><span data-i18n="Mejoras">Mejoras</span></button>
   <button class="chip" data-l="quest" aria-pressed="true"><i style="background:#7fb0ff"></i><span data-i18n="Misiones">Misiones</span></button>
-  <button class="chip" data-l="user" aria-pressed="true"><i style="background:var(--user)"></i><span data-i18n="Añadidos">Añadidos</span></button>
-  <button class="btn" id="hereBtn" hidden data-i18n="📍 ¿Dónde estoy?">📍 ¿Dónde estoy?</button>
+  <button class="chip" data-l="user" aria-pressed="true"><i style="background:var(--user)"></i><span data-i18n="Añadidos">Añadidos</span></button></span>
+  <button class="btn" id="hereBtn" hidden title="¿Dónde estoy?" data-i18n-title="¿Dónde estoy?">📍<span class="lbl" data-i18n="¿Dónde estoy?">¿Dónde estoy?</span></button>
   <button class="btn" id="addBtn" data-i18n="+ Añadir">+ Añadir</button>
 </div>
 <div class="tools sub" id="placeTypes" hidden></div>
@@ -142,6 +166,15 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   <div class="hint" id="hint" hidden data-i18n="Toca el mapa donde está el objeto.">Toca el mapa donde está el objeto</div>
   <div class="legend" id="legend"></div>
   <div class="route" id="route" hidden></div>
+  <button class="fab" id="addFab" aria-pressed="false" title="Añadir marcador" data-i18n-title="Añadir marcador">+</button>
+  <button class="btn ctlbtn" id="ctlBtn" hidden data-i18n="▾ Mostrar controles">▾ Mostrar controles</button>
+</div>
+
+<!-- mobile: region, state, layers, item types, quest and legend move here (the top bar keeps search, Filtros and 📍) -->
+<div class="fshade" id="filtShade" hidden></div>
+<div class="sheet fsheet" id="filtSheet" hidden role="dialog" aria-labelledby="filtH">
+  <div class="fhead"><h3 id="filtH" data-i18n="Filtros">Filtros</h3><button class="btn primary" id="filtClose" data-i18n="Listo">Listo</button></div>
+  <div id="filtBody"></div>
 </div>
 
 <div class="sheet" id="sheet" hidden>
@@ -540,6 +573,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
       return p ? `<button data-qgo="${i}">${txt} ${T("(en {0})", layerName(layerOf(p)))}</button>` : `<span>${txt}</span>`; }).join(" · ") : "";
     $("#questNote").onclick = e => { const b = e.target.closest("[data-qgo]"); if (!b) return; const n = qNote.find(x => x.i === +b.dataset.qgo); if (!n || !n.p) return; const lay = layerOf(n.p); $("#layerSel").value = lay; setBg(lay); render(); drawRoute(); map.setView(at(n.p), 0, { animate: true }); };
     for (const k in layers) { if (vis[k]) map.addLayer(layers[k]); else map.removeLayer(layers[k]); }
+    $("#filtN").textContent = `(${Object.values(vis).filter(Boolean).length})`; // layers on (mobile "Filtros (n)" button)
   }
   // ---- Route: ordered stops from the account (advisor / user / agent), pinned by name and listed in a panel (functions/_routes.js)
   let ROUTE = null, routeMin = false; try { routeMin = localStorage.getItem("tl.routeMin") === "1"; } catch (e) {}
@@ -609,11 +643,36 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
   if (Cloud.user()) $("#sheetNote").innerHTML = Cloud.isAdmin() ? T("Se publica directamente en el mapa de la comunidad (eres moderador).") : T("Se envía al mapa de la comunidad y aparecerá para todos cuando un moderador lo apruebe. Mientras, lo verás solo tú.");
   else if (Cloud.available()) $("#sheetNote").innerHTML = T('Se guarda en este navegador. Si entras con Steam desde la <a href="./">ficha</a>, tus marcadores se envían al mapa de la comunidad.');
   let adding = false, pending = null;
-  $("#addBtn").onclick = () => { adding = !adding; $("#hint").hidden = !adding; $("#addBtn").setAttribute("aria-pressed", adding); };
+  const setAdding = on => { adding = on; $("#hint").hidden = !on; for (const b of [$("#addBtn"), $("#addFab")]) b.setAttribute("aria-pressed", on); };
+  $("#addBtn").onclick = $("#addFab").onclick = () => setAdding(!adding);
+  // ---- mobile layout (≤700px): the top bar keeps search, "Filtros (n)" and 📍; region, state, layers, item and place types, the
+  // quest selector and the legend move into a bottom sheet (moved, not copied: their handlers stay); "+ Añadir" becomes a floating
+  // button; panning or pinching the map hides the header and the controls (body.imm) until "Mostrar controles". Desktop unchanged.
+  const MOB = matchMedia("(max-width:700px)"), toSheet = [".sels", "#chips", "#placeTypes", "#missTypes", "#questBar", "#legend"].map(s => $(s));
+  const homes = toSheet.map(el => { const c = document.createComment(""); el.before(c); return c; });
+  function openFilters(on) { $("#filtSheet").hidden = $("#filtShade").hidden = !on; $("#filtBtn").setAttribute("aria-expanded", on); }
+  function setImm(on) { // keeps the map still on screen while the header above it appears or goes away
+    if (document.body.classList.contains("imm") === on) return;
+    const t0 = $("#map").getBoundingClientRect().top; document.body.classList.toggle("imm", on); $("#ctlBtn").hidden = !on;
+    const d = $("#map").getBoundingClientRect().top - t0; map.invalidateSize({ pan: false }); if (d) map.panBy([0, d], { animate: false }); }
+  function applyLayout() { const mob = MOB.matches, t0 = $("#map").getBoundingClientRect().top;
+    document.body.classList.toggle("mob", mob);
+    toSheet.forEach((el, i) => { if (mob) $("#filtBody").appendChild(el); else homes[i].after(el); });
+    if (!mob) { openFilters(false); setImm(false); }
+    const d = $("#map").getBoundingClientRect().top - t0; map.invalidateSize({ pan: false }); if (d) map.panBy([0, d], { animate: false }); }
+  $("#filtBtn").onclick = () => openFilters(true);
+  $("#filtClose").onclick = $("#filtShade").onclick = () => openFilters(false);
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#filtSheet").hidden) openFilters(false); });
+  $("#ctlBtn").onclick = () => setImm(false);
+  // only a move the user makes (drag or pinch) hides the controls, once it ends: setView/flyTo from a link or a button does not
+  let userMove = false; map.on("dragstart", () => { userMove = true; });
+  $("#map").addEventListener("touchstart", e => { if (e.touches.length > 1) userMove = true; }, { passive: true });
+  map.on("moveend", () => { if (userMove && MOB.matches && !adding && $("#filtSheet").hidden) setImm(true); userMove = false; });
+  MOB.addEventListener("change", applyLayout); applyLayout();
   map.on("click", e => { if (!adding) return; pending = { x: Math.round(e.latlng.lng * 10) / 10, y: Math.round(e.latlng.lat * 10) / 10, layer: $("#layerSel").value }; $("#mItem").value = ""; $("#mNote").value = ""; $("#sheet").hidden = false; $("#mItem").focus(); });
   $("#mCancel").onclick = () => { $("#sheet").hidden = true; };
   $("#mSave").onclick = () => { if (!pending) return; const item = $("#mItem").value.trim(); if (!item) { $("#mItem").focus(); return; }
-    const m = Object.assign(pending, { item, note: $("#mNote").value.trim(), at: new Date().toISOString().slice(0, 10) }); userMarkers.push(m); saveUser(); $("#sheet").hidden = true; adding = false; $("#hint").hidden = true; $("#addBtn").setAttribute("aria-pressed", "false"); render();
+    const m = Object.assign(pending, { item, note: $("#mNote").value.trim(), at: new Date().toISOString().slice(0, 10) }); userMarkers.push(m); saveUser(); $("#sheet").hidden = true; setAdding(false); render();
     if (Cloud.user()) Cloud.proposeMarker({ layer: m.layer, x: m.x, y: m.y, item: m.item, note: m.note, pending: $("#mPend").checked }).then(r => { if (r && !r.error) { m.remoteId = r.id; m.status = r.status; community.push(Object.assign({}, m, { remote: true, mine: true, id: r.id, by: Cloud.user().name })); saveUser(); render(); } }); };
   function openUser() { $("#userList").innerHTML = userMarkers.length ? userMarkers.map((m, i) => `<div>${esc(m.item)} <span class="muted">(${m.x}, ${m.y}, ${m.layer})${m.note ? " · " + esc(m.note) : ""}</span> <button class="chip" data-del="${i}">${T("quitar")}</button></div>`).join("") : `<span class="muted">${T("Todavía no has añadido marcadores. Pulsa “+ Añadir” y toca el mapa.")}</span>`; $("#userSheet").hidden = false; }
   // delete a community marker from its popup: admins any, authors their own (pending, rejected or approved: withdraw it). DELETE /api/markers/:id checks it
