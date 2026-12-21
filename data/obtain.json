@@ -30924,12 +30924,12 @@
   "1073750784": {
    "n": "Glovewort Picker's Bell Bearing [1]",
    "en": [
-    "Mountaintops of the Giants: go through the Wyndham Catacombs.",
+    "Mt. Gelmir: go through the Wyndham Catacombs.",
     "Defeat the Erdtree Burial Watchdog (lightning) at the end: it drops the bell bearing.",
     "Give it to the Twin Maiden Husks (Roundtable Hold): they then sell those gloveworts."
    ],
    "es": [
-    "Mountaintops of the Giants: recorre Wyndham Catacombs.",
+    "Mt. Gelmir: recorre Wyndham Catacombs.",
     "Derrota a the Erdtree Burial Watchdog (lightning) al final: suelta la campana.",
     "Dásela a las Twin Maiden Husks (Roundtable Hold): entonces venden esas gloveworts."
    ],
@@ -31707,6 +31707,804 @@
    "es": [
     "Limgrave, Mistwood: busca el Lesser Runebear que araña un árbol grande, cerca de la estela del Map: Limgrave, East.",
     "Está en un cadáver a su lado."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751205": {
+   "n": "Perfumer's Cookbook (1)",
+   "en": [
+    "Altus Plateau: go to the Perfumer's Ruins, in the southwest of the plateau.",
+    "An Omenkiller guards a treasure chest there: the cookbook is inside."
+   ],
+   "es": [
+    "Altus Plateau: ve a Perfumer's Ruins, al suroeste de la meseta.",
+    "Un Omenkiller guarda allí un cofre: el recetario está dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751208": {
+   "n": "Perfumer's Cookbook [1]",
+   "en": [
+    "Altus Plateau: go to the Perfumer's Ruins, in the southwest of the plateau.",
+    "An Omenkiller guards a treasure chest there: the cookbook is inside."
+   ],
+   "es": [
+    "Altus Plateau: ve a Perfumer's Ruins, al suroeste de la meseta.",
+    "Un Omenkiller guarda allí un cofre: el recetario está dentro."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751206": {
+   "n": "Perfumer's Cookbook (2)",
+   "en": [
+    "Altus Plateau, Shaded Castle: travel to the Shaded Castle Inner Gate grace.",
+    "Head north and climb the ladder, then enter the dark room.",
+    "Climb the ladder inside to a small rooftop: a corpse sitting on a chair holds it."
+   ],
+   "es": [
+    "Altus Plateau, Shaded Castle: viaja a la gracia Shaded Castle Inner Gate.",
+    "Ve al norte y sube la escalera de mano; después entra en la sala oscura.",
+    "Sube la escalera de mano de dentro hasta un tejadillo: un cadáver sentado en una silla lo tiene."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751209": {
+   "n": "Perfumer's Cookbook [2]",
+   "en": [
+    "Altus Plateau, Shaded Castle: travel to the Shaded Castle Inner Gate grace.",
+    "Head north and climb the ladder, then enter the dark room.",
+    "Climb the ladder inside to a small rooftop: a corpse sitting on a chair holds it."
+   ],
+   "es": [
+    "Altus Plateau, Shaded Castle: viaja a la gracia Shaded Castle Inner Gate.",
+    "Ve al norte y sube la escalera de mano; después entra en la sala oscura.",
+    "Sube la escalera de mano de dentro hasta un tejadillo: un cadáver sentado en una silla lo tiene."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751207": {
+   "n": "Nomadic Warrior's Cookbook [5]",
+   "en": [
+    "Eastern Limgrave: Travel to the Fort Haight West grace: the Nomadic Merchant is nearby.",
+    "Buy it from him for 1,500 runes."
+   ],
+   "es": [
+    "Este de Limgrave: Viaja a la gracia Fort Haight West: el Nomadic Merchant está cerca.",
+    "Cómpraselo por 1,500 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751210": {
+   "n": "Perfumer's Cookbook [3]",
+   "en": [
+    "Altus Plateau: go into the Auriza Side Tomb.",
+    "Take the first transporter chest, go down the stairs and to the left.",
+    "Head right and open the chest you can see: the cookbook is on a corpse straight ahead."
+   ],
+   "es": [
+    "Altus Plateau: entra en Auriza Side Tomb.",
+    "Usa el primer cofre teletransportador, baja las escaleras y ve a la izquierda.",
+    "Gira a la derecha y abre el cofre que se ve: el recetario está en un cadáver justo delante."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751211": {
+   "n": "Nomadic Warrior's Cookbook [14]",
+   "en": [
+    "Caelid: travel to the Smoldering Church grace.",
+    "It is on a corpse in the church."
+   ],
+   "es": [
+    "Caelid: viaja a la gracia Smoldering Church.",
+    "Está en un cadáver en la iglesia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751212": {
+   "n": "Nomadic Warrior's Cookbook [8]",
+   "en": [
+    "Weeping Peninsula: go into Tombsward Cave.",
+    "It is on a corpse inside the cave."
+   ],
+   "es": [
+    "Weeping Peninsula: entra en Tombsward Cave.",
+    "Está en un cadáver dentro de la cueva."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751213": {
+   "n": "Nomadic Warrior's Cookbook [22]",
+   "en": [
+    "Lake of Rot: travel to the Grand Cloister grace.",
+    "Go to the western end of the lake: a treasure chest there holds it."
+   ],
+   "es": [
+    "Lake of Rot: viaja a la gracia Grand Cloister.",
+    "Ve al extremo oeste del lago: un cofre allí lo tiene."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750534": {
+   "n": "Note: Gravity's Advantage",
+   "en": [
+    "Southern Caelid: Travel to the Southern Aeonia Swamp Bank grace: the Nomadic Merchant is nearby.",
+    "Buy it from him for 4,000 runes."
+   ],
+   "es": [
+    "Sur de Caelid: Viaja a la gracia Southern Aeonia Swamp Bank: el Nomadic Merchant está cerca.",
+    "Cómpraselo por 4,000 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073750584": {
+   "n": "Note: Gravity's Advantage",
+   "en": [
+    "Southern Caelid: Travel to the Southern Aeonia Swamp Bank grace: the Nomadic Merchant is nearby.",
+    "Buy it from him for 4,000 runes."
+   ],
+   "es": [
+    "Sur de Caelid: Viaja a la gracia Southern Aeonia Swamp Bank: el Nomadic Merchant está cerca.",
+    "Cómpraselo por 4,000 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751214": {
+   "n": "Nomadic Warrior's Cookbook [15]",
+   "en": [
+    "Southern Caelid: Travel to the Southern Aeonia Swamp Bank grace: the Nomadic Merchant is nearby.",
+    "Buy it from him for 4,000 runes."
+   ],
+   "es": [
+    "Sur de Caelid: Viaja a la gracia Southern Aeonia Swamp Bank: el Nomadic Merchant está cerca.",
+    "Cómpraselo por 4,000 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751215": {
+   "n": "Nomadic Warrior's Cookbook [24]",
+   "en": [
+    "Mohgwyn Palace: travel to the Palace Approach Ledge-Road grace.",
+    "Go to the cliffs southeast of the blood swamp: it is on a corpse there."
+   ],
+   "es": [
+    "Mohgwyn Palace: viaja a la gracia Palace Approach Ledge-Road.",
+    "Ve a los acantilados al sureste del pantano de sangre: está en un cadáver allí."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751224": {
+   "n": "Ancient Dragon Apostle's Cookbook [1]",
+   "en": [
+    "Mt. Gelmir: go into the Wyndham Catacombs.",
+    "It is on a corpse inside the catacombs."
+   ],
+   "es": [
+    "Mt. Gelmir: entra en Wyndham Catacombs.",
+    "Está en un cadáver dentro de las catacumbas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751225": {
+   "n": "Ancient Dragon Apostle's Cookbook [2]",
+   "en": [
+    "Altus Plateau: Travel to the Forest-Spanning Greatbridge grace: the Nomadic Merchant is nearby.",
+    "Buy it from him for 4,500 runes."
+   ],
+   "es": [
+    "Altus Plateau: Viaja a la gracia Forest-Spanning Greatbridge: el Nomadic Merchant está cerca.",
+    "Cómpraselo por 4,500 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751226": {
+   "n": "Ancient Dragon Apostle's Cookbook [4]",
+   "en": [
+    "Crumbling Farum Azula: travel to the Dragon Temple Lift grace.",
+    "Cross the floating ruins nearby, where Alexander, Warrior Jar is.",
+    "It is in the collapsing round building reached that way."
+   ],
+   "es": [
+    "Crumbling Farum Azula: viaja a la gracia Dragon Temple Lift.",
+    "Cruza las ruinas flotantes cercanas, donde está Alexander, Warrior Jar.",
+    "Está en el edificio redondo medio derrumbado al que se llega así."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751227": {
+   "n": "Ancient Dragon Apostle's Cookbook [3]",
+   "en": [
+    "Caelid: travel to the Cathedral of Dragon Communion grace.",
+    "It is inside the cathedral."
+   ],
+   "es": [
+    "Caelid: viaja a la gracia Cathedral of Dragon Communion.",
+    "Está dentro de la catedral."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751244": {
+   "n": "Fevor's Cookbook [1]",
+   "en": [
+    "Limgrave: go to the fallen bridge-like structure just north of the Mistwood, where Kenneth Haight calls for help.",
+    "Cross it to reach the graveyard south of Summonwater Village safely.",
+    "It is on a corpse in that graveyard."
+   ],
+   "es": [
+    "Limgrave: ve a la estructura caída en forma de puente justo al norte del Mistwood, donde Kenneth Haight pide ayuda.",
+    "Crúzala para llegar sin peligro al cementerio al sur de Summonwater Village.",
+    "Está en un cadáver en ese cementerio."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751245": {
+   "n": "Fevor's Cookbook [3]",
+   "en": [
+    "Visit Mohgwyn Palace, then talk to Sir Gideon Ofnir, the All-Knowing in the Roundtable Hold: he gives it to you.",
+    "If you miss it, the Twin Maiden Husks sell it for 2,000 runes."
+   ],
+   "es": [
+    "Visita Mohgwyn Palace y después habla con Sir Gideon Ofnir, the All-Knowing en Roundtable Hold: te lo da.",
+    "Si te lo pierdes, las Twin Maiden Husks lo venden por 2,000 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751246": {
+   "n": "Fevor's Cookbook [2]",
+   "en": [
+    "Academy of Raya Lucaria: buy it from the Isolated Merchant hidden in the academy, for 3,500 runes."
+   ],
+   "es": [
+    "Academy of Raya Lucaria: cómpraselo al Isolated Merchant escondido en la academia, por 3,500 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751247": {
+   "n": "Missionary's Cookbook [7]",
+   "en": [
+    "Mountaintops of the Giants: Travel to the Ancient Snow Valley Ruins grace: the Hermit Merchant is nearby.",
+    "Buy it from him for 7,500 runes."
+   ],
+   "es": [
+    "Mountaintops of the Giants: Viaja a la gracia Ancient Snow Valley Ruins: el Hermit Merchant está cerca.",
+    "Cómpraselo por 7,500 runas."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751264": {
+   "n": "Frenzied's Cookbook [1]",
+   "en": [
+    "Liurnia: travel to the Frenzied Flame Village Outskirts grace.",
+    "Go into the house near the entrance to the Frenzied Flame Village: it is on a charred corpse."
+   ],
+   "es": [
+    "Liurnia: viaja a la gracia Frenzied Flame Village Outskirts.",
+    "Entra en la casa cerca de la entrada de Frenzied Flame Village: está en un cadáver calcinado."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751265": {
+   "n": "Frenzied's Cookbook [2]",
+   "en": [
+    "Subterranean Shunning-Grounds: travel to the Cathedral of the Forsaken grace.",
+    "Go on to the platforming area past the cathedral.",
+    "It is on the north side of the third plank down."
+   ],
+   "es": [
+    "Subterranean Shunning-Grounds: viaja a la gracia Cathedral of the Forsaken.",
+    "Sigue hasta la zona de saltos pasada la catedral.",
+    "Está en el lado norte del tercer tablón bajando."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073751904": {
+   "n": "Great Rune of the Unborn",
+   "en": [
+    "Academy of Raya Lucaria: defeat Rennala, Queen of the Full Moon.",
+    "You get it after the fight."
+   ],
+   "es": [
+    "Academy of Raya Lucaria: derrota a Rennala, Queen of the Full Moon.",
+    "La recibes tras el combate."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752824": {
+   "n": "Crimsonspill Crystal Tear",
+   "en": [
+    "Altus Plateau: go to the Minor Erdtree in central Altus Plateau, west of the Woodfolk Ruins.",
+    "Defeat the Wormface there: it drops this tear together with the Speckled Hardtear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Altus Plateau: ve al Minor Erdtree del centro de Altus Plateau, al oeste de Woodfolk Ruins.",
+    "Derrota al Wormface de allí: suelta esta lágrima junto con la Speckled Hardtear.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752825": {
+   "n": "Greenspill Crystal Tear",
+   "en": [
+    "Limgrave: go to the Minor Erdtree in the Mistwood (the nearest grace is Fort Haight West).",
+    "It lies at an altar near the tree, together with the Spiked Cracked Tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Limgrave: ve al Minor Erdtree del Mistwood (la gracia más cercana es Fort Haight West).",
+    "Está en un altar cerca del árbol, junto con la Spiked Cracked Tear.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752826": {
+   "n": "Crimson Crystal Tear",
+   "en": [
+    "There are two:",
+    "Limgrave, Third Church of Marika: in a stone bowl, together with the Flask of Wondrous Physick.",
+    "Capital Outskirts: in the basin under the Minor Erdtree just north of Leyndell, together with the Twiggy Cracked Tear; an Omen and some Commoners guard it.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Hay dos:",
+    "Limgrave, Third Church of Marika: en un cuenco de piedra, junto con el Flask of Wondrous Physick.",
+    "Capital Outskirts: en la pila bajo el Minor Erdtree justo al norte de Leyndell, junto con la Twiggy Cracked Tear; la guardan un Omen y unos Commoners.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752827": {
+   "n": "Crimson Crystal Tear",
+   "en": [
+    "There are two:",
+    "Limgrave, Third Church of Marika: in a stone bowl, together with the Flask of Wondrous Physick.",
+    "Capital Outskirts: in the basin under the Minor Erdtree just north of Leyndell, together with the Twiggy Cracked Tear; an Omen and some Commoners guard it.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Hay dos:",
+    "Limgrave, Third Church of Marika: en un cuenco de piedra, junto con el Flask of Wondrous Physick.",
+    "Capital Outskirts: en la pila bajo el Minor Erdtree justo al norte de Leyndell, junto con la Twiggy Cracked Tear; la guardan un Omen y unos Commoners.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752828": {
+   "n": "Cerulean Crystal Tear (Variant)",
+   "en": [
+    "There are two Cerulean Crystal Tears, each dropped by an Erdtree Avatar:",
+    "Liurnia: at the Minor Erdtree of southwestern Liurnia, north of the Converted Tower grace.",
+    "Mountaintops of the Giants: at the Minor Erdtree of the eastern Mountaintops, southwest of the Snow Valley Ruins Overlook grace.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Hay dos Cerulean Crystal Tear, cada una la suelta un Erdtree Avatar:",
+    "Liurnia: en el Minor Erdtree del suroeste de Liurnia, al norte de la gracia Converted Tower.",
+    "Mountaintops of the Giants: en el Minor Erdtree del este de las Mountaintops, al suroeste de la gracia Snow Valley Ruins Overlook.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752829": {
+   "n": "Cerulean Crystal Tear",
+   "en": [
+    "There are two, each dropped by an Erdtree Avatar:",
+    "Liurnia: at the Minor Erdtree of southwestern Liurnia, north of the Converted Tower grace (with a Ruptured Crystal Tear).",
+    "Mountaintops of the Giants: at the Minor Erdtree of the eastern Mountaintops, southwest of the Snow Valley Ruins Overlook grace (with the Crimson Bubbletear).",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Hay dos, cada una la suelta un Erdtree Avatar:",
+    "Liurnia: en el Minor Erdtree del suroeste de Liurnia, al norte de la gracia Converted Tower (con una Ruptured Crystal Tear).",
+    "Mountaintops of the Giants: en el Minor Erdtree del este de las Mountaintops, al suroeste de la gracia Snow Valley Ruins Overlook (con la Crimson Bubbletear).",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752830": {
+   "n": "Speckled Hardtear",
+   "en": [
+    "Altus Plateau: go to the Minor Erdtree in central Altus Plateau, west of the Woodfolk Ruins.",
+    "Defeat the Wormface there: it drops this tear together with the Crimsonspill Crystal Tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Altus Plateau: ve al Minor Erdtree del centro de Altus Plateau, al oeste de Woodfolk Ruins.",
+    "Derrota al Wormface de allí: suelta esta lágrima junto con la Crimsonspill Crystal Tear.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752831": {
+   "n": "Crimson Bubbletear",
+   "en": [
+    "Mountaintops of the Giants: go to the Minor Erdtree southwest of the Snow Valley Ruins Overlook grace.",
+    "Defeat the Erdtree Avatar at the foot of the tree: it drops this tear together with a Cerulean Crystal Tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Mountaintops of the Giants: ve al Minor Erdtree al suroeste de la gracia Snow Valley Ruins Overlook.",
+    "Derrota al Erdtree Avatar al pie del árbol: suelta esta lágrima junto con una Cerulean Crystal Tear.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752832": {
+   "n": "Opaline Bubbletear",
+   "en": [
+    "Weeping Peninsula: go to the Minor Erdtree of the Weeping Peninsula.",
+    "Defeat the Erdtree Avatar at the foot of the tree: it drops this tear together with the Crimsonburst Crystal Tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Weeping Peninsula: ve al Minor Erdtree de la Weeping Peninsula.",
+    "Derrota al Erdtree Avatar al pie del árbol: suelta esta lágrima junto con la Crimsonburst Crystal Tear.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752833": {
+   "n": "Crimsonburst Crystal Tear",
+   "en": [
+    "Weeping Peninsula: go to the Minor Erdtree of the Weeping Peninsula.",
+    "Defeat the Erdtree Avatar at the foot of the tree: it drops this tear together with the Opaline Bubbletear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Weeping Peninsula: ve al Minor Erdtree de la Weeping Peninsula.",
+    "Derrota al Erdtree Avatar al pie del árbol: suelta esta lágrima junto con la Opaline Bubbletear.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752834": {
+   "n": "Greenburst Crystal Tear",
+   "en": [
+    "Caelid: go to the Minor Erdtree of northwestern Caelid, down the cliffs northeast of the Smoldering Church.",
+    "Defeat the Putrid Avatar at the foot of the tree: it drops this tear together with the Flame-Shrouding Cracked Tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Caelid: ve al Minor Erdtree del noroeste de Caelid, bajando los acantilados al noreste de la Smoldering Church.",
+    "Derrota al Putrid Avatar al pie del árbol: suelta esta lágrima junto con la Flame-Shrouding Cracked Tear.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752835": {
+   "n": "Opaline Hardtear",
+   "en": [
+    "Caelid, Greyoll's Dragonbarrow: go to the Minor Erdtree of Dragonbarrow, north of Fort Faroth.",
+    "Defeat the Putrid Avatar at the foot of the tree: it drops this tear together with the Stonebarb Cracked Tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Caelid, Greyoll's Dragonbarrow: ve al Minor Erdtree de Dragonbarrow, al norte de Fort Faroth.",
+    "Derrota al Putrid Avatar al pie del árbol: suelta esta lágrima junto con la Stonebarb Cracked Tear.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752836": {
+   "n": "Winged Crystal Tear",
+   "en": [
+    "Capital Outskirts: travel to the Hermit Merchant's Shack grace.",
+    "Head east to the cliffs west of the Minor Erdtree of the Capital Outskirts.",
+    "It lies in a sap basin on top of the cliffs, guarded by Skeletal Snails (and a Deathbird at night).",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Capital Outskirts: viaja a la gracia Hermit Merchant's Shack.",
+    "Ve al este hasta los acantilados al oeste del Minor Erdtree de las Capital Outskirts.",
+    "Está en una pila de savia en lo alto de los acantilados, guardada por Skeletal Snails (y un Deathbird de noche).",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752837": {
+   "n": "Thorny Cracked Tear",
+   "en": [
+    "Consecrated Snowfield: go to the Minor Erdtree of the Consecrated Snowfield, east of Ordina, Liturgical Town.",
+    "Defeat the Putrid Avatar at the foot of the tree: it drops this tear together with a Ruptured Crystal Tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Consecrated Snowfield: ve al Minor Erdtree del Consecrated Snowfield, al este de Ordina, Liturgical Town.",
+    "Derrota al Putrid Avatar al pie del árbol: suelta esta lágrima junto con una Ruptured Crystal Tear.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752838": {
+   "n": "Spiked Cracked Tear",
+   "en": [
+    "Limgrave: go to the Minor Erdtree in the Mistwood (the nearest grace is Fort Haight West).",
+    "It lies at an altar near the tree, together with the Greenspill Crystal Tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Limgrave: ve al Minor Erdtree del Mistwood (la gracia más cercana es Fort Haight West).",
+    "Está en un altar cerca del árbol, junto con la Greenspill Crystal Tear.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752839": {
+   "n": "Windy Crystal Tear",
+   "en": [
+    "Caelid: travel to the Southern Aeonia Swamp Bank grace.",
+    "Go to the bottom of the cliff south of the grace: it lies in a bowl there.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Caelid: viaja a la gracia Southern Aeonia Swamp Bank.",
+    "Baja al pie del acantilado al sur de la gracia: está en un cuenco allí.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752840": {
+   "n": "Ruptured Crystal Tear",
+   "en": [
+    "There are two, each dropped at a Minor Erdtree:",
+    "Liurnia: the Erdtree Avatar at the Minor Erdtree of southwestern Liurnia, north of the Converted Tower grace (with a Cerulean Crystal Tear).",
+    "Consecrated Snowfield: the Putrid Avatar at the Minor Erdtree east of Ordina, Liturgical Town (with the Thorny Cracked Tear).",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Hay dos, cada una cae en un Minor Erdtree:",
+    "Liurnia: el Erdtree Avatar del Minor Erdtree del suroeste de Liurnia, al norte de la gracia Converted Tower (con una Cerulean Crystal Tear).",
+    "Consecrated Snowfield: el Putrid Avatar del Minor Erdtree al este de Ordina, Liturgical Town (con la Thorny Cracked Tear).",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752841": {
+   "n": "Ruptured Crystal Tear",
+   "en": [
+    "There are two, each dropped at a Minor Erdtree:",
+    "Liurnia: the Erdtree Avatar at the Minor Erdtree of southwestern Liurnia, north of the Converted Tower grace (with a Cerulean Crystal Tear).",
+    "Consecrated Snowfield: the Putrid Avatar at the Minor Erdtree east of Ordina, Liturgical Town (with the Thorny Cracked Tear).",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Hay dos, cada una cae en un Minor Erdtree:",
+    "Liurnia: el Erdtree Avatar del Minor Erdtree del suroeste de Liurnia, al norte de la gracia Converted Tower (con una Cerulean Crystal Tear).",
+    "Consecrated Snowfield: el Putrid Avatar del Minor Erdtree al este de Ordina, Liturgical Town (con la Thorny Cracked Tear).",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752843": {
+   "n": "Twiggy Cracked Tear",
+   "en": [
+    "Capital Outskirts: go to the Minor Erdtree just north of Leyndell.",
+    "It lies in the sap basin at the foot of the tree, together with a Crimson Crystal Tear; an Omen and some Commoners guard it.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Capital Outskirts: ve al Minor Erdtree justo al norte de Leyndell.",
+    "Está en la pila de savia al pie del árbol, junto con una Crimson Crystal Tear; la guardan un Omen y unos Commoners.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752844": {
+   "n": "Crimsonwhorl Bubbletear",
+   "en": [
+    "Mountaintops of the Giants: travel to the Foot of the Forge grace.",
+    "Take the path that starts northeast of the grace (a few Fingercreepers on the way).",
+    "It lies on the cliff edge at the end of the path, east of the Giant's Gravepost grace (you cannot reach it from that grace).",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Mountaintops of the Giants: viaja a la gracia Foot of the Forge.",
+    "Coge el camino que sale al noreste de la gracia (hay algunos Fingercreepers).",
+    "Está al borde del acantilado al final del camino, al este de la gracia Giant's Gravepost (desde esa gracia no se llega).",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752845": {
+   "n": "Strength-knot Crystal Tear",
+   "en": [
+    "Limgrave, Stormhill: travel to the Warmaster's Shack grace.",
+    "Go to the clifftop northeast of the Stormhill Shack, west of the Warmaster's Shack.",
+    "It lies in a bowl there, guarded by a Troll.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Limgrave, Stormhill: viaja a la gracia Warmaster's Shack.",
+    "Ve a lo alto del acantilado al noreste del Stormhill Shack, al oeste del Warmaster's Shack.",
+    "Está en un cuenco allí, guardada por un Troll.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752846": {
+   "n": "Dexterity-knot Crystal Tear",
+   "en": [
+    "Liurnia: travel to the Scenic Isle grace.",
+    "Go to the small island just northwest of the grace.",
+    "It lies in a bowl there, guarded by Second-Generation Albinaurics.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Liurnia: viaja a la gracia Scenic Isle.",
+    "Ve a la islita justo al noroeste de la gracia.",
+    "Está en un cuenco allí, guardada por Second-Generation Albinaurics.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752847": {
+   "n": "Intelligence-knot Crystal Tear",
+   "en": [
+    "Liurnia: travel to the Sorcerer's Isle grace, next to Testu's Rise.",
+    "Head north along the coast until you reach a low, wooded area, and keep going north.",
+    "It lies in a bowl at the bottom of the cliff south of Caria Manor, guarded by small Fingercreepers and a large one.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Liurnia: viaja a la gracia Sorcerer's Isle, junto a Testu's Rise.",
+    "Ve al norte por la costa hasta una zona baja con árboles y sigue al norte.",
+    "Está en un cuenco al pie del acantilado al sur de Caria Manor, guardada por Fingercreepers pequeños y uno grande.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752848": {
+   "n": "Faith-knot Crystal Tear",
+   "en": [
+    "Weeping Peninsula: travel to the Church of Pilgrimage grace.",
+    "Head east to the cliff edge north of the Demi-Human Forest Ruins.",
+    "It lies in a bowl there, guarded by a few Miranda Sprouts.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Weeping Peninsula: viaja a la gracia Church of Pilgrimage.",
+    "Ve al este hasta el borde del acantilado al norte de Demi-Human Forest Ruins.",
+    "Está en un cuenco allí, guardada por unas Miranda Sprouts.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752850": {
+   "n": "Stonebarb Cracked Tear",
+   "en": [
+    "Caelid, Greyoll's Dragonbarrow: go to the Minor Erdtree of Dragonbarrow, north of Fort Faroth.",
+    "Defeat the Putrid Avatar at the foot of the tree: it drops this tear together with the Opaline Hardtear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Caelid, Greyoll's Dragonbarrow: ve al Minor Erdtree de Dragonbarrow, al norte de Fort Faroth.",
+    "Derrota al Putrid Avatar al pie del árbol: suelta esta lágrima junto con la Opaline Hardtear.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752851": {
+   "n": "Purifying Crystal Tear",
+   "en": [
+    "Altus Plateau: Bloody Hunter Yura must have moved to the Second Church of Marika (by advancing his quest, or because he died).",
+    "Go to the Second Church of Marika: Eleonora, Violet Bloody Finger invades you.",
+    "Defeat her: she drops it.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Altus Plateau: Bloody Hunter Yura debe haberse ido a la Second Church of Marika (avanzando su misión, o porque ha muerto).",
+    "Ve a la Second Church of Marika: te invade Eleonora, Violet Bloody Finger.",
+    "Derrótala: la suelta.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752852": {
+   "n": "Flame-Shrouding Cracked Tear",
+   "en": [
+    "Caelid: go to the Minor Erdtree of northwestern Caelid, down the cliffs northeast of the Smoldering Church.",
+    "Defeat the Putrid Avatar at the foot of the tree: it drops this tear together with the Greenburst Crystal Tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Caelid: ve al Minor Erdtree del noroeste de Caelid, bajando los acantilados al noreste de la Smoldering Church.",
+    "Derrota al Putrid Avatar al pie del árbol: suelta esta lágrima junto con la Greenburst Crystal Tear.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752853": {
+   "n": "Magic-Shrouding Cracked Tear",
+   "en": [
+    "Liurnia of the Lakes: go to the Minor Erdtree of northeastern Liurnia.",
+    "Defeat the Erdtree Avatar at the foot of the tree: it drops this tear together with the Lightning-Shrouding Cracked Tear and the Holy-Shrouding Cracked Tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Liurnia of the Lakes: ve al Minor Erdtree del noreste de Liurnia.",
+    "Derrota al Erdtree Avatar al pie del árbol: suelta esta lágrima junto con la Lightning-Shrouding Cracked Tear y la Holy-Shrouding Cracked Tear.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752854": {
+   "n": "Lightning-Shrouding Cracked Tear",
+   "en": [
+    "Liurnia of the Lakes: go to the Minor Erdtree of northeastern Liurnia.",
+    "Defeat the Erdtree Avatar at the foot of the tree: it drops this tear together with the Magic-Shrouding Cracked Tear and the Holy-Shrouding Cracked Tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Liurnia of the Lakes: ve al Minor Erdtree del noreste de Liurnia.",
+    "Derrota al Erdtree Avatar al pie del árbol: suelta esta lágrima junto con la Magic-Shrouding Cracked Tear y la Holy-Shrouding Cracked Tear.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
+   ],
+   "status": "draft",
+   "date": "2026-12-21"
+  },
+  "1073752855": {
+   "n": "Holy-Shrouding Cracked Tear",
+   "en": [
+    "Liurnia of the Lakes: go to the Minor Erdtree of northeastern Liurnia.",
+    "Defeat the Erdtree Avatar at the foot of the tree: it drops this tear together with the Magic-Shrouding Cracked Tear and the Lightning-Shrouding Cracked Tear.",
+    "Mix it into the Flask of Wondrous Physick at any site of grace."
+   ],
+   "es": [
+    "Liurnia of the Lakes: ve al Minor Erdtree del noreste de Liurnia.",
+    "Derrota al Erdtree Avatar al pie del árbol: suelta esta lágrima junto con la Magic-Shrouding Cracked Tear y la Lightning-Shrouding Cracked Tear.",
+    "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
    ],
    "status": "draft",
    "date": "2026-12-21"
