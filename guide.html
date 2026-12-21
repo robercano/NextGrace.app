@@ -8,15 +8,15 @@
 <link rel="canonical" href="https://nextgrace.app/guide.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="src/shell.css">
 <style>
-:root{--bg:#0b0a0a;--panel:#16151480;--line:#3a352c;--line-2:#5a5240;--fg:#dcd3bf;--fg-2:#b7ad97;--muted:#7d7563;--gold:#c9a44a;--gold-2:#e2c272;--good:#8fb573;--bad:#c9775a;--display:"Cinzel",Georgia,serif;--body:"EB Garamond",Georgia,serif;color-scheme:dark}
+:root{--bg:#0b0a0a;--panel:#16151480;--line:#3a352c;--line-2:#5a5240;--fg:#dcd3bf;--fg-2:#b7ad97;--muted:#7d7563;--gold:#c9a44a;--gold-2:#e2c272;--gold-dim:#8c7332;--panel-s:#1c1a18;--good:#8fb573;--bad:#c9775a;--display:"Cinzel",Georgia,serif;--body:"EB Garamond",Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg) radial-gradient(ellipse at 50% 0%,#1c1813 0%,#0b0a0a 60%);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.4;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 main{max-width:760px;margin:0 auto;padding:14px 16px 40px}
-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-header h1{font-family:var(--display);font-size:1rem;letter-spacing:.08em;color:var(--gold-2);margin:0}
+.drafts{display:flex;justify-content:flex-end;margin-bottom:10px}
 .btn{background:transparent;border:1px solid var(--line-2);color:var(--fg);padding:5px 12px;font-family:var(--display);font-size:.78rem;letter-spacing:.06em;text-decoration:none;white-space:nowrap;cursor:pointer}
-.btn.lang{margin-left:auto;padding:5px 8px;font-size:.7rem;letter-spacing:.1em}
 section{border:1px solid var(--line);background:var(--panel);padding:10px 14px 12px;margin-bottom:12px}
 h2{font-family:var(--display);font-size:.72rem;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;padding:2px 0 6px;border-bottom:1px solid var(--line);margin:0 0 8px;font-weight:600}
 a{color:var(--gold-2)}
@@ -55,8 +55,9 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
 </style>
 </head>
 <body>
+<div class="top"><div id="shell"></div></div>
 <main>
-<header><a class="btn" href="./" data-i18n="← Ficha">← Ficha</a><h1 data-i18n="Guía">Guía</h1><button class="btn lang" data-lang-toggle>EN</button></header>
+<div class="drafts" id="drafts" hidden></div>
 <div id="item"></div>
 <section id="npcBox" class="npcs" hidden><h2 data-i18n="Tiendas y personajes">Tiendas y personajes</h2><input type="search" id="npcQ" data-i18n-ph="Buscar personaje o tienda…" placeholder="Buscar personaje o tienda…" autocomplete="off"><div class="lorelist" id="npcList"></div></section>
 <section id="bossBox" class="npcs" hidden><h2 data-i18n="Jefes">Jefes</h2><input type="search" id="bossQ" data-i18n-ph="Buscar jefe o zona…" placeholder="Buscar jefe o zona…" autocomplete="off"><div class="lorelist scroll" id="bossList"></div></section>
@@ -76,6 +77,8 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
 </main>
 <script src="src/i18n.js"></script>
 <script src="src/site.js"></script>
+<script src="src/cloud.js"></script>
+<script src="src/shell.js"></script>
 <script src="src/icons.js"></script>
 <script src="src/spoilers.js"></script>
 <script>
@@ -89,17 +92,21 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
  * the link to their quest (gamedata/quests.json); item pages say who sells them.
  * Own pages (data/pages.json, CC BY-SA 4.0): own text on NPC pages, plus boss pages (#boss=<flags.json id>) and place pages (#place=<places.json name>)
  * built from data/flags.json, data/places.json, gamedata/graces_pos.json and bosses_pos.json; drafts only in draft mode.
+ * Header: the shared shell (src/shell.js, like the sheet and the map); the drawer switches the character (tl.cur, then reload).
  * Have/missing comes from the sheet through localStorage tl.last / tl.cur, like map.html. Game data files are optional: the page still works without them. */
 (async function () {
+  // shared header (src/shell.js): Ficha · Mapa · Guía, the character chip, account and the ☰ drawer (language, spoilers, legal links)
+  Shell.mount({ current: "guide", openFile: false, onPick: slot => { try { localStorage.setItem("tl.cur", String(slot)); } catch (e) {} location.reload(); }, onAccount: () => { location.href = "./"; } });
   I18N.apply();
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lang = I18N.lang === "en" ? "en" : "es";
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  const [DB, REQS, TXT, GUIDE, LORE, NG, QD, OBT, ME, PAGES, FL, PLACES, GPOS, BPOS] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json"), get("/gamedata/npcguide.json"), get("/gamedata/quests.json"), get("data/obtain.json"), get("/api/me"), get("data/pages.json"), get("data/flags.json"), get("data/places.json"), get("/gamedata/graces_pos.json"), get("/gamedata/bosses_pos.json"), I18N.loadLoc()]);
+  const [DB, REQS, TXT, GUIDE, LORE, NG, QD, OBT, ME, PAGES, FL, PLACES, GPOS, BPOS] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json"), get("/gamedata/npcguide.json"), get("/gamedata/quests.json"), get("data/obtain.json"), Cloud.init().then(u => u ? { user: u } : null), get("data/pages.json"), get("data/flags.json"), get("data/places.json"), get("/gamedata/graces_pos.json"), get("/gamedata/bosses_pos.json"), I18N.loadLoc()]);
   if (!DB) { $("#count").textContent = T("Los datos del juego no están disponibles ahora mismo."); return; }
   const txt = TXT || {}, guide = GUIDE || {};
   // draft mode (own texts and lore summaries not yet reviewed): admins only, switched with the header button (localStorage tl.draft)
+  Shell.setUser(Cloud.user(), Cloud.available());
   const ADMIN = !!(ME && ME.user && ME.user.role === "admin");
   if (ADMIN && new URLSearchParams(location.search).get("draft") === "1") localStorage.setItem("tl.draft", "1");
   const DRAFT = ADMIN && localStorage.getItem("tl.draft") === "1";
@@ -107,7 +114,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
     const b = document.createElement("button"); b.className = "btn draftbtn"; b.setAttribute("aria-pressed", String(DRAFT));
     b.textContent = "✎ " + T(DRAFT ? "Borradores: sí" : "Borradores: no"); b.title = T("Solo lo ves tú (administrador): muestra los textos aún sin revisar.");
     b.addEventListener("click", () => { localStorage.setItem("tl.draft", DRAFT ? "0" : "1"); location.reload(); });
-    document.querySelector("header [data-lang-toggle]").before(b);
+    $("#drafts").append(b); $("#drafts").hidden = false;
   }
   // categories (items.json "c") grouped for the filter
   const GROUPS = [["", "Todo"], ["arms", "Armas y escudos", ["melee_armaments", "ranged_and_catalysts", "shields", "arrows_and_bolts"]], ["armor", "Armaduras", ["head", "chest", "arms", "legs"]],
@@ -129,6 +136,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   let last = null; try { last = JSON.parse(localStorage.getItem("tl.last") || "null"); } catch (e) {}
   const chars = (last && last.chars || []).filter(c => !c.error); let cur = null; try { cur = localStorage.getItem("tl.cur"); } catch (e) {}
   const CUR = chars.find(c => String(c.slot) === cur) || chars[0] || null;
+  Shell.setChars(chars.map(c => ({ slot: c.slot, name: c.name, level: c.level, className: c.className })), CUR ? CUR.slot : null);
   const baseKey = i => { let n = i.name || ""; if (i.kind === "weapon" && i.infusion && i.infusion !== "Standard" && n.startsWith(i.infusion + " ")) n = n.slice(i.infusion.length + 1); if (i.kind !== "talisman") n = n.replace(/\s*\+\d+$/, ""); return n.toLowerCase(); };
   const spentIds = c => !c || !c.spent ? [] : c.spent instanceof Map ? [...c.spent.keys()] : Array.isArray(c.spent) ? c.spent.map(x => x[0]) : []; // key items used up or handed over (Pipeline.computeSpent): obtained
   const allOf = c => c.all || (c.enriched ? [].concat(c.enriched.inventory || [], c.enriched.keyItems || [], c.enriched.storage || [], c.enriched.storageKeys || []) : []); // tl.last keeps the slimmed sheet (Pipeline.slim drops `all`)

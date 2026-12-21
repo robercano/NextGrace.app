@@ -18,6 +18,10 @@ o escribe debajo qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **La Guía con la misma cabecera que Ficha y Mapa** (`tl-v272`, 2026-12-21, lo pediste). Abre la Guía: arriba sale la barra
+  de siempre (Next Grace, tu cuenta, ☰, el personaje y Ficha · Mapa · **Guía** con la Guía marcada en dorado). **Mira**: que
+  cambiar de personaje desde el chip recalcula los ✓ «lo tienes», que el idioma y el modo sin spoilers están en el ☰, y que tu
+  botón «✎ Borradores» sigue arriba del contenido.
 - [ ] **Ranking de armas por AR** (`tl-v270`, 2026-12-21, lo pediste). Ficha → Build → «Ranking de armas», al final.
   Todas las armas (menos bastones y sellos) ordenadas por el AR que tendrían con tus atributos actuales, cada una con su
   mejor afinidad; «▸ N afinidades» despliega las demás. Por defecto al nivel de tu arma más mejorada (las somber a su
@@ -631,6 +635,9 @@ Lo que ya probaste (con la fecha y lo que dijiste), para no perderlo de vista.
    checked); each Minor Erdtree with its own pin (`tl-v251`, checked); green "obtained" tick in item popups (`tl-v266`, checked).
 39. Guide: own boss, place and NPC pages, Limgrave pilot of 15 drafts (21 Dec, `tl-v267`). Pending Rob's check before the rest.
 40. Build: weapon ranking by AR with the character's stats (21 Dec, `tl-v270`). Pending Rob's check.
+41. Guide in the shared header (21 Dec, `tl-v272`, Rob approved the preview): `guide.html` mounts `Shell` (`current: "guide"`)
+   instead of its own "← Ficha / EN" header; the character chip switches `tl.cur` and reloads, language and spoiler switch live
+   in the drawer, the admin "✎ Borradores" button sits above the content. Status: shipped, pending Rob's check.
 
 ## Public beta: legal review and plan (1 Nov 2026)
 

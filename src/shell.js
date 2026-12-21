@@ -3,7 +3,7 @@
  * the Sheet/Map/Guide row with the character on screen, and the drawer (characters, save, language, spoiler-free switch when
  * src/spoilers.js is loaded, legal links).
  *
- *   Shell.mount({ current: "sheet" | "map", openFile: true | false, onPick(slot), onAccount() })
+ *   Shell.mount({ current: "sheet" | "map" | "guide", openFile: true | false, onPick(slot), onAccount() })
  *     Renders into <div id="shell"> (inside the page's sticky .top) and appends the drawer to <body> (a drawer inside a
  *     backdrop-filtered header would be clipped). openFile: the "open another save" item is a label for #file (sheet) or a
  *     link to the sheet (map). onPick(slot) is called when a character is chosen in the drawer; onAccount() when the
@@ -32,7 +32,7 @@
     <button class="btn acct" id="acct" hidden title="Cuenta" data-i18n-title="Cuenta"></button>
     <button class="btn menub" id="menuBtn" aria-expanded="false" aria-controls="menu" title="Menú" data-i18n-title="Menú"><span></span><span></span><span></span></button>
   </div>
-  <div class="modes" id="modes"${sheet ? " hidden" : ""}><button class="who" id="who" title="Cambiar de personaje" data-i18n-title="Cambiar de personaje"></button><div class="modec"><a class="mode" href="./"${sheet ? ' aria-current="true"' : ""} data-i18n="Ficha">Ficha</a><a class="mode" href="map.html"${map ? ' aria-current="true"' : ""} data-i18n="Mapa">Mapa</a><a class="mode" href="guide.html" data-i18n="Guía">Guía</a></div></div>`,
+  <div class="modes" id="modes"${sheet ? " hidden" : ""}><button class="who" id="who" title="Cambiar de personaje" data-i18n-title="Cambiar de personaje"></button><div class="modec"><a class="mode" href="./"${sheet ? ' aria-current="true"' : ""} data-i18n="Ficha">Ficha</a><a class="mode" href="map.html"${map ? ' aria-current="true"' : ""} data-i18n="Mapa">Mapa</a><a class="mode" href="guide.html"${o.current === "guide" ? ' aria-current="true"' : ""} data-i18n="Guía">Guía</a></div></div>`,
       drawer: `<div class="menuback" id="menuBack" hidden></div>
 <nav class="menu" id="menu" hidden aria-label="Menú">
   <div class="menusec" id="menuChars" hidden><div class="menuh" data-i18n="Personaje">Personaje</div><div class="chars" id="chars"></div></div>
