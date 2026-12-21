@@ -1,0 +1,502 @@
+{
+ "_doc": "Own guide pages for NPCs, bosses and places, written by Next Grace (CC BY-SA 4.0). Facts from the game data the site serves (flags.json, places.json, graces_pos/bosses_pos/npcguide.json); wikis only to cross-check, nothing copied. Keys: npc = gamedata/npcguide.json slug, boss = data/flags.json boss id, place = data/places.json name. Fields (each {es, en}): who (string), steps (numbered, from a grace), tips, warn (lists). status draft|ok: drafts only in guide.html draft mode (admins). Map directions: north = up on the game map.",
+ "npc": {
+  "merchant-kale": {
+   "status": "draft",
+   "who": {
+    "es": "Comerciante nómada que acampa en la Church of Elleh, la primera iglesia que encuentras al salir a Limgrave. Es la primera tienda del juego.",
+    "en": "A nomadic merchant camping at the Church of Elleh, the first church you reach when you come out into Limgrave. He is the game's first shop."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Church of Elleh (o, la primera vez, desde la gracia The First Step camina hacia el norte hasta la iglesia en ruinas).",
+     "Kalé está dentro de la iglesia, a pocos pasos de la gracia, un poco al noroeste de ella."
+    ],
+    "en": [
+     "Travel to the Church of Elleh grace (the first time, walk north from The First Step grace to the ruined church).",
+     "Kalé is inside the church, a few steps from the grace, slightly northwest of it."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Cómprale pronto el Crafting Kit (300 runas): sin él no puedes fabricar nada. También vende la Torch, el Telescope y los primeros recetarios (Nomadic Warrior's Cookbook [1] y [2], Missionary's Cookbook [1]).",
+     "Junto a la gracia hay una mesa de herrero (yunque) para cambiar cenizas de guerra."
+    ],
+    "en": [
+     "Buy the Crafting Kit (300 runes) early: you can't craft anything without it. He also sells the Torch, the Telescope and the first cookbooks (Nomadic Warrior's Cookbook [1] and [2], Missionary's Cookbook [1]).",
+     "Next to the grace there is a smithing table (anvil) for swapping Ashes of War."
+    ]
+   },
+   "warn": {
+    "es": [
+     "Si le matas, suelta Kalé's Bell Bearing: dásela a las Twin Maiden Husks de la Roundtable Hold y venderán lo mismo que él."
+    ],
+    "en": [
+     "If you kill him he drops Kalé's Bell Bearing: give it to the Twin Maiden Husks at Roundtable Hold and they sell his stock."
+    ]
+   }
+  },
+  "white-mask-varre": {
+   "status": "draft",
+   "who": {
+    "es": "Un hombre con máscara blanca que te recibe con desprecio nada más salir del cementerio inicial. Su misión acaba llevándote a Mohgwyn Palace.",
+    "en": "A man in a white mask who greets you with contempt right after you leave the starting graveyard. His quest ends up taking you to Mohgwyn Palace."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia The First Step (la primera de Limgrave).",
+     "Varré está a unos pasos de la gracia: habla con él hasta que repita lo mismo."
+    ],
+    "en": [
+     "Travel to The First Step grace (the first one in Limgrave).",
+     "Varré stands a few steps from the grace: talk to him until he repeats himself."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Cuando hables con Finger Reader Enia en la Roundtable Hold, se muda a la entrada de la Rose Church, en Liurnia of the Lakes (al oeste de la gracia Fallen Ruins of the Lake).",
+     "Allí, si le contestas que la Two Fingers no te parecía de fiar, te da 5 Festering Bloody Finger para invadir a otros jugadores. Más adelante te da la Lord of Blood's Favor, y luego el Bloody Finger y la Pureblood Knight's Medal, que te lleva a Mohgwyn Palace."
+    ],
+    "en": [
+     "Once you talk to Finger Reader Enia at Roundtable Hold, he moves to the entrance of the Rose Church in Liurnia of the Lakes (west of the Fallen Ruins of the Lake grace).",
+     "There, if you answer that the Two Fingers didn't seem right, he gives you 5 Festering Bloody Fingers to invade other players. Later he gives you the Lord of Blood's Favor, then the Bloody Finger and the Pureblood Knight's Medal, which takes you to Mohgwyn Palace."
+    ]
+   },
+   "warn": {
+    "es": [
+     "Para seguir su misión tienes que invadir 3 veces (o vencer a Magnus the Beast Claw) y mojar la Lord of Blood's Favor en sangre de doncella. No uses la medalla hasta que te lo diga."
+    ],
+    "en": [
+     "To move his quest on you must invade 3 times (or defeat Magnus the Beast Claw) and soak the Lord of Blood's Favor in a maiden's blood. Don't use the medal until he tells you to."
+    ]
+   }
+  },
+  "boc-the-seamster": {
+   "status": "draft",
+   "who": {
+    "es": "Un semihumano costurero que pasa media aventura metido en problemas. Una vez le ayudas, te altera la ropa gratis.",
+    "en": "A demi-human seamster who spends half the journey in trouble. Once you help him, he alters your clothes for free."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Agheel Lake North.",
+     "Camina hacia el este (un poco hacia el sur). Busca un arbusto pequeño que te habla cuando pasas cerca.",
+     "Golpéalo o rueda contra él: es Boc, hechizado. Habla con él y te pedirá que vayas a la Coastal Cave."
+    ],
+    "en": [
+     "Travel to the Agheel Lake North grace.",
+     "Walk east (slightly south). Look for a small bush that speaks when you pass by.",
+     "Hit it or roll into it: it is Boc, under a spell. Talk to him and he asks you to go to the Coastal Cave."
+    ]
+   },
+   "tips": {
+    "es": [
+     "En la Coastal Cave (Limgrave) vence a los dos Demi-Human Chief: sueltan la Sewing Needle. Dásela a Boc, que estará al fondo de la cueva.",
+     "Después se muda a Liurnia (gracia Lake-Facing Cliffs) y luego a la gracia East Raya Lucaria Gate y a la gracia Altus Highway Junction. Si le das la Gold Sewing Needle (en un cofre de la Church of Vows) también altera ropa de semidioses."
+    ],
+    "en": [
+     "At the Coastal Cave (Limgrave) defeat the two Demi-Human Chiefs: they drop the Sewing Needle. Give it to Boc, who waits at the back of the cave.",
+     "He then moves to Liurnia (Lake-Facing Cliffs grace), later to the East Raya Lucaria Gate grace and the Altus Highway Junction grace. Give him the Gold Sewing Needle (in a chest at the Church of Vows) and he can alter demigod clothing too."
+    ]
+   },
+   "warn": {
+    "es": [
+     "Al final, en Leyndell (gracia East Capital Rampart), te pide ayuda. Si le das una Larval Tear o le dices lo que piensas de verdad, muere. Para salvarle, usa delante de él la Prattling Pate «You're Beautiful»."
+    ],
+    "en": [
+     "At the end, in Leyndell (East Capital Rampart grace), he asks for help. Giving him a Larval Tear, or telling him what you really think, kills him. To save him, use the Prattling Pate \"You're Beautiful\" in front of him."
+    ]
+   }
+  },
+  "roderika-spirit-tuner": {
+   "status": "draft",
+   "who": {
+    "es": "Una joven que se ha quedado sola en una cabaña de Stormhill después de perder a su compañero. Más adelante será quien mejore tus cenizas de espíritu.",
+    "en": "A young woman left alone in a Stormhill shack after losing her companion. Later she becomes the one who upgrades your spirit ashes."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Stormhill Shack.",
+     "Roderika está dentro de la cabaña, a unos pasos de la gracia. Habla con ella hasta que repita lo mismo: te da las Spirit Jellyfish Ashes."
+    ],
+    "en": [
+     "Travel to the Stormhill Shack grace.",
+     "Roderika is inside the shack, a few steps from the grace. Talk to her until she repeats herself: she gives you the Spirit Jellyfish Ashes."
+    ]
+   },
+   "tips": {
+    "es": [
+     "En Stormveil Castle, en la sala donde está el Grafted Scion (cerca de la gracia Rampart Tower), recoge el Chrysalids' Memento y dáselo. Después se muda a la Roundtable Hold.",
+     "En la Roundtable Hold, cuando habléis con Smithing Master Hewg, se convierte en afinadora de espíritus: mejora tus cenizas con Grave Glovewort y Ghost Glovewort."
+    ],
+    "en": [
+     "In Stormveil Castle, in the room with the Grafted Scion (near the Rampart Tower grace), pick up the Chrysalids' Memento and give it to her. She then moves to Roundtable Hold.",
+     "At Roundtable Hold, after talks with Smithing Master Hewg, she becomes a spirit tuner: she upgrades your ashes with Grave Glovewort and Ghost Glovewort."
+    ]
+   },
+   "warn": {
+    "es": [
+     "Si se muda a la Roundtable Hold sin haberte dado las Spirit Jellyfish Ashes, te las da allí."
+    ],
+    "en": [
+     "If she moves to Roundtable Hold before giving you the Spirit Jellyfish Ashes, she gives them to you there."
+    ]
+   }
+  },
+  "sorceress-sellen": {
+   "status": "draft",
+   "who": {
+    "es": "Una hechicera exiliada de la academia, encerrada en el sótano de unas ruinas de Limgrave. Te enseña hechicerías y su misión te lleva a buscar a dos hechiceros primigenios.",
+    "en": "A sorceress exiled from the academy, shut in the cellar of some ruins in Limgrave. She teaches you sorceries, and her quest sends you after two primeval sorcerers."
+   },
+   "steps": {
+    "es": [
+     "La primera vez: ve a Waypoint Ruins, en el este de Limgrave, y baja la escalera al sótano.",
+     "Vence al jefe del sótano, Mad Pumpkin Head.",
+     "En la sala de detrás se enciende la gracia Waypoint Ruins Cellar: Sellen está a pocos pasos. Las siguientes veces, viaja directamente a esa gracia."
+    ],
+    "en": [
+     "The first time: go to Waypoint Ruins in east Limgrave and take the stairs down to the cellar.",
+     "Defeat the cellar boss, Mad Pumpkin Head.",
+     "In the room behind it, the Waypoint Ruins Cellar grace lights up: Sellen is a few steps away. After that, travel straight to that grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Pídele aprender hechicerías para abrir su tienda (Glintstone Pebble, Glintstone Arc, Crystal Barrage…). Si dices que aún quieres aprender, te hace su aprendiz y te da el gesto Nod In Thought.",
+     "Dale pergaminos y amplía la tienda: Royal House Scroll (en una ruina al este de la gracia Agheel Lake South), Academy Scroll y Conspectus Scroll."
+    ],
+    "en": [
+     "Ask to learn sorceries to open her shop (Glintstone Pebble, Glintstone Arc, Crystal Barrage…). If you say you still want to learn, she makes you her apprentice and gives you the Nod In Thought gesture.",
+     "Give her scrolls to widen the shop: Royal House Scroll (on a ruin east of the Agheel Lake South grace), Academy Scroll and Conspectus Scroll."
+    ]
+   },
+   "warn": {
+    "es": [
+     "Su misión sigue con Primeval Sorcerer Azur (Mt. Gelmir) y la Sellian Sealbreaker, que abre el camino a Primeval Sorcerer Lusat en Sellia Hideaway."
+    ],
+    "en": [
+     "Her quest continues with Primeval Sorcerer Azur (Mt. Gelmir) and the Sellian Sealbreaker, which opens the way to Primeval Sorcerer Lusat in Sellia Hideaway."
+    ]
+   }
+  }
+ },
+ "boss": {
+  "9100": {
+   "status": "draft",
+   "who": {
+    "es": "El primer gran muro del juego: guarda la entrada de Stormveil Castle.",
+    "en": "The game's first big wall: he guards the way into Stormveil Castle."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Castleward Tunnel. Si aún no la tienes, desde la gracia Stormhill Shack sigue el camino que sube hacia el oeste, hacia el castillo.",
+     "Desde la gracia, avanza hacia el oeste: la niebla dorada de Margit está a pocos pasos."
+    ],
+    "en": [
+     "Travel to the Castleward Tunnel grace. If you don't have it yet, from the Stormhill Shack grace follow the road that climbs west towards the castle.",
+     "From the grace, head west: Margit's golden fog is a few steps away."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Margit's Shackle (lo vende Patches en Murkwater Cave) le inmoviliza unos segundos. Sirve dos veces, solo en la primera fase.",
+     "Al 60 % de vida cambia de fase: salta con un martillo dorado y añade golpes de espada y martillo.",
+     "Junto a la niebla puedes invocar a Sorcerer Rogier.",
+     "Da 12.000 runas y suelta la Talisman Pouch (un hueco más de talismán)."
+    ],
+    "en": [
+     "Margit's Shackle (sold by Patches in Murkwater Cave) pins him for a few seconds. It works twice, only in the first phase.",
+     "At 60 % health he changes phase: he leaps in with a golden hammer and adds sword and hammer swings.",
+     "You can summon Sorcerer Rogier by the fog.",
+     "He gives 12,000 runes and drops the Talisman Pouch (one more talisman slot)."
+    ]
+   }
+  },
+  "9101": {
+   "status": "draft",
+   "who": {
+    "es": "El semidiós que gobierna Stormveil Castle y guarda una Gran Runa.",
+    "en": "The demigod ruling Stormveil Castle, holder of a Great Rune."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Secluded Cell, la última de Stormveil Castle. Si aún no la tienes, hay que cruzar el castillo desde la gracia Stormveil Main Gate.",
+     "Desde la gracia, la niebla dorada de Godrick está a unos pasos."
+    ],
+    "en": [
+     "Travel to the Secluded Cell grace, the last one in Stormveil Castle. If you don't have it yet, you must cross the castle from the Stormveil Main Gate grace.",
+     "From the grace, Godrick's golden fog is a few steps away."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Al 60 % de vida se corta un brazo y se injerta una cabeza de dragón que escupe fuego.",
+     "Si hablaste con Nepheli Loux dentro del castillo, su señal de invocación está junto a la niebla.",
+     "Da 20.000 runas, la Remembrance of the Grafted y Godrick's Great Rune."
+    ],
+    "en": [
+     "At 60 % health he cuts off an arm and grafts on a dragon head that breathes fire.",
+     "If you talked to Nepheli Loux inside the castle, her summon sign is by the fog.",
+     "He gives 20,000 runes, the Remembrance of the Grafted and Godrick's Great Rune."
+    ]
+   },
+   "warn": {
+    "es": [
+     "La Gran Runa no hace nada hasta que la restauras en la Divine Tower of Limgrave (por la gracia Limgrave Tower Bridge)."
+    ],
+    "en": [
+     "The Great Rune does nothing until you restore it at the Divine Tower of Limgrave (past the Limgrave Tower Bridge grace)."
+    ]
+   }
+  },
+  "1042360800": {
+   "status": "draft",
+   "who": {
+    "es": "Un caballero dorado a caballo que patrulla el camino nada más empezar. Opcional, y muy duro al principio.",
+    "en": "A golden mounted knight patrolling the road right at the start. Optional, and very hard early on."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia The First Step.",
+     "Mira hacia el norte: patrulla el camino que va a la Church of Elleh."
+    ],
+    "en": [
+     "Travel to The First Step grace.",
+     "Look north: he patrols the road leading to the Church of Elleh."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Puedes evitarlo saliéndote del camino y volver cuando estés más fuerte.",
+     "Da 3.200 runas y suelta la Golden Halberd."
+    ],
+    "en": [
+     "You can avoid him by leaving the road and come back when you are stronger.",
+     "He gives 3,200 runes and drops the Golden Halberd."
+    ]
+   }
+  },
+  "9103": {
+   "status": "draft",
+   "who": {
+    "es": "El primer jefe del juego, en la Chapel of Anticipation. Al principio no hace falta vencerlo: si te mata, la historia sigue.",
+    "en": "The game's first boss, at the Chapel of Anticipation. You don't need to beat it at the start: if it kills you, the story moves on."
+   },
+   "steps": {
+    "es": [
+     "Para volver más tarde: viaja a la gracia The Four Belfries, en el oeste de Liurnia of the Lakes.",
+     "Coge la Imbued Sword Key del cofre que hay junto a la gracia.",
+     "Usa la llave en el portal de la segunda campana empezando por arriba (Precipice of Anticipation): te lleva a la capilla, donde espera el Grafted Scion."
+    ],
+    "en": [
+     "To come back later: travel to The Four Belfries grace in west Liurnia of the Lakes.",
+     "Take the Imbued Sword Key from the chest next to the grace.",
+     "Use the key on the waygate of the second belfry from the top (Precipice of Anticipation): it sends you to the chapel, where the Grafted Scion waits."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Da 3.200 runas y suelta la Ornamental Straight Sword y el Golden Beast Crest Shield.",
+     "Tras vencerlo, la puerta cerrada al lado de la capilla lleva a la azotea con el objeto clave The Stormhawk King."
+    ],
+    "en": [
+     "It gives 3,200 runes and drops the Ornamental Straight Sword and the Golden Beast Crest Shield.",
+     "Once it's beaten, the locked door beside the chapel leads to the rooftop with the key item The Stormhawk King."
+    ]
+   }
+  },
+  "9180": {
+   "status": "draft",
+   "who": {
+    "es": "Un león deforme que espera al final de Castle Morne, en la Weeping Peninsula.",
+    "en": "A misbegotten lion waiting at the far end of Castle Morne, on the Weeping Peninsula."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Behind The Castle (Castle Morne).",
+     "Desde ahí avanza hacia el sur (algo al oeste) hasta la niebla dorada del jefe."
+    ],
+    "en": [
+     "Travel to the Behind The Castle grace (Castle Morne).",
+     "From there head south (slightly west) to the boss's golden fog."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Junto a la niebla puedes invocar a Castellan Edgar.",
+     "Da 3.800 runas y suelta la Grafted Blade Greatsword.",
+     "Tras vencerlo se enciende la gracia Morne Moangrave."
+    ],
+    "en": [
+     "You can summon Castellan Edgar by the fog.",
+     "It gives 3,800 runes and drops the Grafted Blade Greatsword.",
+     "After the fight the Morne Moangrave grace lights up."
+    ]
+   }
+  }
+ },
+ "place": {
+  "Stormveil Castle": {
+   "status": "draft",
+   "who": {
+    "es": "El castillo de Godrick, en el noroeste de Limgrave. Es la primera gran mazmorra del juego y el paso natural hacia Liurnia of the Lakes.",
+    "en": "Godrick's castle in northwest Limgrave. It is the game's first big dungeon and the natural way on to Liurnia of the Lakes."
+   },
+   "steps": {
+    "es": [
+     "Vence a Margit en la entrada (desde la gracia Castleward Tunnel). Detrás se enciende la gracia Stormveil Main Gate.",
+     "Habla con Gatekeeper Gostoc, junto a la puerta: te ofrece abrirte una entrada lateral en vez de la puerta principal, que está muy defendida."
+    ],
+    "en": [
+     "Beat Margit at the entrance (from the Castleward Tunnel grace). Behind him the Stormveil Main Gate grace lights up.",
+     "Talk to Gatekeeper Gostoc by the gate: he offers to open a side way in instead of the heavily guarded main gate."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Godrick the Grafted espera al final, pasada la gracia Secluded Cell.",
+     "En la sala del Grafted Scion, cerca de la gracia Rampart Tower, está el Chrysalids' Memento para la misión de Roderika.",
+     "Nepheli Loux está dentro: si hablas con ella, la puedes invocar contra Godrick."
+    ],
+    "en": [
+     "Godrick the Grafted waits at the end, past the Secluded Cell grace.",
+     "In the Grafted Scion's room, near the Rampart Tower grace, lies the Chrysalids' Memento for Roderika's quest.",
+     "Nepheli Loux is inside: talk to her and you can summon her against Godrick."
+    ]
+   }
+  },
+  "Church of Elleh": {
+   "status": "draft",
+   "who": {
+    "es": "Una iglesia en ruinas en el centro de Limgrave, la primera parada al salir del cementerio inicial: gracia, tienda y mesa de herrero.",
+    "en": "A ruined church in central Limgrave, the first stop after the starting graveyard: a grace, a shop and a smithing table."
+   },
+   "steps": {
+    "es": [
+     "Desde la gracia The First Step camina hacia el norte por el camino.",
+     "Ojo: por ese camino patrulla el Tree Sentinel. Rodéalo por fuera del camino si aún no puedes con él.",
+     "La gracia Church of Elleh está dentro de la iglesia."
+    ],
+    "en": [
+     "From The First Step grace walk north along the road.",
+     "Careful: the Tree Sentinel patrols that road. Go around it off the road if you can't take it on yet.",
+     "The Church of Elleh grace is inside the church."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Merchant Kalé vende aquí el Crafting Kit, la Torch y los primeros recetarios.",
+     "De noche, después de que Melina te dé a Torrent, una bruja llamada Renna te espera junto a la gracia: te da la Spirit Calling Bell y las Lone Wolf Ashes."
+    ],
+    "en": [
+     "Merchant Kalé sells the Crafting Kit, the Torch and the first cookbooks here.",
+     "At night, once Melina has given you Torrent, a witch called Renna waits by the grace: she gives you the Spirit Calling Bell and the Lone Wolf Ashes."
+    ]
+   }
+  },
+  "Murkwater Cave": {
+   "status": "draft",
+   "who": {
+    "es": "Una cueva pequeña en el este de Limgrave, refugio de bandidos y de un tal Patches.",
+    "en": "A small cave in east Limgrave, a hideout for bandits and one Patches."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Agheel Lake North.",
+     "Ve hacia el este hasta la entrada de la cueva. La gracia Murkwater Cave está nada más entrar."
+    ],
+    "en": [
+     "Travel to the Agheel Lake North grace.",
+     "Head east to the cave mouth. The Murkwater Cave grace is just inside."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Hay cuerdas trampa con campanas que avisan a los bandidos: mira bien el suelo.",
+     "El jefe es Patches. Cuando está casi muerto se rinde: si le perdonas, se queda como comerciante y vende, entre otras cosas, el Margit's Shackle.",
+     "Cerca de la cueva aparece Bloody Finger Nerijus, que suelta la daga Reduvia."
+    ],
+    "en": [
+     "Tripwires with bells alert the bandits: watch the floor.",
+     "The boss is Patches. When nearly dead he gives up: spare him and he stays as a merchant who sells, among other things, Margit's Shackle.",
+     "Near the cave Bloody Finger Nerijus shows up; he drops the Reduvia dagger."
+    ]
+   },
+   "warn": {
+    "es": [
+     "Si matas a Patches suelta su Bell Bearing, pero te pierdes su misión."
+    ],
+    "en": [
+     "Killing Patches drops his Bell Bearing, but you lose his quest."
+    ]
+   }
+  },
+  "Stormfoot Catacombs": {
+   "status": "draft",
+   "who": {
+    "es": "Unas catacumbas cortas al pie de Stormhill, en Limgrave. Buenas para conseguir las primeras cenizas de espíritu.",
+    "en": "A short set of catacombs at the foot of Stormhill, in Limgrave. Good for your first spirit ashes."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Church of Elleh.",
+     "Ve hacia el noroeste, hacia los acantilados de Stormhill: la entrada de las catacumbas está al pie de la ladera. La gracia está nada más entrar."
+    ],
+    "en": [
+     "Travel to the Church of Elleh grace.",
+     "Head northwest towards the Stormhill cliffs: the catacombs' entrance is at the foot of the slope. The grace is right inside."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Cuidado con los pilares que escupen fuego cada pocos segundos y con los diablillos que caen del techo.",
+     "La palanca que abre la puerta del jefe está en el piso de abajo: se llega bajando desde la sala de la escalera.",
+     "El jefe es un Erdtree Burial Watchdog: débil a los golpes contundentes (Strike). Suelta las Noble Sorcerer Ashes. Dentro también están las Wandering Noble Ashes."
+    ],
+    "en": [
+     "Watch out for the pillars that spit fire every few seconds and for the imps that drop from the ceiling.",
+     "The lever that opens the boss door is on the lower floor: you reach it by dropping down from the ladder room.",
+     "The boss is an Erdtree Burial Watchdog: weak to Strike damage. It drops the Noble Sorcerer Ashes. The Wandering Noble Ashes are inside too."
+    ]
+   }
+  },
+  "Fort Haight": {
+   "status": "draft",
+   "who": {
+    "es": "Un fuerte en el este de Limgrave, tomado por los soldados de Godrick. Su dueño, Kenneth Haight, te pide que lo liberes.",
+    "en": "A fort in east Limgrave, taken by Godrick's soldiers. Its owner, Kenneth Haight, asks you to free it."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Fort Haight West.",
+     "El fuerte queda al este de la gracia (algo al norte). Camina hacia él."
+    ],
+    "en": [
+     "Travel to the Fort Haight West grace.",
+     "The fort lies east of the grace (slightly north). Walk over to it."
+    ]
+   },
+   "tips": {
+    "es": [
+     "En lo alto de las murallas espera un caballero de Godrick obsesionado con la sangre: suelta la ceniza de guerra Bloody Slash.",
+     "En el cofre de la torre que hay junto a ese caballero está la Dectus Medallion (Left), media llave del Grand Lift of Dectus.",
+     "En el fuerte también está el Nomadic Warrior's Cookbook [6]."
+    ],
+    "en": [
+     "On top of the walls waits a blood-obsessed Godrick knight: he drops the Ash of War Bloody Slash.",
+     "The chest in the tower next to that knight holds the Dectus Medallion (Left), half the key to the Grand Lift of Dectus.",
+     "Nomadic Warrior's Cookbook [6] is also in the fort."
+    ]
+   },
+   "warn": {
+    "es": [
+     "Una vez liberado el fuerte, Kenneth Haight se instala en él."
+    ],
+    "en": [
+     "Once the fort is free, Kenneth Haight moves in."
+    ]
+   }
+  }
+ }
+}

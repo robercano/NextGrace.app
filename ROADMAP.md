@@ -17,6 +17,7 @@ tu prueba añade aquí una línea con la versión, qué abrir y qué mirar. Al p
 qué falló (eso abre el arreglo).
 
 ### Prioridad alta
+- [ ] **Guía: páginas propias de jefes, lugares y PNJ, piloto de Limgrave** (`tl-v267`, 2026-12-21, lo pediste). Abre https://nextgrace.app/guide.html con «✎ Borradores» activado. Hay dos listas nuevas, **Jefes** (154) y **Lugares** (220), con buscador. Las páginas con texto propio llevan ✎. Piloto en borrador: PNJ Kalé, Varré, Boc, Roderika y Sellen; jefes Margit, Godrick, Tree Sentinel, Grafted Scion y Leonine Misbegotten; lugares Stormveil Castle, Church of Elleh, Murkwater Cave, Stormfoot Catacombs y Fort Haight. **Mira**: que los pasos «Cómo llegar» cuadran con el juego (sobre todo el arbusto de Boc al este de Agheel Lake North y la entrada de Murkwater Cave), que las gracias, jefes y personajes de cada lugar son los que tocan, y si el formato te vale para hacer el resto. Con «Sin spoilers» activo, las listas solo enseñan lo que ya has tocado.
 - [ ] **Tick verde de conseguido en los objetos del mapa** (`tl-v266`, 2026-12-21, lo pediste). En el mapa, capa de objetos, abre el popup de un sitio con algo que ya tienes. **Mira**: «✓ conseguido» sale en verde (antes gris), y los marcados a mano («✓ marcado a mano») también en verde.
 
 - [x] **Mapa en el móvil más despejado** ✓ 2026-12-21 (Rob: «me encanta») (`tl-v258`, 2026-12-21, opciones 1+3). Abre el mapa en el móvil. **Mira**: arriba
@@ -1071,8 +1072,13 @@ from R2 under `/gamedata/`, like the icons):
     marks them `ok`. `tl-v210`: draft mode is admin-only (header button "✎ Borradores", `/api/me` role admin, localStorage
     `tl.draft`; `?draft=1` switches it on for an admin) for these texts and the lore drafts. Data test in `tests/api.test.mjs`. Waiting for Rob's review of the format.
   - [ ] Remaining item categories.
-  - [ ] NPC pages: where to find them and where they move.
-  - [ ] Boss and place pages (phase 4) with the harvested facts.
+  - [~] Own NPC, boss and place pages (21 Dec 2026, `tl-v267`, Rob approved the proposal: own text on top, game facts below).
+    `data/pages.json` (CC BY-SA 4.0, es/en, `status` draft|ok; keys: npcguide slug / flags.json boss id / places.json name;
+    fields who, steps, tips, warn). `guide.html` adds Bosses (`#boss=<id>`) and Places (`#place=<name>`) lists and pages built
+    from data the site already serves (flags.json, places.json, graces_pos/bosses_pos/npcguide.json): type, map pin, nearest
+    graces, graces/bosses/NPCs of a place, items tied to a boss (item loc texts) or a place (places.json items); NPC pages show
+    the own block. Spoiler-free mode filters the lists and gates untouched pages. Pilot (Limgrave, 15 pages) in draft,
+    waiting for Rob's check; then the rest (~89 NPCs, 154 bosses, 220 places, est. 6–9 % of his usage meter).
 - [ ] Python tools (`tools/*.py`): docstrings and log messages are still in Spanish; translate when touched.
 - [x] Self-hosted fonts (2026-12-11, `tl-v134`): Cinzel and EB Garamond (OFL) as variable woff2, latin + latin-ext, in `vendor/fonts/` (`fonts.css` + licences); the pages no longer call Google Fonts and the privacy page says no third-party requests are made on load.
 - [x] ~~Optional on PC: watch the .sl2 with the File System Access API~~: not possible, Chrome blocks `%APPDATA%`; replaced by the desktop companion (above).

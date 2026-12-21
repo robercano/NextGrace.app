@@ -50,6 +50,7 @@ a{color:var(--gold-2)}
 .shop .ico{width:32px;height:32px;object-fit:contain;flex:none}.shop .noico{width:32px;flex:none}
 .shop .p{margin-left:auto;text-align:right;color:var(--fg-2);font-size:.9rem;white-space:nowrap}.shop .c{display:block;color:var(--muted);font-size:.8rem;white-space:normal}
 .draftbtn[aria-pressed="true"]{border-color:var(--gold-2);color:var(--gold-2)}
+.lorelist.scroll{max-height:230px;overflow:auto}
 details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2)}
 </style>
 </head>
@@ -58,6 +59,8 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
 <header><a class="btn" href="./" data-i18n="← Ficha">← Ficha</a><h1 data-i18n="Guía">Guía</h1><button class="btn lang" data-lang-toggle>EN</button></header>
 <div id="item"></div>
 <section id="npcBox" class="npcs" hidden><h2 data-i18n="Tiendas y personajes">Tiendas y personajes</h2><input type="search" id="npcQ" data-i18n-ph="Buscar personaje o tienda…" placeholder="Buscar personaje o tienda…" autocomplete="off"><div class="lorelist" id="npcList"></div></section>
+<section id="bossBox" class="npcs" hidden><h2 data-i18n="Jefes">Jefes</h2><input type="search" id="bossQ" data-i18n-ph="Buscar jefe o zona…" placeholder="Buscar jefe o zona…" autocomplete="off"><div class="lorelist scroll" id="bossList"></div></section>
+<section id="placeBox" class="npcs" hidden><h2 data-i18n="Lugares">Lugares</h2><input type="search" id="placeQ" data-i18n-ph="Buscar lugar o región…" placeholder="Buscar lugar o región…" autocomplete="off"><div class="lorelist scroll" id="placeList"></div></section>
 <section id="loreBox" hidden><h2 data-i18n="Historia y personajes">Historia y personajes</h2><div class="lorelist" id="loreList"></div></section>
 <section id="search">
 <div class="bar">
@@ -84,6 +87,8 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
  * Shops and NPCs (phase 2, gamedata/npcguide.json from tools/game/npcguide_from_gamesrc.py): #npc=<slug> with where they stand (map
  * link), what they sell (price, currency, stock, from when), what the Twin Maiden Husks sell per Bell Bearing, what they hand out and
  * the link to their quest (gamedata/quests.json); item pages say who sells them.
+ * Own pages (data/pages.json, CC BY-SA 4.0): own text on NPC pages, plus boss pages (#boss=<flags.json id>) and place pages (#place=<places.json name>)
+ * built from data/flags.json, data/places.json, gamedata/graces_pos.json and bosses_pos.json; drafts only in draft mode.
  * Have/missing comes from the sheet through localStorage tl.last / tl.cur, like map.html. Game data files are optional: the page still works without them. */
 (async function () {
   I18N.apply();
@@ -91,7 +96,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lang = I18N.lang === "en" ? "en" : "es";
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  const [DB, REQS, TXT, GUIDE, LORE, NG, QD, OBT, ME] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json"), get("/gamedata/npcguide.json"), get("/gamedata/quests.json"), get("data/obtain.json"), get("/api/me"), I18N.loadLoc()]);
+  const [DB, REQS, TXT, GUIDE, LORE, NG, QD, OBT, ME, PAGES, FL, PLACES, GPOS, BPOS] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json"), get("/gamedata/npcguide.json"), get("/gamedata/quests.json"), get("data/obtain.json"), get("/api/me"), get("data/pages.json"), get("data/flags.json"), get("data/places.json"), get("/gamedata/graces_pos.json"), get("/gamedata/bosses_pos.json"), I18N.loadLoc()]);
   if (!DB) { $("#count").textContent = T("Los datos del juego no están disponibles ahora mismo."); return; }
   const txt = TXT || {}, guide = GUIDE || {};
   // draft mode (own texts and lore summaries not yet reviewed): admins only, switched with the header button (localStorage tl.draft)
@@ -149,6 +154,8 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
     const H = new URLSearchParams(location.hash.slice(1)), id = H.get("id"), box = $("#item");
     if (H.get("lore") && showLore(H.get("lore"), box)) return;
     if (H.get("npc") && showNpc(H.get("npc"), box)) return;
+    if (H.get("boss") && showBoss(H.get("boss"), box)) return;
+    if (H.get("place") && showPlace(H.get("place"), box)) return;
     const it = id && find(id); if (!it) { box.innerHTML = ""; document.title = T("Next Grace · Guía"); return; }
     const e = it.e, t = txt[it.id] || {}, gd = guide[it.id] || {}, R = REQS && ((REQS.weapons || {})[e.n] || (REQS.spells || {})[e.n]);
     document.title = it.name + " · Next Grace";
@@ -213,7 +220,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   function npcList() {
     const qm = I18N.matcher($("#npcQ").value);
     $("#npcList").innerHTML = NPCS.filter(([, n]) => qm(n.n.en, n.n.es, n.near, ...(n.aka || [])))
-      .map(([k, n]) => `<a href="#npc=${encodeURIComponent(k)}">${npcLabel(n)}${n.shop || n.bell ? " ⚖" : ""}</a>`).join("") || `<span class="muted">${esc(T("Nada con ese nombre."))}</span>`;
+      .map(([k, n]) => `<a href="#npc=${encodeURIComponent(k)}">${npcLabel(n)}${n.shop || n.bell ? " ⚖" : ""}${hasOwn("npc", k) ? " ✎" : ""}</a>`).join("") || `<span class="muted">${esc(T("Nada con ese nombre."))}</span>`;
   }
   if (NPCS.length) { $("#npcBox").hidden = false; npcList(); $("#npcQ").oninput = npcList; }
   const CUR_NAME = { r: "runas", dh: "corazón(es) de dragón", ss: "fragmento(s) de luz estelar", la: "ceniza(s) de guerra perdida(s)", bh: "corazón de Bayle" };
@@ -256,9 +263,118 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
       + (q ? `<li>${esc(T("Tiene misión."))} <a href="./#progress">${esc(T("Ver en Progreso → Misiones de NPC"))}</a>${q.steps && q.steps.some(s => s.at) ? ` · <a href="map.html#l=quest&amp;m=${encodeURIComponent(q.id)}">${esc(T("Ver los pasos en el mapa"))}</a>` : ""}${q.guide ? ` · <a href="${esc(q.guide)}" target="_blank" rel="noopener">${esc(T("Guía detallada en Let Me Guide You (de Kat)"))}</a>` : ""}</li>` : "")
       + (n.note ? `<li>${esc(n.note[lang] || n.note.en)}</li>` : "")
       + `</ul></section>`
+      + ownHtmlBlock(ownOf("npc", k))
       + (n.shop ? `<section><h2>${esc(T("Vende"))} (${n.shop.length})</h2>${shopList(n.shop)}<div class="src">${esc(T("Precios y existencias: datos del juego (ShopLineupParam), versión actual."))}</div></section>` : "")
       + (n.bell ? `<section><h2>${esc(T("Con las campanas de otros comerciantes"))}</h2><p class="muted">${esc(T("Al entregarles la Campana de un comerciante o personaje (al morir o al acabar su historia), venden lo mismo que él."))}</p>${n.bell.map(([o, rows]) => `<details class="bell"><summary>${NG.npcs[o] ? npcLabel(NG.npcs[o]) : esc(o)} (${rows.length})</summary>${shopList(rows)}</details>`).join("")}</section>` : "")
       + (gives.length ? `<section><h2>${esc(T("Te da (al hablar o en su misión)"))}</h2><div class="lorelist">${gives.map(it => `<a href="#id=${it.id}">${esc(it.name)}</a>`).join("")}</div></section>` : "");
+    box.scrollIntoView({ block: "start" }); return true;
+  }
+  // ---- own pages for NPCs, bosses and places (data/pages.json, own text CC BY-SA 4.0; drafts only in draft mode) ----
+  // Facts come from game data the site already serves: bosses (data/flags.json + gamedata/bosses_pos.json), places (data/places.json:
+  // map place names, and items linked to them by their location text), graces (gamedata/graces_pos.json), NPC spots (npcguide.json).
+  // #boss=<flags.json boss id>, #place=<places.json name>. In spoiler-free mode the lists keep only what the character has touched
+  // (Spoilers.fog) and an untouched page waits behind a button.
+  const PG = PAGES || {}, FB = (FL && FL.bosses) || [], FG = (FL && FL.graces) || [];
+  const GP = (GPOS && GPOS.graces) || [], BPS = (BPOS && BPOS.bosses) || [];
+  const GREG = new Map(FG.map(g => [g.id, g.region])), BPOS_BY = new Map(BPS.map(b => [b.flag, b]));
+  const PROG = CUR && CUR.progress || null, GDONE = new Set(PROG ? PROG.graces : []), BDONE = new Set(PROG ? PROG.bosses : []);
+  const FOG = self.Spoilers && Spoilers.on() && PROG ? Spoilers.fog(CUR, { graces: GP, bosses: BPS }) : null;
+  function hasOwn(kind, k) { const o = PAGES && PAGES[kind] && PAGES[kind][k]; return o && (o.status === "ok" || DRAFT) ? o : null; } // hoisted: npcList runs before this block
+  const ownOf = hasOwn;
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const lay = l => self.Spoilers ? Spoilers.layer(l) : l;
+  const nearGraces = (p, n) => GP.filter(g => lay(g.layer) === lay(p.layer)).map(g => [dist(g, p), g]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
+  const GENERIC = /^(Caves|Catacombs|Mining Tunnels|Divine Towers|Roundtable Hold|Tutorial|Underground|Shadow of the Erdtree — DLC Dungeons)/;
+  const regionOf = p => { for (const g of nearGraces(p, 8)) { const r = GREG.get(g.flag) || ""; if (r && !GENERIC.test(r) && r.toLowerCase() !== (p.name || "").toLowerCase()) return r.replace(/^Shadow of the Erdtree( \(DLC\))? — /, ""); } return ""; };
+  const graceLink = g => `<li>${esc(T("Gracia"))} ${esc(g.name)}${GDONE.has(g.flag) ? ` <span class="have" title="${esc(T("visitada"))}">✓</span>` : ""}</li>`;
+  const pin = (p, name, key, val) => `map.html#pin=${Math.round(p.x)},${Math.round(p.y)},${p.layer}&amp;name=${encodeURIComponent(name)}&amp;${key}=${encodeURIComponent(val)}`;
+  const tx = v => v == null ? null : typeof v === "string" || Array.isArray(v) ? v : (v[lang] || v.en);
+  // own text block: who/what it is, how to get there (numbered steps from a grace), what to know, warnings
+  function ownHtmlBlock(o) {
+    if (!o) return "";
+    const list = (h, v, tag) => { v = tx(v); if (!v || !v.length) return ""; v = Array.isArray(v) ? v : [v]; return `<h2>${esc(T(h))}</h2><${tag} class="steps">${v.map(s => `<li>${esc(s)}</li>`).join("")}</${tag}>`; };
+    const who = tx(o.who);
+    return `<section class="lore">${o.status !== "ok" ? `<p><span class="tag" style="margin:0">${esc(T("borrador"))}</span></p>` : ""}${who ? `<p>${esc(who)}</p>` : ""}`
+      + list("Cómo llegar", o.steps, "ol") + list("Qué saber", o.tips, "ul") + list("Ojo", o.warn, "ul")
+      + `<div class="src">${esc(T("Texto de Next Grace a partir de los datos del juego, contrastado con las wikis. Licencia CC BY-SA 4.0."))}</div></section>`;
+  }
+  const gateShown = new Set();
+  function gate(key, title, seen, box, again) {
+    if (!FOG || seen || gateShown.has(key)) return false;
+    box.innerHTML = `<section class="lore"><h2>${esc(title)}</h2><p class="warn">🔒 ${esc(T("Modo sin spoilers: aún no has pasado por aquí. Se desactiva en el menú de la ficha o del mapa."))}</p><button class="btn" id="gateShow">${esc(T("Mostrar"))}</button></section>`;
+    $("#gateShow").onclick = () => { gateShown.add(key); again(); };
+    box.scrollIntoView({ block: "start" }); return true;
+  }
+  const itemChips = ids => { const seen = new Set(), out = [];
+    for (const id of ids) { const it = find(id); if (!it || seen.has(it.id) || seen.has(it.name)) continue; seen.add(it.id); seen.add(it.name); out.push(it); } // same name, other id (a second copy): once
+    return out.map(it => { const h = has(it); return `<a href="#id=${it.id}">${esc(it.name)}${h === true ? ` <span class="have">✓</span>` : ""}</a>`; }).join(""); };
+
+  // bosses: drops are items whose location text names the boss next to a drop/defeat word (and its area when the name repeats)
+  const BNAME = new Map(); for (const b of FB) BNAME.set(b.name, (BNAME.get(b.name) || 0) + 1);
+  const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const DROPWORD = /drop|upon defeat|defeating|reward/i;
+  function bossItems(b) {
+    const names = [b.name].concat(b.name.includes(", ") ? [b.name.split(", ")[0]] : []);
+    const rx = new RegExp(`(^|[:(] ?|\\b(?:the|by|defeating|of|from|Drop:) )(?:${names.map(reEsc).join("|")})(?! [A-Z])`);
+    return Object.entries(DB.items).filter(([, e]) => e.loc && rx.test(e.loc) && DROPWORD.test(e.loc) && (BNAME.get(b.name) === 1 || e.loc.includes(b.region))).map(([id]) => id);
+  }
+  const bossSeen = b => { const p = BPOS_BY.get(b.id); return BDONE.has(b.id) || !FOG || (p && FOG.seen(p.x, p.y, p.layer)); };
+  const BOSSES = FB.slice().sort((a, b) => a.name.localeCompare(b.name, I18N.locale()));
+  function bossList() {
+    const qm = I18N.matcher($("#bossQ").value);
+    $("#bossList").innerHTML = BOSSES.filter(b => bossSeen(b) && qm(b.name, b.region)).map(b => `<a href="#boss=${b.id}">${esc(b.name)} <small>· ${esc(b.region)}</small>${BDONE.has(b.id) ? ' <span class="have">✓</span>' : ""}${ownOf("boss", String(b.id)) ? " ✎" : ""}</a>`).join("") || `<span class="muted">${esc(T("Nada con ese nombre."))}</span>`;
+  }
+  if (BOSSES.length) { $("#bossBox").hidden = false; bossList(); $("#bossQ").oninput = bossList; }
+  const TYPE = { main: "Jefe principal", field: "Jefe de campo" };
+  function showBoss(k, box) {
+    const b = FB.find(x => String(x.id) === String(k)); if (!b) return false;
+    document.title = b.name + " · Next Grace";
+    if (gate("boss:" + b.id, b.name, bossSeen(b), box, () => showBoss(k, box))) return true;
+    const p = BPOS_BY.get(b.id), place = PLACE_BY.get(b.region.toLowerCase()), drops = bossItems(b);
+    const ng = p ? nearGraces(p, 2).filter(g => dist(g, p) < 250) : []; // farther away it is another area (the Chapel of Anticipation sits off the map)
+    box.innerHTML = `<section class="item"><h2 class="name">${esc(b.name)}${BDONE.has(b.id) ? ` <span class="have" title="${esc(T("vencido"))}">✓</span>` : ""}</h2>`
+      + `<div class="sub">${esc(T(TYPE[b.type] || "Jefe"))}${b.rem ? " · " + esc(T("suelta un recuerdo")) : ""} · ${place ? `<a href="#place=${encodeURIComponent(place.name)}">${esc(place.name)}</a>` : esc(b.region)}</div>`
+      + `<ul class="facts" style="margin-top:8px">`
+      + (PROG ? `<li>${esc(BDONE.has(b.id) ? T("Ya lo has vencido.") : T("Aún no lo has vencido."))}</li>` : "")
+      + (p ? `<li><a href="${pin(p, b.name, "boss", b.id)}">${esc(T("Ver en el mapa"))}</a> <span class="muted">(${esc(T("sitio exacto, de los datos del juego"))})</span></li>` : "")
+      + (p && ng.length ? `<li>${esc(T("Gracias más cercanas:"))}<ul>${ng.map(graceLink).join("")}</ul></li>` : "")
+      + `</ul></section>`
+      + ownHtmlBlock(ownOf("boss", String(b.id)))
+      + (drops.length ? `<section><h2>${esc(T("Objetos ligados a este jefe"))}</h2><p class="muted">${esc(T("Lo que suelta, su recuerdo y lo que se canjea con él, según el texto de cada objeto."))}</p><div class="lorelist">${itemChips(drops)}</div></section>` : "");
+    box.scrollIntoView({ block: "start" }); return true;
+  }
+
+  // places: map place names minus graces, regions, map fragments and pot/golem markers
+  const SKIP = /^(SiteofGrace|Map|PotThrowingLocation|FurnaceGolem|PlaceName)/;
+  const PL = ((PLACES && PLACES.places) || []).filter(p => !p.region && !SKIP.test(p.group || ""));
+  const PLACE_BY = new Map(PL.map(p => [p.name.toLowerCase(), p]));
+  const PITEMS = new Map(); for (const [id, ps] of Object.entries((PLACES && PLACES.items) || {})) for (const pid of ps) { if (!PITEMS.has(pid)) PITEMS.set(pid, []); PITEMS.get(pid).push(id); }
+  for (const p of PL) p.reg = regionOf(p);
+  const R_NEAR = p => p.group === "LegacyDungeon" ? 250 : 60; // map px: a castle spreads wide, a cave is one spot
+  const placeSeen = p => !FOG || FOG.seen(p.x, p.y, p.layer);
+  const PLS = PL.slice().sort((a, b) => a.name.localeCompare(b.name, I18N.locale()));
+  function placeList() {
+    const qm = I18N.matcher($("#placeQ").value);
+    $("#placeList").innerHTML = PLS.filter(p => placeSeen(p) && qm(p.name, p.reg)).map(p => `<a href="#place=${encodeURIComponent(p.name)}">${esc(p.name)}${p.reg ? ` <small>· ${esc(p.reg)}</small>` : ""}${ownOf("place", p.name) ? " ✎" : ""}</a>`).join("") || `<span class="muted">${esc(T("Nada con ese nombre."))}</span>`;
+  }
+  if (PLS.length) { $("#placeBox").hidden = false; placeList(); $("#placeQ").oninput = placeList; }
+  function showPlace(k, box) {
+    const p = PLACE_BY.get(String(k).toLowerCase()); if (!p) return false;
+    document.title = p.name + " · Next Grace";
+    if (gate("place:" + p.name, p.name, placeSeen(p), box, () => showPlace(k, box))) return true;
+    const L = p.name.toLowerCase(), r = R_NEAR(p), sameL = x => lay(x.layer) === lay(p.layer);
+    const graces = FG.filter(g => (g.region || "").toLowerCase() === L || g.name.toLowerCase().startsWith(L)).map(g => GP.find(x => x.flag === g.id) || { flag: g.id, name: g.name });
+    const bosses = FB.filter(b => b.region.toLowerCase() === L || (BPOS_BY.has(b.id) && sameL(BPOS_BY.get(b.id)) && dist(BPOS_BY.get(b.id), p) < r));
+    const npcs = NPCS.filter(([, n]) => n.spots.some(s => lay(s[2]) === lay(p.layer) && Math.hypot(s[0] - p.x, s[1] - p.y) < r));
+    const items = PITEMS.get(p.id) || [], near = graces.length ? [] : nearGraces(p, 2);
+    box.innerHTML = `<section class="item"><h2 class="name">${esc(p.name)}</h2>${p.reg ? `<div class="sub">${esc(p.reg)}</div>` : ""}`
+      + `<ul class="facts" style="margin-top:8px"><li><a href="${pin(p, p.name, "place", p.name)}">${esc(T("Ver en el mapa"))}</a></li>`
+      + (graces.length ? `<li>${esc(T("Gracias:"))}<ul>${graces.map(graceLink).join("")}</ul></li>` : near.length ? `<li>${esc(T("Gracias más cercanas:"))}<ul>${near.map(graceLink).join("")}</ul></li>` : "")
+      + (bosses.length ? `<li>${esc(T("Jefes:"))} ${bosses.map(b => `<a href="#boss=${b.id}">${esc(b.name)}</a>${BDONE.has(b.id) ? ' <span class="have">✓</span>' : ""}`).join(", ")}</li>` : "")
+      + (npcs.length ? `<li>${esc(T("Personajes:"))} ${npcs.map(([nk]) => npcLink(nk)).join(", ")}</li>` : "")
+      + `</ul></section>`
+      + ownHtmlBlock(ownOf("place", p.name))
+      + (items.length ? `<section><h2>${esc(T("Objetos de este lugar"))}</h2><p class="muted">${esc(T("Según el texto de dónde se consigue cada objeto (incluye lo que venden o sueltan aquí)."))}</p><div class="lorelist">${itemChips(items)}</div></section>` : "");
     box.scrollIntoView({ block: "start" }); return true;
   }
   let tm = 0; $("#q").oninput = () => { clearTimeout(tm); tm = setTimeout(list, 120); };

@@ -256,6 +256,20 @@ test("data: own 'where to get it' texts (obtain.json) name real items and have b
   assert.ok(Object.keys(O).length >= 155);
 });
 
+test("data: own guide pages (pages.json) point at real bosses and places and have both languages", () => {
+  const P = JSON.parse(readFileSync("data/pages.json", "utf8")), F = JSON.parse(readFileSync("data/flags.json", "utf8")), PL = JSON.parse(readFileSync("data/places.json", "utf8")).places;
+  const bosses = new Set(F.bosses.map(b => String(b.id))), places = new Set(PL.map(p => p.name));
+  for (const [k] of Object.entries(P.boss)) assert.ok(bosses.has(k), "unknown boss " + k);
+  for (const [k] of Object.entries(P.place)) assert.ok(places.has(k), "unknown place " + k);
+  for (const kind of ["npc", "boss", "place"]) for (const [k, o] of Object.entries(P[kind])) {
+    assert.ok(["draft", "ok"].includes(o.status), k);
+    for (const f of ["who", "steps", "tips", "warn"]) if (o[f]) {
+      assert.ok(o[f].es && o[f].en, `${kind} ${k} ${f}: both languages`);
+      if (Array.isArray(o[f].es)) assert.equal(o[f].es.length, o[f].en.length, `${kind} ${k} ${f}: same number of steps`);
+    }
+  }
+});
+
 test("data: Spanish location texts (locations_es.json) cover the wiki texts and I18N.loc finds them", async () => {
   const D = JSON.parse(readFileSync("data/locations_es.json", "utf8")), I = JSON.parse(readFileSync("data/items.json", "utf8")).items;
   assert.equal(D.h.length, D.s.length); assert.equal(new Set(D.h).size, D.h.length);

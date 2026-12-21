@@ -765,13 +765,16 @@ body.imm .top,body.imm .tools,body.imm .route,body.imm .fab,body.imm .hint{displ
   (function focus() {
     const h = new URLSearchParams(location.hash.slice(1));
     if (h.has("here") && goHere()) return true; // #here=1 (from the sheet's "Última gracia"): centre on the last grace
-    // #pin=x,y,Layer_X&name=…: an exact spot (an NPC from the guide, gamedata/npcguide.json), shown with a popup
+    // #pin=x,y,Layer_X&name=…: an exact spot from the guide (an NPC: &npc=<slug>, gamedata/npcguide.json; a boss: &boss=<flag>;
+    // a place: &place=<places.json name>), shown with a popup that links back to its guide page
+    const pinKind = h => { const k = h.has("boss") ? ["Jefe", "boss"] : h.has("place") ? ["Lugar", "place"] : ["Personaje", "npc"];
+      return `${T(k[0])} · <a href="guide.html#${k[1]}=${encodeURIComponent(h.get(k[1]) || "")}">${T("Ver en la guía")}</a>`; };
     const pinQ = (h.get("pin") || "").split(","), pn = h.get("name") || "";
     if (pinQ.length === 3 && isFinite(pinQ[0]) && isFinite(pinQ[1])) {
       const p = { x: +pinQ[0], y: +pinQ[1], layer: pinQ[2] }, lay = layerOf(p);
       if ($("#layerSel").value !== lay) { $("#layerSel").value = lay; setBg(lay); render(); }
       map.setView(at(p), 1, { animate: false });
-      L.popup({ offset: [0, -8] }).setLatLng(at(p)).setContent(`<div class="popup"><h4>${esc(pn)}</h4><div class="m">${T("Personaje")} · <a href="guide.html#npc=${encodeURIComponent(h.get("npc") || "")}">${T("Ver en la guía")}</a></div></div>`).openOn(map);
+      L.popup({ offset: [0, -8] }).setLatLng(at(p)).setContent(`<div class="popup"><h4>${esc(pn)}</h4><div class="m">${pinKind(h)}</div></div>`).openOn(map);
       return true;
     }
     // #item=<id>: a unique world item from Progreso → its game-extracted spot (pickups_pos.json); the title links to the wiki
