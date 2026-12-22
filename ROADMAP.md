@@ -182,9 +182,6 @@ o escribe debajo qué falló (eso abre el arreglo).
     Capital cuentan como hechas (también las 4 que no tienen pareja en cenizas: ya no se pueden alcanzar y el save no dice cuáles
     visitaste). Se aplica al volver a leer el save (el companion lo hace solo en cuanto el juego guarda). Mira Progreso →
     Gracias → Pendientes: no debe quedar ninguna de "Leyndell, Royal Capital".
-- [ ] **Mapa a resolución completa** (teselas `20261212`). Abre el mapa y haz zoom máximo en Limgrave, Leyndell y el Reino
-  de las Sombras, y luego en el subterráneo (Siofra, Raíz Profunda, Nokron, Mohgwyn): todo nítido, sin cuadros blancos,
-  sin casillas desplazadas ni un Leyndell quemado, y los pines de gracias y jefes encima de su dibujo.
 - [ ] **Misiones del juego base con Arcano (pasos, bloqueos y dependencias)** (`tl-v139`, `tl-v145`, `tl-v152`, `tl-v153`) Vuelve a leer el save (o deja que suba el companion) y repasa Progreso → Misiones de NPC con los dos personajes. Puntos concretos:
   - **Misiones de NPC del juego base** (`tl-v139`–`tl-v145`, 33 NPC). Lo mismo con los dos personajes (el Astrólogo
     avanzado y el Profeta a medias). Fíjate sobre todo en:
@@ -291,6 +288,8 @@ o escribe debajo qué falló (eso abre el arreglo).
   - **Partida más antigua que la de la cuenta** (`tl-v156`). Abre en la web una copia vieja del .sl2 (la de Steam Cloud
     antes de que se sincronice): sale en rojo "Esta partida es más antigua que la de tu cuenta…", el diario ya no muestra horas
     ni niveles negativos, y al recargar vuelve la ficha de la cuenta.
+    **Tu nota (2026-12-22)**: no salía el aviso. Corregido en `tl-v275`: se escribía en la portada, que se oculta al mostrar la
+    ficha. Ahora sale encima de la ficha y la partida vieja se queda en pantalla hasta que recargas. **Vuelve a probarlo.**
   - **Ficha y progreso tras el cambio interno de lectura** (`tl-v150`). Abre el .sl2 en la web como siempre: la hoja,
     Progreso (jefes, gracias, misiones de NPC) y "No tengo" (objetos ya imposibles) salen igual que antes.
 
@@ -305,6 +304,8 @@ o escribe debajo qué falló (eso abre el arreglo).
   - **Consejero automático y cola** (`tl-v135`). Abre un save nuevo: el informe empieza solo. Cierra la pestaña a mitad,
     vuelve a los 2 minutos: el informe está guardado (lo termina el servidor).
 - [ ] **Retirar un marcador tuyo** (`tl-v134`). Mapa → abre un marcador que hayas propuesto → "Retirar mi marcador": desaparece.
+  **Tu nota (2026-12-22)**: ponía "Borrar marcador", porque como administrador veías siempre ese texto. Corregido en `tl-v275`: en
+  los tuyos pone "Retirar mi marcador"; en los de otros sigue "Borrar marcador". **Falta confirmar** que desaparece al pulsarlo.
 - [ ] **Gracias del sur y este del DLC**. Cuando descubras Cerulean Coast, Jagged Peak o Rauh, mira si sus gracias caen en
   su sitio en el mapa; si no, coloca ahí anclas (como hiciste con las cinco primeras).
 
@@ -318,6 +319,9 @@ o escribe debajo qué falló (eso abre el arreglo).
 
 Lo que ya probaste (con la fecha y lo que dijiste), para no perderlo de vista.
 
+- [x] **Mapa a resolución completa** ✓ 2026-12-22 (marcado en la lista de pruebas) (teselas `20261212`). Abre el mapa y haz zoom máximo en Limgrave, Leyndell y el Reino
+  de las Sombras, y luego en el subterráneo (Siofra, Raíz Profunda, Nokron, Mohgwyn): todo nítido, sin cuadros blancos,
+  sin casillas desplazadas ni un Leyndell quemado, y los pines de gracias y jefes encima de su dibujo.
 - [x] **Boggart bloqueado por Rya** ✓ 2026-12-22 (marcado en la lista de pruebas) (datos, 2026-12-17, assets bd5c85c, sin versión de la web). Vuelve a leer el save (o
   deja que sincronice el companion). En Arcano, Boggart debe salir **fallida** con "⛔ Bloqueo:" (no hablaste con Rya en
   Liurnia antes de que se fuera al Volcano Manor; sin eso Boggart solo ofrece "Leave"). Con otro personaje que sí hablara
@@ -1056,6 +1060,9 @@ from R2 under `/gamedata/`, like the icons):
       character whose playtime is below the stored one (same name; a new character in the slot starts from 0) and answers
       `stale`; the sheet says so ("Esta partida es más antigua que la de tu cuenta…") and the companion logs it; the sheet
       copy follows the summary; `GET /api/history` hides rows whose playtime goes back (the one already stored).
+      Fixed 22 Dec (`tl-v275`): the warning was written to `#msg` inside `#dropSec`, hidden once a sheet is shown, so nobody saw
+      it (nor any other note over an open sheet). `#msg` now sits between the drop box and the sheet; an older save stays on
+      screen with its warning until a reload (`OLD_SAVE` in app.js holds the live refresh).
     - [x] The map fetches the account's sheet itself (17 Dec, `tl-v169`): signed in, `map.html` calls `Cloud.freshSheets`
       (`/api/sheets`, shared with the sheet's `syncSheets`) before reading `tl.last`, so a phone that never opened the sheet
       page sees the character, its quest pins and progress (waits at most 6 s, then falls back to `tl.last`).

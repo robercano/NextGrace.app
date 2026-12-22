@@ -202,7 +202,7 @@ details summary{cursor:pointer;color:var(--fg-2);font-family:var(--display);font
 .step .n{font-family:var(--display);color:var(--gold-2);border:1px solid var(--gold-dim);width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:.85rem}
 .step b{display:block;font-family:var(--display);font-weight:600;font-size:.85rem;color:var(--fg);margin-bottom:2px}
 .step .btn{display:inline-block;margin-top:8px}
-.err{color:var(--bad)}
+.err{color:var(--bad)}#msg:not(:empty){margin:0 0 12px}
 .foot{color:var(--muted);font-size:.8rem;text-align:center;margin-top:20px}
 .icohdr{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .icohdr input[type=file]{display:none}
@@ -281,9 +281,9 @@ details summary{cursor:pointer;color:var(--fg-2);font-family:var(--display);font
         <div class="step"><span class="n">2</span><div><b data-i18n="Ábrelo aquí">Ábrelo aquí</b><div class="help" data-i18n="onb2">Elige el <code>ER0000.sl2</code> recién descargado (en el PC también vale el de <code>%AppData%\EldenRing\&lt;SteamID&gt;\</code>).</div><label class="btn primary" for="file" data-i18n="Elegir archivo">Elegir archivo</label></div></div>
       </div>
       <input id="file" type="file" accept=".sl2,.bak,application/octet-stream">
-      <p id="msg" class="help"></p>
     </div>
   </section>
+  <p id="msg" class="help" role="status"></p><!-- outside #dropSec: that section is hidden once a sheet is on screen -->
 
   <div id="app" hidden>
 

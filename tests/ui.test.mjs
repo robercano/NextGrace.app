@@ -37,6 +37,15 @@ test("sheets: another device of the account (empty browser) shows the sheet uplo
   assert.deepEqual(errs, []); await ctx2.close();
 });
 
+test("older save: the warning is on screen over the sheet, and a reload clears it", async () => {
+  await page.route("**/api/characters", async r => { // the server's answer to a save with less playtime than the account's
+    if (r.request().method() !== "PUT") return r.continue();
+    await r.fulfill({ json: { ok: true, count: 0, skipped: 0, stale: [{ name: "Old", playtime: 3600, stored: 7200, updated_at: "2026-12-01 10:00:00" }] } }); });
+  await page.setInputFiles("#file", []); await page.setInputFiles("#file", SAVE); await page.waitForSelector("#msg .err", { state: "visible", timeout: 20000 });
+  assert.match(await page.textContent("#msg"), /más antigua que la de tu cuenta/); assert.ok(await page.isVisible("#app"));
+  await page.unroute("**/api/characters"); await page.reload({ waitUntil: "networkidle" }); assert.equal(await page.$("#msg .err"), null, "gone after a reload");
+});
+
 test("progress: the collection pane counts and jumps to the inventory", async () => {
   await page.click('#tabs .tab[data-t="progress"]'); await page.waitForTimeout(400);
   const rows = await page.$$eval(".coll .bar", bs => bs.map(b => b.textContent.replace(/\s+/g, " ").trim())); assert.ok(rows.length >= 8, "collection rows: " + rows.length); assert.match(rows[0], /\d+ \/ \d+/);

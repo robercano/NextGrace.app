@@ -876,17 +876,20 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     if (TAB === "advice") renderAdvice(c);
   }
 
+  let OLD_SAVE = false; // the file on screen is older than the account's copy: it stays, with its warning, until a reload or another file
   function loadFile(file) {
     $("#msg").textContent = T("Leyendo {0}…", file.name);
     file.arrayBuffer().then(buf => {
       const save = ERSave.parse(buf);
+      OLD_SAVE = false; SHEETS.drop(); // a refresh held for the previous file must not cover this one
       prep(save); AUTO.clear(); ADV.queue.length = 0; ADV.err = null; // a new file may trigger a new report
       Cloud.pushCharacters(save.chars).then(r => {
         if (r && r.stale && r.stale.length) { // an older save than the account's (Steam Cloud behind the PC, another PC…): shown, not stored
           const h = sec => (sec / 3600).toLocaleString(I18N.locale(), { maximumFractionDigits: 1 });
           const st = r.stale[0], at = st.updated_at ? new Date(st.updated_at.replace(" ", "T") + "Z").toLocaleString(I18N.locale(), { dateStyle: "medium", timeStyle: "short" }) : "";
           $("#msg").innerHTML = `<span class="err">${esc(T("Esta partida es más antigua que la de tu cuenta ({0}: {1} h aquí, {2} h en la cuenta, subida el {3}). Se muestra, pero no se guarda en la cuenta; recarga la página para volver a la de tu cuenta.", r.stale.map(x => x.name).join(", "), h(st.playtime), h(st.stored), at))}</span>`;
-          SHEETS.soon(); // the account's newer sheet wins on the next check
+          OLD_SAVE = true; $("#msg").scrollIntoView({ block: "center" });
+          SHEETS.soon(); // the next check brings the account's newer sheet to tl.last (what a reload shows); busyView holds it off the screen
         } else if (r && !r.error) note(T("Resumen de personajes guardado en tu cuenta."));
         if (r && !r.error) { DIARY.cache = {}; if (CUR) renderDiary(CUR); } else if (r && r.error) note(T("No se pudo guardar el resumen en tu cuenta: {0}", r.error)); });
       const when = new Date().toLocaleString(I18N.locale(), { dateStyle: "medium", timeStyle: "short" });
@@ -1100,7 +1103,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   }
 
   // ---- account (optional) ---------------------------------------------------
-  function note(t, force) { const m = $("#msg"); if (!m.textContent || force) { m.textContent = t; setTimeout(() => { if (m.textContent === t) m.textContent = ""; }, 4000); } }
+  function note(t, force) { const m = $("#msg"); if (!m.textContent || (force && !OLD_SAVE)) { m.textContent = t; setTimeout(() => { if (m.textContent === t) m.textContent = ""; }, 4000); } }
   function cloudMark(ck, k, id, on) { if (!Cloud.user()) return; (on ? Cloud.syncMarks(ck) : Cloud.removeMark(ck, k, id)).then(r => { if (r && r.error) note(T("No se pudo sincronizar la marca: {0}", r.error)); }); }
   let synced = new Set();
   function cloudSync(c) {
@@ -1219,6 +1222,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   const syncSheets = () => SHEETS.now();
   // the user is typing in a field or has the account/Drive sheet open: a refresh now would get in the way, so it waits
   function busyView() {
+    if (OLD_SAVE) return true; // looking at an older save on purpose
     const a = document.activeElement; if (a && a !== document.body && a.matches("input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select")) return true;
     const sh = $("#sheet"); return !!(sh && !sh.hidden);
   }
@@ -1247,7 +1251,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   }
   $("#acct").addEventListener("click", openAcct);
   Cloud.init().then(() => { renderAcct(); driveAuto(); syncSheets().catch(() => {});
-    if (Drive.state() && driveAllowed()) { if (Drive.hasToken()) { if (Drive.state().auto) driveSync({ quiet: true }); } else { const m = $("#msg"); m.innerHTML = `<button class="lnk" id="drvGo">${T("Sincronizar la partida desde Google Drive")}</button>`; $("#drvGo").onclick = () => { m.textContent = ""; driveSync({ force: false }); }; } } /* a token needs a tap (Google's popup) */ if (CUR) { cloudSync(CUR); renderDiary(CUR); autoAdvice(CUR); } if (CUR && TAB === "advice") renderAdvice(CUR); if (location.hash === "#status" && Cloud.user() && history.replaceState) { /* back from Steam login */ note(T("Sesión iniciada con Steam.")); } });
+    if (Drive.state() && driveAllowed()) { if (Drive.hasToken()) { if (Drive.state().auto) driveSync({ quiet: true }); } else if (!CUR) { const m = $("#msg"); m.innerHTML = `<button class="lnk" id="drvGo">${T("Sincronizar la partida desde Google Drive")}</button>`; $("#drvGo").onclick = () => { m.textContent = ""; driveSync({ force: false }); }; } } /* a token needs a tap (Google's popup) */ if (CUR) { cloudSync(CUR); renderDiary(CUR); autoAdvice(CUR); } if (CUR && TAB === "advice") renderAdvice(CUR); if (!CUR && location.hash === "#status" && Cloud.user() && history.replaceState) { /* back from Steam login */ note(T("Sesión iniciada con Steam.")); } });
 
   // last file, if this browser kept it
   Icons.load({ onSite: n => { $("#iconsMsg").textContent = T("{0} iconos del sitio.", n); $("#iconsBtn").textContent = T("Añadir iconos"); }, onPack: n => { $("#iconsMsg").textContent = T("{0} iconos disponibles.", n); } }).then(() => { if (CUR) renderChar(CUR); });

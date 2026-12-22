@@ -116,7 +116,7 @@
       addEventListener("storage", e => { if (e.key !== "tl.last" || !e.newValue) return; try { pending = { last: JSON.parse(e.newValue), names: [] }; apply(); } catch (x) {} });
       document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { apply(); check(true); } });
       setInterval(() => { apply(); check(false); }, 15e3); // local tick: the network is only used when the shared gap has passed
-      return { now: () => check(true), soon: () => wr(KEY, { at: 0, gap: MIN }) }; // soon: look again on the next tick
+      return { now: () => check(true), soon: () => wr(KEY, { at: 0, gap: MIN }), drop: () => { pending = null; } }; // soon: look again on the next tick; drop: forget a held update
     },
     pushCharacters(chars) {
       if (!me) return Promise.resolve(null);
