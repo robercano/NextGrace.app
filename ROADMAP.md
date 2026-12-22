@@ -18,10 +18,6 @@ o escribe debajo qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
-- [ ] **La Guía con la misma cabecera que Ficha y Mapa** (`tl-v272`, 2026-12-21, lo pediste). Abre la Guía: arriba sale la barra
-  de siempre (Next Grace, tu cuenta, ☰, el personaje y Ficha · Mapa · **Guía** con la Guía marcada en dorado). **Mira**: que
-  cambiar de personaje desde el chip recalcula los ✓ «lo tienes», que el idioma y el modo sin spoilers están en el ☰, y que tu
-  botón «✎ Borradores» sigue arriba del contenido.
 - [ ] **Ranking de armas por AR** (`tl-v270`, 2026-12-21, lo pediste). Ficha → Build → «Ranking de armas», al final.
   Todas las armas (menos bastones y sellos) ordenadas por el AR que tendrían con tus atributos actuales, cada una con su
   mejor afinidad; «▸ N afinidades» despliega las demás. Por defecto al nivel de tu arma más mejorada (las somber a su
@@ -34,237 +30,218 @@ o escribe debajo qué falló (eso abre el arreglo).
   El embudo despliega un panel bajo el botón con Región, Mostrar y Leyenda a la izquierda y las Capas (con sus opciones)
   a la derecha. Se cierra con un clic fuera, Esc o «Listo». En el móvil sigue igual (hoja desde abajo).
 - [ ] **Guía: páginas propias de jefes, lugares y PNJ, piloto de Limgrave** (`tl-v267`, 2026-12-21, lo pediste). Abre https://nextgrace.app/guide.html con «✎ Borradores» activado. Hay dos listas nuevas, **Jefes** (154) y **Lugares** (220), con buscador. Las páginas con texto propio llevan ✎. Piloto en borrador: PNJ Kalé, Varré, Boc, Roderika y Sellen; jefes Margit, Godrick, Tree Sentinel, Grafted Scion y Leonine Misbegotten; lugares Stormveil Castle, Church of Elleh, Murkwater Cave, Stormfoot Catacombs y Fort Haight. **Mira**: que los pasos «Cómo llegar» cuadran con el juego (sobre todo el arbusto de Boc al este de Agheel Lake North y la entrada de Murkwater Cave), que las gracias, jefes y personajes de cada lugar son los que tocan, y si el formato te vale para hacer el resto. Con «Sin spoilers» activo, las listas solo enseñan lo que ya has tocado.
-- [ ] **Armas, armaduras y hechizos perdidos por misiones** (`tl-v245`, 2026-12-20). Lo mismo que los talismanes, ahora con
-  138 recompensas en 35 misiones (armas, armaduras, hechizos y cenizas). Vuelve a leer el save de Arcano. **Mira**: en No
-  tengo deben salir como perdidos Goldmask's Rags, Gold Bracelets y Gold Waistwrap (Goldmask), Diallos's Mask (Diallos),
-  Nepheli Loux Puppet y Dung Eater Puppet (Seluvis), Sword of Night (elegiste las cenizas de Jolán), Queelign's Greatsword
-  (elegiste sus cenizas) y Dragonbolt of Florissax y Ancient Dragon Florissax (te quedaste el Flowerstone Gavel). En
-  Progreso → Misiones salen con ○ las que aún puedes recoger: sets de Lusat y Azur (Sellen), set de Spellblade (Rogier),
-  Magma Whip Candlestick (Patches, tras Tragoth), Cherishing Fingers (Ymir) y lo de Ansbach y Thiollier tras Radahn.
-  Dudoso: Diallos (las guías no dicen qué pasa con su máscara si muere fuera de cámara).
-- [ ] **Talismanes perdidos por misiones** (`tl-v241`, 2026-12-20). Cada misión sabe ahora qué talismanes da; si falla (o se
-  salta el paso que lo da), el talismán pasa a «ya no se puede conseguir» con el motivo. Vuelve a leer el save de Arcano (o
-  deja que suba el companion). **Mira**: Inventario → No tengo → Talismanes: Magic Scorpion Charm (Seluvis), Daedicar's Woe
-  (Rya) y los dos Crossed-Tree (Leda) salen tachados con su motivo, además de Warrior Jar Shard y Millicent's Prosthesis.
-  En Progreso → Misiones, Seluvis, Rya, Leda, Nepheli, Millicent, Volcano Manor, Alexander, Jar-Bairn, Thiollier, Queelign
-  e Ymir muestran «Recompensas:» con ✓ (la tienes) o ✕ (perdida). Si alguno no cuadra con lo que pasó en tu partida, dímelo.
-- [ ] **Objetos en el mapa sin «Me faltan»** (`tl-v232`, `tl-v234`, `tl-v235`, 2026-12-20). El chip «Me faltan» ya no está: los objetos se filtran
-  con la fila «Objetos:» (Todos, Armas, Escudos… y «Ninguno» para ocultarlos) y con Todo/Pendiente/Hecho, como gracias y
-  jefes (los conseguidos salen en gris). Un pin con un solo objeto lleva su icono. **Mira**: en la Guía, Brick Hammer →
-  «Ver en el mapa»: se abre con el filtro Armas, el pin con el icono del martillo y su popup abierto. Prueba también
-  Pendiente/Hecho con varios tipos y que el mapa no queda demasiado cargado con «Todo».
-- [ ] **Guía: rutas paso a paso, hechizos** (`tl-v239`, 2026-12-20). 207 textos (211 objetos): todos los conjuros y hechizos.
-  Sin texto propio: Magma Shot (texto de la wiki cortado) y Land of Shadow (no se obtiene). **Mira**: unos cuantos al azar.
-- [ ] **Guía: rutas paso a paso, cenizas de espíritu** (`tl-v261`, 2026-12-21). 81 textos (891 objetos contando los +1…+10, que llevan un primer paso «mejóralas con Roderika»). Sin texto propio: Battlemage Hugues, Spider Scorpion Ashes (wiki vaga) y Ancient Dragon Florissax (no se obtiene). Corregido Fevor's Cookbook [2]: el Isolated Merchant está al sureste de la gracia Main Academy Gate. Abre p. ej. Lone Wolf Ashes +3 o Radahn Soldier Ashes.
-- [ ] **Guía: rutas paso a paso, herramientas** (`tl-v262`, 2026-12-21). 171 textos (260 objetos): recuerdos de jefes (Remembrances), Prattling Pates, notas de mercaderes, dedos y objetos de misión, y todo lo fabricable (paso 1: el recetario que lo enseña; paso 2: Crafting Kit; más las tiendas que lo venden, con precio). Sin texto propio: consumibles de muchas fuentes (Golden Runes, Rune Arc, Glintstone Scrap, Starlight Shards…). Abre p. ej. Remembrance of the Grafted, Hefty Fire Pot o Stanching Boluses.
-- [ ] **Guía: rutas paso a paso, flechas, gestos y notas** (`tl-v264`, 2026-12-21). 132 textos (158 objetos): flechas y virotes (tiendas con precio o el recetario que los enseña), gestos, cartas, cuadros, mensajes del DLC y notas de tutorial. Sin texto propio: drops aleatorios (Golem's arrows, Perfumer's Bolt…), contenido cortado, gestos de reserva y los de varias fuentes (Calm Down!, Imp Shades). Abre p. ej. Arrow, Curtsy o "Prophecy" Painting.
-- [ ] **Guía: rutas paso a paso, objetos clave del DLC** (`tl-v260`, 2026-12-21). 69 textos: Bell Bearings en tinajas colgadas (hay que romperlas a distancia), recetarios del DLC, lágrimas de los Furnace Golem, llaves y objetos de misión. Abre p. ej. Herbalist's Bell Bearing o Forager Brood Cookbook [4].
-- [ ] **Guía: rutas paso a paso, objetos clave (3)** (`tl-v259`, 2026-12-21). 48 textos (54 objetos): resto de recetarios del juego base (Perfumer's, Ancient Dragon Apostle's, Fevor's, Frenzied's…), Great Rune of the Unborn y todas las lágrimas de cristal del juego base. Corregido: Glovewort Picker's Bell Bearing [1] está en Mt. Gelmir (Wyndham Catacombs), no en Mountaintops. Abre p. ej. Strength-knot Crystal Tear o Perfumer's Cookbook [2].
-- [ ] **Guía: rutas paso a paso, objetos clave (2)** (`tl-v257`, 2026-12-21). 68 textos (75 objetos): Bell Bearings de mercaderes y mineros, Bell Bearing Hunters, whetblades y libros de recetas (Nomadic Warrior's, Armorer's, Glintstone Craftsman's, Missionary's) con precios de tienda. En `guide.html` con Borradores: abre p. ej. Smithing-Stone Miner's Bell Bearing [1], Iron Whetblade, Armorer's Cookbook [2].
-- [ ] **Guía: rutas paso a paso, objetos clave (1)** (`tl-v256`, 2026-12-21). 92 textos (101 objetos): Grandes Runas, medallones, llaves, objetos de misión, libros de hechizos y Bell Bearings. Sin texto propio aún: los de varias fuentes (Deathroot, Celestial Dew, Larval Tear, Seedbed Curse…) y los mapas. **Mira**: unos cuantos en borradores.
-- [ ] **Guía: rutas paso a paso, armaduras (4, fin)** (`tl-v255`, 2026-12-21). 104 textos (185 piezas): caballeros y soldados, escarabajos, y los sets del DLC. Sin texto propio: contenido cortado y textos de la wiki incompletos (Verdigris/Moore, Caterpillar, Freyja) o dudosos (Broken Gold Mask, Silver Grooved, Leontiel, Steel). **Mira**: unas cuantas del DLC en borradores.
-- [ ] **Guía: rutas paso a paso, armaduras (3)** (`tl-v254`, 2026-12-20). 96 textos (158 piezas): Confessor, Preceptor, Bandit, Battlemage, Snow Witch, cabezas de diablillo, soldados… **Mira**: unas cuantas en borradores.
-- [ ] **Guía: rutas paso a paso, armaduras (2)** (`tl-v253`, 2026-12-20). 96 textos (162 piezas): sets de Enia (Godfrey, Radahn, Malenia…), Crucible, Lusat/Azur, Academia (coronas), Volcano Manor. **Mira**: unas cuantas en borradores.
-- [ ] **Guía: rutas paso a paso, armaduras (1)** (`tl-v252`, 2026-12-20). 100 textos (177 piezas): primeros sets (Kaiden, Drake Knight, Alberich, Black Knife, Banished Knight, Nox, Aristocrat…); las piezas alteradas llevan el paso de alterar. **Mira**: unas cuantas en borradores.
-- [ ] **Guía: rutas paso a paso, Ashes of War** (`tl-v240`, 2026-12-20). 114 textos (229 objetos, con las variantes): todas las
-  Ashes of War, con un último paso para duplicarlas con Hewg. **Mira**: unas cuantas al azar en el modo borrador.
-- [ ] **Guía: rutas paso a paso, escudos y armas a distancia** (`tl-v238`, 2026-12-20). 150 textos (231 objetos): arcos,
-  ballestas, bastones, sellos, escudos y antorchas. Sin texto propio aún: Dueling Shield y Verdigris Greatshield (texto de la
-  wiki cortado) y Silver Grooved Shield (datos de la wiki dudosos). **Mira**: unas cuantas al azar en modo borradores.
-- [ ] **"Ver en el mapa" de la guía abre la capa correcta** (`tl-v224`–`tl-v229`, 2026-12-20). Antes, con un objeto del DLC (p. ej.
-  Carian Sorcery Sword), el mapa se abría en las Tierras Intermedias y no salía nada. Ahora cambia solo a la capa donde está el
-  pin (Reino de las Sombras o Subsuelo) y se acerca a él. `tl-v225`: si el modo sin spoilers lo tapaba, la búsqueda lo
-  destapa en esa visita; si tu partida dice que ese cofre ya se abrió (o no queda pin pendiente), el mapa va igualmente a su
-  sitio exacto con un popup que lo explica. `tl-v227`: el enlace de la guía usa ahora `map.html#item=<id>` (el mismo que
-  Progreso): abre la capa y el cofre/sitio exacto con su popup («conseguido» o «pendiente»), lo tengas o no.
-  `tl-v229`: la causa real era una copia caducada de `pickups_pos.json` (la de antes del arreglo de ids de tl-v220) en la caché
-  del navegador y del edge (antes hasta 4 h). Ahora `/gamedata/` no pasa por la caché del edge, se sirve con `no-cache` (etag →
-  304) y el service worker pide `/gamedata/` y `/data/` revalidando siempre.
-  **Mira**: Guía → Carian Sorcery Sword → «Ver en el mapa» (cierra y abre la app antes).
-- [ ] **Guía: rutas paso a paso, lote 1 de armas** (`tl-v223`, 2026-12-20). Abre https://nextgrace.app/guide.html con el
-  modo «✎ Borradores» activado, filtra armas y mira de Alabaster Lord's Sword a Envoy's Horn (por orden alfabético; p. ej.
-  Brick Hammer, Blade of Calling, Bolt of Gransax, Carian Sorcery Sword, Cranial Vessel Candlestand). Cada una tiene pasos
-  numerados en español (y en inglés con `?lang=en`). **Mira**: si el formato en pasos te vale, si algún paso no cuadra con el
-  juego, y cuánto ha subido tu medidor de uso desde el 14 % para decidir el siguiente lote.
-  (Rob, 2026-12-20: formato aprobado; ~1 % de uso por lote.)
-- [ ] **Guía: rutas paso a paso, lote 2 de armas** (`tl-v233`, 2026-12-20). Igual que el lote 1, de Envoy's Long Horn a
-  Leontiel's Greatsword (100 textos, 131 objetos con variantes de afinidad). **Mira**: unas cuantas al azar en modo borradores.
-- [ ] **Guía: rutas paso a paso, lote 3 de armas** (`tl-v236`, 2026-12-20). Resto de armas cuerpo a cuerpo, de Lightning
-  Perfume Bottle a Zweihander (136 textos, 185 objetos). Con esto todas las armas cuerpo a cuerpo tienen texto propio salvo
-  Sword of Milos (el texto de la wiki está cortado; se queda el de la wiki). **Mira**: unas cuantas al azar en modo borradores.
-- [ ] **Pines de objetos que caían en el castillo** (`tl-v222`, 2026-12-20). Un nombre corto dentro de otro largo ("Castle Morne"
-  dentro de "Castle Morne Rampart", "Stormhill" en "Stormhill Shack", "Altus Tunnel" en "Old Altus Tunnel"…) ponía un segundo pin
-  falso: 96 objetos lo tenían. Ahora solo cuenta el nombre largo. Abre el mapa con "Me faltan": el Crimson Amber Medallion ya no sale
-  en el pin de Castle Morne, solo en la gracia Castle Morne Rampart, y su texto explica dónde está esa gracia. **Mira**: el pin del
-  castillo y el de la gracia en Weeping Peninsula.
-- [ ] **Textos de "dónde se consigue" en español** (`tl-v221`, 2026-12-20). Con la web en español, abre el mapa con "Me faltan" y
-  toca varios pines: cada objeto lleva ahora su texto en español (también los pines exactos de cofres y cadáveres, que antes no
-  traían texto). Mira también la ficha (detalle de un objeto e Inventario → faltan) y la Guía. Los nombres de objetos, sitios
-  y PNJ siguen en inglés, como en el resto de la web. **Mira**: si alguna frase suena rara o dice algo que no cuadra con el juego.
-- [ ] **Objetos del mapa en su sitio exacto** (`tl-v220`, 2026-12-20). Abre el mapa con "Me faltan": el Dragoncrest Shield
-  Talisman y el Cinquedea salen ahora encima de tus dos marcadores de la cornisa de Bestial Sanctum (el talismán a ~3 px, el
-  Cinquedea a ~11 px), no en el pin de Bestial Sanctum, y el Lance Talisman a ~12 px de tu marcador del norte de Stormhill. Lo mismo para casi todos los objetos de cofres, cadáveres y suelo:
-  antes solo 130 de 3.672 tenían pin exacto (ids con la tabla de categorías vieja), ahora 3.660. **Mira**: dos o tres zonas
-  que conozcas bien (p. ej. Limgrave y Caelid) y dime si algún pin cae en un sitio raro o si se ve demasiado cargado.
-- [ ] **Filtrar "Me faltan" por tipo** (`tl-v219`, 2026-12-20). En el mapa, con "Me faltan" activo sale una fila de chips debajo:
-  Todos, Armas, Escudos, Armadura, Talismanes, Cenizas de guerra, Cenizas de espíritu, Hechizos, Objetos clave, cada uno con
-  cuántos te faltan en esa capa. Toca uno (o varios) y solo quedan los pines y las líneas de popup de esos tipos; "Todos" lo
-  quita. **Mira**: que los números cuadran con lo que ves y que los chips sin nada en la capa desaparecen.
-- [ ] **Guía en la navegación** (`tl-v211`, 2026-12-19). En la ficha (con un save cargado) y en el mapa, la fila de pestañas
-  es ahora Ficha · Mapa · Guía, y el menú ☰ tiene una entrada «Guía». Mira que en el móvil caben las tres pestañas.
-- [ ] **Guía: «Dónde se consigue» con texto propio, piloto de talismanes** (`tl-v208`, 2026-12-19). Abre
-  https://nextgrace.app/guide.html con tu cuenta, pulsa el botón «✎ Borradores» de la cabecera (solo lo ves tú, como
-  administrador; se queda activado en ese navegador; `tl-v210`), filtra «Talismanes» y abre unos cuantos (p. ej. Sacrificial Twig, Golden Braid,
-  Erdtree's Favor, Cerulean Amber Medallion +2). Arriba sale nuestro texto (etiqueta «borrador») y el de la wiki plegado
-  debajo. Dime si el formato y la longitud te valen (en español y con `?lang=en`) y si ves algún dato mal; si te convence,
-  los marco como revisados y sigo con armas, hechizos, armaduras y objetos.
-- [ ] **Consejero: llaves que no se gastan** (`tl-v192`, 2026-12-17). El consejero decía que faltaba abrir "el cofre de
-  Rennala's Full Moon" porque Gabriell aún tiene la Discarded Palace Key. Ahora la línea de objetos clave dice qué abre cada
-  llave que se queda en el inventario y si su recompensa ya está (Discarded Palace Key → Dark Moon Ring), y el prompt avisa de
-  que las recompensas de los recuerdos solo salen de Enia (si tienes el Carian Regal Scepter, elegiste eso en vez de Rennala's
-  Full Moon). Pide un informe nuevo de Gabriell (*Otra opinión* o al abrir el save): no debe mandarte a ese cofre.
-- [ ] **Gracias de Leyndell tras las cenizas** (`tl-v194`, 2026-12-17). Al arder Leyndell el juego borra las gracias de la
-  Royal Capital y enciende las de la Ashen Capital; ahora, en cuanto hay una gracia de la Ashen Capital, las 9 de la Royal
-  Capital cuentan como hechas (también las 4 que no tienen pareja en cenizas: ya no se pueden alcanzar y el save no dice cuáles
-  visitaste). Se aplica al volver a leer el save (el companion lo hace solo en cuanto el juego guarda). Mira Progreso →
-  Gracias → Pendientes: no debe quedar ninguna de "Leyndell, Royal Capital".
-- [ ] **Guía: tiendas y personajes** (`tl-v185`, 2026-12-17). Abre https://nextgrace.app/guide.html → "Tiendas y personajes":
-  busca "Kalé" → su página: sitio en el mapa (el pin debe caer en la Church of Elleh), lo que vende con precio y cuántas
-  unidades. Prueba también Twin Maiden Husks (abajo, "Con las campanas de otros comerciantes": lo que venden con la campana
-  de cada uno), Finger Reader Enia (armaduras "tras vencer a…" y armas "a cambio de Recuerdo…"), un Comerciante nómada
-  (lleva el nombre de la gracia más cercana) y algún NPC con misión (Sellen, Patches: enlace a Progreso y a los pasos en el
-  mapa). En la ficha de un objeto que se compra (p. ej. Furlcalling Finger Remedy) debe salir "Lo vende: …" con enlaces.
-  Dime si falta algún comerciante o algún precio no cuadra.
-- [ ] **Guía: huecos de tiendas y personajes cerrados** (`tl-v189`, 2026-12-17). En https://nextgrace.app/guide.html →
-  "Tiendas y personajes": Twin Maiden Husks, cada fila suya dice qué la desbloquea ("al darles la Smithing-Stone Miner's
-  Bell Bearing [1]", "cuando ya tengas el tuyo", "si no lo conseguiste en su sitio"); comprueba que cuadra con lo que ves
-  en la Roundtable. Nuevas páginas: Melina (Spectral Steed Whistle), Ancient Dragon Florissax (pin en el Grand Altar of
-  Dragon Communion, enlace a su misión) y Mausoleo errante (duplicar recuerdos; desde el 18-12 con sus 7 sitios en el mapa:
-  comprueba que los pines caen donde los ves en el juego, 6 en la superficie y 1 en Deeproot Depths).
-- [ ] **Husks: Glintstone Scrap y Reverse-Bladed Sword** (`tl-v194`, 2026-12-18). En la página de las Twin Maiden Husks,
-  Glintstone Scrap dice «al darles la Smithing-Stone Miner's Bell Bearing [1] o Somberstone Miner's Bell Bearing [1]» y
-  Reverse-Bladed Sword «añadido con la Tarnished Edition» (igual que el set Steel, la Hefty Scimitar y el set Silver
-  Grooved en sus comerciantes). Comprueba en el juego que la Scrap aparece con solo una de las dos campanas.
-- [ ] **Guía: todas las filas dicen qué las desbloquea** (`tl-v196`, 2026-12-18). Ya no queda ninguna «tras una condición».
-  Mira Sellen, Miriel o Corhyn («tras entregarle Conspectus Scroll», etc.), Boc («tras entregarle Gold Sewing Needle»),
-  Hewg («cuando ya tengas el tuyo»), Gowry (Pest Threads «si llevas Valkyrie's Prosthesis»), la Cathedral of Dragon
-  Communion (Magma Breath «tras vencer a Magma Wyrm (Mt. Gelmir)») y Patches o Moore («según avance su historia»).
-- [ ] **Jefes en su arena** (`tl-v186`, 2026-12-17). Los 154 jefes salen ahora en el sitio donde los pone el juego (leído
-  de sus mapas), no en la gracia o el centro de la región. Mira en el mapa, capa Jefes: Divine Beast Dancing Lion junto a
-  Theatre of the Divine Beast, Promised Consort Radahn en lo alto de Enir-Ilim, Midra junto a Discussion Chamber (DLC);
-  los dos Death Knight (Fogrift y Scorpion River Catacombs), Glintstone Dragon Smarag y Death Rite Bird en Liurnia, y
-  Agheel, Tree Sentinel o Night's Cavalry en Limgrave en su sitio y no amontonados en el centro de la región. Pulsa uno:
-  "Jefe · <región>", sin "cerca de". Elden Beast sigue en el Elden Throne. De paso, 18 tesoros de casillas grandes del
-  mapa (los que estaban fuera del mapa o en una esquina) quedan en su sitio.
-- [ ] **Kenneth y Gostoc dependen de Nepheli** (datos, 2026-12-17, assets 46c45a4, sin versión de la web). Vuelve a leer el
-  save (o deja que sincronice el companion). En Arcano, Nepheli, Kenneth Haight y Gatekeeper Gostoc deben salir como
-  fallidas con "⛔ Bloqueo:". Sacado de los scripts del juego: Kenneth (evento 3599) y Gostoc (3279) solo se mudan al trono
-  cuando Nepheli está sentada en él. Kenneth además exige hablar con él en Fort Haight (ese paso ya no es opcional).
-  Además, nuevos avisos "Depende de:" sacados del juego en Rya, Jar-Bairn, Diallos, Gowry, Leda, Sellen, Hyetta e
-  Irina & Edgar: mira que el texto tenga sentido con lo que viviste en tu partida.
-- [ ] **Boggart bloqueado por Rya** (datos, 2026-12-17, assets bd5c85c, sin versión de la web). Vuelve a leer el save (o
-  deja que sincronice el companion). En Arcano, Boggart debe salir **fallida** con "⛔ Bloqueo:" (no hablaste con Rya en
-  Liurnia antes de que se fuera al Volcano Manor; sin eso Boggart solo ofrece "Leave"). Con otro personaje que sí hablara
-  con Rya, Boggart debe pedir "Pedirle el collar de Rya" y luego las gambas.
-- [ ] **Thops: paso de la llave** (datos, 2026-12-17, assets 2eca863, sin versión de la web). Vuelve a leer el save (o deja
-  que sincronice el companion). En Arcano, Thops debe marcar "Darle la segunda Academy Glintstone Key" hecho y pedir
-  "Encontrarlo en la Academia" (cadáver junto a Schoolhouse Classroom: Thops's Barrier). Antes usaba un flag temporal del
-  diálogo que el juego borra al volver a hablarle.
-- [ ] **Flags de diálogo que el juego borra** (datos, 2026-12-17, assets b42e2c5). Revisados Boc, Roderika, Rogier, Leda,
-  Hornsent, Florissax y Gideon. Solo fallaban dos: Boc "Encontrarlo junto a Bellum Church" (ahora cuenta lo que oíste
-  allí o haberlo visto ya en Altus/Leyndell) y la recompensa del Hornsent (también cuenta tener la Furnace Visage). El
-  resto ya tenía un flag permanente de respaldo. Tras releer el save, mira esos dos pasos en Arcano.
-- [ ] **Nombre de región en el mapa** (`tl-v160`, 2026-12-16). Abre en el mapa un jefe de zona sin pin propio, p. ej.
-  Progreso → Morgott, the Omen King → mapa: la ventana debe decir "Jefe · en Leyndell, Royal Capital · Región", no
-  "PlaceNameLeyndell…". (Siluria ya no sirve de ejemplo: desde `tl-v160` se pinta en su gracia, no en la región.)
-- [ ] **Lansseax y Necromancer Garris: flags alternativos** (`tl-v159`, 2026-12-16). Vuelve a leer el save (o deja que
-  sincronice el companion). Si mataste a Lansseax en su primer sitio (Abandoned Coffin), en Arcano debe salir vencida, y
-  Garris también si ya lo mataste. Si alguno sigue pendiente, abre
-  `https://nextgrace.app/#flags=1037510800,1037510810,1041520800,1041520820,9249,31190850`, carga el .sl2 y pega la caja.
-- [ ] **Aliados de Leda tras Enir-Ilim** (datos, 2026-12-16, assets d346448). Tras releer el save, en Arcano deben salir
-  completas Freyja (su paso de Enir-Ilim cuenta también si la venciste: su espadón + Leda's Sword), Moore (nuevo paso final:
-  Moore's Bell Bearing; el Black Syrup pasa a opcional) y Leda (el combate final es ahora un paso obligatorio).
-- [ ] **Ymir y Jolán: pasos tras Metyr** (datos, 2026-12-16, assets 2e01cf7, sin versión de la web). Vuelve a leer el save
-  (o deja que sincronice el companion). En Arcano, Count Ymir & Jolán debe marcar "Vencer a Metyr" hecho y pedir "Vencer a
-  Jolán y a Ymir" (trono de Ymir → invasión de Jolán → Ymir); después "Elegir con Jolán" (descansa, está desplomada en su
-  columna). Se detectan por objetos: drops de Ymir y Sword of Night o sus cenizas.
-- [ ] **Misiones contrastadas con Fextralife y Let Me Guide You** (datos, 2026-12-15, sin versión de la web). Progreso →
-  Misiones de NPC: Gurranq tiene ahora 9 Deathroot (faltaba la sexta) con la recompensa de cada una; Hornsent marca el
-  Cross Map al hablar con él en Three-Path Cross; en Freyja ya no sale un "regalo" suelto (el escudo va con la carta).
-  Dudas donde las fuentes no coinciden y el juego no lo aclara del todo, por si lo has visto jugando:
-  - Fia: ¿te pidió el favor de la daga al llegar a Altus (Kat) o al empezar el festival de Radahn (Fextralife)?
-  - Blaidd: ¿acabó encerrado en el evergaol al darle la blade a Ranni (lo que tenemos) o nada más vencer a Radahn?
-  - Leda: ¿apareció en Highroad Cross nada más entrar en Scadu Altus o solo después de Rellana?
-  - Thiollier: tras beber el néctar de St. Trina, ¿te invadió él? Si es así añado ese paso.
-  - Nepheli: ¿hizo falta vencer a Morgott para que se sentara en el trono de Stormveil?
-- [ ] **Misiones de NPC del DLC** (`tl-v143`, `tl-v145`). Abre el .sl2 con el personaje que tiene el DLC → Progreso →
-  "Misiones de NPC" → filtro DLC. Para Leda, Ansbach, Thiollier, Hornsent, Moore, Freyja, Igon, Ymir y Jolán, Florissax y
-  Queelign, mira que los pasos en ✓ son los que ya hiciste y que "siguiente" es lo que te toca. Ojo con Queelign: ¿sus dos
-  invasiones se marcan al vencerlo o ya al hablar con él? Con un personaje sin DLC, no debe salir ninguna misión del DLC.
-- [ ] **Misiones de NPC del juego base** (`tl-v139`–`tl-v145`, 33 NPC). Lo mismo con los dos personajes (el Astrólogo
-  avanzado y el Profeta a medias). Fíjate sobre todo en:
-  - Seluvis: ¿se marca el paso de dar la poción (a Nepheli o a Gideon)? Es el flag menos seguro.
-  - Yura y Rogier: no tienen página en la guía de referencia, solo están revisados contra los scripts del juego.
-  - Dung Eater, paso "celda": ¿se marca después de abrir su celda en la Ciudad Subterránea (flag 35008564)? Si no, hay
-    que cambiar la condición.
-  - Millicent, "Commander O'Neil": debe marcarse al matar al jefe, no al recibir la aguja reparada.
-  - Millicent y Gowry (datos, 15-12): Millicent tiene ahora 11 pasos como la guía (iglesia, aguja a Gowry, curarla, hablar
-    con ella curada, cabaña de Gowry, prótesis…). Con Arcano, Gowry ya no debe mandarte a la cabaña a ver a Millicent:
-    con Arcano la misión de Gowry debe salir completada (Rob vio el 15-12 que Gowry ya solo se lamenta: los pasos de
-    la cabaña y la prótesis son opcionales desde assets 11815d0).
-- [ ] **Pasos de misión que ya no se pueden hacer** (`tl-v157`). Con el Profeta (Arcano): Progreso → Misiones de NPC →
-  D, Hunter of the Dead debe salir completada 3/3, con "Darle la Weathered Dagger" tachado, ✕ y la etiqueta "ya no se
-  puede". Mira si alguna otra misión pasa a completada o muestra un ✕ donde no toca (eso sería un paso opcional mal
-  ordenado en los datos).
+- [ ] **Guía: navegación y cabecera común** (`tl-v211`, `tl-v272`) La Guía ya se abre desde la ficha y el mapa y comparte su cabecera.
+  - **Guía en la navegación** (`tl-v211`, 2026-12-19). En la ficha (con un save cargado) y en el mapa, la fila de pestañas
+    es ahora Ficha · Mapa · Guía, y el menú ☰ tiene una entrada «Guía». Mira que en el móvil caben las tres pestañas.
+  - **La Guía con la misma cabecera que Ficha y Mapa** (`tl-v272`, 2026-12-21, lo pediste). Abre la Guía: arriba sale la barra
+    de siempre (Next Grace, tu cuenta, ☰, el personaje y Ficha · Mapa · **Guía** con la Guía marcada en dorado). **Mira**: que
+    cambiar de personaje desde el chip recalcula los ✓ «lo tienes», que el idioma y el modo sin spoilers están en el ☰, y que tu
+    botón «✎ Borradores» sigue arriba del contenido.
+- [ ] **Guía: rutas paso a paso de todos los objetos (borradores)** (`tl-v208`, `tl-v210`, `tl-v223`, `tl-v233`, `tl-v236`, `tl-v238`, `tl-v239`, `tl-v240`, `tl-v252`, `tl-v253`, `tl-v254`, `tl-v255`, `tl-v256`, `tl-v257`, `tl-v259`, `tl-v260`, `tl-v261`, `tl-v262`, `tl-v264`) Una sola prueba para los 17 lotes: con «✎ Borradores» activado, cuando busques algo en el juego mira su ruta en la Guía (o en el popup del mapa) y dime las que no cuadren. Las que confirmes pasan a definitivas. Detalle de cada lote:
+  - **Guía: «Dónde se consigue» con texto propio, piloto de talismanes** (`tl-v208`, 2026-12-19). Abre
+    https://nextgrace.app/guide.html con tu cuenta, pulsa el botón «✎ Borradores» de la cabecera (solo lo ves tú, como
+    administrador; se queda activado en ese navegador; `tl-v210`), filtra «Talismanes» y abre unos cuantos (p. ej. Sacrificial Twig, Golden Braid,
+    Erdtree's Favor, Cerulean Amber Medallion +2). Arriba sale nuestro texto (etiqueta «borrador») y el de la wiki plegado
+    debajo. Dime si el formato y la longitud te valen (en español y con `?lang=en`) y si ves algún dato mal; si te convence,
+    los marco como revisados y sigo con armas, hechizos, armaduras y objetos.
+  - **Guía: rutas paso a paso, lote 1 de armas** (`tl-v223`, 2026-12-20). Abre https://nextgrace.app/guide.html con el
+    modo «✎ Borradores» activado, filtra armas y mira de Alabaster Lord's Sword a Envoy's Horn (por orden alfabético; p. ej.
+    Brick Hammer, Blade of Calling, Bolt of Gransax, Carian Sorcery Sword, Cranial Vessel Candlestand). Cada una tiene pasos
+    numerados en español (y en inglés con `?lang=en`). **Mira**: si el formato en pasos te vale, si algún paso no cuadra con el
+    juego, y cuánto ha subido tu medidor de uso desde el 14 % para decidir el siguiente lote.
+    (Rob, 2026-12-20: formato aprobado; ~1 % de uso por lote.)
+  - **Guía: rutas paso a paso, lote 2 de armas** (`tl-v233`, 2026-12-20). Igual que el lote 1, de Envoy's Long Horn a
+    Leontiel's Greatsword (100 textos, 131 objetos con variantes de afinidad). **Mira**: unas cuantas al azar en modo borradores.
+  - **Guía: rutas paso a paso, lote 3 de armas** (`tl-v236`, 2026-12-20). Resto de armas cuerpo a cuerpo, de Lightning
+    Perfume Bottle a Zweihander (136 textos, 185 objetos). Con esto todas las armas cuerpo a cuerpo tienen texto propio salvo
+    Sword of Milos (el texto de la wiki está cortado; se queda el de la wiki). **Mira**: unas cuantas al azar en modo borradores.
+  - **Guía: rutas paso a paso, escudos y armas a distancia** (`tl-v238`, 2026-12-20). 150 textos (231 objetos): arcos,
+    ballestas, bastones, sellos, escudos y antorchas. Sin texto propio aún: Dueling Shield y Verdigris Greatshield (texto de la
+    wiki cortado) y Silver Grooved Shield (datos de la wiki dudosos). **Mira**: unas cuantas al azar en modo borradores.
+  - **Guía: rutas paso a paso, hechizos** (`tl-v239`, 2026-12-20). 207 textos (211 objetos): todos los conjuros y hechizos.
+    Sin texto propio: Magma Shot (texto de la wiki cortado) y Land of Shadow (no se obtiene). **Mira**: unos cuantos al azar.
+  - **Guía: rutas paso a paso, Ashes of War** (`tl-v240`, 2026-12-20). 114 textos (229 objetos, con las variantes): todas las
+    Ashes of War, con un último paso para duplicarlas con Hewg. **Mira**: unas cuantas al azar en el modo borrador.
+  - **Guía: rutas paso a paso, armaduras (1)** (`tl-v252`, 2026-12-20). 100 textos (177 piezas): primeros sets (Kaiden, Drake Knight, Alberich, Black Knife, Banished Knight, Nox, Aristocrat…); las piezas alteradas llevan el paso de alterar. **Mira**: unas cuantas en borradores.
+  - **Guía: rutas paso a paso, armaduras (2)** (`tl-v253`, 2026-12-20). 96 textos (162 piezas): sets de Enia (Godfrey, Radahn, Malenia…), Crucible, Lusat/Azur, Academia (coronas), Volcano Manor. **Mira**: unas cuantas en borradores.
+  - **Guía: rutas paso a paso, armaduras (3)** (`tl-v254`, 2026-12-20). 96 textos (158 piezas): Confessor, Preceptor, Bandit, Battlemage, Snow Witch, cabezas de diablillo, soldados… **Mira**: unas cuantas en borradores.
+  - **Guía: rutas paso a paso, armaduras (4, fin)** (`tl-v255`, 2026-12-21). 104 textos (185 piezas): caballeros y soldados, escarabajos, y los sets del DLC. Sin texto propio: contenido cortado y textos de la wiki incompletos (Verdigris/Moore, Caterpillar, Freyja) o dudosos (Broken Gold Mask, Silver Grooved, Leontiel, Steel). **Mira**: unas cuantas del DLC en borradores.
+  - **Guía: rutas paso a paso, objetos clave (1)** (`tl-v256`, 2026-12-21). 92 textos (101 objetos): Grandes Runas, medallones, llaves, objetos de misión, libros de hechizos y Bell Bearings. Sin texto propio aún: los de varias fuentes (Deathroot, Celestial Dew, Larval Tear, Seedbed Curse…) y los mapas. **Mira**: unos cuantos en borradores.
+  - **Guía: rutas paso a paso, objetos clave (2)** (`tl-v257`, 2026-12-21). 68 textos (75 objetos): Bell Bearings de mercaderes y mineros, Bell Bearing Hunters, whetblades y libros de recetas (Nomadic Warrior's, Armorer's, Glintstone Craftsman's, Missionary's) con precios de tienda. En `guide.html` con Borradores: abre p. ej. Smithing-Stone Miner's Bell Bearing [1], Iron Whetblade, Armorer's Cookbook [2].
+  - **Guía: rutas paso a paso, objetos clave (3)** (`tl-v259`, 2026-12-21). 48 textos (54 objetos): resto de recetarios del juego base (Perfumer's, Ancient Dragon Apostle's, Fevor's, Frenzied's…), Great Rune of the Unborn y todas las lágrimas de cristal del juego base. Corregido: Glovewort Picker's Bell Bearing [1] está en Mt. Gelmir (Wyndham Catacombs), no en Mountaintops. Abre p. ej. Strength-knot Crystal Tear o Perfumer's Cookbook [2].
+  - **Guía: rutas paso a paso, objetos clave del DLC** (`tl-v260`, 2026-12-21). 69 textos: Bell Bearings en tinajas colgadas (hay que romperlas a distancia), recetarios del DLC, lágrimas de los Furnace Golem, llaves y objetos de misión. Abre p. ej. Herbalist's Bell Bearing o Forager Brood Cookbook [4].
+  - **Guía: rutas paso a paso, cenizas de espíritu** (`tl-v261`, 2026-12-21). 81 textos (891 objetos contando los +1…+10, que llevan un primer paso «mejóralas con Roderika»). Sin texto propio: Battlemage Hugues, Spider Scorpion Ashes (wiki vaga) y Ancient Dragon Florissax (no se obtiene). Corregido Fevor's Cookbook [2]: el Isolated Merchant está al sureste de la gracia Main Academy Gate. Abre p. ej. Lone Wolf Ashes +3 o Radahn Soldier Ashes.
+  - **Guía: rutas paso a paso, herramientas** (`tl-v262`, 2026-12-21). 171 textos (260 objetos): recuerdos de jefes (Remembrances), Prattling Pates, notas de mercaderes, dedos y objetos de misión, y todo lo fabricable (paso 1: el recetario que lo enseña; paso 2: Crafting Kit; más las tiendas que lo venden, con precio). Sin texto propio: consumibles de muchas fuentes (Golden Runes, Rune Arc, Glintstone Scrap, Starlight Shards…). Abre p. ej. Remembrance of the Grafted, Hefty Fire Pot o Stanching Boluses.
+  - **Guía: rutas paso a paso, flechas, gestos y notas** (`tl-v264`, 2026-12-21). 132 textos (158 objetos): flechas y virotes (tiendas con precio o el recetario que los enseña), gestos, cartas, cuadros, mensajes del DLC y notas de tutorial. Sin texto propio: drops aleatorios (Golem's arrows, Perfumer's Bolt…), contenido cortado, gestos de reserva y los de varias fuentes (Calm Down!, Imp Shades). Abre p. ej. Arrow, Curtsy o "Prophecy" Painting.
+- [ ] **Mapa: objetos (filtro por tipo, sitio exacto, textos en español y enlaces desde la Guía)** (`tl-v219`, `tl-v220`, `tl-v221`, `tl-v222`, `tl-v224`, `tl-v225`, `tl-v227`, `tl-v229`, `tl-v232`, `tl-v234`, `tl-v235`) Todo se mira en la capa de objetos del mapa.
+  - **Objetos en el mapa sin «Me faltan»** (`tl-v232`, `tl-v234`, `tl-v235`, 2026-12-20). El chip «Me faltan» ya no está: los objetos se filtran
+    con la fila «Objetos:» (Todos, Armas, Escudos… y «Ninguno» para ocultarlos) y con Todo/Pendiente/Hecho, como gracias y
+    jefes (los conseguidos salen en gris). Un pin con un solo objeto lleva su icono. **Mira**: en la Guía, Brick Hammer →
+    «Ver en el mapa»: se abre con el filtro Armas, el pin con el icono del martillo y su popup abierto. Prueba también
+    Pendiente/Hecho con varios tipos y que el mapa no queda demasiado cargado con «Todo».
+  - **Filtrar "Me faltan" por tipo** (`tl-v219`, 2026-12-20). En el mapa, con "Me faltan" activo sale una fila de chips debajo:
+    Todos, Armas, Escudos, Armadura, Talismanes, Cenizas de guerra, Cenizas de espíritu, Hechizos, Objetos clave, cada uno con
+    cuántos te faltan en esa capa. Toca uno (o varios) y solo quedan los pines y las líneas de popup de esos tipos; "Todos" lo
+    quita. **Mira**: que los números cuadran con lo que ves y que los chips sin nada en la capa desaparecen.
+  - **Objetos del mapa en su sitio exacto** (`tl-v220`, 2026-12-20). Abre el mapa con "Me faltan": el Dragoncrest Shield
+    Talisman y el Cinquedea salen ahora encima de tus dos marcadores de la cornisa de Bestial Sanctum (el talismán a ~3 px, el
+    Cinquedea a ~11 px), no en el pin de Bestial Sanctum, y el Lance Talisman a ~12 px de tu marcador del norte de Stormhill. Lo mismo para casi todos los objetos de cofres, cadáveres y suelo:
+    antes solo 130 de 3.672 tenían pin exacto (ids con la tabla de categorías vieja), ahora 3.660. **Mira**: dos o tres zonas
+    que conozcas bien (p. ej. Limgrave y Caelid) y dime si algún pin cae en un sitio raro o si se ve demasiado cargado.
+  - **Pines de objetos que caían en el castillo** (`tl-v222`, 2026-12-20). Un nombre corto dentro de otro largo ("Castle Morne"
+    dentro de "Castle Morne Rampart", "Stormhill" en "Stormhill Shack", "Altus Tunnel" en "Old Altus Tunnel"…) ponía un segundo pin
+    falso: 96 objetos lo tenían. Ahora solo cuenta el nombre largo. Abre el mapa con "Me faltan": el Crimson Amber Medallion ya no sale
+    en el pin de Castle Morne, solo en la gracia Castle Morne Rampart, y su texto explica dónde está esa gracia. **Mira**: el pin del
+    castillo y el de la gracia en Weeping Peninsula.
+  - **Textos de "dónde se consigue" en español** (`tl-v221`, 2026-12-20). Con la web en español, abre el mapa con "Me faltan" y
+    toca varios pines: cada objeto lleva ahora su texto en español (también los pines exactos de cofres y cadáveres, que antes no
+    traían texto). Mira también la ficha (detalle de un objeto e Inventario → faltan) y la Guía. Los nombres de objetos, sitios
+    y PNJ siguen en inglés, como en el resto de la web. **Mira**: si alguna frase suena rara o dice algo que no cuadra con el juego.
+  - **"Ver en el mapa" de la guía abre la capa correcta** (`tl-v224`–`tl-v229`, 2026-12-20). Antes, con un objeto del DLC (p. ej.
+    Carian Sorcery Sword), el mapa se abría en las Tierras Intermedias y no salía nada. Ahora cambia solo a la capa donde está el
+    pin (Reino de las Sombras o Subsuelo) y se acerca a él. `tl-v225`: si el modo sin spoilers lo tapaba, la búsqueda lo
+    destapa en esa visita; si tu partida dice que ese cofre ya se abrió (o no queda pin pendiente), el mapa va igualmente a su
+    sitio exacto con un popup que lo explica. `tl-v227`: el enlace de la guía usa ahora `map.html#item=<id>` (el mismo que
+    Progreso): abre la capa y el cofre/sitio exacto con su popup («conseguido» o «pendiente»), lo tengas o no.
+    `tl-v229`: la causa real era una copia caducada de `pickups_pos.json` (la de antes del arreglo de ids de tl-v220) en la caché
+    del navegador y del edge (antes hasta 4 h). Ahora `/gamedata/` no pasa por la caché del edge, se sirve con `no-cache` (etag →
+    304) y el service worker pide `/gamedata/` y `/data/` revalidando siempre.
+    **Mira**: Guía → Carian Sorcery Sword → «Ver en el mapa» (cierra y abre la app antes).
+- [ ] **Objetos perdidos por misiones fallidas (talismanes, armas, armaduras y hechizos)** (`tl-v241`, `tl-v245`) Vuelve a leer el save de Arcano y mira «No lo tengo» y Progreso → Misiones.
+  - **Talismanes perdidos por misiones** (`tl-v241`, 2026-12-20). Cada misión sabe ahora qué talismanes da; si falla (o se
+    salta el paso que lo da), el talismán pasa a «ya no se puede conseguir» con el motivo. Vuelve a leer el save de Arcano (o
+    deja que suba el companion). **Mira**: Inventario → No tengo → Talismanes: Magic Scorpion Charm (Seluvis), Daedicar's Woe
+    (Rya) y los dos Crossed-Tree (Leda) salen tachados con su motivo, además de Warrior Jar Shard y Millicent's Prosthesis.
+    En Progreso → Misiones, Seluvis, Rya, Leda, Nepheli, Millicent, Volcano Manor, Alexander, Jar-Bairn, Thiollier, Queelign
+    e Ymir muestran «Recompensas:» con ✓ (la tienes) o ✕ (perdida). Si alguno no cuadra con lo que pasó en tu partida, dímelo.
+  - **Armas, armaduras y hechizos perdidos por misiones** (`tl-v245`, 2026-12-20). Lo mismo que los talismanes, ahora con
+    138 recompensas en 35 misiones (armas, armaduras, hechizos y cenizas). Vuelve a leer el save de Arcano. **Mira**: en No
+    tengo deben salir como perdidos Goldmask's Rags, Gold Bracelets y Gold Waistwrap (Goldmask), Diallos's Mask (Diallos),
+    Nepheli Loux Puppet y Dung Eater Puppet (Seluvis), Sword of Night (elegiste las cenizas de Jolán), Queelign's Greatsword
+    (elegiste sus cenizas) y Dragonbolt of Florissax y Ancient Dragon Florissax (te quedaste el Flowerstone Gavel). En
+    Progreso → Misiones salen con ○ las que aún puedes recoger: sets de Lusat y Azur (Sellen), set de Spellblade (Rogier),
+    Magma Whip Candlestick (Patches, tras Tragoth), Cherishing Fingers (Ymir) y lo de Ansbach y Thiollier tras Radahn.
+    Dudoso: Diallos (las guías no dicen qué pasa con su máscara si muere fuera de cámara).
+- [ ] **Guía: tiendas y personajes** (`tl-v185`, `tl-v189`, `tl-v194`, `tl-v196`) Todo está en guide.html → «Tiendas y personajes».
+  - **Guía: tiendas y personajes** (`tl-v185`, 2026-12-17). Abre https://nextgrace.app/guide.html → "Tiendas y personajes":
+    busca "Kalé" → su página: sitio en el mapa (el pin debe caer en la Church of Elleh), lo que vende con precio y cuántas
+    unidades. Prueba también Twin Maiden Husks (abajo, "Con las campanas de otros comerciantes": lo que venden con la campana
+    de cada uno), Finger Reader Enia (armaduras "tras vencer a…" y armas "a cambio de Recuerdo…"), un Comerciante nómada
+    (lleva el nombre de la gracia más cercana) y algún NPC con misión (Sellen, Patches: enlace a Progreso y a los pasos en el
+    mapa). En la ficha de un objeto que se compra (p. ej. Furlcalling Finger Remedy) debe salir "Lo vende: …" con enlaces.
+    Dime si falta algún comerciante o algún precio no cuadra.
+  - **Guía: huecos de tiendas y personajes cerrados** (`tl-v189`, 2026-12-17). En https://nextgrace.app/guide.html →
+    "Tiendas y personajes": Twin Maiden Husks, cada fila suya dice qué la desbloquea ("al darles la Smithing-Stone Miner's
+    Bell Bearing [1]", "cuando ya tengas el tuyo", "si no lo conseguiste en su sitio"); comprueba que cuadra con lo que ves
+    en la Roundtable. Nuevas páginas: Melina (Spectral Steed Whistle), Ancient Dragon Florissax (pin en el Grand Altar of
+    Dragon Communion, enlace a su misión) y Mausoleo errante (duplicar recuerdos; desde el 18-12 con sus 7 sitios en el mapa:
+    comprueba que los pines caen donde los ves en el juego, 6 en la superficie y 1 en Deeproot Depths).
+  - **Husks: Glintstone Scrap y Reverse-Bladed Sword** (`tl-v194`, 2026-12-18). En la página de las Twin Maiden Husks,
+    Glintstone Scrap dice «al darles la Smithing-Stone Miner's Bell Bearing [1] o Somberstone Miner's Bell Bearing [1]» y
+    Reverse-Bladed Sword «añadido con la Tarnished Edition» (igual que el set Steel, la Hefty Scimitar y el set Silver
+    Grooved en sus comerciantes). Comprueba en el juego que la Scrap aparece con solo una de las dos campanas.
+  - **Guía: todas las filas dicen qué las desbloquea** (`tl-v196`, 2026-12-18). Ya no queda ninguna «tras una condición».
+    Mira Sellen, Miriel o Corhyn («tras entregarle Conspectus Scroll», etc.), Boc («tras entregarle Gold Sewing Needle»),
+    Hewg («cuando ya tengas el tuyo»), Gowry (Pest Threads «si llevas Valkyrie's Prosthesis»), la Cathedral of Dragon
+    Communion (Magma Breath «tras vencer a Magma Wyrm (Mt. Gelmir)») y Patches o Moore («según avance su historia»).
+- [ ] **Guía de objetos y descripciones oficiales** (`tl-v146`, `tl-v148`)
+  - **Guía de objetos** (`tl-v148`). Hoja → pie de página "Guía" (o en el detalle de un objeto, "Ver ficha en la guía").
+    Busca algo en español y en inglés ("daga", "dagger", "piedra de forja"), prueba el filtro de categoría y "Solo lo que me
+    falta". Abre varias fichas (un arma, un hechizo, una ceniza, algo del DLC): nombre y descripción oficiales, requisitos,
+    "Lo tienes / Te falta", precio de tienda, "Ver en el mapa" cuando hay sitios exactos. Dime si algún dato no cuadra.
+  - **Nombre y descripción oficiales en el detalle de cada objeto** (`tl-v146`). Inventario o Equipo → toca varios
+    objetos (un arma, un talismán, uno del DLC) con la web en ES y luego en EN: sale la descripción del juego en ese idioma, y en
+    ES también el nombre oficial en español.
+- [ ] **Mapa: jefes (arena, región y flags alternativos)** (`tl-v159`, `tl-v160`, `tl-v186`)
+  - **Jefes en su arena** (`tl-v186`, 2026-12-17). Los 154 jefes salen ahora en el sitio donde los pone el juego (leído
+    de sus mapas), no en la gracia o el centro de la región. Mira en el mapa, capa Jefes: Divine Beast Dancing Lion junto a
+    Theatre of the Divine Beast, Promised Consort Radahn en lo alto de Enir-Ilim, Midra junto a Discussion Chamber (DLC);
+    los dos Death Knight (Fogrift y Scorpion River Catacombs), Glintstone Dragon Smarag y Death Rite Bird en Liurnia, y
+    Agheel, Tree Sentinel o Night's Cavalry en Limgrave en su sitio y no amontonados en el centro de la región. Pulsa uno:
+    "Jefe · <región>", sin "cerca de". Elden Beast sigue en el Elden Throne. De paso, 18 tesoros de casillas grandes del
+    mapa (los que estaban fuera del mapa o en una esquina) quedan en su sitio.
+  - **Nombre de región en el mapa** (`tl-v160`, 2026-12-16). Abre en el mapa un jefe de zona sin pin propio, p. ej.
+    Progreso → Morgott, the Omen King → mapa: la ventana debe decir "Jefe · en Leyndell, Royal Capital · Región", no
+    "PlaceNameLeyndell…". (Siluria ya no sirve de ejemplo: desde `tl-v160` se pinta en su gracia, no en la región.)
+  - **Lansseax y Necromancer Garris: flags alternativos** (`tl-v159`, 2026-12-16). Vuelve a leer el save (o deja que
+    sincronice el companion). Si mataste a Lansseax en su primer sitio (Abandoned Coffin), en Arcano debe salir vencida, y
+    Garris también si ya lo mataste. Si alguno sigue pendiente, abre
+    `https://nextgrace.app/#flags=1037510800,1037510810,1041520800,1041520820,9249,31190850`, carga el .sl2 y pega la caja.
+- [ ] **Mapa: gracias (subterráneas, mazmorras grandes y Leyndell tras las cenizas)** (`tl-v169`, `tl-v194`)
+  - **Gracias subterráneas en el mapa** (datos). Las 19 que faltaban (Siofra, Nokron, Deeproot, Mohgwyn, Astel) y Fractured
+    Marika ya tienen pin: 396/396. Capa subterránea: mira Deeproot (Siluria debe salir junto a The Nameless Eternal City, una ruta
+    a ella ya pinta el pin), Siofra y Mohgwyn; las de Ainsel/Nokstella se han movido a su sitio. Los tesoros de Siofra y Nokron
+    salen en su punto exacto en vez de agrupados en la entrada. Elden Beast se pinta en el Elden Throne. Desde `tl-v169` la gracia
+    Deeproot Depths (y Altus Plateau, Consecrated Snowfield) ya no queda tapada por la etiqueta de región del mismo nombre: en
+    Deeproot deben salir 6 gracias sobre lo dibujado. Si alguna cae lejos, dime cuál.
+  - **Gracias de mazmorras grandes en el mapa** (datos). 104 gracias nuevas (Leyndell, Capital Ceniza, Farum Azula, Haligtree,
+    Volcano Manor…) colocadas con WorldMapLegacyConvParam del juego: 376/396. Mira en el mapa East Capital Rampart (al sur-sureste de
+    Capital Rampart) y alguna de Farum Azula. Faltan 19 subterráneas (Siofra, Nokron, Deeproot, Ainsel) y la arena de Elden Beast.
+  - **Gracias de Leyndell tras las cenizas** (`tl-v194`, 2026-12-17). Al arder Leyndell el juego borra las gracias de la
+    Royal Capital y enciende las de la Ashen Capital; ahora, en cuanto hay una gracia de la Ashen Capital, las 9 de la Royal
+    Capital cuentan como hechas (también las 4 que no tienen pareja en cenizas: ya no se pueden alcanzar y el save no dice cuáles
+    visitaste). Se aplica al volver a leer el save (el companion lo hace solo en cuanto el juego guarda). Mira Progreso →
+    Gracias → Pendientes: no debe quedar ninguna de "Leyndell, Royal Capital".
 - [ ] **Mapa a resolución completa** (teselas `20261212`). Abre el mapa y haz zoom máximo en Limgrave, Leyndell y el Reino
   de las Sombras, y luego en el subterráneo (Siofra, Raíz Profunda, Nokron, Mohgwyn): todo nítido, sin cuadros blancos,
   sin casillas desplazadas ni un Leyndell quemado, y los pines de gracias y jefes encima de su dibujo.
-- [ ] **Máximos en la hoja** (`tl-v142`). Hoja → recuadro del personaje: talismanes "n (4)", Grandes Runas "n (6)",
-  cargas de frasco "n (14)", mejora del frasco "+n (+12)", ranuras de memoria "n (10)", Scadutree "n (20)", Ceniza
-  venerada "n (10)". Vida, PM, aguante y carga siguen como "actual / máx".
-- [ ] **Planificador de builds, fase 1** (`tl-v147`). Hoja → pestaña "Build" con cada personaje. Mira que:
-  - Sale tu arma de la mano derecha con su afinidad y nivel, y "Ahora" da el mismo AR que el juego (con y sin "a dos manos").
-  - Elige otra afinidad o +N y el AR "Con el plan" cambia; compara una o dos con lo que dice el juego al infusionar/mejorar.
-  - "Optimizar AR" con, por ejemplo, 10 niveles y tu Vigor actual: los puntos van a los atributos con los que escala el arma.
-  - Elige un arma que no tengas (de "Todas las armas"): "Qué te falta" dice dónde está, con "Ver en el mapa", y las piedras.
-  - Una afinidad cuya piedra de afilar no tienes dice cuál falta. Cambia de personaje y vuelve: cada uno guarda su plan.
-- [ ] **Planificador de builds, fase 2: armadura y talismanes** (`tl-v149`). Pestaña "Build" → "Armadura y talismanes":
-  - Con "Usar lo que llevas puesto", la carga (peso / máximo y tipo de rodada) debe coincidir con la del juego, y la
-    poise, la absorción y las resistencias de la armadura con lo que marca el juego (las resistencias del juego suman
-    además las del nivel: aquí solo la parte de la armadura).
-  - Pon un Radagon's Soreseal o un Arsenal Charm: suben los atributos/carga y el AR del plan cambia.
-  - Elige piezas o talismanes que no tienes: "Qué te falta" dice dónde están. Un talismán en un hueco que no tienes
-    pide Talisman Pouch.
-- [ ] **Nombre y descripción oficiales en el detalle de cada objeto** (`tl-v146`). Inventario o Equipo → toca varios
-  objetos (un arma, un talismán, uno del DLC) con la web en ES y luego en EN: sale la descripción del juego en ese idioma, y en
-  ES también el nombre oficial en español.
-- [ ] **Patches tras unirte al Volcano Manor** (datos). Scenic Isle pasa a opcional: si te unes al Manor antes, Patches se lo
-  salta. Recarga el save: Progreso → Patches debe pedir "Verlo en el Volcano Manor" (vestíbulo, cerca de Tanith). Habla con él,
-  descansa y búscalo en el pasillo ante la sala de Elemer (The Shaded Castle) para las Dancer's Castanets.
-- [ ] **Gracias subterráneas en el mapa** (datos). Las 19 que faltaban (Siofra, Nokron, Deeproot, Mohgwyn, Astel) y Fractured
-  Marika ya tienen pin: 396/396. Capa subterránea: mira Deeproot (Siluria debe salir junto a The Nameless Eternal City, una ruta
-  a ella ya pinta el pin), Siofra y Mohgwyn; las de Ainsel/Nokstella se han movido a su sitio. Los tesoros de Siofra y Nokron
-  salen en su punto exacto en vez de agrupados en la entrada. Elden Beast se pinta en el Elden Throne. Desde `tl-v169` la gracia
-  Deeproot Depths (y Altus Plateau, Consecrated Snowfield) ya no queda tapada por la etiqueta de región del mismo nombre: en
-  Deeproot deben salir 6 gracias sobre lo dibujado. Si alguna cae lejos, dime cuál.
-- [ ] **Gracias de mazmorras grandes en el mapa** (datos). 104 gracias nuevas (Leyndell, Capital Ceniza, Farum Azula, Haligtree,
-  Volcano Manor…) colocadas con WorldMapLegacyConvParam del juego: 376/396. Mira en el mapa East Capital Rampart (al sur-sureste de
-  Capital Rampart) y alguna de Farum Azula. Faltan 19 subterráneas (Siofra, Nokron, Deeproot, Ainsel) y la arena de Elden Beast.
-- [ ] **Final de Boc** (datos). Recarga el save: Progreso → Boc ahora pide "Darle la Gold Sewing Needle" (no las Golden Tailoring
-  Tools, que era un error) y tiene los pasos opcionales "Dejar que te llame señor", "Oírle hablar de renacer" y "Decidir su final:
-  Larval Tear o You're Beautiful".
-- [ ] **Final de Florissax** (datos). El último paso ("Volver con ella tras Bayle") ahora cuenta también el final sin brebaje
-  (Priestess Heart en el Grand Altar) y sus cenizas. Recarga el save: debe salir completada.
-- [ ] **Texto del paso de la puerta de Hyetta** (datos). Progreso → Hyetta → "Reunirte con ella ante la puerta": ahora dice
-  Mohg, the Omen (Cathedral of the Forsaken) y el altar detrás del cofre, no Mohg, Lord of Blood.
-- [ ] **Bloqueos de misiones** (`tl-v153`). Progreso → misiones: Nepheli, Goldmask, Volcano Manor y Rya muestran "⛔ Bloqueo:" y
-  Boggart "Depende de:" (hablar antes con Rya). Con un personaje que mató a Rykard sin terminar a Rya, su misión sale «fallida».
-  Si sabes de otro bloqueo, dímelo y lo añado a la base (gamedata/quest_locks.json).
-- [ ] **Paso de Astel en la misión de Ranni** (`tl-v152`). Recarga la web (sin volver a abrir el .sl2) con Arcano → Progreso →
-  Ranni: "Vencer a Astel" sale ✓ o ✓* (deducido), no ○.
-- [ ] **Bloqueo de Nepheli Loux** (datos, sin versión de la web). Progreso → misión de Nepheli: el aviso menciona el bloqueo al
-  quemar el Árbol Áureo y al vencer a Maliketh sin The Stormhawk King; en un personaje que la haya perdido así sale como
-  «fallida».
+- [ ] **Misiones del juego base con Arcano (pasos, bloqueos y dependencias)** (`tl-v139`, `tl-v145`, `tl-v152`, `tl-v153`) Vuelve a leer el save (o deja que suba el companion) y repasa Progreso → Misiones de NPC con los dos personajes. Puntos concretos:
+  - **Misiones de NPC del juego base** (`tl-v139`–`tl-v145`, 33 NPC). Lo mismo con los dos personajes (el Astrólogo
+    avanzado y el Profeta a medias). Fíjate sobre todo en:
+    - Seluvis: ¿se marca el paso de dar la poción (a Nepheli o a Gideon)? Es el flag menos seguro.
+    - Yura y Rogier: no tienen página en la guía de referencia, solo están revisados contra los scripts del juego.
+    - Dung Eater, paso "celda": ¿se marca después de abrir su celda en la Ciudad Subterránea (flag 35008564)? Si no, hay
+    que cambiar la condición.
+    - Millicent, "Commander O'Neil": debe marcarse al matar al jefe, no al recibir la aguja reparada.
+    - Millicent y Gowry (datos, 15-12): Millicent tiene ahora 11 pasos como la guía (iglesia, aguja a Gowry, curarla, hablar
+    con ella curada, cabaña de Gowry, prótesis…). Con Arcano, Gowry ya no debe mandarte a la cabaña a ver a Millicent:
+    con Arcano la misión de Gowry debe salir completada (Rob vio el 15-12 que Gowry ya solo se lamenta: los pasos de
+    la cabaña y la prótesis son opcionales desde assets 11815d0).
+  - **Misiones contrastadas con Fextralife y Let Me Guide You** (datos, 2026-12-15, sin versión de la web). Progreso →
+    Misiones de NPC: Gurranq tiene ahora 9 Deathroot (faltaba la sexta) con la recompensa de cada una; Hornsent marca el
+    Cross Map al hablar con él en Three-Path Cross; en Freyja ya no sale un "regalo" suelto (el escudo va con la carta).
+    Dudas donde las fuentes no coinciden y el juego no lo aclara del todo, por si lo has visto jugando:
+    - Fia: ¿te pidió el favor de la daga al llegar a Altus (Kat) o al empezar el festival de Radahn (Fextralife)?
+    - Blaidd: ¿acabó encerrado en el evergaol al darle la blade a Ranni (lo que tenemos) o nada más vencer a Radahn?
+    - Leda: ¿apareció en Highroad Cross nada más entrar en Scadu Altus o solo después de Rellana?
+    - Thiollier: tras beber el néctar de St. Trina, ¿te invadió él? Si es así añado ese paso.
+    - Nepheli: ¿hizo falta vencer a Morgott para que se sentara en el trono de Stormveil?
+  - **Bloqueos de misiones** (`tl-v153`). Progreso → misiones: Nepheli, Goldmask, Volcano Manor y Rya muestran "⛔ Bloqueo:" y
+    Boggart "Depende de:" (hablar antes con Rya). Con un personaje que mató a Rykard sin terminar a Rya, su misión sale «fallida».
+    Si sabes de otro bloqueo, dímelo y lo añado a la base (gamedata/quest_locks.json).
+  - **Kenneth y Gostoc dependen de Nepheli** (datos, 2026-12-17, assets 46c45a4, sin versión de la web). Vuelve a leer el
+    save (o deja que sincronice el companion). En Arcano, Nepheli, Kenneth Haight y Gatekeeper Gostoc deben salir como
+    fallidas con "⛔ Bloqueo:". Sacado de los scripts del juego: Kenneth (evento 3599) y Gostoc (3279) solo se mudan al trono
+    cuando Nepheli está sentada en él. Kenneth además exige hablar con él en Fort Haight (ese paso ya no es opcional).
+    Además, nuevos avisos "Depende de:" sacados del juego en Rya, Jar-Bairn, Diallos, Gowry, Leda, Sellen, Hyetta e
+    Irina & Edgar: mira que el texto tenga sentido con lo que viviste en tu partida.
+  - **Thops: paso de la llave** (datos, 2026-12-17, assets 2eca863, sin versión de la web). Vuelve a leer el save (o deja
+    que sincronice el companion). En Arcano, Thops debe marcar "Darle la segunda Academy Glintstone Key" hecho y pedir
+    "Encontrarlo en la Academia" (cadáver junto a Schoolhouse Classroom: Thops's Barrier). Antes usaba un flag temporal del
+    diálogo que el juego borra al volver a hablarle.
+  - **Flags de diálogo que el juego borra** (datos, 2026-12-17, assets b42e2c5). Revisados Boc, Roderika, Rogier, Leda,
+    Hornsent, Florissax y Gideon. Solo fallaban dos: Boc "Encontrarlo junto a Bellum Church" (ahora cuenta lo que oíste
+    allí o haberlo visto ya en Altus/Leyndell) y la recompensa del Hornsent (también cuenta tener la Furnace Visage). El
+    resto ya tenía un flag permanente de respaldo. Tras releer el save, mira esos dos pasos en Arcano.
+  - **Paso de Astel en la misión de Ranni** (`tl-v152`). Recarga la web (sin volver a abrir el .sl2) con Arcano → Progreso →
+    Ranni: "Vencer a Astel" sale ✓ o ✓* (deducido), no ○.
+  - **Bloqueo de Nepheli Loux** (datos, sin versión de la web). Progreso → misión de Nepheli: el aviso menciona el bloqueo al
+    quemar el Árbol Áureo y al vencer a Maliketh sin The Stormhawk King; en un personaje que la haya perdido así sale como
+    «fallida».
+  - **Texto del paso de la puerta de Hyetta** (datos). Progreso → Hyetta → "Reunirte con ella ante la puerta": ahora dice
+    Mohg, the Omen (Cathedral of the Forsaken) y el altar detrás del cofre, no Mohg, Lord of Blood.
+- [ ] **Misiones del DLC (Leda, Ymir y Jolán, Ansbach)**
+  - **Aliados de Leda tras Enir-Ilim** (datos, 2026-12-16, assets d346448). Tras releer el save, en Arcano deben salir
+    completas Freyja (su paso de Enir-Ilim cuenta también si la venciste: su espadón + Leda's Sword), Moore (nuevo paso final:
+    Moore's Bell Bearing; el Black Syrup pasa a opcional) y Leda (el combate final es ahora un paso obligatorio).
+  - **Ymir y Jolán: pasos tras Metyr** (datos, 2026-12-16, assets 2e01cf7, sin versión de la web). Vuelve a leer el save
+    (o deja que sincronice el companion). En Arcano, Count Ymir & Jolán debe marcar "Vencer a Metyr" hecho y pedir "Vencer a
+    Jolán y a Ymir" (trono de Ymir → invasión de Jolán → Ymir); después "Elegir con Jolán" (descansa, está desplomada en su
+    columna). Se detectan por objetos: drops de Ymir y Sword of Night o sus cenizas.
+  - **Ansbach en Enir-Ilim** (datos, assets `2ae069a`, 2026-12-19, sin versión de la web). Progreso → Misiones de NPC →
+    Sir Ansbach → paso "Reencontrarlo en Enir-Ilim": pasos numerados (gracia Divine Gate Front Staircase → bajar las escaleras,
+    está junto al ascensor) y pin en esa gracia en la capa "Misiones" (tu marcador "ansbach" cae ahí; el MSB del juego lo pone
+    en el mismo sitio). Mira que el pin y el texto cuadran con lo que ves.
 - [ ] **Lore, borradores del piloto** (`tl-v151`). Abre https://nextgrace.app/guide.html?draft=1 → "Historia y personajes":
   Godrick, Rennala, Ranni, Radahn y Malenia, en ES y EN. Revisa que los hechos sean correctos (puedes contrastar con
   Grace Given) y el tono. Dime cuáles apruebas (pasan a públicos) y qué cambiarías.
@@ -273,62 +250,60 @@ o escribe debajo qué falló (eso abre el arreglo).
   Segunda tanda (`tl-v273`, borradores): Morgott, Godfrey, Mohg, Maliketh y Rykard. Revísalos; si están bien, se escribe el resto
   de seguido. Los nombres en español siguen los textos del propio juego (Torre sagrada, putrefacción roja, Caballeros
   Imputrescibles, Muerte Escrita…).
-- [ ] **Lore según tu partida, modo sin spoilers** (`tl-v274`). Activa "Sin spoilers" en el menú y abre en la Guía (modo borrador)
-  una ficha de lore: el nombre sale siempre; si no has vencido al personaje avisa de que aún no lo conoces y muestra solo la
-  descripción general; lo demás queda en bloques "Estas páginas siguen selladas" que se pueden desplegar. Con un save que ya
-  venció a Morgott, Rykard, etc., esos párrafos salen abiertos. Sin el modo, todo el texto se ve como antes. Dime si los
-  cortes de cada ficha están donde toca.
-- [ ] **Guía de objetos** (`tl-v148`). Hoja → pie de página "Guía" (o en el detalle de un objeto, "Ver ficha en la guía").
-  Busca algo en español y en inglés ("daga", "dagger", "piedra de forja"), prueba el filtro de categoría y "Solo lo que me
-  falta". Abre varias fichas (un arma, un hechizo, una ceniza, algo del DLC): nombre y descripción oficiales, requisitos,
-  "Lo tienes / Te falta", precio de tienda, "Ver en el mapa" cuando hay sitios exactos. Dime si algún dato no cuadra.
-- [ ] **Subida automática con el compañero de escritorio** (`tl-v150`). En Hoppie (necesita Node 20+): descarga
-  `nextgrace-sync.mjs` desde Cuenta → "Subida automática desde el PC", ejecuta `node nextgrace-sync.mjs --once`, entra
-  con Steam y pulsa Permitir: debe decir "Subido: <tus personajes>". Después `node nextgrace-sync.mjs --install`, reinicia
-  sesión de Windows, juega un rato y descansa en una gracia: en `%APPDATA%\NextGrace\companion.log` sale una línea
-  "Subido" por cada guardado, y en el móvil el diario y el consejero reflejan lo último. Mira también que en Cuenta →
-  Conexiones aparece "Next Grace companion (HOPPIE)" y que Revocar lo para.
-- [ ] **Companion sin bloqueo de Bitdefender** (companion 0.3.0, `tl-v158`). En Frostbite, descarga otra vez el compañero
-  (Cuenta → "Subida automática desde el PC") encima del anterior y ejecuta `node nextgrace-sync.mjs --install`: debe decir
-  "Quitado el arranque antiguo (NextGrace-sync.vbs)", "Instalado…" y "Arrancado ya en segundo plano". Quita las excepciones de
-  Bitdefender si las añadiste, reinicia sesión de Windows y comprueba que Bitdefender no avisa, que en el Administrador de
-  tareas hay un `node.exe` y que `%APPDATA%\NextGrace\companion.log` muestra "Vigilando la partida en segundo plano (tarea programada)" (0.3.1;
-  `schtasks /Query /TN "NextGrace sync"` confirma que la tarea existe). Juega y guarda: sale "Subido".
-- [ ] **El móvil muestra lo que sube el PC** (`tl-v154`). En Hoppie vuelve a descargar el compañero (Cuenta → "Subida
-  automática desde el PC"; la versión 0.2.0 sube también la ficha completa) encima del anterior y reinicia sesión de Windows
-  (o ejecuta `node nextgrace-sync.mjs --once`). Juega, guarda, y abre nextgrace.app en el móvil con la sesión iniciada: la
-  ficha pasa sola a lo último del PC y abajo pone "Ficha de tu cuenta, subida el …". Al volver a la pestaña tras otra
-  partida, se actualiza sin recargar.
-- [ ] **Partida más antigua que la de la cuenta** (`tl-v156`). Abre en la web una copia vieja del .sl2 (la de Steam Cloud
-  antes de que se sincronice): sale en rojo "Esta partida es más antigua que la de tu cuenta…", el diario ya no muestra horas
-  ni niveles negativos, y al recargar vuelve la ficha de la cuenta.
-- [ ] **Ficha y progreso tras el cambio interno de lectura** (`tl-v150`). Abre el .sl2 en la web como siempre: la hoja,
-  Progreso (jefes, gracias, misiones de NPC) y "No tengo" (objetos ya imposibles) salen igual que antes.
-- [ ] **Modo sin spoilers** (`tl-v188`, 2026-12-17). Rob (21 dic): no puede probarlo con el mapa ya descubierto entero; pendiente de un personaje nuevo o de una prueba aquí con un save sintético. Menú (☰) → "Modo sin spoilers" → activado. En Progreso, abre Jefes
-  principales y Jefes de campo: los pendientes de zonas a las que aún no has llegado no deben salir (en su lugar "🔒 N
-  pendientes ocultos" con "Mostrar"); los de zonas donde ya has tocado una gracia sí. Lo mismo en Gracias y Objetos únicos.
-  En el mapa, los pines pendientes lejos de tus gracias desaparecen (barra "Modo sin spoilers: N ocultos" con "Mostrar
-  todo"). En Misiones de NPC, al desplegar una solo salen los pasos hechos y el siguiente. En la Guía, un resumen de lore
-  sale tapado hasta pulsar "Mostrar". Dime si el radio (lo que cuenta como "cerca" de una gracia) se queda corto o largo.
-- [ ] **Sin spoilers también en el consejero y en Claude (MCP)** (`tl-v195`, 2026-12-18). Con sesión iniciada, abre la web:
-  si ya tenías el modo activado en ese navegador, se guarda solo en tu cuenta (compruébalo en otro dispositivo o en el mapa:
-  el interruptor sale igual). Consejero: con el modo activo, el informe sale como "desactualizado"; regenéralo y mira que no
-  nombre jefes, zonas ni PNJ que no hayas visto (pistas vagas sí, tipo "hay un jefe opcional cerca de…") y que la ruta solo
-  use sitios conocidos. "Pregunta tú a una IA" → Copiar: el texto empieza con la regla y el contexto con "# Modo sin
-  spoilers ACTIVADO". En Claude con el conector: `pending_bosses`, `missing_items` y `find_places` solo devuelven lo de
-  tus zonas descubiertas y dicen cuántos ocultan; pregúntale "¿qué jefes me quedan?" y mira que no se salga de ahí.
-  Desactiva el modo y comprueba que todo vuelve a salir.
+- [ ] **Modo sin spoilers (web, consejero, Claude y lore)** (`tl-v188`, `tl-v195`, `tl-v274`) Necesita un personaje que no haya descubierto todo; con tus partidas actuales no se puede probar bien.
+  - **Modo sin spoilers** (`tl-v188`, 2026-12-17). Rob (21 dic): no puede probarlo con el mapa ya descubierto entero; pendiente de un personaje nuevo o de una prueba aquí con un save sintético. Menú (☰) → "Modo sin spoilers" → activado. En Progreso, abre Jefes
+    principales y Jefes de campo: los pendientes de zonas a las que aún no has llegado no deben salir (en su lugar "🔒 N
+    pendientes ocultos" con "Mostrar"); los de zonas donde ya has tocado una gracia sí. Lo mismo en Gracias y Objetos únicos.
+    En el mapa, los pines pendientes lejos de tus gracias desaparecen (barra "Modo sin spoilers: N ocultos" con "Mostrar
+    todo"). En Misiones de NPC, al desplegar una solo salen los pasos hechos y el siguiente. En la Guía, un resumen de lore
+    sale tapado hasta pulsar "Mostrar". Dime si el radio (lo que cuenta como "cerca" de una gracia) se queda corto o largo.
+  - **Sin spoilers también en el consejero y en Claude (MCP)** (`tl-v195`, 2026-12-18). Con sesión iniciada, abre la web:
+    si ya tenías el modo activado en ese navegador, se guarda solo en tu cuenta (compruébalo en otro dispositivo o en el mapa:
+    el interruptor sale igual). Consejero: con el modo activo, el informe sale como "desactualizado"; regenéralo y mira que no
+    nombre jefes, zonas ni PNJ que no hayas visto (pistas vagas sí, tipo "hay un jefe opcional cerca de…") y que la ruta solo
+    use sitios conocidos. "Pregunta tú a una IA" → Copiar: el texto empieza con la regla y el contexto con "# Modo sin
+    spoilers ACTIVADO". En Claude con el conector: `pending_bosses`, `missing_items` y `find_places` solo devuelven lo de
+    tus zonas descubiertas y dicen cuántos ocultan; pregúntale "¿qué jefes me quedan?" y mira que no se salga de ahí.
+    Desactiva el modo y comprueba que todo vuelve a salir.
+  - **Lore según tu partida, modo sin spoilers** (`tl-v274`). Activa "Sin spoilers" en el menú y abre en la Guía (modo borrador)
+    una ficha de lore: el nombre sale siempre; si no has vencido al personaje avisa de que aún no lo conoces y muestra solo la
+    descripción general; lo demás queda en bloques "Estas páginas siguen selladas" que se pueden desplegar. Con un save que ya
+    venció a Morgott, Rykard, etc., esos párrafos salen abiertos. Sin el modo, todo el texto se ve como antes. Dime si los
+    cortes de cada ficha están donde toca.
+- [ ] **Planificador de builds (arma, armadura y talismanes)** (`tl-v147`, `tl-v149`)
+  - **Planificador de builds, fase 1** (`tl-v147`). Hoja → pestaña "Build" con cada personaje. Mira que:
+    - Sale tu arma de la mano derecha con su afinidad y nivel, y "Ahora" da el mismo AR que el juego (con y sin "a dos manos").
+    - Elige otra afinidad o +N y el AR "Con el plan" cambia; compara una o dos con lo que dice el juego al infusionar/mejorar.
+    - "Optimizar AR" con, por ejemplo, 10 niveles y tu Vigor actual: los puntos van a los atributos con los que escala el arma.
+    - Elige un arma que no tengas (de "Todas las armas"): "Qué te falta" dice dónde está, con "Ver en el mapa", y las piedras.
+    - Una afinidad cuya piedra de afilar no tienes dice cuál falta. Cambia de personaje y vuelve: cada uno guarda su plan.
+  - **Planificador de builds, fase 2: armadura y talismanes** (`tl-v149`). Pestaña "Build" → "Armadura y talismanes":
+    - Con "Usar lo que llevas puesto", la carga (peso / máximo y tipo de rodada) debe coincidir con la del juego, y la
+    poise, la absorción y las resistencias de la armadura con lo que marca el juego (las resistencias del juego suman
+    además las del nivel: aquí solo la parte de la armadura).
+    - Pon un Radagon's Soreseal o un Arsenal Charm: suben los atributos/carga y el AR del plan cambia.
+    - Elige piezas o talismanes que no tienes: "Qué te falta" dice dónde están. Un talismán en un hueco que no tienes
+    pide Talisman Pouch.
+- [ ] **Máximos en la hoja** (`tl-v142`). Hoja → recuadro del personaje: talismanes "n (4)", Grandes Runas "n (6)",
+  cargas de frasco "n (14)", mejora del frasco "+n (+12)", ranuras de memoria "n (10)", Scadutree "n (20)", Ceniza
+  venerada "n (10)". Vida, PM, aguante y carga siguen como "actual / máx".
+- [ ] **Companion y ficha de la cuenta** (`tl-v150`, `tl-v156`)
+  - **Partida más antigua que la de la cuenta** (`tl-v156`). Abre en la web una copia vieja del .sl2 (la de Steam Cloud
+    antes de que se sincronice): sale en rojo "Esta partida es más antigua que la de tu cuenta…", el diario ya no muestra horas
+    ni niveles negativos, y al recargar vuelve la ficha de la cuenta.
+  - **Ficha y progreso tras el cambio interno de lectura** (`tl-v150`). Abre el .sl2 en la web como siempre: la hoja,
+    Progreso (jefes, gracias, misiones de NPC) y "No tengo" (objetos ya imposibles) salen igual que antes.
 
 ### Prioridad media
 
-- [ ] **Texto de Scorpion's Stinger** (`tl-v218`, 2026-12-20). Ficha del objeto: "It inside the small shrine" → "It is inside"
-  (la errata venía de la wiki; corregida con un override en data/overrides/locations.json para que no vuelva al re-descargar).
-- [ ] **Ansbach en Enir-Ilim** (datos, assets `2ae069a`, 2026-12-19, sin versión de la web). Progreso → Misiones de NPC →
-  Sir Ansbach → paso "Reencontrarlo en Enir-Ilim": pasos numerados (gracia Divine Gate Front Staircase → bajar las escaleras,
-  está junto al ascensor) y pin en esa gracia en la capa "Misiones" (tu marcador "ansbach" cae ahí; el MSB del juego lo pone
-  en el mismo sitio). Mira que el pin y el texto cuadran con lo que ves.
-- [ ] **Consejero automático y cola** (`tl-v135`). Abre un save nuevo: el informe empieza solo. Cierra la pestaña a mitad,
-  vuelve a los 2 minutos: el informe está guardado (lo termina el servidor).
+- [ ] **Consejero: llaves e informe automático** (`tl-v135`, `tl-v192`)
+  - **Consejero: llaves que no se gastan** (`tl-v192`, 2026-12-17). El consejero decía que faltaba abrir "el cofre de
+    Rennala's Full Moon" porque Gabriell aún tiene la Discarded Palace Key. Ahora la línea de objetos clave dice qué abre cada
+    llave que se queda en el inventario y si su recompensa ya está (Discarded Palace Key → Dark Moon Ring), y el prompt avisa de
+    que las recompensas de los recuerdos solo salen de Enia (si tienes el Carian Regal Scepter, elegiste eso en vez de Rennala's
+    Full Moon). Pide un informe nuevo de Gabriell (*Otra opinión* o al abrir el save): no debe mandarte a ese cofre.
+  - **Consejero automático y cola** (`tl-v135`). Abre un save nuevo: el informe empieza solo. Cierra la pestaña a mitad,
+    vuelve a los 2 minutos: el informe está guardado (lo termina el servidor).
 - [ ] **Retirar un marcador tuyo** (`tl-v134`). Mapa → abre un marcador que hayas propuesto → "Retirar mi marcador": desaparece.
 - [ ] **Gracias del sur y este del DLC**. Cuando descubras Cerulean Coast, Jagged Peak o Rauh, mira si sus gracias caen en
   su sitio en el mapa; si no, coloca ahí anclas (como hiciste con las cinco primeras).
@@ -343,6 +318,45 @@ o escribe debajo qué falló (eso abre el arreglo).
 
 Lo que ya probaste (con la fecha y lo que dijiste), para no perderlo de vista.
 
+- [x] **Boggart bloqueado por Rya** ✓ 2026-12-22 (marcado en la lista de pruebas) (datos, 2026-12-17, assets bd5c85c, sin versión de la web). Vuelve a leer el save (o
+  deja que sincronice el companion). En Arcano, Boggart debe salir **fallida** con "⛔ Bloqueo:" (no hablaste con Rya en
+  Liurnia antes de que se fuera al Volcano Manor; sin eso Boggart solo ofrece "Leave"). Con otro personaje que sí hablara
+  con Rya, Boggart debe pedir "Pedirle el collar de Rya" y luego las gambas.
+- [x] **Misiones de NPC del DLC** ✓ 2026-12-22 (marcado en la lista de pruebas) (`tl-v143`, `tl-v145`). Abre el .sl2 con el personaje que tiene el DLC → Progreso →
+  "Misiones de NPC" → filtro DLC. Para Leda, Ansbach, Thiollier, Hornsent, Moore, Freyja, Igon, Ymir y Jolán, Florissax y
+  Queelign, mira que los pasos en ✓ son los que ya hiciste y que "siguiente" es lo que te toca. Ojo con Queelign: ¿sus dos
+  invasiones se marcan al vencerlo o ya al hablar con él? Con un personaje sin DLC, no debe salir ninguna misión del DLC.
+- [x] **Pasos de misión que ya no se pueden hacer** ✓ 2026-12-22 (marcado en la lista de pruebas) (`tl-v157`). Con el Profeta (Arcano): Progreso → Misiones de NPC →
+  D, Hunter of the Dead debe salir completada 3/3, con "Darle la Weathered Dagger" tachado, ✕ y la etiqueta "ya no se
+  puede". Mira si alguna otra misión pasa a completada o muestra un ✕ donde no toca (eso sería un paso opcional mal
+  ordenado en los datos).
+- [x] **Patches tras unirte al Volcano Manor** ✓ 2026-12-22 (marcado en la lista de pruebas) (datos). Scenic Isle pasa a opcional: si te unes al Manor antes, Patches se lo
+  salta. Recarga el save: Progreso → Patches debe pedir "Verlo en el Volcano Manor" (vestíbulo, cerca de Tanith). Habla con él,
+  descansa y búscalo en el pasillo ante la sala de Elemer (The Shaded Castle) para las Dancer's Castanets.
+- [x] **Final de Boc** ✓ 2026-12-22 (marcado en la lista de pruebas) (datos). Recarga el save: Progreso → Boc ahora pide "Darle la Gold Sewing Needle" (no las Golden Tailoring
+  Tools, que era un error) y tiene los pasos opcionales "Dejar que te llame señor", "Oírle hablar de renacer" y "Decidir su final:
+  Larval Tear o You're Beautiful".
+- [x] **Final de Florissax** ✓ 2026-12-22 (marcado en la lista de pruebas) (datos). El último paso ("Volver con ella tras Bayle") ahora cuenta también el final sin brebaje
+  (Priestess Heart en el Grand Altar) y sus cenizas. Recarga el save: debe salir completada.
+- [x] **Companion sin bloqueo de Bitdefender** ✓ 2026-12-22 (marcado en la lista de pruebas) (companion 0.3.0, `tl-v158`). En Frostbite, descarga otra vez el compañero
+  (Cuenta → "Subida automática desde el PC") encima del anterior y ejecuta `node nextgrace-sync.mjs --install`: debe decir
+  "Quitado el arranque antiguo (NextGrace-sync.vbs)", "Instalado…" y "Arrancado ya en segundo plano". Quita las excepciones de
+  Bitdefender si las añadiste, reinicia sesión de Windows y comprueba que Bitdefender no avisa, que en el Administrador de
+  tareas hay un `node.exe` y que `%APPDATA%\NextGrace\companion.log` muestra "Vigilando la partida en segundo plano (tarea programada)" (0.3.1;
+  `schtasks /Query /TN "NextGrace sync"` confirma que la tarea existe). Juega y guarda: sale "Subido".
+- [x] **Texto de Scorpion's Stinger** ✓ 2026-12-22 (marcado en la lista de pruebas) (`tl-v218`, 2026-12-20). Ficha del objeto: "It inside the small shrine" → "It is inside"
+  (la errata venía de la wiki; corregida con un override en data/overrides/locations.json para que no vuelva al re-descargar).
+- [x] **Subida automática con el compañero de escritorio** ✓ 2026-12-14 (en el chat: «el companion ha funcionado con once»; está instalado en Frostbite y sube solo cada vez que guardas) (`tl-v150`). En Hoppie (necesita Node 20+): descarga
+  `nextgrace-sync.mjs` desde Cuenta → "Subida automática desde el PC", ejecuta `node nextgrace-sync.mjs --once`, entra
+  con Steam y pulsa Permitir: debe decir "Subido: <tus personajes>". Después `node nextgrace-sync.mjs --install`, reinicia
+  sesión de Windows, juega un rato y descansa en una gracia: en `%APPDATA%\NextGrace\companion.log` sale una línea
+  "Subido" por cada guardado, y en el móvil el diario y el consejero reflejan lo último. Mira también que en Cuenta →
+  Conexiones aparece "Next Grace companion (HOPPIE)" y que Revocar lo para.
+- [x] **El móvil muestra lo que sube el PC** ✓ 2026-12-17 (resuelto: la ficha y el mapa del móvil cargan solos lo último que sube el PC; lo comprobaste con «La ficha se actualiza sola», tl-v164) (`tl-v154`). En Hoppie vuelve a descargar el compañero (Cuenta → "Subida
+  automática desde el PC"; la versión 0.2.0 sube también la ficha completa) encima del anterior y reinicia sesión de Windows
+  (o ejecuta `node nextgrace-sync.mjs --once`). Juega, guarda, y abre nextgrace.app en el móvil con la sesión iniciada: la
+  ficha pasa sola a lo último del PC y abajo pone "Ficha de tu cuenta, subida el …". Al volver a la pestaña tras otra
+  partida, se actualiza sin recargar.
 - [x] **Tick verde de conseguido en los objetos del mapa** ✓ 2026-12-21 (Rob: «parece que funcionan») (`tl-v266`, 2026-12-21, lo pediste). En el mapa, capa de objetos, abre el popup de un sitio con algo que ya tienes. **Mira**: «✓ conseguido» sale en verde (antes gris), y los marcados a mano («✓ marcado a mano») también en verde.
 - [x] **Mapa en el móvil más despejado** ✓ 2026-12-21 (Rob: «me encanta») (`tl-v258`, 2026-12-21, opciones 1+3). Abre el mapa en el móvil. **Mira**: arriba
   solo quedan la búsqueda, «Filtros (n)» y 📍. «Filtros» abre una hoja desde abajo con región, estado, tipo de jefe, capas,
