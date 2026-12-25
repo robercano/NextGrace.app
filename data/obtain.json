@@ -2095,247 +2095,286 @@
   "67530000": {
    "n": "Idus Sword",
    "en": [
-    "Starting weapon of the Idus Knight class.",
-    "Otherwise start at the Liurnia Lake Shore grace and go to the Laskyar Ruins, past the Nomadic Merchant.",
-    "From the merchant, head northwest following the rock wall that holds the Malefactor's Evergaol.",
-    "Look for a tree with two Revenant Followers: the sword is there."
+    "Liurnia: travel to the Liurnia Lake Shore grace (the Nomadic Merchant sits next to it).",
+    "Head northwest through the shallow water towards the Laskyar Ruins, along the rock wall on your left (the cliff that holds the Malefactor's Evergaol).",
+    "The sword is before you reach the ruins, a little closer to the Liurnia Lake Shore grace than to the Laskyar Ruins grace.",
+    "It lies on a corpse leaning against a tree; two Revenant Followers wander nearby.",
+    "It is content added with the Tarnished Edition update; it is also the Idus Knight's starting weapon."
    ],
    "es": [
-    "Arma inicial de la clase Idus Knight.",
-    "Si no, empieza en la gracia Liurnia Lake Shore y ve a las Laskyar Ruins, pasado el Nomadic Merchant.",
-    "Desde el mercader, ve al noroeste siguiendo la pared de roca donde está el Malefactor's Evergaol.",
-    "Busca un árbol con dos Revenant Follower: la espada está ahí."
+    "Liurnia: viaja a la gracia Liurnia Lake Shore (el Nomadic Merchant está al lado).",
+    "Ve al noroeste por el agua poco profunda hacia las Laskyar Ruins, siguiendo la pared de roca de tu izquierda (el acantilado donde está el Malefactor's Evergaol).",
+    "La espada está antes de llegar a las ruinas, un poco más cerca de la gracia Liurnia Lake Shore que de la gracia Laskyar Ruins.",
+    "Está en un cadáver apoyado en un árbol; cerca rondan dos Revenant Followers.",
+    "Es contenido añadido con la actualización de la Tarnished Edition; también es el arma inicial del Idus Knight."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Rewritten after Rob could not find it (2026-12-25): pickup 111 map px NW of Liurnia Lake Shore, 140 px SE of Laskyar Ruins (pickups_pos); flag 6953 (Tarnished Edition) gates its asset."
   },
   "67530100": {
    "n": "Heavy Idus Sword",
    "en": [
     "This is the Idus Sword with another affinity: get the Idus Sword and change its affinity with an Ash of War.",
-    "Starting weapon of the Idus Knight class.",
-    "Otherwise start at the Liurnia Lake Shore grace and go to the Laskyar Ruins, past the Nomadic Merchant.",
-    "From the merchant, head northwest following the rock wall that holds the Malefactor's Evergaol.",
-    "Look for a tree with two Revenant Followers: the sword is there."
+    "Liurnia: travel to the Liurnia Lake Shore grace (the Nomadic Merchant sits next to it).",
+    "Head northwest through the shallow water towards the Laskyar Ruins, along the rock wall on your left (the cliff that holds the Malefactor's Evergaol).",
+    "The sword is before you reach the ruins, a little closer to the Liurnia Lake Shore grace than to the Laskyar Ruins grace.",
+    "It lies on a corpse leaning against a tree; two Revenant Followers wander nearby.",
+    "It is content added with the Tarnished Edition update; it is also the Idus Knight's starting weapon."
    ],
    "es": [
     "Es el arma Idus Sword con otra afinidad: consigue Idus Sword y cámbiale la afinidad con una Ash of War.",
-    "Arma inicial de la clase Idus Knight.",
-    "Si no, empieza en la gracia Liurnia Lake Shore y ve a las Laskyar Ruins, pasado el Nomadic Merchant.",
-    "Desde el mercader, ve al noroeste siguiendo la pared de roca donde está el Malefactor's Evergaol.",
-    "Busca un árbol con dos Revenant Follower: la espada está ahí."
+    "Liurnia: viaja a la gracia Liurnia Lake Shore (el Nomadic Merchant está al lado).",
+    "Ve al noroeste por el agua poco profunda hacia las Laskyar Ruins, siguiendo la pared de roca de tu izquierda (el acantilado donde está el Malefactor's Evergaol).",
+    "La espada está antes de llegar a las ruinas, un poco más cerca de la gracia Liurnia Lake Shore que de la gracia Laskyar Ruins.",
+    "Está en un cadáver apoyado en un árbol; cerca rondan dos Revenant Followers.",
+    "Es contenido añadido con la actualización de la Tarnished Edition; también es el arma inicial del Idus Knight."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Rewritten after Rob could not find it (2026-12-25): pickup 111 map px NW of Liurnia Lake Shore, 140 px SE of Laskyar Ruins (pickups_pos); flag 6953 (Tarnished Edition) gates its asset."
   },
   "67530200": {
    "n": "Keen Idus Sword",
    "en": [
     "This is the Idus Sword with another affinity: get the Idus Sword and change its affinity with an Ash of War.",
-    "Starting weapon of the Idus Knight class.",
-    "Otherwise start at the Liurnia Lake Shore grace and go to the Laskyar Ruins, past the Nomadic Merchant.",
-    "From the merchant, head northwest following the rock wall that holds the Malefactor's Evergaol.",
-    "Look for a tree with two Revenant Followers: the sword is there."
+    "Liurnia: travel to the Liurnia Lake Shore grace (the Nomadic Merchant sits next to it).",
+    "Head northwest through the shallow water towards the Laskyar Ruins, along the rock wall on your left (the cliff that holds the Malefactor's Evergaol).",
+    "The sword is before you reach the ruins, a little closer to the Liurnia Lake Shore grace than to the Laskyar Ruins grace.",
+    "It lies on a corpse leaning against a tree; two Revenant Followers wander nearby.",
+    "It is content added with the Tarnished Edition update; it is also the Idus Knight's starting weapon."
    ],
    "es": [
     "Es el arma Idus Sword con otra afinidad: consigue Idus Sword y cámbiale la afinidad con una Ash of War.",
-    "Arma inicial de la clase Idus Knight.",
-    "Si no, empieza en la gracia Liurnia Lake Shore y ve a las Laskyar Ruins, pasado el Nomadic Merchant.",
-    "Desde el mercader, ve al noroeste siguiendo la pared de roca donde está el Malefactor's Evergaol.",
-    "Busca un árbol con dos Revenant Follower: la espada está ahí."
+    "Liurnia: viaja a la gracia Liurnia Lake Shore (el Nomadic Merchant está al lado).",
+    "Ve al noroeste por el agua poco profunda hacia las Laskyar Ruins, siguiendo la pared de roca de tu izquierda (el acantilado donde está el Malefactor's Evergaol).",
+    "La espada está antes de llegar a las ruinas, un poco más cerca de la gracia Liurnia Lake Shore que de la gracia Laskyar Ruins.",
+    "Está en un cadáver apoyado en un árbol; cerca rondan dos Revenant Followers.",
+    "Es contenido añadido con la actualización de la Tarnished Edition; también es el arma inicial del Idus Knight."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Rewritten after Rob could not find it (2026-12-25): pickup 111 map px NW of Liurnia Lake Shore, 140 px SE of Laskyar Ruins (pickups_pos); flag 6953 (Tarnished Edition) gates its asset."
   },
   "67530300": {
    "n": "Quality Idus Sword",
    "en": [
     "This is the Idus Sword with another affinity: get the Idus Sword and change its affinity with an Ash of War.",
-    "Starting weapon of the Idus Knight class.",
-    "Otherwise start at the Liurnia Lake Shore grace and go to the Laskyar Ruins, past the Nomadic Merchant.",
-    "From the merchant, head northwest following the rock wall that holds the Malefactor's Evergaol.",
-    "Look for a tree with two Revenant Followers: the sword is there."
+    "Liurnia: travel to the Liurnia Lake Shore grace (the Nomadic Merchant sits next to it).",
+    "Head northwest through the shallow water towards the Laskyar Ruins, along the rock wall on your left (the cliff that holds the Malefactor's Evergaol).",
+    "The sword is before you reach the ruins, a little closer to the Liurnia Lake Shore grace than to the Laskyar Ruins grace.",
+    "It lies on a corpse leaning against a tree; two Revenant Followers wander nearby.",
+    "It is content added with the Tarnished Edition update; it is also the Idus Knight's starting weapon."
    ],
    "es": [
     "Es el arma Idus Sword con otra afinidad: consigue Idus Sword y cámbiale la afinidad con una Ash of War.",
-    "Arma inicial de la clase Idus Knight.",
-    "Si no, empieza en la gracia Liurnia Lake Shore y ve a las Laskyar Ruins, pasado el Nomadic Merchant.",
-    "Desde el mercader, ve al noroeste siguiendo la pared de roca donde está el Malefactor's Evergaol.",
-    "Busca un árbol con dos Revenant Follower: la espada está ahí."
+    "Liurnia: viaja a la gracia Liurnia Lake Shore (el Nomadic Merchant está al lado).",
+    "Ve al noroeste por el agua poco profunda hacia las Laskyar Ruins, siguiendo la pared de roca de tu izquierda (el acantilado donde está el Malefactor's Evergaol).",
+    "La espada está antes de llegar a las ruinas, un poco más cerca de la gracia Liurnia Lake Shore que de la gracia Laskyar Ruins.",
+    "Está en un cadáver apoyado en un árbol; cerca rondan dos Revenant Followers.",
+    "Es contenido añadido con la actualización de la Tarnished Edition; también es el arma inicial del Idus Knight."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Rewritten after Rob could not find it (2026-12-25): pickup 111 map px NW of Liurnia Lake Shore, 140 px SE of Laskyar Ruins (pickups_pos); flag 6953 (Tarnished Edition) gates its asset."
   },
   "67530400": {
    "n": "Fire Idus Sword",
    "en": [
     "This is the Idus Sword with another affinity: get the Idus Sword and change its affinity with an Ash of War.",
-    "Starting weapon of the Idus Knight class.",
-    "Otherwise start at the Liurnia Lake Shore grace and go to the Laskyar Ruins, past the Nomadic Merchant.",
-    "From the merchant, head northwest following the rock wall that holds the Malefactor's Evergaol.",
-    "Look for a tree with two Revenant Followers: the sword is there."
+    "Liurnia: travel to the Liurnia Lake Shore grace (the Nomadic Merchant sits next to it).",
+    "Head northwest through the shallow water towards the Laskyar Ruins, along the rock wall on your left (the cliff that holds the Malefactor's Evergaol).",
+    "The sword is before you reach the ruins, a little closer to the Liurnia Lake Shore grace than to the Laskyar Ruins grace.",
+    "It lies on a corpse leaning against a tree; two Revenant Followers wander nearby.",
+    "It is content added with the Tarnished Edition update; it is also the Idus Knight's starting weapon."
    ],
    "es": [
     "Es el arma Idus Sword con otra afinidad: consigue Idus Sword y cámbiale la afinidad con una Ash of War.",
-    "Arma inicial de la clase Idus Knight.",
-    "Si no, empieza en la gracia Liurnia Lake Shore y ve a las Laskyar Ruins, pasado el Nomadic Merchant.",
-    "Desde el mercader, ve al noroeste siguiendo la pared de roca donde está el Malefactor's Evergaol.",
-    "Busca un árbol con dos Revenant Follower: la espada está ahí."
+    "Liurnia: viaja a la gracia Liurnia Lake Shore (el Nomadic Merchant está al lado).",
+    "Ve al noroeste por el agua poco profunda hacia las Laskyar Ruins, siguiendo la pared de roca de tu izquierda (el acantilado donde está el Malefactor's Evergaol).",
+    "La espada está antes de llegar a las ruinas, un poco más cerca de la gracia Liurnia Lake Shore que de la gracia Laskyar Ruins.",
+    "Está en un cadáver apoyado en un árbol; cerca rondan dos Revenant Followers.",
+    "Es contenido añadido con la actualización de la Tarnished Edition; también es el arma inicial del Idus Knight."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Rewritten after Rob could not find it (2026-12-25): pickup 111 map px NW of Liurnia Lake Shore, 140 px SE of Laskyar Ruins (pickups_pos); flag 6953 (Tarnished Edition) gates its asset."
   },
   "67530500": {
    "n": "Flame Art Idus Sword",
    "en": [
     "This is the Idus Sword with another affinity: get the Idus Sword and change its affinity with an Ash of War.",
-    "Starting weapon of the Idus Knight class.",
-    "Otherwise start at the Liurnia Lake Shore grace and go to the Laskyar Ruins, past the Nomadic Merchant.",
-    "From the merchant, head northwest following the rock wall that holds the Malefactor's Evergaol.",
-    "Look for a tree with two Revenant Followers: the sword is there."
+    "Liurnia: travel to the Liurnia Lake Shore grace (the Nomadic Merchant sits next to it).",
+    "Head northwest through the shallow water towards the Laskyar Ruins, along the rock wall on your left (the cliff that holds the Malefactor's Evergaol).",
+    "The sword is before you reach the ruins, a little closer to the Liurnia Lake Shore grace than to the Laskyar Ruins grace.",
+    "It lies on a corpse leaning against a tree; two Revenant Followers wander nearby.",
+    "It is content added with the Tarnished Edition update; it is also the Idus Knight's starting weapon."
    ],
    "es": [
     "Es el arma Idus Sword con otra afinidad: consigue Idus Sword y cámbiale la afinidad con una Ash of War.",
-    "Arma inicial de la clase Idus Knight.",
-    "Si no, empieza en la gracia Liurnia Lake Shore y ve a las Laskyar Ruins, pasado el Nomadic Merchant.",
-    "Desde el mercader, ve al noroeste siguiendo la pared de roca donde está el Malefactor's Evergaol.",
-    "Busca un árbol con dos Revenant Follower: la espada está ahí."
+    "Liurnia: viaja a la gracia Liurnia Lake Shore (el Nomadic Merchant está al lado).",
+    "Ve al noroeste por el agua poco profunda hacia las Laskyar Ruins, siguiendo la pared de roca de tu izquierda (el acantilado donde está el Malefactor's Evergaol).",
+    "La espada está antes de llegar a las ruinas, un poco más cerca de la gracia Liurnia Lake Shore que de la gracia Laskyar Ruins.",
+    "Está en un cadáver apoyado en un árbol; cerca rondan dos Revenant Followers.",
+    "Es contenido añadido con la actualización de la Tarnished Edition; también es el arma inicial del Idus Knight."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Rewritten after Rob could not find it (2026-12-25): pickup 111 map px NW of Liurnia Lake Shore, 140 px SE of Laskyar Ruins (pickups_pos); flag 6953 (Tarnished Edition) gates its asset."
   },
   "67530600": {
    "n": "Lightning Idus Sword",
    "en": [
     "This is the Idus Sword with another affinity: get the Idus Sword and change its affinity with an Ash of War.",
-    "Starting weapon of the Idus Knight class.",
-    "Otherwise start at the Liurnia Lake Shore grace and go to the Laskyar Ruins, past the Nomadic Merchant.",
-    "From the merchant, head northwest following the rock wall that holds the Malefactor's Evergaol.",
-    "Look for a tree with two Revenant Followers: the sword is there."
+    "Liurnia: travel to the Liurnia Lake Shore grace (the Nomadic Merchant sits next to it).",
+    "Head northwest through the shallow water towards the Laskyar Ruins, along the rock wall on your left (the cliff that holds the Malefactor's Evergaol).",
+    "The sword is before you reach the ruins, a little closer to the Liurnia Lake Shore grace than to the Laskyar Ruins grace.",
+    "It lies on a corpse leaning against a tree; two Revenant Followers wander nearby.",
+    "It is content added with the Tarnished Edition update; it is also the Idus Knight's starting weapon."
    ],
    "es": [
     "Es el arma Idus Sword con otra afinidad: consigue Idus Sword y cámbiale la afinidad con una Ash of War.",
-    "Arma inicial de la clase Idus Knight.",
-    "Si no, empieza en la gracia Liurnia Lake Shore y ve a las Laskyar Ruins, pasado el Nomadic Merchant.",
-    "Desde el mercader, ve al noroeste siguiendo la pared de roca donde está el Malefactor's Evergaol.",
-    "Busca un árbol con dos Revenant Follower: la espada está ahí."
+    "Liurnia: viaja a la gracia Liurnia Lake Shore (el Nomadic Merchant está al lado).",
+    "Ve al noroeste por el agua poco profunda hacia las Laskyar Ruins, siguiendo la pared de roca de tu izquierda (el acantilado donde está el Malefactor's Evergaol).",
+    "La espada está antes de llegar a las ruinas, un poco más cerca de la gracia Liurnia Lake Shore que de la gracia Laskyar Ruins.",
+    "Está en un cadáver apoyado en un árbol; cerca rondan dos Revenant Followers.",
+    "Es contenido añadido con la actualización de la Tarnished Edition; también es el arma inicial del Idus Knight."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Rewritten after Rob could not find it (2026-12-25): pickup 111 map px NW of Liurnia Lake Shore, 140 px SE of Laskyar Ruins (pickups_pos); flag 6953 (Tarnished Edition) gates its asset."
   },
   "67530700": {
    "n": "Sacred Idus Sword",
    "en": [
     "This is the Idus Sword with another affinity: get the Idus Sword and change its affinity with an Ash of War.",
-    "Starting weapon of the Idus Knight class.",
-    "Otherwise start at the Liurnia Lake Shore grace and go to the Laskyar Ruins, past the Nomadic Merchant.",
-    "From the merchant, head northwest following the rock wall that holds the Malefactor's Evergaol.",
-    "Look for a tree with two Revenant Followers: the sword is there."
+    "Liurnia: travel to the Liurnia Lake Shore grace (the Nomadic Merchant sits next to it).",
+    "Head northwest through the shallow water towards the Laskyar Ruins, along the rock wall on your left (the cliff that holds the Malefactor's Evergaol).",
+    "The sword is before you reach the ruins, a little closer to the Liurnia Lake Shore grace than to the Laskyar Ruins grace.",
+    "It lies on a corpse leaning against a tree; two Revenant Followers wander nearby.",
+    "It is content added with the Tarnished Edition update; it is also the Idus Knight's starting weapon."
    ],
    "es": [
     "Es el arma Idus Sword con otra afinidad: consigue Idus Sword y cámbiale la afinidad con una Ash of War.",
-    "Arma inicial de la clase Idus Knight.",
-    "Si no, empieza en la gracia Liurnia Lake Shore y ve a las Laskyar Ruins, pasado el Nomadic Merchant.",
-    "Desde el mercader, ve al noroeste siguiendo la pared de roca donde está el Malefactor's Evergaol.",
-    "Busca un árbol con dos Revenant Follower: la espada está ahí."
+    "Liurnia: viaja a la gracia Liurnia Lake Shore (el Nomadic Merchant está al lado).",
+    "Ve al noroeste por el agua poco profunda hacia las Laskyar Ruins, siguiendo la pared de roca de tu izquierda (el acantilado donde está el Malefactor's Evergaol).",
+    "La espada está antes de llegar a las ruinas, un poco más cerca de la gracia Liurnia Lake Shore que de la gracia Laskyar Ruins.",
+    "Está en un cadáver apoyado en un árbol; cerca rondan dos Revenant Followers.",
+    "Es contenido añadido con la actualización de la Tarnished Edition; también es el arma inicial del Idus Knight."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Rewritten after Rob could not find it (2026-12-25): pickup 111 map px NW of Liurnia Lake Shore, 140 px SE of Laskyar Ruins (pickups_pos); flag 6953 (Tarnished Edition) gates its asset."
   },
   "67530800": {
    "n": "Magic Idus Sword",
    "en": [
     "This is the Idus Sword with another affinity: get the Idus Sword and change its affinity with an Ash of War.",
-    "Starting weapon of the Idus Knight class.",
-    "Otherwise start at the Liurnia Lake Shore grace and go to the Laskyar Ruins, past the Nomadic Merchant.",
-    "From the merchant, head northwest following the rock wall that holds the Malefactor's Evergaol.",
-    "Look for a tree with two Revenant Followers: the sword is there."
+    "Liurnia: travel to the Liurnia Lake Shore grace (the Nomadic Merchant sits next to it).",
+    "Head northwest through the shallow water towards the Laskyar Ruins, along the rock wall on your left (the cliff that holds the Malefactor's Evergaol).",
+    "The sword is before you reach the ruins, a little closer to the Liurnia Lake Shore grace than to the Laskyar Ruins grace.",
+    "It lies on a corpse leaning against a tree; two Revenant Followers wander nearby.",
+    "It is content added with the Tarnished Edition update; it is also the Idus Knight's starting weapon."
    ],
    "es": [
     "Es el arma Idus Sword con otra afinidad: consigue Idus Sword y cámbiale la afinidad con una Ash of War.",
-    "Arma inicial de la clase Idus Knight.",
-    "Si no, empieza en la gracia Liurnia Lake Shore y ve a las Laskyar Ruins, pasado el Nomadic Merchant.",
-    "Desde el mercader, ve al noroeste siguiendo la pared de roca donde está el Malefactor's Evergaol.",
-    "Busca un árbol con dos Revenant Follower: la espada está ahí."
+    "Liurnia: viaja a la gracia Liurnia Lake Shore (el Nomadic Merchant está al lado).",
+    "Ve al noroeste por el agua poco profunda hacia las Laskyar Ruins, siguiendo la pared de roca de tu izquierda (el acantilado donde está el Malefactor's Evergaol).",
+    "La espada está antes de llegar a las ruinas, un poco más cerca de la gracia Liurnia Lake Shore que de la gracia Laskyar Ruins.",
+    "Está en un cadáver apoyado en un árbol; cerca rondan dos Revenant Followers.",
+    "Es contenido añadido con la actualización de la Tarnished Edition; también es el arma inicial del Idus Knight."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Rewritten after Rob could not find it (2026-12-25): pickup 111 map px NW of Liurnia Lake Shore, 140 px SE of Laskyar Ruins (pickups_pos); flag 6953 (Tarnished Edition) gates its asset."
   },
   "67530900": {
    "n": "Cold Idus Sword",
    "en": [
     "This is the Idus Sword with another affinity: get the Idus Sword and change its affinity with an Ash of War.",
-    "Starting weapon of the Idus Knight class.",
-    "Otherwise start at the Liurnia Lake Shore grace and go to the Laskyar Ruins, past the Nomadic Merchant.",
-    "From the merchant, head northwest following the rock wall that holds the Malefactor's Evergaol.",
-    "Look for a tree with two Revenant Followers: the sword is there."
+    "Liurnia: travel to the Liurnia Lake Shore grace (the Nomadic Merchant sits next to it).",
+    "Head northwest through the shallow water towards the Laskyar Ruins, along the rock wall on your left (the cliff that holds the Malefactor's Evergaol).",
+    "The sword is before you reach the ruins, a little closer to the Liurnia Lake Shore grace than to the Laskyar Ruins grace.",
+    "It lies on a corpse leaning against a tree; two Revenant Followers wander nearby.",
+    "It is content added with the Tarnished Edition update; it is also the Idus Knight's starting weapon."
    ],
    "es": [
     "Es el arma Idus Sword con otra afinidad: consigue Idus Sword y cámbiale la afinidad con una Ash of War.",
-    "Arma inicial de la clase Idus Knight.",
-    "Si no, empieza en la gracia Liurnia Lake Shore y ve a las Laskyar Ruins, pasado el Nomadic Merchant.",
-    "Desde el mercader, ve al noroeste siguiendo la pared de roca donde está el Malefactor's Evergaol.",
-    "Busca un árbol con dos Revenant Follower: la espada está ahí."
+    "Liurnia: viaja a la gracia Liurnia Lake Shore (el Nomadic Merchant está al lado).",
+    "Ve al noroeste por el agua poco profunda hacia las Laskyar Ruins, siguiendo la pared de roca de tu izquierda (el acantilado donde está el Malefactor's Evergaol).",
+    "La espada está antes de llegar a las ruinas, un poco más cerca de la gracia Liurnia Lake Shore que de la gracia Laskyar Ruins.",
+    "Está en un cadáver apoyado en un árbol; cerca rondan dos Revenant Followers.",
+    "Es contenido añadido con la actualización de la Tarnished Edition; también es el arma inicial del Idus Knight."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Rewritten after Rob could not find it (2026-12-25): pickup 111 map px NW of Liurnia Lake Shore, 140 px SE of Laskyar Ruins (pickups_pos); flag 6953 (Tarnished Edition) gates its asset."
   },
   "67531000": {
    "n": "Poison Idus Sword",
    "en": [
     "This is the Idus Sword with another affinity: get the Idus Sword and change its affinity with an Ash of War.",
-    "Starting weapon of the Idus Knight class.",
-    "Otherwise start at the Liurnia Lake Shore grace and go to the Laskyar Ruins, past the Nomadic Merchant.",
-    "From the merchant, head northwest following the rock wall that holds the Malefactor's Evergaol.",
-    "Look for a tree with two Revenant Followers: the sword is there."
+    "Liurnia: travel to the Liurnia Lake Shore grace (the Nomadic Merchant sits next to it).",
+    "Head northwest through the shallow water towards the Laskyar Ruins, along the rock wall on your left (the cliff that holds the Malefactor's Evergaol).",
+    "The sword is before you reach the ruins, a little closer to the Liurnia Lake Shore grace than to the Laskyar Ruins grace.",
+    "It lies on a corpse leaning against a tree; two Revenant Followers wander nearby.",
+    "It is content added with the Tarnished Edition update; it is also the Idus Knight's starting weapon."
    ],
    "es": [
     "Es el arma Idus Sword con otra afinidad: consigue Idus Sword y cámbiale la afinidad con una Ash of War.",
-    "Arma inicial de la clase Idus Knight.",
-    "Si no, empieza en la gracia Liurnia Lake Shore y ve a las Laskyar Ruins, pasado el Nomadic Merchant.",
-    "Desde el mercader, ve al noroeste siguiendo la pared de roca donde está el Malefactor's Evergaol.",
-    "Busca un árbol con dos Revenant Follower: la espada está ahí."
+    "Liurnia: viaja a la gracia Liurnia Lake Shore (el Nomadic Merchant está al lado).",
+    "Ve al noroeste por el agua poco profunda hacia las Laskyar Ruins, siguiendo la pared de roca de tu izquierda (el acantilado donde está el Malefactor's Evergaol).",
+    "La espada está antes de llegar a las ruinas, un poco más cerca de la gracia Liurnia Lake Shore que de la gracia Laskyar Ruins.",
+    "Está en un cadáver apoyado en un árbol; cerca rondan dos Revenant Followers.",
+    "Es contenido añadido con la actualización de la Tarnished Edition; también es el arma inicial del Idus Knight."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Rewritten after Rob could not find it (2026-12-25): pickup 111 map px NW of Liurnia Lake Shore, 140 px SE of Laskyar Ruins (pickups_pos); flag 6953 (Tarnished Edition) gates its asset."
   },
   "67531100": {
    "n": "Blood Idus Sword",
    "en": [
     "This is the Idus Sword with another affinity: get the Idus Sword and change its affinity with an Ash of War.",
-    "Starting weapon of the Idus Knight class.",
-    "Otherwise start at the Liurnia Lake Shore grace and go to the Laskyar Ruins, past the Nomadic Merchant.",
-    "From the merchant, head northwest following the rock wall that holds the Malefactor's Evergaol.",
-    "Look for a tree with two Revenant Followers: the sword is there."
+    "Liurnia: travel to the Liurnia Lake Shore grace (the Nomadic Merchant sits next to it).",
+    "Head northwest through the shallow water towards the Laskyar Ruins, along the rock wall on your left (the cliff that holds the Malefactor's Evergaol).",
+    "The sword is before you reach the ruins, a little closer to the Liurnia Lake Shore grace than to the Laskyar Ruins grace.",
+    "It lies on a corpse leaning against a tree; two Revenant Followers wander nearby.",
+    "It is content added with the Tarnished Edition update; it is also the Idus Knight's starting weapon."
    ],
    "es": [
     "Es el arma Idus Sword con otra afinidad: consigue Idus Sword y cámbiale la afinidad con una Ash of War.",
-    "Arma inicial de la clase Idus Knight.",
-    "Si no, empieza en la gracia Liurnia Lake Shore y ve a las Laskyar Ruins, pasado el Nomadic Merchant.",
-    "Desde el mercader, ve al noroeste siguiendo la pared de roca donde está el Malefactor's Evergaol.",
-    "Busca un árbol con dos Revenant Follower: la espada está ahí."
+    "Liurnia: viaja a la gracia Liurnia Lake Shore (el Nomadic Merchant está al lado).",
+    "Ve al noroeste por el agua poco profunda hacia las Laskyar Ruins, siguiendo la pared de roca de tu izquierda (el acantilado donde está el Malefactor's Evergaol).",
+    "La espada está antes de llegar a las ruinas, un poco más cerca de la gracia Liurnia Lake Shore que de la gracia Laskyar Ruins.",
+    "Está en un cadáver apoyado en un árbol; cerca rondan dos Revenant Followers.",
+    "Es contenido añadido con la actualización de la Tarnished Edition; también es el arma inicial del Idus Knight."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Rewritten after Rob could not find it (2026-12-25): pickup 111 map px NW of Liurnia Lake Shore, 140 px SE of Laskyar Ruins (pickups_pos); flag 6953 (Tarnished Edition) gates its asset."
   },
   "67531200": {
    "n": "Occult Idus Sword",
    "en": [
     "This is the Idus Sword with another affinity: get the Idus Sword and change its affinity with an Ash of War.",
-    "Starting weapon of the Idus Knight class.",
-    "Otherwise start at the Liurnia Lake Shore grace and go to the Laskyar Ruins, past the Nomadic Merchant.",
-    "From the merchant, head northwest following the rock wall that holds the Malefactor's Evergaol.",
-    "Look for a tree with two Revenant Followers: the sword is there."
+    "Liurnia: travel to the Liurnia Lake Shore grace (the Nomadic Merchant sits next to it).",
+    "Head northwest through the shallow water towards the Laskyar Ruins, along the rock wall on your left (the cliff that holds the Malefactor's Evergaol).",
+    "The sword is before you reach the ruins, a little closer to the Liurnia Lake Shore grace than to the Laskyar Ruins grace.",
+    "It lies on a corpse leaning against a tree; two Revenant Followers wander nearby.",
+    "It is content added with the Tarnished Edition update; it is also the Idus Knight's starting weapon."
    ],
    "es": [
     "Es el arma Idus Sword con otra afinidad: consigue Idus Sword y cámbiale la afinidad con una Ash of War.",
-    "Arma inicial de la clase Idus Knight.",
-    "Si no, empieza en la gracia Liurnia Lake Shore y ve a las Laskyar Ruins, pasado el Nomadic Merchant.",
-    "Desde el mercader, ve al noroeste siguiendo la pared de roca donde está el Malefactor's Evergaol.",
-    "Busca un árbol con dos Revenant Follower: la espada está ahí."
+    "Liurnia: viaja a la gracia Liurnia Lake Shore (el Nomadic Merchant está al lado).",
+    "Ve al noroeste por el agua poco profunda hacia las Laskyar Ruins, siguiendo la pared de roca de tu izquierda (el acantilado donde está el Malefactor's Evergaol).",
+    "La espada está antes de llegar a las ruinas, un poco más cerca de la gracia Liurnia Lake Shore que de la gracia Laskyar Ruins.",
+    "Está en un cadáver apoyado en un árbol; cerca rondan dos Revenant Followers.",
+    "Es contenido añadido con la actualización de la Tarnished Edition; también es el arma inicial del Idus Knight."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Rewritten after Rob could not find it (2026-12-25): pickup 111 map px NW of Liurnia Lake Shore, 140 px SE of Laskyar Ruins (pickups_pos); flag 6953 (Tarnished Edition) gates its asset."
   },
   "66530000": {
    "n": "Reed Great Katana",
