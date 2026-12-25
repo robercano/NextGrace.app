@@ -632,7 +632,8 @@ Lo que ya probaste (con la fecha y lo que dijiste), para no perderlo de vista.
    unused. `tl-v277` (Rob: the Golden Seed near Minor Erdtree Church drops from a "wyrm" in the camp): the five unplaced seeds are
    map lots awarded on an enemy's death (event 90005300 in their map's events = the Lesser Ulcerated Tree Spirits), now
    `how: drop` ("Lo suelta un enemigo") instead of "Retoño dorado"; the Capital Outskirts one has its own steps (from the
-   Outer Wall Phantom Tree grace south to the unmarked camp). Status: shipped, pending Rob's check.
+   Outer Wall Phantom Tree grace south to the unmarked camp). `tl-v278` (Rob): the Farum Azula seed by Beside the Great Bridge
+   is reached from Dragon Temple Rooftop (own steps, flag 13007980). Status: shipped, pending Rob's check.
 32. **Map on mobile without clutter** (`tl-v258`, 21 Dec, Rob picked options 1+3 of the coordinator's proposal). At ≤700 px the
    top bar keeps only search, «Filtros (n)» (n = layers on) and 📍; region, state, boss type, layer chips, place and item types,
    the quest selector and the legend move (the same nodes, handlers kept) into a bottom sheet; «+ Añadir» becomes a floating
