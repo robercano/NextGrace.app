@@ -65,6 +65,10 @@ ASHEN = [g["id"] for g in graces if g["region"] == "Leyndell, Ashen Capital"]
 for g in graces:
     if g["region"] == "Leyndell, Royal Capital": g["alt"] = ASHEN
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from add_bosses import merge  # noqa: E402
+merge(bosses)  # field bosses missing from both lists, night-only marks and labels for repeated names (25 Dec 2026)
+
 out = {"bst": bst, "graces": graces, "bosses": bosses}
 # keep the keys other scripts add (pickups, bolstering, mapRegions, blessings from tools/game/blessings_from_lots.py)
 try:

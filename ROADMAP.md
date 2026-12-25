@@ -156,7 +156,12 @@ o escribe debajo qué falló (eso abre el arreglo).
   - **Nombre y descripción oficiales en el detalle de cada objeto** (`tl-v146`). Inventario o Equipo → toca varios
     objetos (un arma, un talismán, uno del DLC) con la web en ES y luego en EN: sale la descripción del juego en ese idioma, y en
     ES también el nombre oficial en español.
-- [ ] **Mapa: jefes (arena, región y flags alternativos)** (`tl-v159`, `tl-v160`, `tl-v186`)
+- [ ] **Mapa: jefes (arena, región y flags alternativos)** (`tl-v159`, `tl-v160`, `tl-v186`, `tl-v280`)
+  - **54 jefes de campo que faltaban** (`tl-v280`, en curso: pendiente de leer sus posiciones exactas en Hoppie; no publicar antes).
+    Lo viste con el Deathbird de Castle Morne: de los jefes con nombre repetido solo salía el primero. De 154 a 208 jefes.
+    Vuelve a leer la partida (hasta entonces los 54 salen pendientes). **Mira**: en el mapa, busca «Deathbird»: 4 pines, el de
+    Weeping Peninsula donde lo encontraste, con «🌙 solo de noche»; en Progreso → Jefes de campo, los repetidos llevan «cerca
+    de…» y cada uno abre su propio pin; y que no salga pendiente ninguno que ya hayas vencido. El % de completado cuenta los 208.
   - **Jefes en su arena** (`tl-v186`, 2026-12-17). Los 154 jefes salen ahora en el sitio donde los pone el juego (leído
     de sus mapas), no en la gracia o el centro de la región. Mira en el mapa, capa Jefes: Divine Beast Dancing Lion junto a
     Theatre of the Divine Beast, Promised Consort Radahn en lo alto de Enir-Ilim, Midra junto a Discussion Chamber (DLC);

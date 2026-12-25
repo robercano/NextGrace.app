@@ -31,7 +31,9 @@ export async function stopIndex(context) {
     // a boss is pinned where the map draws it: its region/place, or the grace of its area (data/overrides/boss_places.json)
     // the game's own position of the boss first (gamedata/bosses_pos.json, as the map does)
     const gb = new Map(((GB && GB.bosses) || []).map(e => [e.flag, e]));
-    for (const b of F.bosses || []) { if (gb.has(b.id)) { add(b.name, "boss", true, layerName(gb.get(b.id).layer), at(gb.get(b.id))); continue; } const own = BP && BP[b.name] && BP[b.name].at, reg = BP && BP._regions && BP._regions[b.region] && BP._regions[b.region].at; const t = [b.name, own, b.region, reg].map(n => n && idx.get(norm(n))).find(v => v && v.pinned); add(b.name, "boss", !!t, t ? t.layer : null); }
+    // a repeated name goes in twice: bare (the first boss of that name) and as its label, "Deathbird (Capital Outskirts)"
+    const addBoss = (b, ...r) => { add(b.name, "boss", ...r); if (b.label) add(b.label, "boss", ...r); };
+    for (const b of F.bosses || []) { if (gb.has(b.id)) { addBoss(b, true, layerName(gb.get(b.id).layer), at(gb.get(b.id))); continue; } const own = BP && BP[b.name] && BP[b.name].at, reg = BP && BP._regions && BP._regions[b.region] && BP._regions[b.region].at; const t = [b.name, own, b.region, reg].map(n => n && idx.get(norm(n))).find(v => v && v.pinned); addBoss(b, !!t, t ? t.layer : null); }
   }
   return idx;
 }

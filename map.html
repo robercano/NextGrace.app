@@ -445,11 +445,13 @@ body #legendBox .legend{grid-template-columns:1fr}
   const BOSS_POS = new Map(((BPOS && BPOS.bosses) || []).map(e => [e.flag, { name: e.name, x: e.x, y: e.y, layer: e.layer, group: "Boss", article: e.name, where: BOSS_REGION.get(e.flag) || "" }]));
   // most precise first: the game's own position, the boss's wiki pin, its own alias (boss_places.json), then its area (a region pin is only its centre)
   const bossLoc = b => { if (BOSS_POS.has(b.id)) return { p: BOSS_POS.get(b.id), approx: false }; const own = BOSS_AT[b.name] && BOSS_AT[b.name].at ? BOSS_AT[b.name] : null, reg = REGION_AT[b.region] && REGION_AT[b.region].at ? REGION_AT[b.region] : null;
-    let p = findPlace(b.name); if (p) return { p, approx: false };
+    let p = b.label ? null : findPlace(b.name); if (p) return { p, approx: false }; // a repeated name has one wiki pin at most, so it proves nothing
     if (own && (p = findPlace(own.at))) return { p, approx: !!own.approx };
     if ((p = findPlace(b.region)) && !p.region) return { p, approx: !!p.asRegion }; // a grace that only shares the region's name: "near"
     if (reg && (p = findPlace(reg.at))) return { p, approx: !!reg.approx };
     return p ? { p, approx: false } : null; };
+  // what tells two bosses of the same name apart, and when they appear
+  const bossHint = b => (b.near ? " · " + T("cerca de {0}", esc(b.near)) : "") + (b.night ? " · 🌙 " + T("solo de noche") : "");
   const bossPlace = b => { const l = bossLoc(b); return l ? l.p : null; };
   // "¿Dónde estoy?": the last grace rested at. The save stores its BonfireWarpParam entity id + 1000 (ersave.js lastGrace);
   // flags.json graces[].ent holds the entity id (tools/game/graces_from_param.py --flags). Its pin, or its region's when it has none.
@@ -544,10 +546,10 @@ body #legendBox .legend{grid-template-columns:1fr}
     // bosses: placed by region/place name, or at their area's grace (boss_places.json); several at one spot are fanned out
     const bossAt = new Map();
     for (const b of F.bosses) { if (bossType === "main" && b.type !== "main") continue; if (bossType === "field" && b.type === "main") continue; if (bossType === "rem" && !b.rem) continue;
-      const p = bossPlace(b); if (!p || layerOf(p) !== layer || !match(b.name)) continue;
+      const p = bossPlace(b); if (!p || layerOf(p) !== layer || !match(b.name, b.region, b.near || "")) continue;
       const k = p.x + "," + p.y, i = bossAt.get(k) || 0; bossAt.set(k, i + 1); // several bosses at one place: fan them out so none hides another
       const pos = i ? [p.y + 14 * Math.sin(i * 2.1), p.x + 14 * Math.cos(i * 2.1)] : at(p), approx = bossLoc(b).approx; const done = bd.has(b.id) || manual.has("boss:" + b.id); if (state !== "all" && (state === "done") !== done) continue; if (!done && hid(p)) continue;
-      L.marker(pos, { icon: pin("boss" + (done ? "" : " todo"), "boss") }).bindPopup(`<div class="popup"><h4>${wl(b.name)}</h4><div class="m">${T("Jefe")} · ${esc(b.region)}${approx ? " · " + T("cerca de {0}", esc(p.name)) : ""} · ${done ? T("vencido") : T("pendiente")}${b.rem ? " · " + T("remembranza") : ""}</div></div>`).addTo(layers.boss); }
+      L.marker(pos, { icon: pin("boss" + (done ? "" : " todo"), "boss") }).bindPopup(`<div class="popup"><h4>${wl(b.name)}</h4><div class="m">${T("Jefe")} · ${esc(b.region)}${bossHint(b)}${approx ? " · " + T("cerca de {0}", esc(p.name)) : ""} · ${done ? T("vencido") : T("pendiente")}${b.rem ? " · " + T("remembranza") : ""}</div></div>`).addTo(layers.boss); }
     // places
     for (const p of P.places) { if (p.region || layerOf(p) !== layer || graceNames.has(p.name.toLowerCase()) || !match(p.name)) continue; const pk = GROUP_KIND[p.group] || "place"; if (placeKinds && !placeKinds.has(pk)) continue;
       const k = p.name.toLowerCase(), man = manual.has("place:" + p.id), st = seen.has(k) || man ? "seen" : known.has(k) && CUR ? "todo" : "";
@@ -652,8 +654,8 @@ body #legendBox .legend{grid-template-columns:1fr}
   // ---- Route: ordered stops from the account (advisor / user / agent), pinned by name and listed in a panel (functions/_routes.js)
   let ROUTE = null, routeMin = false; try { routeMin = localStorage.getItem("tl.routeMin") === "1"; } catch (e) {}
   // a stop is pinned only at a place with its own coordinates: a region label (lakes, deserts…) would be a false pin
-  const bossByName = new Map(F.bosses.map(b => [b.name.toLowerCase(), b]));
-  const resolveStop = s => { let p = findPlace(s.name); if (!p || p.region) { const b = bossByName.get(String(s.name).toLowerCase()); p = b ? bossPlace(b) : p; } return p && !p.region ? p : null; }; // bosses: at their place
+  const bossByName = new Map(F.bosses.slice().reverse().flatMap(b => [[b.name.toLowerCase(), b], [(b.label || b.name).toLowerCase(), b]])); // repeated names: the bare one is the first boss, each label its own
+  const resolveStop = s => { const b = bossByName.get(String(s.name).toLowerCase()); let p = b && b.label ? bossPlace(b) : findPlace(s.name); if (!p || p.region) p = b ? bossPlace(b) : p; return p && !p.region ? p : null; }; // bosses: at their place
   function drawRoute() {
     routeLayer.clearLayers(); const box = $("#route");
     if (!ROUTE || !ROUTE.stops || !ROUTE.stops.length) { box.hidden = true; return; }
@@ -845,8 +847,8 @@ body #legendBox .legend{grid-template-columns:1fr}
     // shown at goes on the second line with its own wiki link
     let bnote = "", p = findPlace(name), title = wl(p ? p.article || p.name : name, esc(p ? p.name : name)), kind = T("Lugar"), at0 = "";
     // a boss wins over a place or grace of the same name (Margit, the Fell Omen and Godrick the Grafted are graces too)
-    { const b = F.bosses.find(x => x.name.toLowerCase() === name.toLowerCase()); if (b) { p = bossPlace(b) || p; kind = T("Jefe"); title = wl(b.name); const CK = CUR ? Marks.charKey(CUR) : null, done = CUR && CUR.progress && CUR.progress.bosses.includes(b.id) || CK && Marks.load(CK).has("boss:" + b.id);
-      bnote = ` · ${esc(b.region)}${CUR ? " · " + (done ? T("vencido") : T("pendiente")) : ""}${b.rem ? " · " + T("remembranza") : ""}`; } }
+    { const b = F.bosses.find(x => (x.label || "").toLowerCase() === name.toLowerCase()) || F.bosses.find(x => x.name.toLowerCase() === name.toLowerCase()); if (b) { p = bossPlace(b) || p; kind = T("Jefe"); title = wl(b.name); const CK = CUR ? Marks.charKey(CUR) : null, done = CUR && CUR.progress && CUR.progress.bosses.includes(b.id) || CK && Marks.load(CK).has("boss:" + b.id);
+      bnote = ` · ${esc(b.region)}${bossHint(b)}${CUR ? " · " + (done ? T("vencido") : T("pendiente")) : ""}${b.rem ? " · " + T("remembranza") : ""}`; } }
     // a grace (from the progress list): its own pin when it has one, else its region; the popup reads like the grace marker's
     const g = F.graces.find(x => x.name.toLowerCase() === name.toLowerCase()); let gnote = "";
     if (g && kind !== T("Jefe")) { p = p || findPlace(g.region); kind = T("Gracia"); title = wl(g.name);
@@ -857,7 +859,7 @@ body #legendBox .legend{grid-template-columns:1fr}
       const cit = CATALOG.find(it => it.name === item); // its pin stays visible: that type only, pending and collected
       if (cit && MISS_OF[cit.cat]) { vis.miss = true; missKinds = new Set([MISS_OF[cit.cat]]); state = "all"; $("#stateSel").value = "all"; missPressed(); render(); } }
     if (!p) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${gnote ? T("Gracia") + gnote + "<br>" : bnote ? T("Jefe") + bnote + "<br>" : ""}${T("No tengo coordenadas de este sitio todavía.")}</div></div>`).openOn(map); return true; }
-    if (kind !== T("Lugar") && p.name.toLowerCase() !== name.toLowerCase() || kind === T("Objeto")) at0 = " · " + T("en {0}", wl(p.article || p.name, esc(p.name)));
+    if (kind !== T("Lugar") && p.name.toLowerCase() !== name.toLowerCase() && p.name.toLowerCase() !== norm(name) || kind === T("Objeto")) at0 = " · " + T("en {0}", wl(p.article || p.name, esc(p.name)));
     const lay = layerOf(p); if ($("#layerSel").value !== lay) { $("#layerSel").value = lay; setBg(lay); render(); }
     map.setView(at(p), 0, { animate: false });
     L.popup({ offset: [0, -8] }).setLatLng(at(p)).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${kind}${at0}${gnote || bnote || " · " + esc(placeKind(p))}</div></div>`).openOn(map);
