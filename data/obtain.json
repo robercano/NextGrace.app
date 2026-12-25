@@ -8143,17 +8143,26 @@
   "14050000": {
    "n": "Ripple Blade",
    "en": [
-    "Caria Manor (Liurnia): defeat Royal Knight Loretta at the end of the manor.",
-    "Go round to the back side of the manor to the hidden floor where Pidia, Carian Servant is.",
-    "Buy it from Pidia for 3,500 runes (only one)."
+    "Liurnia, Caria Manor: first defeat Royal Knight Loretta at the end of the manor; that opens the way to the Three Sisters.",
+    "Travel to the Royal Moongazing Grounds grace.",
+    "Go north into the Three Sisters and turn left straight away; follow the cliff edge south (southwest) to a Cerulean Teardrop Scarab.",
+    "Drop onto the ruined wall below, then onto the wooden platforms, and climb down the ladder to a balcony.",
+    "Pidia, Carian Servant is on that balcony, right above the Manor Lower Level grace (the game places him there).",
+    "Buy the sword (he has only one) from him for 3,500 runes.",
+    "If you find him dead (it happens as Ranni's or Seluvis's quests move on), take Pidia's Bell Bearing and give it to the Twin Maiden Husks."
    ],
    "es": [
-    "Caria Manor (Liurnia): derrota a Royal Knight Loretta al final de la mansión.",
-    "Ve por la parte de atrás de la mansión al piso escondido donde está Pidia, Carian Servant.",
-    "Cómprasela a Pidia por 3.500 runas (solo una)."
+    "Liurnia, Caria Manor: primero derrota a Royal Knight Loretta al final de la mansión; así se abre el paso a Three Sisters.",
+    "Viaja a la gracia Royal Moongazing Grounds.",
+    "Ve al norte hacia Three Sisters y gira enseguida a la izquierda; sigue el borde del acantilado hacia el sur (suroeste) hasta un Cerulean Teardrop Scarab.",
+    "Déjate caer al muro en ruinas de abajo, después a las plataformas de madera, y baja por la escalera de mano hasta un balcón.",
+    "Pidia, Carian Servant está en ese balcón, justo encima de la gracia Manor Lower Level (el juego lo sitúa ahí).",
+    "Cómprale la espada (solo tiene una) por 3,500 runas.",
+    "Si lo encuentras muerto (pasa al avanzar las misiones de Ranni o de Seluvis), coge la Pidia's Bell Bearing y dásela a las Twin Maiden Husks."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Pidia route (2026-12-25): npcguide puts his spot 34 map px from the Manor Lower Level grace; path to the balcony from Fextralife/wiki.gg, not yet confirmed by Rob."
   },
   "18060000": {
    "n": "Ripple Crescent Halberd",
@@ -10533,17 +10542,26 @@
   "31340000": {
    "n": "Black Leather Shield",
    "en": [
-    "Caria Manor (Liurnia): defeat Royal Knight Loretta.",
-    "Go to Pidia, Carian Servant, on the hidden floor at the back of the manor.",
-    "Buy it for 2,500 runes (only one)."
+    "Liurnia, Caria Manor: first defeat Royal Knight Loretta at the end of the manor; that opens the way to the Three Sisters.",
+    "Travel to the Royal Moongazing Grounds grace.",
+    "Go north into the Three Sisters and turn left straight away; follow the cliff edge south (southwest) to a Cerulean Teardrop Scarab.",
+    "Drop onto the ruined wall below, then onto the wooden platforms, and climb down the ladder to a balcony.",
+    "Pidia, Carian Servant is on that balcony, right above the Manor Lower Level grace (the game places him there).",
+    "Buy the shield from him for 2,500 runes.",
+    "If you find him dead (it happens as Ranni's or Seluvis's quests move on), take Pidia's Bell Bearing and give it to the Twin Maiden Husks."
    ],
    "es": [
-    "Caria Manor (Liurnia): derrota a Royal Knight Loretta.",
-    "Ve a Pidia, Carian Servant, en el piso escondido de la parte de atrás de la mansión.",
-    "Cómpralo por 2.500 runas (solo uno)."
+    "Liurnia, Caria Manor: primero derrota a Royal Knight Loretta al final de la mansión; así se abre el paso a Three Sisters.",
+    "Viaja a la gracia Royal Moongazing Grounds.",
+    "Ve al norte hacia Three Sisters y gira enseguida a la izquierda; sigue el borde del acantilado hacia el sur (suroeste) hasta un Cerulean Teardrop Scarab.",
+    "Déjate caer al muro en ruinas de abajo, después a las plataformas de madera, y baja por la escalera de mano hasta un balcón.",
+    "Pidia, Carian Servant está en ese balcón, justo encima de la gracia Manor Lower Level (el juego lo sitúa ahí).",
+    "Cómprale el escudo por 2,500 runas.",
+    "Si lo encuentras muerto (pasa al avanzar las misiones de Ranni o de Seluvis), coge la Pidia's Bell Bearing y dásela a las Twin Maiden Husks."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Pidia route (2026-12-25): npcguide puts his spot 34 map px from the Manor Lower Level grace; path to the balcony from Fextralife/wiki.gg, not yet confirmed by Rob."
   },
   "32500000": {
    "n": "Black Steel Greatshield",
@@ -16617,19 +16635,26 @@
   "2147514148": {
    "n": "Ash of War: Carian Retaliation",
    "en": [
-    "Caria Manor (Liurnia): defeat Royal Knight Loretta.",
-    "Go to Pidia, Carian Servant, on the hidden floor at the back of the manor.",
-    "Buy it for 3,000 runes. If Pidia dies, give his Bell Bearing to the Twin Maiden Husks.",
-    "Once you have it, Smithing Master Hewg (Roundtable Hold) can duplicate it for Lost Ashes of War."
+    "Liurnia, Caria Manor: first defeat Royal Knight Loretta at the end of the manor; that opens the way to the Three Sisters.",
+    "Travel to the Royal Moongazing Grounds grace.",
+    "Go north into the Three Sisters and turn left straight away; follow the cliff edge south (southwest) to a Cerulean Teardrop Scarab.",
+    "Drop onto the ruined wall below, then onto the wooden platforms, and climb down the ladder to a balcony.",
+    "Pidia, Carian Servant is on that balcony, right above the Manor Lower Level grace (the game places him there).",
+    "Buy the Ash of War from him for 3,000 runes.",
+    "If you find him dead (it happens as Ranni's or Seluvis's quests move on), take Pidia's Bell Bearing and give it to the Twin Maiden Husks."
    ],
    "es": [
-    "Caria Manor (Liurnia): derrota a Royal Knight Loretta.",
-    "Ve a Pidia, Carian Servant, en el piso escondido de la parte de atrás.",
-    "Cómprala por 3.000 runas. Si Pidia muere, dale su campana a las Twin Maiden Husks.",
-    "Cuando la tengas, Smithing Master Hewg (Roundtable Hold) la duplica a cambio de Lost Ashes of War."
+    "Liurnia, Caria Manor: primero derrota a Royal Knight Loretta al final de la mansión; así se abre el paso a Three Sisters.",
+    "Viaja a la gracia Royal Moongazing Grounds.",
+    "Ve al norte hacia Three Sisters y gira enseguida a la izquierda; sigue el borde del acantilado hacia el sur (suroeste) hasta un Cerulean Teardrop Scarab.",
+    "Déjate caer al muro en ruinas de abajo, después a las plataformas de madera, y baja por la escalera de mano hasta un balcón.",
+    "Pidia, Carian Servant está en ese balcón, justo encima de la gracia Manor Lower Level (el juego lo sitúa ahí).",
+    "Cómprale la Ash of War por 3,000 runas.",
+    "Si lo encuentras muerto (pasa al avanzar las misiones de Ranni o de Seluvis), coge la Pidia's Bell Bearing y dásela a las Twin Maiden Husks."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Pidia route (2026-12-25): npcguide puts his spot 34 map px from the Manor Lower Level grace; path to the balcony from Fextralife/wiki.gg, not yet confirmed by Rob."
   },
   "2147901648": {
    "n": "Ash of War: Carian Sovereignty",
@@ -31850,13 +31875,26 @@
   "1073751171": {
    "n": "Glintstone Craftsman's Cookbook [7]",
    "en": [
-    "Buy it from Pidia, Carian Servant for 2,500 runes."
+    "Liurnia, Caria Manor: first defeat Royal Knight Loretta at the end of the manor; that opens the way to the Three Sisters.",
+    "Travel to the Royal Moongazing Grounds grace.",
+    "Go north into the Three Sisters and turn left straight away; follow the cliff edge south (southwest) to a Cerulean Teardrop Scarab.",
+    "Drop onto the ruined wall below, then onto the wooden platforms, and climb down the ladder to a balcony.",
+    "Pidia, Carian Servant is on that balcony, right above the Manor Lower Level grace (the game places him there).",
+    "Buy the cookbook from him for 2,500 runes.",
+    "If you find him dead (it happens as Ranni's or Seluvis's quests move on), take Pidia's Bell Bearing and give it to the Twin Maiden Husks."
    ],
    "es": [
-    "Cómpraselo a Pidia, Carian Servant por 2,500 runas."
+    "Liurnia, Caria Manor: primero derrota a Royal Knight Loretta al final de la mansión; así se abre el paso a Three Sisters.",
+    "Viaja a la gracia Royal Moongazing Grounds.",
+    "Ve al norte hacia Three Sisters y gira enseguida a la izquierda; sigue el borde del acantilado hacia el sur (suroeste) hasta un Cerulean Teardrop Scarab.",
+    "Déjate caer al muro en ruinas de abajo, después a las plataformas de madera, y baja por la escalera de mano hasta un balcón.",
+    "Pidia, Carian Servant está en ese balcón, justo encima de la gracia Manor Lower Level (el juego lo sitúa ahí).",
+    "Cómprale el recetario por 2,500 runas.",
+    "Si lo encuentras muerto (pasa al avanzar las misiones de Ranni o de Seluvis), coge la Pidia's Bell Bearing y dásela a las Twin Maiden Husks."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-25",
+   "note": "Pidia route (2026-12-25): npcguide puts his spot 34 map px from the Manor Lower Level grace; path to the balcony from Fextralife/wiki.gg, not yet confirmed by Rob."
   },
   "1073751172": {
    "n": "Glintstone Craftsman's Cookbook [3]",
@@ -49612,13 +49650,26 @@
   "1073750049": {
    "n": "Weathered Map",
    "en": [
-    "Buy it from Pidia, Carian Servant for 600 runes."
+    "Liurnia, Caria Manor: first defeat Royal Knight Loretta at the end of the manor; that opens the way to the Three Sisters.",
+    "Travel to the Royal Moongazing Grounds grace.",
+    "Go north into the Three Sisters and turn left straight away; follow the cliff edge south (southwest) to a Cerulean Teardrop Scarab.",
+    "Drop onto the ruined wall below, then onto the wooden platforms, and climb down the ladder to a balcony.",
+    "Pidia, Carian Servant is on that balcony, right above the Manor Lower Level grace (the game places him there).",
+    "Buy the map from him for 600 runes.",
+    "If you find him dead (it happens as Ranni's or Seluvis's quests move on), take Pidia's Bell Bearing and give it to the Twin Maiden Husks."
    ],
    "es": [
-    "Cómpraselo a Pidia, Carian Servant por 600 runas."
+    "Liurnia, Caria Manor: primero derrota a Royal Knight Loretta al final de la mansión; así se abre el paso a Three Sisters.",
+    "Viaja a la gracia Royal Moongazing Grounds.",
+    "Ve al norte hacia Three Sisters y gira enseguida a la izquierda; sigue el borde del acantilado hacia el sur (suroeste) hasta un Cerulean Teardrop Scarab.",
+    "Déjate caer al muro en ruinas de abajo, después a las plataformas de madera, y baja por la escalera de mano hasta un balcón.",
+    "Pidia, Carian Servant está en ese balcón, justo encima de la gracia Manor Lower Level (el juego lo sitúa ahí).",
+    "Cómprale el mapa por 600 runas.",
+    "Si lo encuentras muerto (pasa al avanzar las misiones de Ranni o de Seluvis), coge la Pidia's Bell Bearing y dásela a las Twin Maiden Husks."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-25",
+   "note": "Pidia route (2026-12-25): npcguide puts his spot 34 map px from the Manor Lower Level grace; path to the balcony from Fextralife/wiki.gg, not yet confirmed by Rob."
   },
   "1073750051": {
    "n": "Weathered Map",
