@@ -29,6 +29,10 @@ o escribe debajo qué falló (eso abre el arreglo).
   ordenador. **Mira**: arriba solo quedan la búsqueda, el embudo con el número de capas, «📍 ¿Dónde estoy?» y «+ Añadir».
   El embudo despliega un panel bajo el botón con Región, Mostrar y Leyenda a la izquierda y las Capas (con sus opciones)
   a la derecha. Se cierra con un clic fuera, Esc o «Listo». En el móvil sigue igual (hoja desde abajo).
+  - **Los filtros se recuerdan** (`tl-v279`, 2026-12-25, lo pediste). Cambia capas, tipos de objeto o de lugar, Mostrar, tipo de
+    jefe, región o misión y recarga. **Mira**: que todo sigue igual, también al salir a la ficha y volver con la pestaña Mapa.
+    Un enlace con filtros propios (p. ej. «Ver en el mapa» de un objeto) abre con los suyos y no toca los tuyos, salvo que
+    cambies alguno a mano ahí.
 - [ ] **Guía: páginas propias de jefes, lugares y PNJ, piloto de Limgrave** (`tl-v267`, 2026-12-21, lo pediste). Abre https://nextgrace.app/guide.html con «✎ Borradores» activado. Hay dos listas nuevas, **Jefes** (154) y **Lugares** (220), con buscador. Las páginas con texto propio llevan ✎. Piloto en borrador: PNJ Kalé, Varré, Boc, Roderika y Sellen; jefes Margit, Godrick, Tree Sentinel, Grafted Scion y Leonine Misbegotten; lugares Stormveil Castle, Church of Elleh, Murkwater Cave, Stormfoot Catacombs y Fort Haight. **Mira**: que los pasos «Cómo llegar» cuadran con el juego (sobre todo el arbusto de Boc al este de Agheel Lake North y la entrada de Murkwater Cave), que las gracias, jefes y personajes de cada lugar son los que tocan, y si el formato te vale para hacer el resto. Con «Sin spoilers» activo, las listas solo enseñan lo que ya has tocado.
 - [ ] **Guía: navegación y cabecera común** (`tl-v211`, `tl-v272`) La Guía ya se abre desde la ficha y el mapa y comparte su cabecera.
   - **Guía en la navegación** (`tl-v211`, 2026-12-19). En la ficha (con un save cargado) y en el mapa, la fila de pestañas
@@ -670,6 +674,8 @@ Lo que ya probaste (con la fecha y lo que dijiste), para no perderlo de vista.
 41. Guide in the shared header (21 Dec, `tl-v272`, Rob approved the preview): `guide.html` mounts `Shell` (`current: "guide"`)
    instead of its own "← Ficha / EN" header; the character chip switches `tl.cur` and reloads, language and spoiler switch live
    in the drawer, the admin "✎ Borradores" button sits above the content. Status: shipped, pending Rob's check.
+42. Map filters remembered across reloads (25 Dec, `tl-v279`): `localStorage` `tl.mapFilters`; links with their own filters win for
+   that visit. Status: shipped, pending Rob's check.
 
 ## Public beta: legal review and plan (1 Nov 2026)
 

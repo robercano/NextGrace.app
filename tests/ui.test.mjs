@@ -83,3 +83,23 @@ test("map: loads with the character, draws a route from the account and switches
   const z = await page.$eval("#menu", m => +getComputedStyle(m).zIndex); assert.ok(z > 1000, "drawer above Leaflet: " + z);
   assert.deepEqual(quiet(), []);
 });
+
+test("map: the filters chosen by hand survive a reload; a link with its own filters does not change them", async () => {
+  const p = await ctx.newPage(); p.on("pageerror", e => errors.push(e.message));
+  const open = async h => { await p.goto("about:blank"); await p.goto(BASE + "/map.html" + h, { waitUntil: "load" }); await p.waitForSelector("#missTypes [data-mk]", { state: "attached" }); await p.waitForTimeout(600); };
+  const hit = s => p.$eval(s, e => e.click()); // the controls live in the closed filter panel
+  const view = () => p.evaluate(() => ({ on: [...document.querySelectorAll('.chip[data-l][aria-pressed="true"]')].map(b => b.dataset.l).sort().join(), place: [...document.querySelectorAll('[data-pk][aria-pressed="true"]')].map(b => b.dataset.pk).join(), miss: [...document.querySelectorAll('[data-mk][aria-pressed="true"]')].map(b => b.dataset.mk).join(), state: document.querySelector("#stateSel").value, layer: document.querySelector("#layerSel").value, boss: document.querySelector("#bossSel").value }));
+  await open(""); await p.evaluate(() => localStorage.removeItem("tl.mapFilters")); await open("");
+  assert.equal((await view()).on, "bless,boss,grace,quest,user", "defaults");
+  await hit('.chip[data-l="grace"]'); await hit('.chip[data-l="place"]'); await hit('[data-pk="church"]'); await hit('[data-mk="talisman"]'); await hit('[data-mk="spell"]');
+  await hit('#segState [data-v="todo"]'); await hit('#segLayer [data-v="sote"]'); await p.selectOption("#bossSel", "rem", { force: true });
+  const mine = { on: "bless,boss,place,quest,user", place: "church", miss: "talisman,spell", state: "todo", layer: "sote", boss: "rem" };
+  assert.deepEqual(await view(), mine);
+  await p.reload({ waitUntil: "load" }); await p.waitForTimeout(1000); assert.deepEqual(await view(), mine, "after a reload");
+  await open("#l=boss&s=done&t=main"); const link = await view(); assert.deepEqual([link.on, link.state, link.boss], ["boss", "done", "main"]);
+  await open(""); assert.deepEqual(await view(), mine, "a link leaves them alone");
+  await open("#l=boss&s=done"); await hit('.chip[data-l="grace"]'); assert.equal(await p.evaluate(() => location.hash), "");
+  await p.reload({ waitUntil: "load" }); await p.waitForTimeout(1000); const v = await view(); assert.deepEqual([v.on, v.state], ["boss,grace", "done"], "changed by hand on a link's view");
+  await p.evaluate(() => localStorage.removeItem("tl.mapFilters")); await p.close();
+  assert.deepEqual(quiet(), []);
+});

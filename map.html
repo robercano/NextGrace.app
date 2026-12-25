@@ -259,6 +259,7 @@ body #legendBox .legend{grid-template-columns:1fr}
  * community markers (Cloud.markers) and your own ones (localStorage). Hash filters: #l=grace|boss|place|miss|user|quest|bless
  * (miss = the item pins, also "item"), k=weapon,armor,… (item types, see MISS_TYPES), t=main|field|rem (boss type), s=all|todo|done, q=<text>, m=<quest id> (one NPC quest, numbered steps), focus=<name>[&q=item]
  * (centre and open a popup), here=1 (centre on the last grace rested at, the "¿Dónde estoy?" button).
+ * Without filters in the hash, the last ones chosen by hand apply (localStorage tl.mapFilters: layers, types, state, region, quest).
  * State comes from the sheet (index.html) through localStorage: tl.last (parsed save, slimmed) and tl.cur (character slot); when
  * signed in, the account's newer sheet (/api/sheets, Cloud.freshSheets) is fetched first and written to tl.last.
  */
@@ -351,7 +352,7 @@ body #legendBox .legend{grid-template-columns:1fr}
     tileMan = m; map.setMaxZoom(Math.max(2, ...Object.values(m.layers).map(l => l.maxZoom + 2)));
     setBg($("#layerSel").value);
   }).catch(() => {});
-  $("#layerSel").onchange = e => { setBg(e.target.value); render(); drawRoute(); };
+  $("#layerSel").onchange = e => { setBg(e.target.value); render(); drawRoute(); saveFilters(); };
   const layers = { grace: L.layerGroup().addTo(map), boss: L.layerGroup().addTo(map), place: L.layerGroup(), miss: L.layerGroup().addTo(map), bless: L.layerGroup().addTo(map), user: L.layerGroup().addTo(map), quest: L.layerGroup().addTo(map) };
   const routeLayer = L.layerGroup().addTo(map), hereLayer = L.layerGroup().addTo(map);
   const herePopup = (g, p) => `<div class="popup"><h4>${wl(g.name)}</h4><div class="m">${T("Tu última gracia (donde descansaste por última vez)")} · ${esc(g.region)}${p.name.toLowerCase() !== g.name.toLowerCase() ? " · " + T("sin posición exacta: se muestra {0}", esc(p.name)) : ""}</div></div>`;
@@ -363,12 +364,33 @@ body #legendBox .legend{grid-template-columns:1fr}
   // item pins: filter by item type (the "Objetos" chip row); MISS_OF maps a catalogue category to its chip
   const MISS_TYPES = [["weapon", "Armas", "weapon"], ["shield", "Escudos", "armor"], ["armor", "Armadura", "armor"], ["talisman", "Talismanes", "talisman"], ["aow", "Cenizas de guerra", "aow"], ["ashes", "Cenizas de espíritu", "aow"], ["spell", "Hechizos", "spell"], ["key", "Objetos clave", "key"]];
   const MISS_OF = { melee_armaments: "weapon", ranged_and_catalysts: "weapon", shields: "shield", head: "armor", chest: "armor", arms: "armor", legs: "armor", talismans: "talisman", ashes_of_war: "aow", ashes: "ashes", sorceries: "spell", incantations: "spell", key_items: "key" };
-  let missKinds = null; // null = all
+  let missKinds = null, placeKinds = null; // null = all
   const vis = { grace: true, boss: true, place: false, miss: true, bless: true, user: true, quest: true };
   // filters from the URL hash (set by the progress tab): l=grace,boss,... s=todo|done|all t=main|field|rem q=text
   let state = "all", blessKind = null, bossType = null, hashQ = "", h0q = "", questId = null, spoilReveal = false;
   $("#spoilShow").onclick = () => { spoilReveal = true; render(); };
   if (self.Spoilers) Spoilers.onChange(v => { spoilReveal = false; render(); });
+  // the filters chosen by hand are remembered in this browser (localStorage tl.mapFilters) and come back on the next visit. A link
+  // that brings filters of its own (LINK_KEYS) opens on those instead and leaves the remembered ones alone; the first filter
+  // changed by hand then drops them from the URL, so a reload shows what was on screen.
+  const FILT_LS = "tl.mapFilters", LINK_KEYS = ["l", "k", "s", "t", "q", "b", "item", "bless"];
+  function saveFilters() {
+    try { localStorage.setItem(FILT_LS, JSON.stringify({ vis, missKinds: missKinds && [...missKinds], placeKinds: placeKinds && [...placeKinds], state, bossType, quest: questId, layer: $("#layerSel").value })); } catch (e) { return; }
+    const h = new URLSearchParams(location.hash.slice(1)); if (!LINK_KEYS.some(k => h.has(k))) return;
+    for (const k of LINK_KEYS) h.delete(k);
+    history.replaceState(null, "", h.toString() ? "#" + h.toString() : location.pathname + location.search);
+  }
+  (function fromSaved() {
+    const h = new URLSearchParams(location.hash.slice(1)); if (LINK_KEYS.some(k => h.has(k))) return;
+    let f = null; try { f = JSON.parse(localStorage.getItem(FILT_LS) || "null"); } catch (e) {} if (!f || typeof f !== "object") return;
+    for (const k in vis) if (f.vis && typeof f.vis[k] === "boolean") vis[k] = f.vis[k];
+    const kinds = (a, ok) => { const l = Array.isArray(a) ? a.filter(ok) : []; return l.length ? new Set(l) : null; };
+    missKinds = kinds(f.missKinds, k => MISS_TYPES.some(t => t[0] === k)); placeKinds = kinds(f.placeKinds, k => typeof k === "string");
+    if (/^(todo|done|all)$/.test(f.state)) state = f.state;
+    if (/^(main|field|rem)$/.test(f.bossType)) bossType = f.bossType;
+    if (typeof f.quest === "string") questId = f.quest;
+    if ([...$("#layerSel").options].some(o => o.value === f.layer)) { $("#layerSel").value = f.layer; setBg(f.layer); }
+  })();
   (function fromHash() {
     const h = new URLSearchParams(location.hash.slice(1)); if (!h.has("l") && !h.has("s") && !h.has("t") && !h.has("q") && !h.has("m") && !h.has("b") && !h.has("k")) return;
     if (h.get("l")) { const on = new Set(h.get("l").split(",")); if (on.has("item")) on.add("miss"); for (const k in vis) vis[k] = on.has(k); }
@@ -402,7 +424,6 @@ body #legendBox .legend{grid-template-columns:1fr}
   const KIND_ES = I18N.lang === "en" ? KIND_EN : KIND_ES0;
   // label for one place in a popup: regions (wiki groups PlaceName*) say "Region"; unknown groups fall back to "Other"
   const placeKind = p => p.group === "Boss" ? p.where || T("Jefe") : p.region || /^PlaceName/.test(p.group || "") ? T("Región") : KIND_ES[GROUP_KIND[p.group]] || KIND_ES.place;
-  let placeKinds = null; // null = all
   const glyph = (k, size) => `<svg viewBox="0 0 16 16" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">${G[k] || G.place}</svg>`;
   const pin = (cls, kind, label) => { const big = cls.includes("miss") || cls.includes("todo"); const s = big ? 26 : 18;
     return L.divIcon({ className: "", html: `<div class="pin ${cls}" style="width:${s}px;height:${s}px">${glyph(kind, big ? 16 : 11)}${label ? `<b>${label}</b>` : ""}</div>`, iconSize: [s, s], iconAnchor: [s / 2, s / 2] }); };
@@ -665,12 +686,13 @@ body #legendBox .legend{grid-template-columns:1fr}
   (function buildPlaceTypes() {
     const cnt = {}; for (const p of P.places) { if (p.region) continue; const k = GROUP_KIND[p.group] || "place"; cnt[k] = (cnt[k] || 0) + 1; }
     const kinds = Object.keys(cnt).filter(k => k !== "grace").sort((a, b) => cnt[b] - cnt[a]);
-    const box = $("#placeTypes");
+    if (placeKinds) { placeKinds = new Set([...placeKinds].filter(k => kinds.includes(k))); if (!placeKinds.size) placeKinds = null; } // remembered types that still exist
+    const box = $("#placeTypes"), pressed = () => { for (const c of box.querySelectorAll("[data-pk]")) c.setAttribute("aria-pressed", c.dataset.pk === "*" ? !placeKinds : !!(placeKinds && placeKinds.has(c.dataset.pk))); };
     box.innerHTML = `<button class="chip" data-pk="*" aria-pressed="true">${T("Todos")}</button>` + kinds.map(k => `<button class="chip" data-pk="${k}" aria-pressed="false">${glyph(k, 12)}${KIND_ES[k] || k} <span style="opacity:.6">${cnt[k]}</span></button>`).join("");
     box.onclick = e => { const b = e.target.closest("[data-pk]"); if (!b) return; const k = b.dataset.pk;
       if (k === "*") placeKinds = null; else { placeKinds = placeKinds || new Set(); if (placeKinds.has(k)) placeKinds.delete(k); else placeKinds.add(k); if (!placeKinds.size) placeKinds = null; }
-      for (const c of box.querySelectorAll("[data-pk]")) c.setAttribute("aria-pressed", c.dataset.pk === "*" ? !placeKinds : !!(placeKinds && placeKinds.has(c.dataset.pk)));
-      render(); };
+      pressed(); render(); saveFilters(); };
+    pressed();
   })();
   function missPressed() { for (const c of $("#missTypes").querySelectorAll("[data-mk]")) { const k = c.dataset.mk; c.setAttribute("aria-pressed", k === "-" ? !vis.miss : vis.miss && (k === "*" ? !missKinds : !!(missKinds && missKinds.has(k)))); } }
   (function buildMissTypes() {
@@ -680,13 +702,13 @@ body #legendBox .legend{grid-template-columns:1fr}
     box.onclick = e => { const b = e.target.closest("[data-mk]"); if (!b) return; const k = b.dataset.mk;
       if (k === "-") vis.miss = false; else { if (k === "*" || !vis.miss) missKinds = null; vis.miss = true;
         if (k !== "*") { missKinds = missKinds || new Set(); if (missKinds.has(k)) missKinds.delete(k); else missKinds.add(k); if (!missKinds.size) missKinds = null; } }
-      missPressed(); render(); };
+      missPressed(); render(); saveFilters(); };
     missPressed();
   })();
   document.addEventListener("click", e => { const b = e.target.closest("[data-mark]"); if (!b || !CUR) return; const [k, id] = b.dataset.mark.split("|"); const on = Marks.toggle(Marks.charKey(CUR), k, id); if (Cloud.user()) (on ? Cloud.syncMarks(Marks.charKey(CUR)) : Cloud.removeMark(Marks.charKey(CUR), k, id)); map.closePopup(); render(); });
-  for (const b of document.querySelectorAll(".chip[data-l]")) b.onclick = () => { const k = b.dataset.l; vis[k] = !vis[k]; b.setAttribute("aria-pressed", vis[k]); if (k === "user" && vis[k]) openUser(); if (k === "place") $("#placeTypes").hidden = !vis[k]; if (k === "boss") $("#bossSel").hidden = !vis[k]; render(); };
-  $("#questSel").onchange = e => pickQuest(e.target.value);
-  document.addEventListener("click", e => { const b = e.target.closest("[data-qsel]"); if (b) pickQuest(b.dataset.qsel); });
+  for (const b of document.querySelectorAll(".chip[data-l]")) b.onclick = () => { const k = b.dataset.l; vis[k] = !vis[k]; b.setAttribute("aria-pressed", vis[k]); if (k === "user" && vis[k]) openUser(); if (k === "place") $("#placeTypes").hidden = !vis[k]; if (k === "boss") $("#bossSel").hidden = !vis[k]; render(); saveFilters(); };
+  $("#questSel").onchange = e => { pickQuest(e.target.value); saveFilters(); };
+  document.addEventListener("click", e => { const b = e.target.closest("[data-qsel]"); if (b) { pickQuest(b.dataset.qsel); saveFilters(); } });
   $("#q").oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
   sel.onchange = () => { CUR = chars[+sel.value]; try { localStorage.setItem("tl.cur", String(CUR.slot)); } catch (e) {} fillQuestSel(); render(); syncMarks(); loadRoute(false); };
 
@@ -753,9 +775,9 @@ body #legendBox .legend{grid-template-columns:1fr}
   $("#exportBtn").onclick = async () => { const txt = JSON.stringify(userMarkers, null, 1); try { await navigator.clipboard.writeText(txt); $("#exportMsg").textContent = T("Copiado. Pégalo en data/user_markers.json del repo (o en un issue)."); } catch (e) { $("#exportMsg").textContent = txt; } };
   $("#importFile").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const arr = JSON.parse(await f.text()); if (Array.isArray(arr)) { userMarkers = userMarkers.concat(arr.filter(m => typeof m.x === "number" && typeof m.y === "number")); saveUser(); openUser(); render(); } } catch (err) { $("#exportMsg").textContent = T("JSON no válido."); } };
 
-  $("#stateSel").value = state; $("#stateSel").onchange = e => { state = e.target.value; render(); };
+  $("#stateSel").value = state; $("#stateSel").onchange = e => { state = e.target.value; render(); saveFilters(); };
   // boss type (main / field / with a remembrance): shown while the boss layer is on; also set by #t= in the hash
-  $("#bossSel").value = bossType || ""; $("#bossSel").hidden = !vis.boss; $("#bossSel").onchange = e => { bossType = e.target.value || null; render(); };
+  $("#bossSel").value = bossType || ""; $("#bossSel").hidden = !vis.boss; $("#bossSel").onchange = e => { bossType = e.target.value || null; render(); saveFilters(); };
   for (const b of document.querySelectorAll(".chip[data-l]")) b.setAttribute("aria-pressed", !!vis[b.dataset.l]);
   if (vis.place) $("#placeTypes").hidden = false;
   if (q) $("#q").value = q;
