@@ -108,7 +108,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 #hereBtn{flex:none;white-space:nowrap}
 #addBtn{flex:none}
 /* the filter controls live in the panel on every screen (applyLayout moves them): their desktop places stay empty */
-body>.sels,.tools>#chips,body>#placeTypes,body>#missTypes,body>#questBar,.wrap>.legend{display:none!important}
+body>.sels,.tools>#chips,body>#placeTypes,body>#missTypes,body>#missOrig,body>#questBar,.wrap>.legend{display:none!important}
 #hereBtn .lbl{margin-left:.35em}
 @media (max-width:700px){ /* CSS, not body.mob: applies from the first paint, before the script has loaded its data */
 body #addBtn,body #hereBtn .lbl{display:none}
@@ -191,6 +191,7 @@ body #legendBox .legend{grid-template-columns:1fr}
 </div>
 <div class="tools sub" id="placeTypes" hidden></div>
 <div class="tools sub" id="missTypes" hidden></div>
+<div class="tools sub" id="missOrig" hidden></div>
 <div class="tools sub" id="spoilBar" hidden><span id="spoilNote" class="muted small"></span><button class="chip" id="spoilShow" data-i18n="Mostrar todo">Mostrar todo</button></div>
 <div class="tools sub" id="questBar" hidden><select id="questSel" aria-label="Misión"></select><span id="questNote" class="muted small"></span></div>
 <div class="wrap">
@@ -215,7 +216,7 @@ body #legendBox .legend{grid-template-columns:1fr}
       <div class="lrow" data-row="grace"></div>
       <div class="lrow" data-row="boss"><div class="lsub" data-sub="#bossSel"></div></div>
       <div class="lrow" data-row="place"><div class="lsub" data-sub="#placeTypes"></div></div>
-      <div class="lrow" data-row="miss"><button class="chip" id="missChip" aria-pressed="true"><i style="background:#b8322a"></i><span data-i18n="Objetos">Objetos</span></button><div class="lsub" data-sub="#missTypes"></div></div>
+      <div class="lrow" data-row="miss"><button class="chip" id="missChip" aria-pressed="true"><i style="background:#b8322a"></i><span data-i18n="Objetos">Objetos</span></button><div class="lsub" data-sub="#missTypes"></div><div class="lsub" data-sub="#missOrig"></div></div>
       <div class="lrow" data-row="bless"></div>
       <div class="lrow" data-row="quest"><div class="lsub" data-sub="#questBar"></div></div>
       <div class="lrow" data-row="user"></div>
@@ -365,6 +366,11 @@ body #legendBox .legend{grid-template-columns:1fr}
   const MISS_TYPES = [["weapon", "Armas", "weapon"], ["shield", "Escudos", "armor"], ["armor", "Armadura", "armor"], ["talisman", "Talismanes", "talisman"], ["aow", "Cenizas de guerra", "aow"], ["ashes", "Cenizas de espíritu", "aow"], ["spell", "Hechizos", "spell"], ["key", "Objetos clave", "key"]];
   const MISS_OF = { melee_armaments: "weapon", ranged_and_catalysts: "weapon", shields: "shield", head: "armor", chest: "armor", arms: "armor", legs: "armor", talismans: "talisman", ashes_of_war: "aow", ashes: "ashes", sorceries: "spell", incantations: "spell", key_items: "key" };
   let missKinds = null, placeKinds = null; // null = all
+  // item pins by origin (the "Origen" row): drop = an enemy or boss drops it, read from its wiki "where to get it" text (Drop: /
+  // Guaranteed Drop: / dropped by / upon defeating…); an item that is also sold or looted elsewhere still counts as a drop
+  const DROP_RE = /\b(guaranteed |rare )?drop\s*:|\bdropped by\b|\bupon defeating\b|\bdrops? (from|by)\b|\bdrop chance\b|^(received|obtained) (after|upon|by) (defeating|killing)\b/i;
+  const isDrop = it => DROP_RE.test(it.loc || "");
+  let missOrig = null; // null = all, "drop" | "nodrop"
   const vis = { grace: true, boss: true, place: false, miss: true, bless: true, user: true, quest: true };
   // filters from the URL hash (set by the progress tab): l=grace,boss,... s=todo|done|all t=main|field|rem q=text
   let state = "all", blessKind = null, bossType = null, hashQ = "", h0q = "", questId = null, spoilReveal = false;
@@ -375,7 +381,7 @@ body #legendBox .legend{grid-template-columns:1fr}
   // changed by hand then drops them from the URL, so a reload shows what was on screen.
   const FILT_LS = "tl.mapFilters", LINK_KEYS = ["l", "k", "s", "t", "q", "b", "item", "bless"];
   function saveFilters() {
-    try { localStorage.setItem(FILT_LS, JSON.stringify({ vis, missKinds: missKinds && [...missKinds], placeKinds: placeKinds && [...placeKinds], state, bossType, quest: questId, layer: $("#layerSel").value })); } catch (e) { return; }
+    try { localStorage.setItem(FILT_LS, JSON.stringify({ vis, missKinds: missKinds && [...missKinds], missOrig, placeKinds: placeKinds && [...placeKinds], state, bossType, quest: questId, layer: $("#layerSel").value })); } catch (e) { return; }
     const h = new URLSearchParams(location.hash.slice(1)); if (!LINK_KEYS.some(k => h.has(k))) return;
     for (const k of LINK_KEYS) h.delete(k);
     history.replaceState(null, "", h.toString() ? "#" + h.toString() : location.pathname + location.search);
@@ -385,7 +391,7 @@ body #legendBox .legend{grid-template-columns:1fr}
     let f = null; try { f = JSON.parse(localStorage.getItem(FILT_LS) || "null"); } catch (e) {} if (!f || typeof f !== "object") return;
     for (const k in vis) if (f.vis && typeof f.vis[k] === "boolean") vis[k] = f.vis[k];
     const kinds = (a, ok) => { const l = Array.isArray(a) ? a.filter(ok) : []; return l.length ? new Set(l) : null; };
-    missKinds = kinds(f.missKinds, k => MISS_TYPES.some(t => t[0] === k)); placeKinds = kinds(f.placeKinds, k => typeof k === "string");
+    missKinds = kinds(f.missKinds, k => MISS_TYPES.some(t => t[0] === k)); if (/^(drop|nodrop)$/.test(f.missOrig)) missOrig = f.missOrig; placeKinds = kinds(f.placeKinds, k => typeof k === "string");
     if (/^(todo|done|all)$/.test(f.state)) state = f.state;
     if (/^(main|field|rem)$/.test(f.bossType)) bossType = f.bossType;
     if (typeof f.quest === "string") questId = f.quest;
@@ -557,8 +563,12 @@ body #legendBox .legend{grid-template-columns:1fr}
     // state selector: Pendiente = what this character still lacks (red), Hecho = what it already has or picked up (dim), Todo = both.
     // A pin with a single item shows that item's icon.
     const kindOf = list => { const n = {}; for (const x of list) { const k = CAT_KIND[x.it.cat] || "item"; n[k] = (n[k] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1])[0][0]; };
-    const missCnt = {}, missSeen = new Set(); // per type, unique items on this layer for the chosen state (before the type filter): shown on the chips
-    const missOk = it => { const k = MISS_OF[it.cat]; if (!missSeen.has(it.id)) { missSeen.add(it.id); missCnt[k] = (missCnt[k] || 0) + 1; } return !missKinds || missKinds.has(k); };
+    // per type / per origin, unique items on this layer for the chosen state: each row counts after the other row's filter, before its own
+    const missCnt = {}, missSeen = new Set(), origCnt = { drop: 0, nodrop: 0 }, origSeen = new Set();
+    const missOk = it => { const k = MISS_OF[it.cat], o = isDrop(it) ? "drop" : "nodrop", okO = !missOrig || missOrig === o, okK = !missKinds || missKinds.has(k);
+      if (okO && !missSeen.has(it.id)) { missSeen.add(it.id); missCnt[k] = (missCnt[k] || 0) + 1; }
+      if (okK && !origSeen.has(it.id)) { origSeen.add(it.id); origCnt[o]++; }
+      return okO && okK; };
     const stateOk = done => state === "all" || (state === "done") === done;
     const locTxt = s => I18N.loc(s).replace(/\s*\[\s*Map Link\s*\]\s*;?/g, "");
     const locHtml = s => esc(locTxt(s)).replace(/ (?=\d{1,2}\. \S)/g, "<br>"); // numbered steps ("1. … 2. …", own texts) one per line // wiki "where to get it" text, in Spanish when the site is
@@ -596,6 +606,8 @@ body #legendBox .legend{grid-template-columns:1fr}
     if (reopen) layers.miss.eachLayer(m => { if (m.getLatLng().equals(reopen)) m.openPopup(); });
     { const box = $("#missTypes"); box.hidden = !have; // counts follow the layer, state, search and spoiler fog
       for (const c of box.querySelectorAll("[data-mk]")) { const k = c.dataset.mk, n = k === "*" ? missSeen.size : missCnt[k] || 0, sp = c.querySelector("span"); if (sp) sp.textContent = vis.miss ? n : ""; c.hidden = k !== "*" && k !== "-" && vis.miss && !n && !(missKinds && missKinds.has(k)); } }
+    { const box = $("#missOrig"); box.hidden = !have || !vis.miss;
+      for (const c of box.querySelectorAll("[data-mo]")) { const k = c.dataset.mo, sp = c.querySelector("span"); if (sp) sp.textContent = k === "*" ? origSeen.size : origCnt[k]; } }
     // DLC blessings: one pin per Scadutree Fragment / Revered Spirit Ash source, gold = still there, dim = picked up (progress.bless
     // from the save, or marked by hand). Sources without a placed treasure (enemy drops) sit at an approximate spot and say so.
     // Golden Seeds / Sacred Tears (tl-v249) on the Lands Between the same way (progress.flask).
@@ -705,6 +717,12 @@ body #legendBox .legend{grid-template-columns:1fr}
       missPressed(); render(); saveFilters(); };
     missPressed();
   })();
+  (function buildMissOrig() {
+    const box = $("#missOrig"), pressed = () => { for (const c of box.querySelectorAll("[data-mo]")) c.setAttribute("aria-pressed", c.dataset.mo === (missOrig || "*")); };
+    box.innerHTML = `<span class="muted small" style="align-self:center">${T("Origen")}:</span>` + [["*", "Todos"], ["drop", "Drops"], ["nodrop", "Sin drops"]].map(([k, t]) => `<button class="chip" data-mo="${k}" title="${k === "drop" ? T("Los suelta un enemigo o un jefe") : k === "nodrop" ? T("Cofres, suelo, tiendas, NPC y misiones") : ""}">${T(t)} <span style="opacity:.6"></span></button>`).join("");
+    box.onclick = e => { const b = e.target.closest("[data-mo]"); if (!b) return; missOrig = b.dataset.mo === "*" ? null : b.dataset.mo; pressed(); render(); saveFilters(); };
+    pressed();
+  })();
   document.addEventListener("click", e => { const b = e.target.closest("[data-mark]"); if (!b || !CUR) return; const [k, id] = b.dataset.mark.split("|"); const on = Marks.toggle(Marks.charKey(CUR), k, id); if (Cloud.user()) (on ? Cloud.syncMarks(Marks.charKey(CUR)) : Cloud.removeMark(Marks.charKey(CUR), k, id)); map.closePopup(); render(); });
   for (const b of document.querySelectorAll(".chip[data-l]")) b.onclick = () => { const k = b.dataset.l; vis[k] = !vis[k]; b.setAttribute("aria-pressed", vis[k]); if (k === "user" && vis[k]) openUser(); if (k === "place") $("#placeTypes").hidden = !vis[k]; if (k === "boss") $("#bossSel").hidden = !vis[k]; render(); saveFilters(); };
   $("#questSel").onchange = e => { pickQuest(e.target.value); saveFilters(); };
@@ -726,7 +744,7 @@ body #legendBox .legend{grid-template-columns:1fr}
   // where each control goes in the sheet: the layer chips become switch rows, each followed by its own options
   const MOB = matchMedia("(max-width:700px)"), moves = [[".sels", "#selsHold"], ["#legend", "#legendBox"]];
   for (const r of document.querySelectorAll("#layerList .lrow")) { const k = r.dataset.row, c = document.querySelector(`#chips .chip[data-l="${k}"]`); if (c) moves.push([c, r, true]);
-    const sub = r.querySelector(".lsub"); if (sub) moves.push([sub.dataset.sub, sub]); }
+    for (const sub of r.querySelectorAll(".lsub")) moves.push([sub.dataset.sub, sub]); }
   const toSheet = moves.map(([el]) => typeof el === "string" ? $(el) : el);
   // sheet state follows the real controls (selects, vis), so links that change layer or filters keep it right
   function syncSheet() { const lay = $("#layerSel").value;

@@ -18,6 +18,10 @@ o escribe debajo qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Filtrar objetos por origen: drops** (`tl-v280`, 2026-12-25). Mapa → Filtros → Objetos: debajo de los tipos hay una fila
+  "Origen" con Todos · Drops · Sin drops y sus contadores. Elige Drops (y si quieres un tipo, p. ej. Armas): solo quedan los
+  objetos que suelta un enemigo o un jefe (p. ej. el Sacrificial Axe del Deathbird junto a Castle Morne). **Mira**: que no se
+  cuele algo que no es drop ni falte alguno que sí lo es (se deduce del texto de la wiki), y que se recuerde al recargar.
 - [ ] **Ranking de armas por AR** (`tl-v270`, 2026-12-21, lo pediste). Ficha → Build → «Ranking de armas», al final.
   Todas las armas (menos bastones y sellos) ordenadas por el AR que tendrían con tus atributos actuales, cada una con su
   mejor afinidad; «▸ N afinidades» despliega las demás. Por defecto al nivel de tu arma más mejorada (las somber a su
@@ -676,6 +680,11 @@ Lo que ya probaste (con la fecha y lo que dijiste), para no perderlo de vista.
    in the drawer, the admin "✎ Borradores" button sits above the content. Status: shipped, pending Rob's check.
 42. Map filters remembered across reloads (25 Dec, `tl-v279`): `localStorage` `tl.mapFilters`; links with their own filters win for
    that visit. Status: shipped, pending Rob's check.
+43. Item pins by origin (25 Dec, `tl-v280`, asked by Rob while hunting the Deathbird's drop): an "Origen" row under the item types
+   (`#missOrig`, Todos · Drops · Sin drops) filters item pins by whether an enemy or boss drops them, read from the wiki
+   location text (`DROP_RE` in map.html: Drop / Guaranteed Drop / dropped by / upon defeating; an item also sold or looted
+   elsewhere counts as a drop). Combines with the type row, counts follow it, remembered across reloads. Status: shipped,
+   pending Rob's check.
 
 ## Public beta: legal review and plan (1 Nov 2026)
 
