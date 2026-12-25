@@ -344,7 +344,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   const BOSSES = FB.slice().sort((a, b) => a.name.localeCompare(b.name, I18N.locale()));
   function bossList() {
     const qm = I18N.matcher($("#bossQ").value);
-    $("#bossList").innerHTML = BOSSES.filter(b => bossSeen(b) && qm(b.name, b.region)).map(b => `<a href="#boss=${b.id}">${esc(b.name)} <small>· ${esc(b.region)}</small>${BDONE.has(b.id) ? ' <span class="have">✓</span>' : ""}${ownOf("boss", String(b.id)) ? " ✎" : ""}</a>`).join("") || `<span class="muted">${esc(T("Nada con ese nombre."))}</span>`;
+    $("#bossList").innerHTML = BOSSES.filter(b => bossSeen(b) && qm(b.name, b.region, b.near || "")).map(b => `<a href="#boss=${b.id}">${esc(b.name)} <small>· ${esc(b.region)}${b.near ? " · " + esc(T("cerca de {0}", b.near)) : ""}${b.night ? " · " + esc(T("solo de noche")) : ""}</small>${BDONE.has(b.id) ? ' <span class="have">✓</span>' : ""}${ownOf("boss", String(b.id)) ? " ✎" : ""}</a>`).join("") || `<span class="muted">${esc(T("Nada con ese nombre."))}</span>`;
   }
   if (BOSSES.length) { $("#bossBox").hidden = false; bossList(); $("#bossQ").oninput = bossList; }
   const TYPE = { main: "Jefe principal", field: "Jefe de campo" };

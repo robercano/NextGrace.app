@@ -29,9 +29,11 @@
     // Leyndell burns, so any ashen grace lit means they were all passed). See tools/extract_flags.py.
     function graceDone(g, flag) { return flag(g.id) === true || (g.alt || []).some(f => flag(f) === true); }
 
+    // repeated names (four Deathbirds, two Dancing Lions…): the first in flags.json wins, the extra field bosses go last
+    const bossesByName = () => { const m = new Map(); for (const b of FLAGS.bosses) if (!m.has(b.name)) m.set(b.name, b); return m; };
     function computeGone(c, flag) { // called while the save's event flags are still in memory (they are dropped after the progress is computed)
       const gone = new Map(); if (!UNOBT || !UNOBT.rules) return gone;
-      const bossByName = new Map(FLAGS.bosses.map(b => [b.name, b])), haveNames = new Set(c.all.map(i => i.name));
+      const bossByName = bossesByName(), haveNames = new Set(c.all.map(i => i.name));
       const holds = w => w.boss ? bossDone(bossByName.get(w.boss), flag) : w.owns ? haveNames.has(w.owns) : w.flag ? !!flag(w.flag) : false;
       for (const r of UNOBT.rules) if (holds(r.when || {})) for (const n of r.items) { const id = BY_NAME.get(n); if (id && !haveNames.has(n)) gone.set(id, r.why && (r.why[lang()] || r.why.es) || ""); }
       return gone;
@@ -41,7 +43,7 @@
     // {any|all: [...]}, {boss: name}, {item: name} (owned now). Not owned + condition holds → spent (counts as obtained).
     function computeSpent(c, flag) {
       const spent = new Map(); if (!UNOBT || !Array.isArray(UNOBT.spent)) return spent;
-      const bossByName = new Map(FLAGS.bosses.map(b => [b.name, b])), haveNames = new Set(c.all.map(i => i.name));
+      const bossByName = bossesByName(), haveNames = new Set(c.all.map(i => i.name));
       const holds = w => w == null ? false : typeof w === "number" ? flag(w) === true : Array.isArray(w.any) ? w.any.some(holds) : Array.isArray(w.all) ? w.all.length > 0 && w.all.every(holds)
         : w.boss ? bossDone(bossByName.get(w.boss), flag) : w.item ? haveNames.has(w.item) : false;
       for (const r of UNOBT.spent) if (holds(r.when)) for (const n of r.items) { const id = CAT_BY_NAME.get(n); if (id && !haveNames.has(n)) spent.set(id, r.why && (r.why[lang()] || r.why.es) || ""); }
@@ -79,7 +81,7 @@
             flask: [...new Set(Object.values(FLAGS.flask || {}).flat().map(b => b[0]).filter(f => flag(f) === true))] };
           c.gone = computeGone(c, flag);
           c.spent = computeSpent(c, flag);
-          if (QUESTS && root.Quests) { const bossByName = new Map(FLAGS.bosses.map(b => [b.name, b])), haveNames = new Set(c.all.map(i => i.name));
+          if (QUESTS && root.Quests) { const bossByName = bossesByName(), haveNames = new Set(c.all.map(i => i.name));
             c.quests = root.Quests.evaluate(QUESTS, { flag, boss: n => bossDone(bossByName.get(n), flag), item: n => haveNames.has(n) });
             questGone(c); }
           if (opts.probe && opts.probe.length) c.flagProbe = { set: opts.probe.filter(i => flag(i) === true), unknown: opts.probe.filter(i => flag(i) === null) };

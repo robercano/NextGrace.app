@@ -522,7 +522,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   }
 
   function markBtn(k, id) { const on = CUR && Marks.has(Marks.charKey(CUR), k, id); return `<button class="btn mk" data-mark="${k}|${id}" aria-pressed="${!!on}" title="${T("Marcar a mano")}">${on ? T("✓ marcado") : T("marcar")}</button>`; }
-  function markName(e) { if (e.k === "boss") { const b = FLAGS.bosses.find(x => String(x.id) === e.id); return b ? b.name : e.id; } if (e.k === "grace") { const g = FLAGS.graces.find(x => String(x.id) === e.id); return g ? g.name : e.id; } if (e.k === "item") { const it = DB.items[e.id]; return it ? it.n : e.id; }
+  function markName(e) { if (e.k === "boss") { const b = FLAGS.bosses.find(x => String(x.id) === e.id); return b ? b.label || b.name : e.id; } if (e.k === "grace") { const g = FLAGS.graces.find(x => String(x.id) === e.id); return g ? g.name : e.id; } if (e.k === "item") { const it = DB.items[e.id]; return it ? it.n : e.id; }
     if (e.k === "bless") for (const [id, xs] of Object.entries(Object.assign({}, FLAGS.blessings, FLAGS.flask))) { const b = xs.find(x => String(x[0]) === e.id); if (b) return `${(DB.items[id] || {}).n || id} · ${b[2]}`; } return e.id; }
   document.addEventListener("click", e => { const b = e.target.closest("[data-mark]"); if (b && CUR) { const [k, id] = b.dataset.mark.split("|"); const on = Marks.toggle(Marks.charKey(CUR), k, id); cloudMark(Marks.charKey(CUR), k, id, on); renderProgress(CUR); return; }
     const u = e.target.closest("[data-unmark]"); if (u && CUR) { const [k, id] = u.dataset.unmark.split("|"); Marks.set(Marks.charKey(CUR), k, id, false); cloudMark(Marks.charKey(CUR), k, id, false); renderProgress(CUR); return; }
@@ -585,7 +585,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   // a row's name opens the map on it (popup there links to the wiki): graces and bosses by name, unique items at their
   // game-extracted spot; an item with no spot keeps the direct wiki link
   let PICK_IDS = null;
-  const mapHref = (k, x) => { if (k === "grace" || k === "boss") return "map.html#focus=" + encodeURIComponent(x.name);
+  const mapHref = (k, x) => { if (k === "grace" || k === "boss") return "map.html#focus=" + encodeURIComponent(x.label || x.name);
     if (k !== "item") return null; if (!PICK_IDS) PICK_IDS = new Set(((PICKUPS && PICKUPS.pickups) || []).flatMap(pk => (pk.items || []).map(i => i.id)));
     return PICK_IDS.has(x.id) ? "map.html#item=" + x.id : null; };
   // DLC blessings: every Scadutree Fragment / Revered Spirit Ash source (FLAGS.blessings: [flag, count, nearest grace, how], from
@@ -639,13 +639,13 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     if (PL.view && SETS[PL.view]) {
       const S = SETS[PL.view], qm = I18N.matcher(PL.q);
       const nameOf = x => x.name || (x.e && x.e.n) || "";
-      const rows0 = S.items.filter(x => (PL.state === "all" || (PL.state === "done") === !!S.done(x)) && qm(nameOf(x), S.group(x)));
+      const rows0 = S.items.filter(x => (PL.state === "all" || (PL.state === "done") === !!S.done(x)) && qm(nameOf(x), S.group(x), x.near || ""));
       const hide = S.seen && !PL.reveal.has(PL.view) ? x => !S.done(x) && !S.seen(x) : null, rows = hide ? rows0.filter(x => !hide(x)) : rows0, nHidden = rows0.length - rows.length;
       const groups = new Map(); for (const x of rows) { const g = S.group(x); (groups.get(g) || groups.set(g, []).get(g)).push(x); }
       const row = x => { if (S.k === "bless") return blessRow(S, x);
         const done = !!S.done(x), nm = nameOf(x), fromSave = S.k === "boss" ? bd.has(x.id) : S.k === "grace" ? gv.has(x.id) : picked.has(x.id) || have.has(x.id);
         const it = S.k === "item" ? { id: x.id, name: x.e.n, kind: x.e.k } : { name: nm, kind: S.k };
-        return `<div class="row${done ? " done" : ""}"><div class="n">${S.k === "item" ? ic(it) : ""}${mapHref(S.k, x) ? `<a class="wl" href="${mapHref(S.k, x)}" title="${T("Ver en el mapa")}">${esc(nm)}</a>` : link(it, esc(nm))}${x.rem ? `<span class="tag">${T("remembranza")}</span>` : ""}</div><div class="q">${done ? (fromSave ? "✓" : T("✓ a mano")) : markBtn(S.k, x.id)}</div>${S.k === "item" && x.e.loc ? `<div class="m">${esc(I18N.loc(x.e.loc))}${x.e.locd ? ` <span class="help">${T("(borrador generado por IA, sin verificar)")}</span>` : ""}</div>` : ""}</div>`; };
+        return `<div class="row${done ? " done" : ""}"><div class="n">${S.k === "item" ? ic(it) : ""}${mapHref(S.k, x) ? `<a class="wl" href="${mapHref(S.k, x)}" title="${T("Ver en el mapa")}">${esc(nm)}</a>` : link(it, esc(nm))}${x.rem ? `<span class="tag">${T("remembranza")}</span>` : ""}${x.night ? `<span class="tag">${T("solo de noche")}</span>` : ""}${x.near ? ` <small class="muted">· ${T("cerca de {0}", esc(x.near))}</small>` : ""}</div><div class="q">${done ? (fromSave ? "✓" : T("✓ a mano")) : markBtn(S.k, x.id)}</div>${S.k === "item" && x.e.loc ? `<div class="m">${esc(I18N.loc(x.e.loc))}${x.e.locd ? ` <span class="help">${T("(borrador generado por IA, sin verificar)")}</span>` : ""}</div>` : ""}</div>`; };
       const seg = (v, l) => `<button class="cat" data-pls="${v}" aria-pressed="${PL.state === v}">${l}</button>`;
       panel = `<div class="pane frame plist"><div class="plh"><h3>${S.title} <span class="muted">${rows.length}</span></h3><a class="btn" href="map.html#${S.map}&s=${PL.state}${PL.q ? "&q=" + encodeURIComponent(PL.q) : ""}">${T("Ver en el mapa")}</a></div>
         ${S.help ? `<p class="help">${S.help}</p>` : ""}
@@ -740,7 +740,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     if (CUR !== c || !document.getElementById("diary")) return;
     if (H.length < 2) { $("#diary").innerHTML = H.length === 1 ? `<p class="help">${T("Diario: primera sesión registrada ({0}). A partir de la próxima partida que abras verás aquí qué ha cambiado.", esc(new Date(H[0].at.replace(" ", "T") + "Z").toLocaleDateString(I18N.locale(), { dateStyle: "medium" })))}</p>` : ""; return; }
     const prev = H[H.length - 2], now = H[H.length - 1];
-    const bossName = id => (FLAGS.bosses.find(b => b.id === id) || {}).name;
+    const bossName = id => (b => b && (b.label || b.name))(FLAGS.bosses.find(b => b.id === id));
     const newBosses = now.bosses.filter(id => !prev.bosses.includes(id)).map(bossName).filter(Boolean);
     const newGraces = now.graces.filter(id => !prev.graces.includes(id)).length;
     const pw = new Map(prev.weapons || []); const ups = (now.weapons || []).filter(([n, l]) => (pw.get(n) || 0) < l).map(([n, l]) => `${n} +${pw.get(n) || 0}→+${l}`);
@@ -931,7 +931,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
       for (const p of P.places) target.set(p.name, { focus: p.name });
       for (const [id, idxs] of Object.entries(P.items || {})) { const e = DB.items[id], pl = P.places[idxs[0]]; if (e && pl && !target.has(e.n)) target.set(e.n, { focus: pl.name, q: e.n }); }
     } catch (e) {}
-    for (const b of FLAGS.bosses) if (!target.has(b.name)) target.set(b.name, { focus: b.name });
+    for (const b of FLAGS.bosses) for (const n of [b.label, b.name]) if (n && !target.has(n)) target.set(n, { focus: n });
     for (const g of FLAGS.graces) if (!target.has(g.name)) target.set(g.name, { focus: g.name });
     // Short boss names as the report writes them ("Godrick", "Rennala", "Radahn"): the part before a comma / " the " / " of ",
     // plus a few last-word names. First boss in game order wins when two share a short name (Radahn, Astel, Loretta…).

@@ -2,7 +2,7 @@
 // Accounts come from tests/seed.sql: test-admin (moderator), test-user (advisor approved), test-nobody.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createHash, randomBytes } from "node:crypto";
 import vm from "node:vm";
 
@@ -355,6 +355,26 @@ test("pipeline: a key item handed to an NPC counts as obtained (Alexander's Inna
   assert.ok(P.computeSpent({ all: [] }, id => id === 1037469306).has(0x40000000 + 8856), "Giant's Prayerbook given to Miriel");
   const kept = JSON.parse(JSON.stringify(P.slim({ enriched: { inventory: [], keyItems: [], storage: [], storageKeys: [], equipped: {} }, spent: new Map([[INNARDS, "x"]]) })));
   P.restore(kept); assert.equal(kept.spent.get(INNARDS), "x");
+});
+
+test("data: field bosses that share a name are all there, each with its own label, and no flag is listed twice", () => {
+  const { bosses: B, bst } = JSON.parse(readFileSync("data/flags.json", "utf8")), X = JSON.parse(readFileSync("data/overrides/extra_bosses.json", "utf8"));
+  assert.equal(new Set(B.map(b => b.id)).size, B.length, "repeated flag");
+  const by = new Map(B.map(b => [b.id, b]));
+  for (const x of X.bosses) { assert.ok(by.has(x.id), "run tools/add_bosses.py: " + x.name); assert.ok(bst[Math.floor(x.id / 1000)] !== undefined, "flag not in the save's table: " + x.id); }
+  for (const id of X.night) assert.equal(by.get(id).night, true);
+  const labels = B.map(b => b.label || b.name); assert.equal(new Set(labels).size, labels.length, "repeated label");
+  assert.equal(B.filter(b => b.name === "Deathbird").length, 4);
+});
+
+test("data: a repeated boss name resolves by its label in routes", async () => {
+  const { stopIndex, resolveStop } = await import("../functions/_routes.js");
+  const pos = { bosses: [{ flag: 1042380800, x: 1, y: 1, layer: "Layer_TLB" }, { flag: 1044530800, x: 2, y: 2, layer: "Layer_TLB" }] };
+  const env = { ASSETS: { fetch: async r => { const p = new URL(r.url).pathname.slice(1); return existsSync(p) ? new Response(readFileSync(p)) : new Response("", { status: 404 }); } },
+    ICONS: { get: async k => k === "gamedata/bosses_pos.json" ? { json: async () => pos } : null } };
+  const idx = await stopIndex({ env });
+  assert.equal(resolveStop(idx, "Deathbird (Capital Outskirts)").pos.x, 2);
+  assert.equal(resolveStop(idx, "Deathbird").name, "Deathbird");
 });
 
 test("data: boss_places.json names real bosses, regions and places", () => {

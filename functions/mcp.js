@@ -119,7 +119,7 @@ const hours = s => Math.round((s || 0) / 360) / 10;
 async function placeFilter(context, u, ck) {
   const r = ck ? await charRow(context, u, ck) : await context.env.DB.prepare("SELECT summary FROM characters WHERE owner = ? ORDER BY updated_at DESC LIMIT 1").bind(u.steamid).first();
   const S = r ? r.S || JSON.parse(r.summary || "{}") : {}, F = await asset(context, "/data/flags.json"), fog = await loadFog(context.env, S, F);
-  const lc = s => String(s || "").toLowerCase(), gr = new Map(F.graces.map(g => [lc(g.name), g])), bo = new Map(F.bosses.map(b => [lc(b.name), b]));
+  const lc = s => String(s || "").toLowerCase(), gr = new Map(F.graces.map(g => [lc(g.name), g])), bo = new Map(F.bosses.slice().reverse().flatMap(b => [[lc(b.name), b], [lc(b.label || b.name), b]]));
   return v => { const k = lc(v.name);
     if (v.kind === "grace" && gr.has(k)) return fog.grace(gr.get(k));
     if (v.kind === "boss" && bo.has(k)) return fog.boss(bo.get(k));
@@ -145,7 +145,7 @@ const tools = {
   async pending_bosses(context, u, a) {
     const row = await charRow(context, u, a.char_key); const F = await asset(context, "/data/flags.json"); const done = new Set((row.S.progress || {}).bosses || []);
     const fog = u.nospoil ? await loadFog(context.env, row.S, F) : null; let nHid = 0;
-    const by = {}; for (const b of F.bosses) { if (done.has(b.id) || !regionOk(b.region, a.region)) continue; if (fog && !fog.boss(b)) { nHid++; continue; } (by[b.region] = by[b.region] || []).push(`${b.name}${b.type === "main" ? " [main]" : ""}${b.rem ? " [remembrance]" : ""}`); }
+    const by = {}; for (const b of F.bosses) { if (done.has(b.id) || !regionOk(b.region, a.region)) continue; if (fog && !fog.boss(b)) { nHid++; continue; } (by[b.region] = by[b.region] || []).push(`${b.label || b.name}${b.near ? ` (near ${b.near})` : ""}${b.night ? " [only at night]" : ""}${b.type === "main" ? " [main]" : ""}${b.rem ? " [remembrance]" : ""}`); }
     const keys = Object.keys(by); if (!keys.length) return "No pending bosses" + (a.region ? ` in "${a.region}"` : "") + (fog ? " in the areas discovered so far" : "") + "." + hidden(nHid);
     return keys.map(r => `${r} (${by[r].length}):\n  ${by[r].join("\n  ")}`).join("\n") + hidden(nHid);
   },
