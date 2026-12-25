@@ -629,7 +629,10 @@ Lo que ya probaste (con la fecha y lo que dijiste), para no perderlo de vista.
    No own-words step texts yet (rows say "Retoño dorado · cerca de <grace>"). Summaries read before this show "?" until the
    save is read again. 25 Dec (`tl-v276`, Rob asked about the "Ruin-Strewn Precipice" tear): Sacred Tear lot 39200170 (flag
    39207170) is the only m39_20 lot no map treasure uses and the game has 12 tears (one per church), so it is left out as
-   unused. Status: shipped, pending Rob's check.
+   unused. `tl-v277` (Rob: the Golden Seed near Minor Erdtree Church drops from a "wyrm" in the camp): the five unplaced seeds are
+   map lots awarded on an enemy's death (event 90005300 in their map's events = the Lesser Ulcerated Tree Spirits), now
+   `how: drop` ("Lo suelta un enemigo") instead of "Retoño dorado"; the Capital Outskirts one has its own steps (from the
+   Outer Wall Phantom Tree grace south to the unmarked camp). Status: shipped, pending Rob's check.
 32. **Map on mobile without clutter** (`tl-v258`, 21 Dec, Rob picked options 1+3 of the coordinator's proposal). At ≤700 px the
    top bar keeps only search, «Filtros (n)» (n = layers on) and 📍; region, state, boss type, layer chips, place and item types,
    the quest selector and the legend move (the same nodes, handlers kept) into a bottom sheet; «+ Añadir» becomes a floating

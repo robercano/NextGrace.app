@@ -69,6 +69,11 @@ def main():
     common = open(A("gamesrc", "events", "common.json"), encoding="utf-8").read()
     # boss reward table in common.json: [boss flag, reward lot, 0, award flag]; the lot's next rows (lot+1…) share the award flag
     award = {int(m.group(3)): int(m.group(1)) for m in re.finditer(r"\[(\d+),(\d+),0,(\d+)\]", common)}
+    # map lots awarded when a placed enemy dies (event 90005300 [enemy, enemy, lot, …] in any map's events): enemy drops
+    # (the Lesser Ulcerated Tree Spirits' Golden Seeds, a "wyrm" to Rob)
+    elot = set()
+    for fn in os.listdir(A("gamesrc", "events")):
+        if fn.endswith(".json"): elot.update(int(m.group(1)) for m in re.finditer(r"90005300,\[\d+,\d+,(\d+)", open(A("gamesrc", "events", fn), encoding="utf-8").read()))
 
     # tile fit: m61 flags 20XXYY…… / m60 flags 10XXYY…… → pixel ≈ ax·XX + bx, ay·YY + by (least squares over the placed
     # treasures of that open world)
@@ -126,7 +131,7 @@ def main():
                     e.update(how="boss", boss=b["name"], x=b["x"], y=b["y"], layer=b["layer"], approx=False)
                 else:
                     xy = approx(flag)
-                    e.update(how="drop" if kind == "enemy" else "ground", layer=LAYER[iid], approx=True)
+                    e.update(how="drop" if kind == "enemy" or int(lot) in elot else "ground", layer=LAYER[iid], approx=True)
                     if xy: e.update(x=xy[0], y=xy[1], layer=xy[2])
                 if flag in HAND:
                     g = next(g for g in allg if g["name"] == HAND[flag][0]); e.update(x=round(g["x"] + HAND[flag][1], 1), y=round(g["y"] + HAND[flag][2], 1))
@@ -137,7 +142,7 @@ def main():
                 out.append(e)
     # Golden Seeds always sit in a glowing golden sapling (the MSB marks it like a chest); a Sacred Tear lies on the ground
     for e in out:
-        if GROUP[e["item"] - GOODS] == "flask" and e["how"] in ("chest", "ground"): e["how"] = "sapling" if e["item"] == GOODS + 10010 else "ground"
+        if GROUP[e["item"] - GOODS] == "flask" and e["how"] in ("chest", "ground") and not e.get("approx"): e["how"] = "sapling" if e["item"] == GOODS + 10010 else "ground"
     out.sort(key=lambda e: (e["item"], e.get("y", 0), e.get("x", 0)))
     for iid, want in EXPECTED.items():
         got = sum(e["n"] for e in out if e["item"] == GOODS + iid)
