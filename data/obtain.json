@@ -25,10 +25,19 @@
   },
   "536873012": {
    "n": "Arrow's Reach Talisman",
-   "en": "Stormgate, Limgrave: chest on the bridge above the gate, right next to the Gatefront grace. Reach it through the tower on the southwest side.",
-   "es": "Stormgate, Limgrave: cofre en el puente sobre la puerta, junto a la gracia Gatefront. Se llega por la torre del lado suroeste.",
+   "en": [
+    "Limgrave: travel to the Gatefront grace.",
+    "The chest is right next to it, to the west, on the bridge over the Stormgate.",
+    "Get up through the tower on the southwest side of the gate."
+   ],
+   "es": [
+    "Limgrave: viaja a la gracia Gatefront.",
+    "El cofre está justo al lado, al oeste, en el puente sobre la Stormgate.",
+    "Sube por la torre del lado suroeste de la puerta."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536878982": {
    "n": "Arrow's Soaring Sting Talisman",
@@ -39,10 +48,17 @@
   },
   "536873062": {
    "n": "Arrow's Sting Talisman",
-   "en": "Caelid: chest on top of the wooden siege tower beside the Impassable Greatbridge grace.",
-   "es": "Caelid: cofre en lo alto de la torre de asedio de madera junto a la gracia Impassable Greatbridge.",
+   "en": [
+    "Caelid: travel to the Impassable Greatbridge grace.",
+    "The chest is right next to it, on top of the wooden siege tower."
+   ],
+   "es": [
+    "Caelid: viaja a la gracia Impassable Greatbridge.",
+    "El cofre está justo al lado, encima de la torre de asedio de madera."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536871942": {
    "n": "Arsenal Charm",
@@ -88,17 +104,31 @@
   },
   "536879142": {
    "n": "Blade of Mercy",
-   "en": "Scorched Ruins, Gravesite Plain: chest at the top of the ruins, by the Scorched Ruins grace.",
-   "es": "Scorched Ruins, Gravesite Plain: cofre en lo alto de las ruinas, junto a la gracia Scorched Ruins.",
+   "en": [
+    "Gravesite Plain: travel to the Scorched Ruins grace.",
+    "The chest is right next to it, at the top of the ruins, to the southeast."
+   ],
+   "es": [
+    "Gravesite Plain: viaja a la gracia Scorched Ruins.",
+    "El cofre está justo al lado, en lo alto de las ruinas, al sureste."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536878912": {
    "n": "Blessed Blue Dew Talisman",
-   "en": "Church of Benediction, Gravesite Plain: in front of the statue of Marika.",
-   "es": "Church of Benediction, Gravesite Plain: delante de la estatua de Marika.",
+   "en": [
+    "Gravesite Plain: travel to the Gravesite Plain grace.",
+    "Head southwest to the Church of Benediction: the talisman lies in front of the statue of Marika."
+   ],
+   "es": [
+    "Gravesite Plain: viaja a la gracia Gravesite Plain.",
+    "Ve al suroeste hasta la Church of Benediction: el talismán está delante de la estatua de Marika."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536875932": {
    "n": "Blessed Dew Talisman",
@@ -172,17 +202,33 @@
   },
   "536871923": {
    "n": "Cerulean Amber Medallion +1",
-   "en": "Castle Sol: corpse hanging on a wooden platform on the castle's south wall, close to the Castle Sol Main Gate grace.",
-   "es": "Castle Sol: cadáver colgado en una plataforma de madera del muro sur, cerca de la gracia Castle Sol Main Gate.",
+   "en": [
+    "Mountaintops of the Giants, Castle Sol: travel to the Castle Sol Main Gate grace.",
+    "The talisman is just east of the grace, on a corpse hanging over a wooden platform on the castle's south wall."
+   ],
+   "es": [
+    "Mountaintops of the Giants, Castle Sol: viaja a la gracia Castle Sol Main Gate.",
+    "El talismán está justo al este de la gracia, en un cadáver colgado sobre una plataforma de madera de la muralla sur del castillo."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536871924": {
    "n": "Cerulean Amber Medallion +2",
-   "en": "Lunar Estate Ruins, south Liurnia (reached from below, after the Grand Cloister): chest in a cellar hidden under an illusory floor, behind an imp statue (1 Stonesword Key).",
-   "es": "Lunar Estate Ruins, sur de Liurnia (se llega desde abajo, tras el Grand Cloister): cofre en un sótano oculto bajo un suelo ilusorio, tras una estatua de diablillo (1 Stonesword Key).",
+   "en": [
+    "Liurnia, Lunar Estate Ruins: the cellar is reached from below, after the Grand Cloister (Lake of Rot / Ainsel River); the nearest grace above ground is Cathedral of Manus Celes.",
+    "The chest is a short way south of that grace, in a cellar hidden under an illusory floor.",
+    "An imp statue seals it: open it with 1 Stonesword Key."
+   ],
+   "es": [
+    "Liurnia, Lunar Estate Ruins: al sótano se llega desde abajo, después del Grand Cloister (Lake of Rot / Ainsel River); la gracia más cercana en la superficie es Cathedral of Manus Celes.",
+    "El cofre está a poca distancia al sur de esa gracia, en un sótano oculto bajo un suelo ilusorio.",
+    "Lo sella una estatua de diablillo: ábrelo con 1 Stonesword Key."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536877922": {
    "n": "Cerulean Amber Medallion +3",
@@ -382,10 +428,19 @@
   },
   "536874912": {
    "n": "Dragoncrest Shield Talisman",
-   "en": "Bestial Sanctum, Dragonbarrow: from the sanctum's door go round its southwest side and drop down root, branch and dome onto ring ledges on the cliff; corpse on the first.",
-   "es": "Bestial Sanctum, Dragonbarrow: desde la puerta rodea el santuario por el suroeste y baja por raíz, rama y cúpula a unos anillos del acantilado; cadáver en el primero.",
+   "en": [
+    "Caelid, Dragonbarrow: travel to the Bestial Sanctum grace.",
+    "From the sanctum's door go round its southwest side and drop down root, branch and dome onto the ledges on the cliff, a short way northwest of the grace.",
+    "The corpse is on the first ledge."
+   ],
+   "es": [
+    "Caelid, Dragonbarrow: viaja a la gracia Bestial Sanctum.",
+    "Desde la puerta del santuario rodea su lado suroeste y baja por raíz, rama y cúpula hasta las cornisas del acantilado, un poco al noroeste de la gracia.",
+    "El cadáver está en la primera cornisa."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536874913": {
    "n": "Dragoncrest Shield Talisman +1",
@@ -473,10 +528,19 @@
   },
   "536872932": {
    "n": "Fire Scorpion Charm",
-   "en": "Fort Laiedd, west Mt. Gelmir: on the wooden catwalk hanging off a rampart at the top of the fort.",
-   "es": "Fort Laiedd, oeste del Mt. Gelmir: en la pasarela de madera que cuelga de una muralla en lo alto del fuerte.",
+   "en": [
+    "Mt. Gelmir: travel to the Seethewater Terminus grace.",
+    "Head well west to Fort Laiedd and climb to the top of the fort.",
+    "The chest is on the wooden catwalk that hangs off a rampart."
+   ],
+   "es": [
+    "Mt. Gelmir: viaja a la gracia Seethewater Terminus.",
+    "Ve bastante al oeste hasta Fort Laiedd y sube a lo alto del fuerte.",
+    "El cofre está en la pasarela de madera que cuelga de una muralla."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536874932": {
    "n": "Flamedrake Talisman",
@@ -501,10 +565,17 @@
   },
   "536878012": {
    "n": "Flamedrake Talisman +3",
-   "en": "Fort of Reprimand: inside, down the stairs in the back right, left door, then over the cages beside two soldiers to the chest. Grace right next to it: Behind the Fort of Reprimand.",
-   "es": "Fort of Reprimand: dentro, baja las escaleras del fondo a la derecha, puerta izquierda y por encima de las jaulas junto a dos soldados hasta el cofre. Gracia al lado: Behind the Fort of Reprimand.",
+   "en": [
+    "Scadu Altus: travel to the Behind the Fort of Reprimand grace: the chest is right next to it.",
+    "Inside the fort, go down the stairs at the back right, take the left door and cross over the cages beside two soldiers to the chest."
+   ],
+   "es": [
+    "Scadu Altus: viaja a la gracia Behind the Fort of Reprimand: el cofre está justo al lado.",
+    "Dentro del fuerte, baja las escaleras del fondo a la derecha, cruza la puerta de la izquierda y pasa por encima de las jaulas junto a dos soldados hasta el cofre."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536873962": {
    "n": "Flock's Canvas Talisman",
@@ -583,10 +654,17 @@
   },
   "536875012": {
    "n": "Greatshield Talisman",
-   "en": "Altus Plateau: chest in a black carriage east of the Erdtree-Gazing Hill grace, roughly north of the Grand Lift of Dectus.",
-   "es": "Altus Plateau: cofre en un carruaje negro al este de la gracia Erdtree-Gazing Hill, más o menos al norte del Grand Lift of Dectus.",
+   "en": [
+    "Altus Plateau: travel to the Erdtree-Gazing Hill grace.",
+    "Head southeast: the chest is in a black carriage, roughly north of the Grand Lift of Dectus."
+   ],
+   "es": [
+    "Altus Plateau: viaja a la gracia Erdtree-Gazing Hill.",
+    "Ve al sureste: el cofre está en un carruaje negro, más o menos al norte del Grand Lift of Dectus."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536872062": {
    "n": "Green Turtle Talisman",
@@ -704,10 +782,17 @@
   },
   "536873052": {
    "n": "Lance Talisman",
-   "en": "Stormhill: the far northeastern tip, just west of the Divine Tower of Limgrave.",
-   "es": "Stormhill: la punta del extremo noreste, justo al oeste de la Divine Tower of Limgrave.",
+   "en": [
+    "Limgrave, Stormhill: travel to the Saintsbridge grace.",
+    "Head well north, to the far northeastern tip of Stormhill, just west of the Divine Tower of Limgrave: the talisman lies on the ground there."
+   ],
+   "es": [
+    "Limgrave, Stormhill: viaja a la gracia Saintsbridge.",
+    "Ve bastante al norte, a la punta noreste de Stormhill, justo al oeste de la Divine Tower of Limgrave: el talismán está en el suelo allí."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536872922": {
    "n": "Lightning Scorpion Charm",
@@ -795,10 +880,17 @@
   },
   "536878932": {
    "n": "Outer God Heirloom",
-   "en": "Prospect Town, Gravesite Plain: chest inside a small building.",
-   "es": "Prospect Town, Gravesite Plain: cofre dentro de una casita.",
+   "en": [
+    "Gravesite Plain: travel to the Cliffroad Terminus grace.",
+    "Head well south into Prospect Town: the chest is inside a small building."
+   ],
+   "es": [
+    "Gravesite Plain: viaja a la gracia Cliffroad Terminus.",
+    "Ve bastante al sur hasta Prospect Town: el cofre está dentro de un edificio pequeño."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536879002": {
    "n": "Pearl Shield Talisman",
@@ -816,10 +908,19 @@
   },
   "536874963": {
    "n": "Pearldrake Talisman +1",
-   "en": "Wyndham Ruins, Mt. Gelmir: chest in the cellar behind a fog wall (1 Stonesword Key).",
-   "es": "Wyndham Ruins, Mt. Gelmir: cofre en el sótano tras un muro de niebla (1 Stonesword Key).",
+   "en": [
+    "Mt. Gelmir: travel to the Seethewater River grace.",
+    "Go a short way east to the Wyndham Ruins and down into the cellar.",
+    "Open the fog wall with 1 Stonesword Key: the chest is behind it."
+   ],
+   "es": [
+    "Mt. Gelmir: viaja a la gracia Seethewater River.",
+    "Ve un poco al este hasta Wyndham Ruins y baja al sótano.",
+    "Abre el muro de niebla con 1 Stonesword Key: el cofre está detrás."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536874964": {
    "n": "Pearldrake Talisman +2",
@@ -850,17 +951,33 @@
   },
   "536873132": {
    "n": "Perfumer's Talisman",
-   "en": "Perfumer's Ruins, southwest Mt. Gelmir: chest in the cellar.",
-   "es": "Perfumer's Ruins, suroeste del Mt. Gelmir: cofre en el sótano.",
+   "en": [
+    "Altus Plateau / Mt. Gelmir: travel to the Craftsman's Shack grace.",
+    "Head well west to the Perfumer's Ruins and go down into the cellar: the chest is there."
+   ],
+   "es": [
+    "Altus Plateau / Mt. Gelmir: viaja a la gracia Craftsman's Shack.",
+    "Ve bastante al oeste hasta Perfumer's Ruins y baja al sótano: allí está el cofre."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536873992": {
    "n": "Primal Glintstone Blade",
-   "en": "Stargazer's Ruins, Mountaintops of the Giants: chest in the sealed cellar; summon Jellyfish Ashes near the talking jellyfish to lift the seal.",
-   "es": "Stargazer's Ruins, Mountaintops of the Giants: cofre en el sótano sellado; invoca las Jellyfish Ashes junto a la medusa que habla para romper el sello.",
+   "en": [
+    "Mountaintops of the Giants: travel to the Ancient Snow Valley Ruins grace.",
+    "Go a short way north to the Stargazers' Ruins.",
+    "Summon the Spirit Jellyfish ashes next to the talking jellyfish to lift the seal on the cellar: the chest is inside."
+   ],
+   "es": [
+    "Mountaintops of the Giants: viaja a la gracia Ancient Snow Valley Ruins.",
+    "Ve un poco al norte hasta Stargazers' Ruins.",
+    "Invoca las cenizas de Spirit Jellyfish junto a la medusa que habla para quitar el sello del sótano: el cofre está dentro."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536872103": {
    "n": "Prince of Death's Cyst",
@@ -899,10 +1016,19 @@
   },
   "536871963": {
    "n": "Radagon's Soreseal",
-   "en": "Fort Faroth, Dragonbarrow: climb the ladder at the entrance, drop onto the roof, go down the hole past the gallows to the rat-filled barn and jump to the second walkway.",
-   "es": "Fort Faroth, Dragonbarrow: sube la escalera de la entrada, baja al tejado, entra por el agujero pasada la horca al granero de las ratas y salta a la segunda pasarela.",
+   "en": [
+    "Caelid, Dragonbarrow: travel to the Fort Faroth grace (on the fort's roof).",
+    "The talisman is just southeast of the grace, inside the fort: drop through the hole past the gallows into the barn with rats.",
+    "Jump across to the second walkway: it lies on the ground there."
+   ],
+   "es": [
+    "Caelid, Dragonbarrow: viaja a la gracia Fort Faroth (en el tejado del fuerte).",
+    "El talismán está justo al sureste de la gracia, dentro del fuerte: baja por el agujero pasada la horca hasta el granero de las ratas.",
+    "Salta a la segunda pasarela: está en el suelo allí."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536872952": {
    "n": "Red-Feathered Branchsword",
@@ -946,10 +1072,19 @@
   },
   "536872962": {
    "n": "Ritual Sword Talisman",
-   "en": "Lux Ruins, Altus Plateau: chest in the cellar, guarded by Demi-Human Queen Gilika.",
-   "es": "Lux Ruins, Altus Plateau: cofre en el sótano, vigilado por Demi-Human Queen Gilika.",
+   "en": [
+    "Altus Plateau: travel to the Erdtree-Gazing Hill grace.",
+    "Go a short way south to the Lux Ruins and down into the cellar.",
+    "Defeat Demi-Human Queen Gilika there: the chest is in the cellar."
+   ],
+   "es": [
+    "Altus Plateau: viaja a la gracia Erdtree-Gazing Hill.",
+    "Ve un poco al sur hasta Lux Ruins y baja al sótano.",
+    "Derrota allí a Demi-Human Queen Gilika: el cofre está en el sótano."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536873102": {
    "n": "Roar Medallion",
@@ -981,10 +1116,19 @@
   },
   "536876962": {
    "n": "Shabriri's Woe",
-   "en": "Starting keepsake option, or on a corpse on the steps of a building in the Frenzied Flame Village, NE Liurnia.",
-   "es": "Se puede elegir como recuerdo al crear el personaje, o en un cadáver en los escalones de una casa del Frenzied Flame Village, NE de Liurnia.",
+   "en": [
+    "Liurnia: travel to the Frenzied Flame Village Outskirts grace.",
+    "Head west into the Frenzied Flame Village: the corpse lies on the steps of a building.",
+    "You can also pick it as a Keepsake when you create a character."
+   ],
+   "es": [
+    "Liurnia: viaja a la gracia Frenzied Flame Village Outskirts.",
+    "Ve al oeste hasta Frenzied Flame Village: el cadáver está en los escalones de un edificio.",
+    "También puedes elegirlo como recuerdo al crear el personaje."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536872143": {
    "n": "Shard of Alexander",
@@ -1002,10 +1146,19 @@
   },
   "536878942": {
    "n": "Shattered Stone Talisman",
-   "en": "Near Moorth Ruins: through the big stone arch to the southeast, into a ruined house and out onto its small roof; corpse just round the corner on the left.",
-   "es": "Cerca de Moorth Ruins: cruza el gran arco de piedra al sureste, entra en una casa en ruinas y sal a su tejadillo; cadáver a la vuelta de la esquina, a la izquierda.",
+   "en": [
+    "Scadu Altus: travel to the Bonny Village grace.",
+    "Head northwest towards the Moorth Ruins and go through the big stone arch.",
+    "Enter a ruined house and climb out onto its small roof: the corpse is just round the corner on the left."
+   ],
+   "es": [
+    "Scadu Altus: viaja a la gracia Bonny Village.",
+    "Ve al noroeste hacia Moorth Ruins y cruza el gran arco de piedra.",
+    "Entra en una casa en ruinas y sal a su tejadillo: el cadáver está justo al doblar la esquina a la izquierda."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536872012": {
    "n": "Silver Scarab",
@@ -1037,10 +1190,19 @@
   },
   "536874923": {
    "n": "Spelldrake Talisman +1",
-   "en": "Sellia, Town of Sorcery: chest in a sealed alcove in the northwest of town; light the brazier in the southwest tower to break the seal.",
-   "es": "Sellia, Town of Sorcery: cofre en un hueco sellado al noroeste del pueblo; enciende el brasero de la torre suroeste para romper el sello.",
+   "en": [
+    "Caelid, Sellia, Town of Sorcery: travel to the Sellia Under-Stair grace.",
+    "Light the brazier in the southwest tower to break the seal.",
+    "The chest is in the sealed alcove right next to the grace, to the northeast."
+   ],
+   "es": [
+    "Caelid, Sellia, Town of Sorcery: viaja a la gracia Sellia Under-Stair.",
+    "Enciende el brasero de la torre suroeste para romper el sello.",
+    "El cofre está en el hueco sellado justo al lado de la gracia, al noreste."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536874924": {
    "n": "Spelldrake Talisman +2",
@@ -1065,17 +1227,33 @@
   },
   "536872072": {
    "n": "Stalwart Horn Charm",
-   "en": "East Liurnia: north of the Mausoleum Compound grace, circle a tall rock to a hole through it, drop off the ledge and go left; corpse hanging over the cliff.",
-   "es": "Este de Liurnia: al norte de la gracia Mausoleum Compound, rodea una roca alta hasta un agujero que la atraviesa, baja de la repisa y ve a la izquierda; cadáver colgando del acantilado.",
+   "en": [
+    "East Liurnia: travel to the Mausoleum Compound grace.",
+    "The game puts the corpse a short way southwest of the grace, hanging over the cliff edge (older guides describe a route north of the grace round a tall rock with a hole through it)."
+   ],
+   "es": [
+    "Este de Liurnia: viaja a la gracia Mausoleum Compound.",
+    "El juego sitúa el cadáver a poca distancia al suroeste de la gracia, colgado sobre el borde del acantilado (guías antiguas describen una ruta al norte de la gracia rodeando una roca alta con un agujero)."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536872073": {
    "n": "Stalwart Horn Charm +1",
-   "en": "Consecrated Snowfield: corpse over a log between two big dead trees east of Yelough Anix Ruins, with two Ancestral Followers.",
-   "es": "Consecrated Snowfield: cadáver sobre un tronco entre dos grandes árboles muertos al este de Yelough Anix Ruins, con dos Ancestral Followers.",
+   "en": [
+    "Consecrated Snowfield: travel to the Consecrated Snowfield grace.",
+    "Head well northwest, to the east side of the Yelough Anix Ruins.",
+    "The corpse lies over a log between two big dead trees, guarded by two Ancestral Followers."
+   ],
+   "es": [
+    "Consecrated Snowfield: viaja a la gracia Consecrated Snowfield.",
+    "Ve bastante al noroeste, al lado este de Yelough Anix Ruins.",
+    "El cadáver está sobre un tronco entre dos grandes árboles secos, con dos Ancestral Followers."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536877952": {
    "n": "Stalwart Horn Charm +2",
@@ -1128,17 +1306,35 @@
   },
   "536873032": {
    "n": "Twinblade Talisman",
-   "en": "Castle Morne: from the Behind The Castle grace go down the cliff to the castle's west corner; climb the ladder of the tower guarded by a Scaly Misbegotten and circle the top to the chest.",
-   "es": "Castle Morne: desde la gracia Behind The Castle baja por el acantilado hasta la esquina oeste del castillo; sube la escalera de la torre vigilada por un Scaly Misbegotten y rodea su parte alta hasta el cofre.",
+   "en": [
+    "Weeping Peninsula, Castle Morne: travel to the Behind The Castle grace.",
+    "Go down the cliff a short way northwest to the castle's west corner.",
+    "Climb the ladder of the tower guarded by a Scaly Misbegotten and go round the top: the chest is there."
+   ],
+   "es": [
+    "Weeping Peninsula, Castle Morne: viaja a la gracia Behind The Castle.",
+    "Baja por el acantilado un poco al noroeste hasta la esquina oeste del castillo.",
+    "Sube por la escalera de la torre que guarda un Scaly Misbegotten y rodea la parte de arriba: allí está el cofre."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536872002": {
    "n": "Two Fingers Heirloom",
-   "en": "Purified Ruins, south Liurnia (NE of Stormveil): chest in the cellar; roll through the planks covering its stairs.",
-   "es": "Purified Ruins, sur de Liurnia (al NE de Stormveil): cofre en el sótano; rueda contra los tablones que tapan la escalera.",
+   "en": [
+    "Liurnia: travel to the Liurnia Highway North grace.",
+    "Head southwest a short way to the Purified Ruins.",
+    "Roll through the planks that cover the cellar stairs: the chest is at the bottom."
+   ],
+   "es": [
+    "Liurnia: viaja a la gracia Liurnia Highway North.",
+    "Ve un poco al suroeste hasta las Purified Ruins.",
+    "Rueda contra las tablas que tapan las escaleras del sótano: el cofre está abajo."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-25",
+   "note": "Rewritten from game data (nearest grace, compass from the pickup position, chest or ground); landmarks kept from our earlier text."
   },
   "536878952": {
    "n": "Two-Handed Sword Talisman",
