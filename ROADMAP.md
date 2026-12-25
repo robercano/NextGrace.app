@@ -377,10 +377,10 @@ Lo que ya probaste (con la fecha y lo que dijiste), para no perderlo de vista.
   primer pintado, sin esperar a que carguen los datos. **Mira**: al abrir el mapa ya no aparece la barra vieja.
 - [x] **Golden Seeds y Sacred Tears en el mapa** ✓ 2026-12-21 (`tl-v249`, 2026-12-20, lo pediste). Vuelve a leer el save (o deja que
   suba el companion). **Mira**: en el mapa, el chip «Mejoras» (antes «Bendiciones») pinta en las Tierras Intermedias un pin
-  por cada Golden Seed (42) y Sacred Tear (13): dorado si sigue ahí, apagado si ya lo cogiste. Comprueba un par que sepas que
+  por cada Golden Seed (42) y Sacred Tear (12): dorado si sigue ahí, apagado si ya lo cogiste. Comprueba un par que sepas que
   cogiste (p. ej. la de la Fourth Church of Marika o la del camino a Stormhill Shack) y que salgan apagados. En Progreso hay
-  dos casillas nuevas, Golden Seeds y Sacred Tears, con la lista por región. Seis salen con «posición aproximada» (semillas
-  de Stormveil, Leyndell ×2, Ainsel/Lake of Rot y Haligtree, y la lágrima de Ruin-Strewn Precipice):
+  dos casillas nuevas, Golden Seeds y Sacred Tears, con la lista por región. Cinco salen con «posición aproximada» (semillas
+  de Stormveil, Leyndell ×2, Ainsel/Lake of Rot y Haligtree):
   si ves alguna lejos de su sitio, márcala en el mapa y la corrijo.
 - [x] **Mapa: objetos que ya no se pueden conseguir** ✓ 2026-12-21 (`tl-v247`, 2026-12-20, Rob vio talismanes perdidos en el mapa sin
   aviso). En los pines de objetos, lo que ya no puedes conseguir sale en gris con borde rojo discontinuo y, en el popup,
@@ -619,7 +619,7 @@ Lo que ya probaste (con la fecha y lo que dijiste), para no perderlo de vista.
    Ronin set and Nagakiba (whether they are lost depends on how Yura died; not decoded), Dolores puppet, Jolán and Anna.
    Status: shipped, pending Rob's check.
 31. Golden Seeds and Sacred Tears on the map (20 Dec 2026, `tl-v249`, asked by Rob). `tools/game/blessings_from_lots.py`
-   now also lists every Golden Seed (42 sources) and Sacred Tear (13) from ItemLotParam_map/_enemy `getItemFlagId`, placed
+   now also lists every Golden Seed (42 sources) and Sacred Tear (12) from ItemLotParam_map/_enemy `getItemFlagId`, placed
    like the DLC blessings (treasure positions, boss rewards, m60 tile fit / legacy-dungeon centroid when unplaced: 6
    `approx`). Roderika's seed (lot 101910, flag 400191, talk script t320…) sits at Stormhill Shack; lot 112200 (flag
    400220) is referenced by nothing and is left out. Same file `gamedata/blessings_pos.json` (assets → R2), new
@@ -627,7 +627,9 @@ Lo que ya probaste (con la fecha y lo que dijiste), para no perderlo de vista.
    seeds/tears on the Lands Between (`#b=seed|tear`, `#bless=<flag>` switches layer); Progress has two more tiles (Golden
    Seeds, Sacred Tears) with the list by region; MCP `missing_items` answers category "golden seed" / "sacred tear".
    No own-words step texts yet (rows say "Retoño dorado · cerca de <grace>"). Summaries read before this show "?" until the
-   save is read again. Status: shipped, pending Rob's check.
+   save is read again. 25 Dec (`tl-v276`, Rob asked about the "Ruin-Strewn Precipice" tear): Sacred Tear lot 39200170 (flag
+   39207170) is the only m39_20 lot no map treasure uses and the game has 12 tears (one per church), so it is left out as
+   unused. Status: shipped, pending Rob's check.
 32. **Map on mobile without clutter** (`tl-v258`, 21 Dec, Rob picked options 1+3 of the coordinator's proposal). At ≤700 px the
    top bar keeps only search, «Filtros (n)» (n = layers on) and 📍; region, state, boss type, layer chips, place and item types,
    the quest selector and the legend move (the same nodes, handlers kept) into a bottom sheet; «+ Añadir» becomes a floating

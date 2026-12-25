@@ -604,7 +604,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
       help: (known ? "" : T("Vuelve a abrir el .sl2 (o deja que el companion lo suba) para saber cuáles has cogido.") + " ")
         + T("Cada fila es un sitio donde hay uno (×2 si da dos); toca el título para verlo en el mapa.")
         + (lvl !== undefined ? " " + T("Bendición actual: {0}/{1}.", lvl, id === FRAG ? 20 : 10) : "")
-        + (id === SEED ? " " + T("Con 30 semillas tienes las 14 cargas; el resto sobra.") : id === TEAR ? " " + T("Con 12 lágrimas el frasco llega a +12; la que sobra no se usa.") : "") + (inv ? " " + T("Tienes {0} sin usar: se aplican en una gracia.", inv) : "") };
+        + (id === SEED ? " " + T("Con 30 semillas tienes las 14 cargas; el resto sobra.") : id === TEAR ? " " + T("Con las 12 lágrimas el frasco llega a +12.") : "") + (inv ? " " + T("Tienes {0} sin usar: se aplican en una gracia.", inv) : "") };
   }
   const HOW = { sapling: "Retoño dorado", npc: "Te lo da un PNJ", cross: "Cruz de Miquella", statue: "Estatua", altar: "Altar", corpse: "Cadáver", chalice: "Scadutree Chalice", chest: "Cofre", ground: "En el suelo", drop: "Lo suelta un enemigo", boss: "Al vencer al jefe" };
   // a video search for the spot (item + nearest grace): the quickest way to see a tricky one

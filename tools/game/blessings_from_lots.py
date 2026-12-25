@@ -33,9 +33,11 @@ LAYER = {2010000: "Layer_SOTE", 2010100: "Layer_SOTE", 10010: "Layer_TLB", 10020
 GROUP = {2010000: "blessings", 2010100: "blessings", 10010: "flask", 10020: "flask"}  # flags.json key
 # what the game holds: the DLC blessings need 50 / 25 at most; 30 seeds give the 14 charges and 12 tears the +12 flask
 # (the game places more seeds than needed)
-EXPECTED = {2010000: 50, 2010100: 25, 10010: 42, 10020: 13}
-# Golden Seed lot 112200 (flag 400220) is referenced by no map treasure, event or talk script: unused, left out
-SKIP = {400220}
+EXPECTED = {2010000: 50, 2010100: 25, 10010: 42, 10020: 12}
+# Golden Seed lot 112200 (flag 400220) is referenced by no map treasure, event or talk script: unused, left out.
+# Sacred Tear lot 39200170 (flag 39207170, Ruin-Strewn Precipice): every other m39_20 lot (…000–…160) is a placed treasure,
+# this one is not, and the game has 12 tears (one per church); unused, left out (Rob asked about it, 25 Dec 2026).
+SKIP = {400220, 39207170}
 # given by an NPC (talk script lots in gamesrc/talk/index.json): flag → (grace, how). Roderika (t320…, lots 101900/101910)
 # hands a Golden Seed over at Stormhill Shack (event 90005750 in m60_41_38).
 NPC = {400191: ("Stormhill Shack", "npc")}
