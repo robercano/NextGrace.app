@@ -529,7 +529,7 @@ body #legendBox .legend{grid-template-columns:1fr}
     const layer = $("#layerSel").value;
     const have = CUR ? haveSet(CUR) : null;
     const gv = new Set(CUR && CUR.progress ? CUR.progress.graces : []), bd = new Set(CUR && CUR.progress ? CUR.progress.bosses : []);
-    const picked = new Set(CUR && CUR.progress ? CUR.progress.picked || [] : []), haveIds = new Set(CUR ? allOf(CUR).map(i => i.id).concat(spentIds(CUR)) : []);
+    const picked = new Set(CUR && CUR.progress ? (CUR.progress.picked || []).concat(CUR.progress.bought || []) : []), haveIds = new Set(CUR ? allOf(CUR).map(i => i.id).concat(spentIds(CUR)) : []);
     // "visited" evidence per place name: any grace touched or boss beaten whose place is this one
     const seen = new Set(), known = new Set();
     const CK = CUR ? Marks.charKey(CUR) : null, manual = CK ? Marks.load(CK) : new Set();
@@ -849,7 +849,7 @@ body #legendBox .legend{grid-template-columns:1fr}
       const d2 = m => { const ll = m.getLatLng(); return (ll.lat - pk.y) ** 2 + (ll.lng - pk.x) ** 2; };
       let mk = null; if (cit) layers.miss.eachLayer(m => { if ((m.options.itemIds || []).includes(cit.id) && (!mk || d2(m) < d2(mk))) mk = m; });
       if (mk) { map.setView(mk.getLatLng(), 1, { animate: false }); mk.openPopup(); return true; }
-      const CK = CUR ? Marks.charKey(CUR) : null, got = CUR && ((CUR.all || []).some(i => i.id === iid) || CUR.progress && ((CUR.progress.picked || []).includes(iid) || !!pk.flag && (CUR.progress.pickedFlags || []).includes(pk.flag))) || CK && Marks.load(CK).has("item:" + iid);
+      const CK = CUR ? Marks.charKey(CUR) : null, got = CUR && ((CUR.all || []).some(i => i.id === iid) || CUR.progress && ((CUR.progress.picked || []).includes(iid) || (CUR.progress.bought || []).includes(iid) || !!pk.flag && (CUR.progress.pickedFlags || []).includes(pk.flag))) || CK && Marks.load(CK).has("item:" + iid);
       map.setView([pk.y, pk.x], 1, { animate: false });
       // no save (or a pin the filters can't show): a pin of its own with the item's icon, kept across redraws
       const solo = L.marker([pk.y, pk.x], { icon: pin("miss", CAT_KIND[ie.c] || "item"), zIndexOffset: 1000 }).addTo(map);

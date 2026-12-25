@@ -48,6 +48,9 @@ there (`functions/_icons.js`). Only `data/overrides/map_anchors.json` (hand-made
    already published `pickups_pos.json`: `python tools/game/calibrate_map.py --fix-ids` (runs in the cloud).
 5. Commit and push `gamedata/` in `nextgrace-assets`. The site then pins missing items at their exact spot and tells picked-up ones apart by their flag.
 
+Shop purchases: `python tools/game/shopflags_from_gamesrc.py` (runs in the cloud, after `itemlots_from_params.py`) adds a `shops` key to
+the same file, item id → stock flags, so a one-off item bought from a merchant or the Twin Maiden Husks counts as obtained.
+
 Bosses: `py tools\game\bosses_from_msb.py "C:\...\ELDEN RING\Game\map\mapstudio"` (after `events_from_emevd.py`, whose
 index ties the 9xxx boss flags to the enemy of their map) → `gamedata/bosses_world.json`; `calibrate_map.py` then writes
 `gamedata/bosses_pos.json`, which the map pins before any wiki pin or `data/overrides/boss_places.json` alias. Overworld

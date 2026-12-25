@@ -213,6 +213,18 @@ test("companion: the site's scripts run outside the page (pipeline in a vm, as t
   const r = await fetch(BASE + "/companion/nextgrace-sync.mjs"); assert.equal(r.status, 200, "the companion can be downloaded from the site");
 });
 
+test("pipeline: a one-off shop item counts as bought by its stock flag, though the character no longer holds it", () => {
+  const sb = { console, TextDecoder }; sb.self = sb; vm.createContext(sb);
+  for (const f of ["src/ersave.js", "src/rules.js", "src/pipeline.js"]) vm.runInContext(readFileSync(f, "utf8"), sb, { filename: f });
+  const get = f => JSON.parse(readFileSync(f, "utf8")), FLAGS = get("data/flags.json"), FLAG = 160660, OTHER = 150680;
+  const bits = new Uint8Array(0x1BF99F), r = FLAG % 1000; bits[FLAGS.bst[Math.floor(FLAG / 1000)] * 125 + (r >> 3)] |= 1 << (7 - (r & 7));
+  sb.ERSave.enrich = () => ({ inventory: [], keyItems: [], storage: [], storageKeys: [], equipped: {} });
+  const bought = PICKUPS => { const P = sb.Pipeline.create({ DB: get("data/items.json"), FLAGS, REQS: get("data/reqs.json"), UNOBT: null, PICKUPS, QUESTS: null, lang: "es" });
+    const c = { slot: 0, eventFlags: bits }; P.prep({ steamId: "1", chars: [c] }); return JSON.parse(JSON.stringify(c.progress.bought)); };
+  assert.deepEqual(bought({ pickups: [], shops: { 273805456: [FLAG], 8530000: [OTHER] } }), [273805456]);
+  assert.deepEqual(bought({ pickups: [] }), []); assert.deepEqual(bought(null), []);
+});
+
 test("sheets: the account's copy of the sheet (gzip), newest playtime wins, owner only", async () => {
   const { gzipSync, gunzipSync } = await import("node:zlib");
   const put = (ck, playtime, body, cookie = "test-admin") => fetch(BASE + "/api/sheet/" + ck, { method: "PUT", headers: { cookie: "tl_session=" + cookie, "x-playtime": String(playtime), "content-type": "application/octet-stream" }, body });

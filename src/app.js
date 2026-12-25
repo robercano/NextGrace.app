@@ -619,7 +619,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
     const gv = new Set(c.progress.graces), bd = new Set(c.progress.bosses);
     const graceDone = g => gv.has(g.id) || manual.has("grace:" + g.id), bossDone = b => bd.has(b.id) || manual.has("boss:" + b.id);
     const main = FLAGS.bosses.filter(b => b.type === "main"), field = FLAGS.bosses.filter(b => b.type !== "main"), rem = FLAGS.bosses.filter(b => b.rem);
-    const picked = new Set(c.progress.picked || []), have = new Set(c.all.map(i => i.id).concat([...spentFor(c).keys()])); // spent: used up or handed over, obtained
+    const picked = new Set((c.progress.picked || []).concat(c.progress.bought || [])), have = new Set(c.all.map(i => i.id).concat([...spentFor(c).keys()])); // spent: used up or handed over, obtained
     const fog = spoilFog(c);
     const world = Object.keys(FLAGS.pickups || {}).map(Number).map(id => ({ id, e: DB.items[id] })).filter(x => x.e).sort((a, b) => (a.e.c || "").localeCompare(b.e.c || "") || a.e.n.localeCompare(b.e.n));
     const worldDone = x => picked.has(x.id) || have.has(x.id) || manual.has("item:" + x.id);

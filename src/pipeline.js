@@ -70,6 +70,9 @@
             picked: Object.entries(FLAGS.pickups || {}).filter(([, f]) => flag(f)).map(([id]) => +id), regions: Object.keys(FLAGS.mapRegions || {}).filter(k => flag(+k)).map(Number),
             // flags of the world pickups the game data knows (gamedata/pickups_pos.json): lets the map tell a looted spot from an untouched one
             pickedFlags: PICKUPS && PICKUPS.pickups ? [...new Set(PICKUPS.pickups.map(p => p.flag).filter(f => f && flag(f)))] : [],
+            // one-off shop items bought, from any seller (PICKUPS.shops: id → stock flags, tools/game/shopflags_from_gamesrc.py): obtained,
+            // even if the character sold or altered them since
+            bought: Object.entries(PICKUPS && PICKUPS.shops || {}).filter(([, fs]) => fs.some(f => flag(f) === true)).map(([id]) => +id),
             // Scadutree Fragments and Revered Spirit Ashes already picked up (FLAGS.blessings: [flag, count, nearest grace, how] per source)
             bless: [...new Set(Object.values(FLAGS.blessings || {}).flat().map(b => b[0]).filter(f => flag(f) === true))],
             // Golden Seeds and Sacred Tears picked up, same shape (FLAGS.flask, since tl-v249)
