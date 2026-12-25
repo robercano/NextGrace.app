@@ -76,7 +76,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 .popup .m{color:var(--muted);font-size:.85rem}
 .popup ul{margin:6px 0 0;padding-left:18px}
 .popup li.have{color:var(--muted);text-decoration:line-through}
-.popup .got{color:var(--ok);font-weight:600}.popup .chip[data-mark^="item|"][aria-pressed=true]{background:#7fb06914;color:var(--ok);border-color:var(--ok)} /* obtained items: green tick */
+.popup ol.steps{margin:2px 0 4px;padding-left:18px}.popup ol.steps li{margin:1px 0}.popup .got{color:var(--ok);font-weight:600}.popup .chip[data-mark^="item|"][aria-pressed=true]{background:#7fb06914;color:var(--ok);border-color:var(--ok)} /* obtained items: green tick */
 .sheet{position:fixed;inset:auto 0 0 0;background:#121110;border-top:1px solid var(--accent);padding:12px max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:1100;display:flex;flex-direction:column;gap:8px;box-shadow:0 -6px 24px #000a;max-height:70vh;overflow:auto}
 .sheet h3{margin:0;font-family:var(--display);font-size:1rem}
 .sheet .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -277,7 +277,7 @@ body #legendBox .legend{grid-template-columns:1fr}
   { const setPos0 = L.Marker.prototype._setPos;
     L.Marker.include({ _setPos(pos) { setPos0.call(this, pos); this._zIndex = Math.round((H - this._latlng.lat) / 20) + this.options.zIndexOffset; this._resetZIndex(); } }); }
 
-  const [DB, P, F, MAPMETA, GPOS, PK, BPL, QD0, QLOCKS, BPOS, BLS, NPCG] = await Promise.all(["data/items.json", "data/places.json", "data/flags.json", "data/map.json", "gamedata/graces_pos.json", "gamedata/pickups_pos.json", "data/overrides/boss_places.json", "gamedata/quests.json", "gamedata/quest_locks.json", "gamedata/bosses_pos.json", "gamedata/blessings_pos.json", "gamedata/npcguide.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)).concat(I18N.loadLoc()));
+  const [DB, P, F, MAPMETA, GPOS, PK, BPL, QD0, QLOCKS, BPOS, BLS, NPCG, OBT] = await Promise.all(["data/items.json", "data/places.json", "data/flags.json", "data/map.json", "gamedata/graces_pos.json", "gamedata/pickups_pos.json", "data/overrides/boss_places.json", "gamedata/quests.json", "gamedata/quest_locks.json", "gamedata/bosses_pos.json", "gamedata/blessings_pos.json", "gamedata/npcguide.json", "data/obtain.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)).concat(I18N.loadLoc()));
   const PICKUPS = PK && PK.pickups ? PK.pickups : null; // exact item spots extracted from the game (private assets repo → R2); null until the owner extracts them
   // items that have a game-extracted spot: the place-based markers (wiki location text) cover only the rest (boss drops, shops,
   // treasures in maps without calibration), so nothing disappears from the map once pickups_pos.json is published
@@ -295,7 +295,10 @@ body #legendBox .legend{grid-template-columns:1fr}
       if (!extra.has(k)) { extra.set(k, P.places.length); P.places.push({ id: 200000 + P.places.length, name: n.n.en + (n.near ? " (" + n.near + ")" : ""), x, y, layer, group: "Merchant", article: n.n.en, region: false }); }
       P.items[id] = [extra.get(k)]; } }
   let community = []; try { community = await fetch("data/user_markers.json").then(r => r.ok ? r.json() : []); } catch (e) {}
-  await Cloud.init();
+  const ME = await Cloud.init();
+  // own "where to get it" steps (data/obtain.json, as in guide.html): reviewed ones for everyone, drafts for admins in draft mode (tl.draft)
+  const DRAFT = !!(ME && ME.role === "admin") && localStorage.getItem("tl.draft") === "1";
+  const ownSteps = id => { const o = ((OBT && OBT.items) || {})[id]; if (!o || (o.status !== "ok" && !DRAFT)) return null; const t = o[I18N.lang === "en" ? "en" : "es"] || o.en; return t ? (Array.isArray(t) ? t : [t]) : null; };
 
   // ---- save data (written by index page) ---------------------------------
   let last = null; try { last = JSON.parse(localStorage.getItem("tl.last") || "null"); } catch (e) {}
@@ -575,7 +578,7 @@ body #legendBox .legend{grid-template-columns:1fr}
     const markBtn = (it, on) => `<button class="chip" data-mark="item|${it.id}" aria-pressed="${on}" style="font-size:.72rem;padding:1px 7px" title="${T("Marcar a mano que ya lo tienes (si el save no lo refleja)")}">✓ ${on ? T("marcado a mano") : T("marcar conseguido")}</button>`;
     // items this playthrough can no longer obtain (Pipeline: unobtainable.json + failed quests' rewards), by name → why
     const goneWhy = new Map(); if (CUR && CUR.gone) for (const [id, why] of (CUR.gone instanceof Map ? [...CUR.gone] : Array.isArray(CUR.gone) ? CUR.gone : [])) { const e = DB.items[id]; if (e) goneWhy.set(e.n, why || ""); }
-    const missLi = ({ it, done, man, gone }) => `<li>${wl(it.name)} ${done && !man ? `<span class="small got">✓ ${T("conseguido")}</span>` : gone ? `<span class="small gone">✕ ${T("ya no se puede conseguir")}</span>` : markBtn(it, man)}${gone ? `<div class="m gone">${esc(T("Ya no se puede conseguir en esta partida."))}${goneWhy.get(it.name) ? " " + esc(goneWhy.get(it.name)) : ""}</div>` : it.loc && !done ? `<div class="m">${locHtml(it.loc)}</div>` : ""}</li>`;
+    const missLi = ({ it, done, man, gone }) => `<li>${wl(it.name)} ${done && !man ? `<span class="small got">✓ ${T("conseguido")}</span>` : gone ? `<span class="small gone">✕ ${T("ya no se puede conseguir")}</span>` : markBtn(it, man)}${gone ? `<div class="m gone">${esc(T("Ya no se puede conseguir en esta partida."))}${goneWhy.get(it.name) ? " " + esc(goneWhy.get(it.name)) : ""}</div>` : !done && ownSteps(it.id) ? `<ol class="m steps">${ownSteps(it.id).map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : it.loc && !done ? `<div class="m">${locHtml(it.loc)}</div>` : ""}</li>`;
     const countTxt = list => { const x = list.filter(y => !y.done && y.gone).length, n = list.filter(y => !y.done).length - x, g = list.length - n - x;
       return [n ? T("{0} objeto{1} que te faltan", n, n > 1 ? "s" : "") : "", x ? T("{0} ya no se puede{1} conseguir", x, x > 1 ? "n" : "") : "", g ? T("{0} conseguido{1}", g, g > 1 ? "s" : "") : ""].filter(Boolean).join(" · "); };
     const itemMarker = (ll, list, title, note) => { const got = list.every(x => x.done), lost = !got && list.every(x => x.done || x.gone), cls = "miss" + (got ? " got" : lost ? " gone" : "");
