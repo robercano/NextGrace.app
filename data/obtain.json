@@ -9718,19 +9718,24 @@
   "34010000": {
    "n": "Godslayer's Seal",
    "en": [
-    "Stormveil Castle. You need 1 Stonesword Key.",
-    "Coming in through the main gate, reach the courtyard just before the Liftside Chamber grace.",
-    "On your left is a cellar entrance guarded by four rats.",
-    "Open its fog wall with the key: the seal is in the chest behind."
+    "Stormveil Castle: you need 1 Stonesword Key. Travel to the Liftside Chamber grace.",
+    "Go out the door into the big courtyard where enemies sit around, and turn right.",
+    "Keep to the right-hand wall past the enemies: on the far side of the courtyard, a stairway in the wall leads down into the castle.",
+    "At the bottom is a room with four rats: kill them.",
+    "Open the fog wall there with the Stonesword Key (use the imp statue).",
+    "Inside are two chests: the Godslayer's Seal is in the one that is not on the right (the right one holds the Godskin Prayerbook)."
    ],
    "es": [
-    "Stormveil Castle. Necesitas 1 Stonesword Key.",
-    "Entrando por la puerta principal, llega al patio justo antes de la gracia Liftside Chamber.",
-    "A la izquierda hay una entrada a un sótano vigilada por cuatro ratas.",
-    "Abre su muro de niebla con la llave: el sello está en el cofre de detrás."
+    "Stormveil Castle: necesitas 1 Stonesword Key. Viaja a la gracia Liftside Chamber.",
+    "Sal por la puerta al gran patio donde hay enemigos sentados y gira a la derecha.",
+    "Ve pegado a la pared de la derecha dejando atrás a los enemigos: al otro lado del patio, una escalera en la pared baja al interior del castillo.",
+    "Abajo hay una sala con cuatro ratas: mátalas.",
+    "Abre allí el muro de niebla con la Stonesword Key (usa la estatua de diablillo).",
+    "Dentro hay dos cofres: el Godslayer's Seal está en el que no es el de la derecha (el de la derecha tiene el Godskin Prayerbook)."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Rewritten after Rob could not find the chest (2026-12-25); route from Fextralife/PowerPyx, not yet confirmed in game."
   },
   "34060000": {
    "n": "Golden Order Seal",
@@ -30208,17 +30213,24 @@
   "1073750681": {
    "n": "Godskin Prayerbook",
    "en": [
-    "Stormveil Castle: enter by the main gate; the cellar entrance is on the left of the courtyard (some rats guard it).",
-    "Down there, open the imp-statue fog wall with 1 Stonesword Key.",
-    "A chest behind it holds the book."
+    "Stormveil Castle: you need 1 Stonesword Key. Travel to the Liftside Chamber grace.",
+    "Go out the door into the big courtyard where enemies sit around, and turn right.",
+    "Keep to the right-hand wall past the enemies: on the far side of the courtyard, a stairway in the wall leads down into the castle.",
+    "At the bottom is a room with four rats: kill them.",
+    "Open the fog wall there with the Stonesword Key (use the imp statue).",
+    "Inside are two chests: the Godskin Prayerbook is in the one on the right (the other holds the Godslayer's Seal)."
    ],
    "es": [
-    "Stormveil Castle: entra por la puerta principal; la entrada al sótano está a la izquierda del patio (la guardan unas ratas).",
-    "Abajo, abre el muro de niebla de la estatua de diablillo con 1 Stonesword Key.",
-    "Un cofre detrás tiene el libro."
+    "Stormveil Castle: necesitas 1 Stonesword Key. Viaja a la gracia Liftside Chamber.",
+    "Sal por la puerta al gran patio donde hay enemigos sentados y gira a la derecha.",
+    "Ve pegado a la pared de la derecha dejando atrás a los enemigos: al otro lado del patio, una escalera en la pared baja al interior del castillo.",
+    "Abajo hay una sala con cuatro ratas: mátalas.",
+    "Abre allí el muro de niebla con la Stonesword Key (usa la estatua de diablillo).",
+    "Dentro hay dos cofres: el Godskin Prayerbook está en el de la derecha (el otro tiene el Godslayer's Seal)."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-25",
+   "note": "Rewritten after Rob could not find the chest (2026-12-25); route from Fextralife/PowerPyx, not yet confirmed in game."
   },
   "1073750682": {
    "n": "Two Fingers' Prayerbook",
