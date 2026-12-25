@@ -22,7 +22,7 @@ o escribe debajo qué falló (eso abre el arreglo).
   el objeto ahora; si lo compraste y luego lo vendiste o lo alteraste, seguía pendiente. Ahora lee también la marca de compra del
   save (410 objetos de venta única, comprados al mercader o a las Twin Maiden Husks). Guarda la partida una vez para que se
   vuelva a leer.
-  - **Lo que vendía un mercader muerto, en la Mesa Redonda** (`tl-v285`, 2026-12-25, elegido por Rob). Si entregaste su campana, lo
+  - **Lo que vendía un mercader muerto, en la Mesa Redonda** (`tl-v286`, 2026-12-25, elegido por Rob). Si entregaste su campana, lo
     que te falta de su lista sale en un solo pin en las Twin Maiden Husks (al suroeste de Limgrave, donde la Mesa Redonda), con
     el precio y la campana. **Mira**: con Arcano, p. ej. Hefty Scimitar, Torch y el set Steel están ahí y ya no en Limgrave.
   **Mira** también: los pines de los mercaderes que mataste; si queda alguno que recuerdas haber comprado, dime cuál.
