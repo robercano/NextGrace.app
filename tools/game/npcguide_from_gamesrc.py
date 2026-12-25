@@ -16,7 +16,7 @@ gamesrc/text/<en|es>/NpcName.json, gamedata/equip.json (EquipMtrlSetParam: what 
 data/items.json and data/flags.json (boss flags: "after beating X").
 Output: <assets>/gamedata/npcguide.json (served as /gamedata/npcguide.json, see GAMEDATA_PUBLIC in worker/index.js):
   {"npcs": {"<slug>": {"n": {"en", "es"}, "aka": [names…], "spots": [[x, y, layer]…], "quest": "<quests.json id>",
-     "shop": [[item, price, currency, quantity, after]…], "bell": [["<slug of the owner>", [rows…]]…] (Twin Maiden Husks),
+     "shop": [[item, price, currency, quantity, after]…], "bell": [["<slug of the owner>", [rows…], <Bell Bearing item>]…] (Twin Maiden Husks),
      "gives": [item…]}},
    "sold": {"<item>": ["<slug>"…]}}
 item = data/items.json id; currency: "r" runes, "dh" dragon hearts, "ss" starlight shards, "la" lost ashes of war,
@@ -139,6 +139,34 @@ Sewing Needle…), "have:<item>" = while you hold it, "quest" = as the NPC's sto
         if bells and int(f) not in cond: cond[int(f)] = bells
     cond[6953] = "upd"  # never set by events or talk: the game turns it on for the content added with the Tarnished Edition
     return cond                # update (common event 6911 takes those items away when it is off)
+
+
+def bell_ranges():
+    """{first row of a shop range: item id of the Bell Bearing that makes the Twin Maiden Husks sell it}, from their talk menus:
+    c5_149/c5_19((GetEventFlag(<bearing given>) == 1), N, …, GetEquipmentSortID(3, <bearing goods id>), 0) offers choice N, and
+    the state the choice N leads to (through empty states) runs OpenRegularShop(first, last)."""
+    out = {}
+    for states in json.load(open(os.path.join(GAMESRC, "talk", "m11_10_00_00.json"), encoding="utf-8"))["t600001110"].values():
+        offer = {}
+        for st in states.values():
+            for c in st.get("enter", []):
+                m = re.match(r"c5_149\(\(GetEventFlag\(\d+\) == 1\), (\d+), .*GetEquipmentSortID\(3, (\d+)\)", c)
+                if m: offer[int(m.group(1))] = 0x40000000 + int(m.group(2))
+        if not offer: continue
+        for st in states.values():
+            for cond, to, *_ in st.get("if", []):
+                m = re.fullmatch(r"\((?:GetTalkListEntryResult\(\)|None) == (\d+)\)", cond)
+                if not m or int(m.group(1)) not in offer: continue
+                for _step in range(6):
+                    s = states.get(str(to), {})
+                    shop = [re.match(r"OpenRegularShop\((\d+), (\d+)\)", c) for c in s.get("enter", [])]
+                    shop = [x for x in shop if x]
+                    if shop:
+                        for x in shop: out[int(x.group(1))] = offer[int(m.group(1))]
+                        break
+                    if len(s.get("if", [])) != 1: break
+                    to = s["if"][0][1]
+    return out
 
 
 def talk_conditions():
@@ -342,7 +370,7 @@ def main():
     def owner(r):
         users = [s for s in range_users[r] if npcs[s]["n"]["en"] != HUSKS]
         return min(users, key=lambda s: (nranges[s], s)) if users else None
-    sold = collections.defaultdict(set)
+    sold, bearing = collections.defaultdict(set), bell_ranges()
     for slug, n in npcs.items():
         husks = n["n"]["en"] == HUSKS
         out, bell, done = [], [], set()
@@ -350,7 +378,7 @@ def main():
             o = owner(r)
             rows = [x for x in (row(i) for i in range(r[0], r[1] + 1) if i not in done) if x]
             done.update(range(r[0], r[1] + 1))  # overlapping ranges (Seluvis, the mausoleums) list a row once
-            if husks and o: bell.append([o, rows]); continue
+            if husks and o: bell.append([o, rows] + ([bearing[r[0]]] if r[0] in bearing else [])); continue
             if o and o != slug: continue  # someone else's stock (template code in this talk script)
             out += rows
         for x in out: sold[x[0]].add(slug)

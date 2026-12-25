@@ -84,6 +84,24 @@ test("map: loads with the character, draws a route from the account and switches
   assert.deepEqual(quiet(), []);
 });
 
+test("map: what a dead merchant sold is pinned at the Twin Maiden Husks once they have his Bell Bearing", async () => {
+  // no save needed: a made-up character and shop data (Torch, sold by Merchant Kalé; his Bell Bearing is 1073750744)
+  const TORCH = 24000000, BELL = 1073750744, P = "Layer_TLB", rows = [[TORCH, 200, "r", 1, 0]];
+  const npcs = { "merchant-kale": { n: { en: "Merchant Kalé", es: "Mercader Kalé" }, spots: [[3655, 1911, P]], shop: rows },
+    husks: { n: { en: "Twin Maiden Husks", es: "Doncellas gemelas quiescentes" }, spots: [[2865, 1538, P]], bell: [["merchant-kale", rows, BELL]] } };
+  const at = async (spent, bought = []) => { const p = await ctx.newPage(); p.on("pageerror", e => errors.push(e.message));
+    await p.route("**/gamedata/npcguide.json", r => r.fulfill({ json: { npcs, sold: {} } })); await p.route("**/api/**", r => r.fulfill({ status: 401, json: {} }));
+    await p.addInitScript(([spent, bought]) => { localStorage.setItem("tl.last", JSON.stringify({ name: "x", when: "", chars: [{ slot: 0, steamId: "1", name: "Test", level: 1, className: "Hero", playtimeSec: 1, spent, gone: [], stats: {}, quests: [],
+      progress: { graces: [], bosses: [], picked: [], bought, pickedFlags: [], regions: [], bless: [], flask: [] }, enriched: { inventory: [], keyItems: [], storage: [], storageKeys: [], equipped: {}, spells: [] } }] })); }, [spent, bought]);
+    await p.goto(BASE + "/map.html#l=miss&s=todo&q=Torch", { waitUntil: "load" }); await p.waitForTimeout(1500);
+    const out = []; for (const el of await p.$$(".pin.miss")) { await el.evaluate(e => (e.closest(".leaflet-marker-icon") || e).click()); await p.waitForTimeout(250); out.push(await p.$$eval(".leaflet-popup", x => x.length ? x[x.length - 1].innerText : "")); }
+    await p.close(); return out.filter(x => /^Torch /m.test(x)); };
+  const alive = await at([]); assert.equal(alive.length, 1); assert.match(alive[0], /Merchant Kalé/); assert.doesNotMatch(alive[0], /Twin Maiden Husks/);
+  const dead = await at([[BELL, "why"]]); assert.equal(dead.length, 1); assert.match(dead[0], /Twin Maiden Husks/); assert.match(dead[0], /200/); assert.match(dead[0], /Kalé's Bell Bearing/);
+  assert.equal((await at([[BELL, "why"]], [TORCH])).length, 0, "bought: nothing pending");
+  assert.deepEqual(quiet(), []);
+});
+
 test("map: the filters chosen by hand survive a reload; a link with its own filters does not change them", async () => {
   const p = await ctx.newPage(); p.on("pageerror", e => errors.push(e.message));
   const open = async h => { await p.goto("about:blank"); await p.goto(BASE + "/map.html" + h, { waitUntil: "load" }); await p.waitForSelector("#missTypes [data-mk]", { state: "attached" }); await p.waitForTimeout(600); };

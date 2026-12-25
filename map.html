@@ -294,6 +294,13 @@ body #legendBox .legend{grid-template-columns:1fr}
       const [k, n] = sellers[0], [x, y, layer] = n.spots[0];
       if (!extra.has(k)) { extra.set(k, P.places.length); P.places.push({ id: 200000 + P.places.length, name: n.n.en + (n.near ? " (" + n.near + ")" : ""), x, y, layer, group: "Merchant", article: n.n.en, region: false }); }
       P.items[id] = [extra.get(k)]; } }
+  // the Twin Maiden Husks sell a dead merchant's stock once given his Bell Bearing (npcguide "bell": [owner, rows, bearing id]):
+  // what the character still lacks from it is pinned at them (soldAtHusks, render), not where the merchant used to stand
+  const HUSKS = NPCG && NPCG.npcs && Object.values(NPCG.npcs).find(n => n.bell && n.spots && n.spots.length);
+  const HUSKS_PLACE = HUSKS ? P.places.push({ id: 299999, name: HUSKS.n[I18N.lang === "en" ? "en" : "es"] || HUSKS.n.en, x: HUSKS.spots[0][0], y: HUSKS.spots[0][1], layer: HUSKS.spots[0][2], group: "Merchant", article: HUSKS.n.en, region: false }) - 1 : -1;
+  const soldAtHusks = c => { const out = new Map(), spent = new Set(spentIds(c)); if (!HUSKS) return out; // item id → [price, currency, owner's Bell Bearing]
+    for (const [, rows, bearing] of HUSKS.bell) if (bearing && spent.has(bearing)) for (const [id, price, cur, , after] of rows) if ((!after || after === "upd") && !out.has(id)) out.set(id, [price, cur, bearing]);
+    return out; };
   let community = []; try { community = await fetch("data/user_markers.json").then(r => r.ok ? r.json() : []); } catch (e) {}
   const ME = await Cloud.init();
   // own "where to get it" steps (data/obtain.json, as in guide.html): reviewed ones for everyone, drafts for admins in draft mode (tl.draft)
@@ -578,12 +585,15 @@ body #legendBox .legend{grid-template-columns:1fr}
     const markBtn = (it, on) => `<button class="chip" data-mark="item|${it.id}" aria-pressed="${on}" style="font-size:.72rem;padding:1px 7px" title="${T("Marcar a mano que ya lo tienes (si el save no lo refleja)")}">✓ ${on ? T("marcado a mano") : T("marcar conseguido")}</button>`;
     // items this playthrough can no longer obtain (Pipeline: unobtainable.json + failed quests' rewards), by name → why
     const goneWhy = new Map(); if (CUR && CUR.gone) for (const [id, why] of (CUR.gone instanceof Map ? [...CUR.gone] : Array.isArray(CUR.gone) ? CUR.gone : [])) { const e = DB.items[id]; if (e) goneWhy.set(e.n, why || ""); }
-    const missLi = ({ it, done, man, gone }) => `<li>${wl(it.name)} ${done && !man ? `<span class="small got">✓ ${T("conseguido")}</span>` : gone ? `<span class="small gone">✕ ${T("ya no se puede conseguir")}</span>` : markBtn(it, man)}${gone ? `<div class="m gone">${esc(T("Ya no se puede conseguir en esta partida."))}${goneWhy.get(it.name) ? " " + esc(goneWhy.get(it.name)) : ""}</div>` : !done && ownSteps(it.id) ? `<ol class="m steps">${ownSteps(it.id).map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : it.loc && !done ? `<div class="m">${locHtml(it.loc)}</div>` : ""}</li>`;
+    const huskTxt = id => { const [price, cur, bearing] = atHusks.get(id), b = DB.items[bearing] ? DB.items[bearing].n : "";
+      return cur === "r" ? T("Lo venden las Twin Maiden Husks en la Mesa Redonda por {0} runas (les diste {1}).", price.toLocaleString(I18N.locale()), b) : T("Lo venden las Twin Maiden Husks en la Mesa Redonda (les diste {0}).", b); };
+    const missLi = ({ it, done, man, gone }) => `<li>${wl(it.name)} ${done && !man ? `<span class="small got">✓ ${T("conseguido")}</span>` : gone ? `<span class="small gone">✕ ${T("ya no se puede conseguir")}</span>` : markBtn(it, man)}${gone ? `<div class="m gone">${esc(T("Ya no se puede conseguir en esta partida."))}${goneWhy.get(it.name) ? " " + esc(goneWhy.get(it.name)) : ""}</div>` : !done && atHusks.has(it.id) && !(PICK_IDS && PICK_IDS.has(it.id)) ? `<div class="m">${esc(huskTxt(it.id))}</div>` : !done && ownSteps(it.id) ? `<ol class="m steps">${ownSteps(it.id).map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : it.loc && !done ? `<div class="m">${locHtml(it.loc)}</div>` : ""}</li>`;
     const countTxt = list => { const x = list.filter(y => !y.done && y.gone).length, n = list.filter(y => !y.done).length - x, g = list.length - n - x;
       return [n ? T("{0} objeto{1} que te faltan", n, n > 1 ? "s" : "") : "", x ? T("{0} ya no se puede{1} conseguir", x, x > 1 ? "n" : "") : "", g ? T("{0} conseguido{1}", g, g > 1 ? "s" : "") : ""].filter(Boolean).join(" · "); };
     const itemMarker = (ll, list, title, note) => { const got = list.every(x => x.done), lost = !got && list.every(x => x.done || x.gone), cls = "miss" + (got ? " got" : lost ? " gone" : "");
       const icon = (list.length === 1 && itemPin({ item: list[0].it.name }, cls)) || pin(cls, kindOf(list), list.length > 1 ? list.length : "");
       L.marker(ll, { icon, zIndexOffset: got || lost ? 0 : 500, itemIds: list.map(x => x.it.id) }).bindPopup(`<div class="popup"><h4>${title}</h4><div class="m">${countTxt(list)}${note || ""}</div><ul>${list.map(missLi).join("")}</ul></div>`, { maxWidth: 320 }).addTo(layers.miss); };
+    const atHusks = CUR ? soldAtHusks(CUR) : new Map();
     const itemDone = it => { const man = manual.has("item:" + it.id); return { done: have.has(baseKey({ name: it.name, kind: it.kind })) || picked.has(it.id) || man, man, gone: goneWhy.has(it.name) }; };
     if (have && vis.miss && PICKUPS) {
       // exact spots: one marker per treasure (chest, corpse, ground); a treasure the save says was taken counts as collected
@@ -602,7 +612,8 @@ body #legendBox .legend{grid-template-columns:1fr}
     if (have && vis.miss) {
       // the rest (boss drops, shops, treasures with no extracted spot): at the place their wiki location text names (data/places.json)
       const byPlace = new Map();
-      for (const it of CATALOG) { if (PICK_IDS && PICK_IDS.has(it.id)) continue; const pls = P.items[it.id]; if (!pls) continue; const d = itemDone(it); if (!stateOk(d.done)) continue;
+      for (const it of CATALOG) { if (PICK_IDS && PICK_IDS.has(it.id)) continue; const d = itemDone(it); if (!stateOk(d.done)) continue;
+        const pls = !d.done && atHusks.has(it.id) ? [HUSKS_PLACE] : P.items[it.id]; if (!pls) continue;
         for (const pi of pls) { const p = P.places[pi]; if (p.region || layerOf(p) !== layer) continue; if (!match(it.name, p.name)) continue; if (!missOk(it)) continue; (byPlace.get(pi) || byPlace.set(pi, []).get(pi)).push({ it, done: d.done, man: d.man, gone: d.gone }); } }
       for (const [pi, list] of byPlace) { const p = P.places[pi]; if (!list.every(x => x.done) && hid(p)) continue; itemMarker(at(p), list, wl(p.article || p.name, esc(p.name)), ""); }
     }

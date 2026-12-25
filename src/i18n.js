@@ -24,6 +24,7 @@
     "Torso": "Chest", "Talismán": "Talisman", "Ceniza de guerra": "Ash of War", "Hechizo": "Spell", "Encantamiento": "Incantation",
     "Ceniza de espíritu": "Spirit ash", "Objeto clave": "Key item", "Nota o mapa": "Note or map", "Consumible": "Consumable", "Material de creación": "Crafting material", "Material de mejora": "Upgrade material",
     "Gesto": "Gesture", "se muestran los 80 primeros": "showing the first 80", "Lo tienes": "You have it", "mejora hasta +{0}": "upgrades to +{0}",
+    "Lo venden las Twin Maiden Husks en la Mesa Redonda por {0} runas (les diste {1}).": "Sold by the Twin Maiden Husks at Roundtable Hold for {0} runes (you gave them {1}).", "Lo venden las Twin Maiden Husks en la Mesa Redonda (les diste {0}).": "Sold by the Twin Maiden Husks at Roundtable Hold (you gave them {0}).",
     "Se vende en una tienda por {0} runas.": "Sold in one shop for {0} runes.", "Se vende en {0} tiendas, desde {1} runas.": "Sold in {0} shops, from {1} runes.",
     "Está tirado en {0} sitio(s) exacto(s) del mapa.": "Lies at {0} exact spot(s) on the map.", "Te lo entrega un personaje al hablar con él (o como recompensa de su misión).": "A character hands it to you when you talk to them (or as a quest reward).",
     "Lo da un evento del juego: un jefe, un cofre o una misión.": "A game event gives it: a boss, a chest or a quest.", "Requisitos": "Requirements",
