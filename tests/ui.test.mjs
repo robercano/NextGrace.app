@@ -123,6 +123,26 @@ test("map: the filters chosen by hand survive a reload; a link with its own filt
   assert.deepEqual(quiet(), []);
 });
 
+test("map: a new version of the site reloads the open map by itself, never under an open popup, and keeps what was on screen", async () => {
+  // no save needed; the page's clock is driven by hand
+  const p = await ctx.newPage(); p.on("pageerror", e => errors.push(e.message)); let v = "tl-v1", loads = 0;
+  await p.route("**/sw.js", r => r.fulfill({ contentType: "text/javascript", body: `const VERSION = "${v}";` })); await p.route("**/api/**", r => r.fulfill({ status: 401, json: {} }));
+  p.on("load", () => loads++); await p.clock.install();
+  await p.goto(BASE + "/map.html#l=boss,place&s=all&t=main", { waitUntil: "load" }); await p.waitForSelector(".leaflet-popup"); // "no save" popup
+  const tick = async ms => { await p.clock.runFor(ms); await p.waitForTimeout(700); };
+  const view = () => p.evaluate(() => ({ on: [...document.querySelectorAll('.chip[data-l][aria-pressed="true"]')].map(b => b.dataset.l).sort().join(), state: document.querySelector("#stateSel").value, boss: document.querySelector("#bossSel").value, layer: document.querySelector("#layerSel").value, q: document.querySelector("#q").value,
+    pane: document.querySelector(".leaflet-proxy, .leaflet-map-pane") && [...document.querySelectorAll(".leaflet-marker-pane .leaflet-marker-icon")].slice(0, 40).map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.x / 4), Math.round(r.y / 4)].join(); }).join(" ") }));
+  await tick(1000); v = "tl-v2"; await tick(310e3); await tick(20e3); assert.equal(loads, 1, "waits while a popup is open");
+  await p.$eval(".leaflet-popup-close-button", e => e.click()); await p.clock.runFor(500);
+  await p.$eval('#segLayer [data-v="sote"]', e => e.click()); await p.evaluate(() => { const i = document.querySelector("#q"); i.value = "a"; i.dispatchEvent(new Event("input")); });
+  await p.mouse.move(200, 450); await p.mouse.down(); await p.mouse.move(120, 380, { steps: 4 }); await p.mouse.up(); await p.clock.runFor(1000); await p.waitForTimeout(300);
+  assert.equal(loads, 1, "just touched"); const was = await view(); assert.ok(was.pane.length > 0);
+  await tick(20e3); await p.waitForTimeout(1500); await p.clock.runFor(1000); assert.equal(loads, 2, "reloaded once left alone");
+  assert.deepEqual(await view(), was); assert.equal(await p.$(".leaflet-popup"), null);
+  await tick(310e3); await tick(20e3); assert.equal(loads, 2, "once per version");
+  await p.evaluate(() => localStorage.removeItem("tl.mapFilters")); await p.close(); assert.deepEqual(quiet(), []);
+});
+
 test("map: the availability row splits what is missing into available, waiting on a quest and lost; spoiler-free mode pins nothing in the dark", async () => {
   // no save needed: made-up quests that give three talismans no other data pins
   const P = "Layer_TLB", st = (id, when) => ({ id, when, at: "Church of Elleh", t: { es: "Paso " + id, en: "Step " + id } });

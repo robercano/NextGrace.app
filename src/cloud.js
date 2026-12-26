@@ -118,6 +118,25 @@
       setInterval(() => { apply(); check(false); }, 15e3); // local tick: the network is only used when the shared gap has passed
       return { now: () => check(true), soon: () => wr(KEY, { at: 0, gap: MIN }), drop: () => { pending = null; } }; // soon: look again on the next tick; drop: forget a held update
     },
+    // A tab left open for days keeps running the code it loaded. Compare the site's version (VERSION in sw.js) with the one found
+    // on load: on returning to the tab and every 5 min while visible. When it changes, reload once opts.busy() is false and
+    // nobody has touched the page for 10 s. opts.before() keeps what is on screen; if it throws, the page is not reloaded.
+    watchVersion(opts) {
+      const GAP = 300e3, IDLE = 10e3; let base = null, stale = false, at = 0, touched = Date.now(), done = false;
+      const apply = () => { if (!stale || done || opts.busy() || Date.now() - touched < IDLE) return;
+        try { opts.before(); } catch (e) { return; } done = true; location.reload(); };
+      async function check(gap) {
+        if (stale || document.visibilityState !== "visible" || Date.now() - at < gap) return;
+        at = Date.now();
+        try { const r = await fetch("sw.js", { cache: "no-store" }); if (!r.ok) return;
+          const m = /VERSION = "([^"]+)"/.exec(await r.text()); if (!m) return;
+          if (!base) base = m[1]; else if (m[1] !== base) stale = true; } catch (e) {}
+      }
+      for (const ev of ["pointerdown", "pointermove", "wheel", "keydown", "touchmove"]) addEventListener(ev, () => { touched = Date.now(); }, { passive: true, capture: true });
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(30e3).then(apply); });
+      setInterval(() => { apply(); check(GAP); }, 5e3);
+      check(0);
+    },
     pushCharacters(chars) {
       if (!me) return Promise.resolve(null);
       // ar.json first (when published) so the summary carries the weapons' attack rating; a missing file just leaves it out

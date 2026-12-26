@@ -334,6 +334,10 @@ body #legendBox .legend{grid-template-columns:1fr}
     sh.hidden = false; $("#acctClose").onclick = () => { sh.hidden = true; }; $("#acctOut").onclick = async () => { await Cloud.logout(); Shell.setUser(null, Cloud.available()); sh.hidden = true; }; } });
   Shell.setUser(Cloud.user(), Cloud.available());
   let curSlot = null; try { curSlot = localStorage.getItem("tl.cur"); } catch (e) {}
+  // What was on screen when the page reloaded itself for a new version (Cloud.watchVersion below): used once, then forgotten
+  let RESUME = null; try { RESUME = JSON.parse(sessionStorage.getItem("tl.mapResume") || "null"); sessionStorage.removeItem("tl.mapResume"); } catch (e) {}
+  if (!RESUME || typeof RESUME !== "object" || !RESUME.f || !(Date.now() - RESUME.t < 60e3)) RESUME = null;
+  if (RESUME && RESUME.slot != null) curSlot = String(RESUME.slot);
   let CUR = chars.find(c => String(c.slot) === curSlot) || chars[0] || null;
   if (CUR) sel.value = String(chars.indexOf(CUR));
   // account: community markers from the database + marks sync (both optional)
@@ -404,15 +408,16 @@ body #legendBox .legend{grid-template-columns:1fr}
   // that brings filters of its own (LINK_KEYS) opens on those instead and leaves the remembered ones alone; the first filter
   // changed by hand then drops them from the URL, so a reload shows what was on screen.
   const FILT_LS = "tl.mapFilters", LINK_KEYS = ["l", "k", "s", "t", "q", "b", "item", "bless"];
+  const filters = () => ({ vis, missKinds: missKinds && [...missKinds], missOrig, missAvail, placeKinds: placeKinds && [...placeKinds], state, bossType, quest: questId, layer: $("#layerSel").value });
   function saveFilters() {
-    try { localStorage.setItem(FILT_LS, JSON.stringify({ vis, missKinds: missKinds && [...missKinds], missOrig, missAvail, placeKinds: placeKinds && [...placeKinds], state, bossType, quest: questId, layer: $("#layerSel").value })); } catch (e) { return; }
+    try { localStorage.setItem(FILT_LS, JSON.stringify(filters())); } catch (e) { return; }
     const h = new URLSearchParams(location.hash.slice(1)); if (!LINK_KEYS.some(k => h.has(k))) return;
     for (const k of LINK_KEYS) h.delete(k);
     history.replaceState(null, "", h.toString() ? "#" + h.toString() : location.pathname + location.search);
   }
   (function fromSaved() {
-    const h = new URLSearchParams(location.hash.slice(1)); if (LINK_KEYS.some(k => h.has(k))) return;
-    let f = null; try { f = JSON.parse(localStorage.getItem(FILT_LS) || "null"); } catch (e) {} if (!f || typeof f !== "object") return;
+    const h = new URLSearchParams(location.hash.slice(1)); if (!RESUME && LINK_KEYS.some(k => h.has(k))) return;
+    let f = null; try { f = RESUME ? RESUME.f : JSON.parse(localStorage.getItem(FILT_LS) || "null"); } catch (e) {} if (!f || typeof f !== "object") return;
     for (const k in vis) if (f.vis && typeof f.vis[k] === "boolean") vis[k] = f.vis[k];
     const kinds = (a, ok) => { const l = Array.isArray(a) ? a.filter(ok) : []; return l.length ? new Set(l) : null; };
     missKinds = kinds(f.missKinds, k => MISS_TYPES.some(t => t[0] === k)); if (/^(drop|nodrop)$/.test(f.missOrig)) missOrig = f.missOrig; if (AVAIL.some(a => a[0] === f.missAvail)) missAvail = f.missAvail; placeKinds = kinds(f.placeKinds, k => typeof k === "string");
@@ -422,6 +427,7 @@ body #legendBox .legend{grid-template-columns:1fr}
     if ([...$("#layerSel").options].some(o => o.value === f.layer)) { $("#layerSel").value = f.layer; setBg(f.layer); }
   })();
   (function fromHash() {
+    if (RESUME) { blessKind = RESUME.bless || null; spoilReveal = !!RESUME.reveal; return; } // the link was already followed before the reload
     const h = new URLSearchParams(location.hash.slice(1)); if (!h.has("l") && !h.has("s") && !h.has("t") && !h.has("q") && !h.has("m") && !h.has("b") && !h.has("k")) return;
     if (h.get("l")) { const on = new Set(h.get("l").split(",")); if (on.has("item")) on.add("miss"); for (const k in vis) vis[k] = on.has(k); }
     if (h.get("k")) { const ks = h.get("k").split(",").filter(k => MISS_TYPES.some(t => t[0] === k)); if (ks.length) { missKinds = new Set(ks); vis.miss = true; } }
@@ -522,7 +528,7 @@ body #legendBox .legend{grid-template-columns:1fr}
     const here = ps.filter(p => layerOf(p) === $("#layerSel").value).map(at);
     if (here.length === 1) map.setView(here[0], 0); else if (here.length) { const rb = $("#route"), ph = rb.hidden ? 0 : rb.getBoundingClientRect().height; map.fitBounds(L.latLngBounds(here).pad(0.2), { maxZoom: 0, paddingTopLeft: [20, 20], paddingBottomRight: [20, ph + 20] }); } // keep the pins clear of the route panel
   }
-  let q = hashQ;
+  let q = RESUME ? RESUME.q || "" : hashQ;
   // #q=<item> without focus (guide "Ver en el mapa"): open the layer that has its missing-item pins (DLC items live on the
   // Land of Shadow, which is not the default layer) and zoom to them
   function searchFocus() {
@@ -857,10 +863,10 @@ body #legendBox .legend{grid-template-columns:1fr}
   if (vis.place) $("#placeTypes").hidden = false;
   if (q) $("#q").value = q;
   $("#legend").innerHTML = [["here", "grace", "tu última gracia"], ["grace todo", "grace", "gracia pendiente"], ["grace", "grace", "visitada"], ["boss todo", "boss", "jefe pendiente"], ["boss", "boss", "vencido"], ["miss", "weapon", "objetos que te faltan"], ["miss wait", "weapon", "objetos que esperan a una misión"], ["miss got", "weapon", "objetos conseguidos"], ["place seen", "cave", "lugar visitado"], ["place todo", "cave", "lugar pendiente"], ["place", "cave", "lugar sin datos"], ["bless todo", "seed", "Golden Seed / Sacred Tear"], ["bless todo", "frag", "Scadutree Fragment / Revered Spirit Ash"], ["user", "user", "añadido"], ["quest todo", "quest", "siguiente paso de una misión"], ["quest", "quest", "paso de misión pendiente"], ["quest qdone", "qdone", "paso de misión hecho"], ["quest qfail", "qfail", "paso de misión fallido"]].map(([c, k, t0]) => [c, k, T(t0)]).map(([c, k, t]) => `<span><span class="pin ${c}" style="display:inline-flex;width:16px;height:16px;vertical-align:middle;margin-right:5px">${glyph(k, 10)}</span>${t}</span>`).join("");
-  fillQuestSel(); if (questId) pickQuest(questId); else render();
+  fillQuestSel(); if (questId && !RESUME) pickQuest(questId); else render(); // pickQuest frames the quest: not after a reload of our own
   if (self.Icons) Icons.load().then(() => { if (Icons.size()) render(); }); // item icons for the markers (site icons + browser pack)
   syncMarks();
-  loadRoute(new URLSearchParams(location.hash.slice(1)).get("route") === "1"); // #route=1 (from the report): open on the route
+  loadRoute(!RESUME && new URLSearchParams(location.hash.slice(1)).get("route") === "1"); // #route=1 (from the report): open on the route
   // live refresh (Cloud.watchSheets, shared with the sheet): when the companion uploads a newer save, or another tab of this
   // browser opens one, swap the character data and re-paint without touching zoom, position, layer, filters or the chosen quest.
   // Waits while a popup or a panel is open, a field has the focus or a marker is being placed.
@@ -877,8 +883,15 @@ body #legendBox .legend{grid-template-columns:1fr}
     if (names.length) { let t = $("#liveNote"); if (!t) { t = document.createElement("div"); t.id = "liveNote"; t.className = "hint"; t.setAttribute("role", "status"); $("#map").parentElement.appendChild(t); }
       t.textContent = T("Mapa actualizado con tu última partida ({0}).", names.join(", ")); t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, 6000); }
   } });
+  // a new version of the site: reload by itself, once nothing is open (as above, plus the filter panel and the drawer) and the
+  // map has been left alone for a few seconds; the view, filters, search and character come back through RESUME
+  Cloud.watchVersion({ busy: () => mapBusy() || ["#filtSheet", "#menuBack"].some(id => { const el = $(id); return !!(el && !el.hidden); }), before: () => {
+    const c = map.getCenter();
+    sessionStorage.setItem("tl.mapResume", JSON.stringify({ t: Date.now(), c: [c.lat, c.lng], z: map.getZoom(), slot: CUR ? CUR.slot : null, f: filters(), q, bless: blessKind, reveal: spoilReveal, imm: document.body.classList.contains("imm") }));
+  } });
   // #focus=<name>: centre on a place (from the report or the progress lists); bosses and graces resolve to their place
   (function focus() {
+    if (RESUME) { setImm(!!RESUME.imm); if (Array.isArray(RESUME.c)) map.setView(RESUME.c, RESUME.z, { animate: false }); return true; }
     const h = new URLSearchParams(location.hash.slice(1));
     if (h.has("here") && goHere()) return true; // #here=1 (from the sheet's "Última gracia"): centre on the last grace
     // #pin=x,y,Layer_X&name=…: an exact spot from the guide (an NPC: &npc=<slug>, gamedata/npcguide.json; a boss: &boss=<flag>;

@@ -30,6 +30,10 @@ o escribe debajo qué falló (eso abre el arreglo).
   - **Mercader vivo, muerto o campana sin recoger** (`tl-v292`, 2026-12-26). El save dice si cada uno de los 19 mercaderes está
     muerto y si recogiste su campana; el conector MCP lo indica en los objetos que faltan, junto con lo comprado que ya no tienes.
   **Mira** también: los pines de los mercaderes que mataste; si queda alguno que recuerdas haber comprado, dime cuál.
+- [ ] **El mapa se recarga solo cuando hay versión nueva** (`tl-v294`, 2026-12-26, lo pediste). Una pestaña abierta seguía con el
+  código antiguo. Ahora mira la versión al volver a la pestaña y cada 5 min, y se recarga con todo cerrado y 10 s sin tocar el mapa.
+  Recarga una vez a mano para tener esta versión. **Mira**: tras la siguiente publicación, que conserve posición, zoom, capa,
+  filtros, búsqueda y personaje.
 - [ ] **Filtrar objetos por origen: drops** (`tl-v280`, 2026-12-25). Mapa → Filtros → Objetos: debajo de los tipos hay una fila
   "Origen" con Todos · Drops · Sin drops y sus contadores. Elige Drops (y si quieres un tipo, p. ej. Armas): solo quedan los
   objetos que suelta un enemigo o un jefe (p. ej. el Sacrificial Axe del Deathbird junto a Castle Morne). **Mira**: que no se
