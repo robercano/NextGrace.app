@@ -6611,17 +6611,22 @@
   "3560000": {
    "n": "Leontiel's Greatsword",
    "en": [
-    "Defeat Starscourge Radahn first.",
-    "Go to the Wailing Dunes (Caelid), near the entrance to War-Dead Catacombs in the north.",
-    "Knight Leontiel invades there: defeat her for a guaranteed drop."
+    "Requirement: this invasion belongs to the content the game marks as Tarnished Edition (game flag 6953, which no in-game event sets). If your copy of the game doesn't have that content, Knight Leontiel never appears.",
+    "Defeat Starscourge Radahn and touch the Starscourge Radahn grace that appears afterwards (the game waits for that before enabling her).",
+    "From that grace, head north across the Wailing Dunes towards the War-Dead Catacombs. She invades in the northern part of the dunes, before you reach the catacombs.",
+    "Play offline or alone: the invasion only triggers in your own world, and never once she is defeated.",
+    "Defeat Knight Leontiel: she drops this greatsword."
    ],
    "es": [
-    "Primero derrota a Starscourge Radahn.",
-    "Ve a Wailing Dunes (Caelid), cerca de la entrada de War-Dead Catacombs, al norte.",
-    "Allí te invade Knight Leontiel: derrótala y cae seguro."
+    "Requisito: esta invasión es parte del contenido que el juego marca como Tarnished Edition (flag 6953 del juego, que ningún evento del juego activa). Si tu copia del juego no tiene ese contenido, Knight Leontiel no aparece nunca.",
+    "Derrota a Starscourge Radahn y toca la gracia Starscourge Radahn que aparece después (el juego espera a eso para activarla).",
+    "Desde esa gracia, ve hacia el norte por las Wailing Dunes en dirección a las War-Dead Catacombs. Invade en la parte norte de las dunas, antes de llegar a las catacumbas.",
+    "Juega solo, sin invocaciones: la invasión solo salta en tu propio mundo, y nunca más una vez derrotada.",
+    "Derrota a Knight Leontiel: suelta este espadón."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-26",
+   "note": "From game events m60_52_39 (invader 1052390180, lot 1052390500; needs flags 6953 + 9415, region 1052392181 in tile m60_52_39, exact spot only in the MSB)."
   },
   "61530000": {
    "n": "Lightning Perfume Bottle",
@@ -52691,6 +52696,86 @@
    ],
    "status": "draft",
    "date": "2026-12-26"
+  },
+  "273795456": {
+   "n": "Leontiel's Hat",
+   "en": [
+    "Requirement: this invasion belongs to the content the game marks as Tarnished Edition (game flag 6953, which no in-game event sets). If your copy of the game doesn't have that content, Knight Leontiel never appears.",
+    "Defeat Starscourge Radahn and touch the Starscourge Radahn grace that appears afterwards (the game waits for that before enabling her).",
+    "From that grace, head north across the Wailing Dunes towards the War-Dead Catacombs. She invades in the northern part of the dunes, before you reach the catacombs.",
+    "Play offline or alone: the invasion only triggers in your own world, and never once she is defeated.",
+    "Defeat Knight Leontiel: you get this piece of her set."
+   ],
+   "es": [
+    "Requisito: esta invasión es parte del contenido que el juego marca como Tarnished Edition (flag 6953 del juego, que ningún evento del juego activa). Si tu copia del juego no tiene ese contenido, Knight Leontiel no aparece nunca.",
+    "Derrota a Starscourge Radahn y toca la gracia Starscourge Radahn que aparece después (el juego espera a eso para activarla).",
+    "Desde esa gracia, ve hacia el norte por las Wailing Dunes en dirección a las War-Dead Catacombs. Invade en la parte norte de las dunas, antes de llegar a las catacumbas.",
+    "Juega solo, sin invocaciones: la invasión solo salta en tu propio mundo, y nunca más una vez derrotada.",
+    "Derrota a Knight Leontiel: consigues esta pieza de su conjunto."
+   ],
+   "status": "draft",
+   "date": "2026-12-26",
+   "note": "From game events m60_52_39 (invader 1052390180, lot 1052390500; needs flags 6953 + 9415, region 1052392181 in tile m60_52_39, exact spot only in the MSB)."
+  },
+  "273795556": {
+   "n": "Leontiel's Armor",
+   "en": [
+    "Requirement: this invasion belongs to the content the game marks as Tarnished Edition (game flag 6953, which no in-game event sets). If your copy of the game doesn't have that content, Knight Leontiel never appears.",
+    "Defeat Starscourge Radahn and touch the Starscourge Radahn grace that appears afterwards (the game waits for that before enabling her).",
+    "From that grace, head north across the Wailing Dunes towards the War-Dead Catacombs. She invades in the northern part of the dunes, before you reach the catacombs.",
+    "Play offline or alone: the invasion only triggers in your own world, and never once she is defeated.",
+    "Defeat Knight Leontiel: you get this piece of her set."
+   ],
+   "es": [
+    "Requisito: esta invasión es parte del contenido que el juego marca como Tarnished Edition (flag 6953 del juego, que ningún evento del juego activa). Si tu copia del juego no tiene ese contenido, Knight Leontiel no aparece nunca.",
+    "Derrota a Starscourge Radahn y toca la gracia Starscourge Radahn que aparece después (el juego espera a eso para activarla).",
+    "Desde esa gracia, ve hacia el norte por las Wailing Dunes en dirección a las War-Dead Catacombs. Invade en la parte norte de las dunas, antes de llegar a las catacumbas.",
+    "Juega solo, sin invocaciones: la invasión solo salta en tu propio mundo, y nunca más una vez derrotada.",
+    "Derrota a Knight Leontiel: consigues esta pieza de su conjunto."
+   ],
+   "status": "draft",
+   "date": "2026-12-26",
+   "note": "From game events m60_52_39 (invader 1052390180, lot 1052390500; needs flags 6953 + 9415, region 1052392181 in tile m60_52_39, exact spot only in the MSB)."
+  },
+  "273795656": {
+   "n": "Leontiel's Leather Gloves",
+   "en": [
+    "Requirement: this invasion belongs to the content the game marks as Tarnished Edition (game flag 6953, which no in-game event sets). If your copy of the game doesn't have that content, Knight Leontiel never appears.",
+    "Defeat Starscourge Radahn and touch the Starscourge Radahn grace that appears afterwards (the game waits for that before enabling her).",
+    "From that grace, head north across the Wailing Dunes towards the War-Dead Catacombs. She invades in the northern part of the dunes, before you reach the catacombs.",
+    "Play offline or alone: the invasion only triggers in your own world, and never once she is defeated.",
+    "Defeat Knight Leontiel: you get this piece of her set."
+   ],
+   "es": [
+    "Requisito: esta invasión es parte del contenido que el juego marca como Tarnished Edition (flag 6953 del juego, que ningún evento del juego activa). Si tu copia del juego no tiene ese contenido, Knight Leontiel no aparece nunca.",
+    "Derrota a Starscourge Radahn y toca la gracia Starscourge Radahn que aparece después (el juego espera a eso para activarla).",
+    "Desde esa gracia, ve hacia el norte por las Wailing Dunes en dirección a las War-Dead Catacombs. Invade en la parte norte de las dunas, antes de llegar a las catacumbas.",
+    "Juega solo, sin invocaciones: la invasión solo salta en tu propio mundo, y nunca más una vez derrotada.",
+    "Derrota a Knight Leontiel: consigues esta pieza de su conjunto."
+   ],
+   "status": "draft",
+   "date": "2026-12-26",
+   "note": "From game events m60_52_39 (invader 1052390180, lot 1052390500; needs flags 6953 + 9415, region 1052392181 in tile m60_52_39, exact spot only in the MSB)."
+  },
+  "273795756": {
+   "n": "Leontiel's Boots",
+   "en": [
+    "Requirement: this invasion belongs to the content the game marks as Tarnished Edition (game flag 6953, which no in-game event sets). If your copy of the game doesn't have that content, Knight Leontiel never appears.",
+    "Defeat Starscourge Radahn and touch the Starscourge Radahn grace that appears afterwards (the game waits for that before enabling her).",
+    "From that grace, head north across the Wailing Dunes towards the War-Dead Catacombs. She invades in the northern part of the dunes, before you reach the catacombs.",
+    "Play offline or alone: the invasion only triggers in your own world, and never once she is defeated.",
+    "Defeat Knight Leontiel: you get this piece of her set."
+   ],
+   "es": [
+    "Requisito: esta invasión es parte del contenido que el juego marca como Tarnished Edition (flag 6953 del juego, que ningún evento del juego activa). Si tu copia del juego no tiene ese contenido, Knight Leontiel no aparece nunca.",
+    "Derrota a Starscourge Radahn y toca la gracia Starscourge Radahn que aparece después (el juego espera a eso para activarla).",
+    "Desde esa gracia, ve hacia el norte por las Wailing Dunes en dirección a las War-Dead Catacombs. Invade en la parte norte de las dunas, antes de llegar a las catacumbas.",
+    "Juega solo, sin invocaciones: la invasión solo salta en tu propio mundo, y nunca más una vez derrotada.",
+    "Derrota a Knight Leontiel: consigues esta pieza de su conjunto."
+   ],
+   "status": "draft",
+   "date": "2026-12-26",
+   "note": "From game events m60_52_39 (invader 1052390180, lot 1052390500; needs flags 6953 + 9415, region 1052392181 in tile m60_52_39, exact spot only in the MSB)."
   }
  }
 }
