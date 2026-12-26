@@ -295,7 +295,7 @@ body #legendBox .legend{grid-template-columns:1fr}
       if (!extra.has(k)) { extra.set(k, P.places.length); P.places.push({ id: 200000 + P.places.length, name: n.n.en + (n.near ? " (" + n.near + ")" : ""), x, y, layer, group: "Merchant", article: n.n.en, region: false }); }
       P.items[id] = [extra.get(k)]; } }
   // the Twin Maiden Husks sell a dead merchant's stock once given his Bell Bearing (npcguide "bell": [owner, rows, bearing id]):
-  // what the character still lacks from it is pinned at them (soldAtHusks, render), not where the merchant used to stand
+  // all of it, bought or not, is pinned at them (soldAtHusks, render), not where the merchant used to stand
   const HUSKS = NPCG && NPCG.npcs && Object.values(NPCG.npcs).find(n => n.bell && n.spots && n.spots.length);
   const HUSKS_PLACE = HUSKS ? P.places.push({ id: 299999, name: HUSKS.n[I18N.lang === "en" ? "en" : "es"] || HUSKS.n.en, x: HUSKS.spots[0][0], y: HUSKS.spots[0][1], layer: HUSKS.spots[0][2], group: "Merchant", article: HUSKS.n.en, region: false }) - 1 : -1;
   const soldAtHusks = c => { const out = new Map(), spent = new Set(spentIds(c)); if (!HUSKS) return out; // item id → [price, currency, owner's Bell Bearing]
@@ -615,7 +615,7 @@ body #legendBox .legend{grid-template-columns:1fr}
       // the rest (boss drops, shops, treasures with no extracted spot): at the place their wiki location text names (data/places.json)
       const byPlace = new Map();
       for (const it of CATALOG) { if (PICK_IDS && PICK_IDS.has(it.id)) continue; const d = itemDone(it); if (!stateOk(d.done)) continue;
-        const pls = !d.done && atHusks.has(it.id) ? [HUSKS_PLACE] : P.items[it.id]; if (!pls) continue;
+        const pls = atHusks.has(it.id) ? [HUSKS_PLACE] : P.items[it.id]; if (!pls) continue;
         for (const pi of pls) { const p = P.places[pi]; if (p.region || layerOf(p) !== layer) continue; if (!match(it.name, p.name)) continue; if (!missOk(it)) continue; (byPlace.get(pi) || byPlace.set(pi, []).get(pi)).push({ it, done: d.done, man: d.man, gone: d.gone }); } }
       for (const [pi, list] of byPlace) { const p = P.places[pi]; if (!list.every(x => x.done) && hid(p)) continue; itemMarker(at(p), list, wl(p.article || p.name, esc(p.name)), ""); }
     }
