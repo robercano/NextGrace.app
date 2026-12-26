@@ -28,7 +28,7 @@
       if (Array.isArray(q.rewards) && q.rewards.length) { // items the quest gives: got (owned, or its lot flag is set) / lost (can no longer be obtained; `nofail`: a death drop the NPC still carries, not lost by a failed quest)
         const got = q.rewards.filter(w => ctx.item(w.item) || (w.flag != null && ctx.flag(w.flag) === true));
         r.got = got.map(w => w.item);
-        r.lost = q.rewards.filter(w => !got.includes(w) && ((r.failed && !w.nofail) || (w.step && r.missed.includes(w.step)) || (w.lost != null && test(w.lost, ctx)))).map(w => w.item);
+        r.lost = q.rewards.filter(w => !got.includes(w) && !w.alt && ((r.failed && !w.nofail) || (w.step && r.missed.includes(w.step)) || (w.lost != null && test(w.lost, ctx)))).map(w => w.item);
       }
       return r; });
   }
@@ -67,6 +67,25 @@
       return r;
     });
   }
+  // Whether a quest reward can be got right now, as far as its quest goes (the map's "Disponibilidad" row): "got" | "lost" |
+  // "now" | "wait". Works from stored results, so rewards added to quests.json later need no new save read (only `got` / `lost`
+  // do). "now" = nothing required comes before the step that gives it, or that step is done. A reward without a step (an NPC's
+  // death drop) waits until the quest is closed, so the map never suggests killing someone early. `after: [quest, step]` = that
+  // step must be done; `alt` = there is another source outside the quest. Being able to reach the place is not checked.
+  // → { state, quest, r } (quest / r: the quest it waits for and its result)
+  function avail(Q, results, q, w) {
+    const res = id => (results || []).find(x => x.id === id), r = res(q.id), out = (state, qq, rr) => ({ state, quest: qq || q, r: rr || r });
+    if (!r) return out(w.alt ? "now" : "wait");
+    if ((r.got || []).includes(w.item)) return out("got");
+    if (w.alt) return out("now");
+    const missed = r.missed || [];
+    if ((r.lost || []).includes(w.item) || (!w.nofail && (r.failed || (w.step && missed.includes(w.step))))) return out("lost");
+    if (w.after) { const q2 = Q.quests.find(x => x.id === w.after[0]), r2 = res(w.after[0]); return out(r2 && r2.done.includes(w.after[1]) ? "now" : "wait", q2, r2); }
+    if (r.failed) return out(w.nofail === "unsure" ? "wait" : "now"); // a death drop: the NPC is gone and left it behind
+    if (r.complete || (w.step && r.done.includes(w.step))) return out("now");
+    const i = q.steps.findIndex(s => s.id === w.step); if (i < 0) return out("wait");
+    return out(q.steps.slice(0, i).every(s => s.opt || r.done.includes(s.id) || missed.includes(s.id)) ? "now" : "wait");
+  }
   // Why a quest reward can no longer be obtained, for the item's "gone" note: the quest's failure reason (the locks that failed
   // it) when it failed, else the reward's own text, else a generic line. lang: "es" | "en".
   function lostWhy(q, r, item, lang) {
@@ -90,6 +109,6 @@
   // then the ones closest to the end (fraction of required steps done).
   function urgency(q, r) { const nx = q.steps.find(s => s.id === r.next), req = q.steps.filter(s => !s.opt);
     return (nx && nx.choice ? 100 : 0) + (q.warn ? 10 : 0) + req.filter(s => r.done.includes(s.id) || (r.missed || []).includes(s.id)).length / (req.length || 1); }
-  const api = { test, evaluate, withLocks, reconcile, summarize, status, urgency, lostWhy };
+  const api = { test, evaluate, withLocks, reconcile, summarize, status, urgency, lostWhy, avail };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Quests = api;
 })(typeof self !== "undefined" ? self : this);

@@ -122,3 +122,30 @@ test("map: the filters chosen by hand survive a reload; a link with its own filt
   await p.evaluate(() => localStorage.removeItem("tl.mapFilters")); await p.close();
   assert.deepEqual(quiet(), []);
 });
+
+test("map: the availability row splits what is missing into available, waiting on a quest and lost; spoiler-free mode pins nothing in the dark", async () => {
+  // no save needed: made-up quests that give three talismans no other data pins
+  const P = "Layer_TLB", st = (id, when) => ({ id, when, at: "Church of Elleh", t: { es: "Paso " + id, en: "Step " + id } });
+  const Q = { version: 1, quests: [
+    { id: "a", npc: "Ann", steps: [st("a1", 1), st("a2", 2)], rewards: [{ item: "Beloved Stardust", step: "a1", at: [3000, 3000, P] }, { item: "Rotten Winged Sword Insignia", step: "a2", at: [3300, 3000, P] }] },
+    { id: "b", npc: "Bob", steps: [st("b1", 3)], rewards: [{ item: "Crusade Insignia", step: "b1", at: [3600, 3000, P] }] }] };
+  const quests = [{ id: "a", done: [], missed: [], seen: [], started: false, complete: false, failed: false, next: "a1", got: [], lost: [] }, { id: "b", done: [], missed: [], seen: [], started: false, complete: false, failed: true, why: [], next: null, got: [], lost: ["Crusade Insignia"] }];
+  const p = await ctx.newPage(); p.on("pageerror", e => errors.push(e.message));
+  await p.route("**/gamedata/quests.json", r => r.fulfill({ json: Q })); await p.route("**/gamedata/quest_locks.json", r => r.fulfill({ json: { locks: [] } })); await p.route("**/api/**", r => r.fulfill({ status: 401, json: {} }));
+  await p.addInitScript(quests => { if (location.protocol === "about:") return; localStorage.setItem("tl.last", JSON.stringify({ name: "x", when: "", chars: [{ slot: 0, steamId: "1", name: "Test", level: 1, className: "Hero", playtimeSec: 1, spent: [], gone: [], stats: {}, quests,
+    progress: { graces: [], bosses: [], picked: [], bought: [], pickedFlags: [], regions: [], bless: [], flask: [] }, enriched: { inventory: [], keyItems: [], storage: [], storageKeys: [], equipped: {}, spells: [] } }] })); }, quests);
+  const names = ["Beloved Stardust", "Rotten Winged Sword Insignia", "Crusade Insignia"];
+  const seen = async pick => { if (pick) { await p.$eval(`[data-ma="${pick}"]`, e => e.click()); await p.waitForTimeout(300); } const out = new Map();
+    for (const el of await p.$$(".leaflet-marker-pane .pin.miss")) { const cls = await el.evaluate(e => { (e.closest(".leaflet-marker-icon") || e).click(); return e.className; }); await p.waitForTimeout(200); const txt = await p.$$eval(".leaflet-popup", x => x.length ? x[x.length - 1].innerText : ""); for (const n of names) if (txt.includes(n)) out.set(n, { cls, txt }); } return out; };
+  await p.goto(BASE + "/map.html#l=miss&s=todo&q=Ann", { waitUntil: "load" }); await p.waitForTimeout(1500);
+  const all = await seen(); assert.ok(all.has(names[0]) && all.has(names[1])); assert.match(all.get(names[1]).cls, /wait/); assert.doesNotMatch(all.get(names[0]).cls, /wait|gone/);
+  assert.match(all.get(names[1]).txt, /Depende de la misión de Ann/); assert.match(all.get(names[1]).txt, /Paso a1/);
+  const now = await seen("now"); assert.ok(now.has(names[0]) && !now.has(names[1])); const wait = await seen("wait"); assert.ok(!wait.has(names[0]) && wait.has(names[1]));
+  await p.goto("about:blank"); await p.goto(BASE + "/map.html#l=miss&s=todo&q=Bob", { waitUntil: "load" }); await p.waitForTimeout(1500);
+  const bob = await seen("gone"); assert.match(bob.get(names[2]).cls, /gone/); assert.match(bob.get(names[2]).txt, /Misión de Bob fallida/); assert.equal((await seen("now")).size, 0);
+  // spoiler-free, nothing discovered: no item pin, neither missing nor owned (a search by name still lifts the fog, on purpose)
+  await p.evaluate(() => localStorage.setItem("tl.nospoil", "1"));
+  for (const h of ["#l=miss&s=todo", "#l=miss&s=all"]) { await p.goto("about:blank"); await p.goto(BASE + "/map.html" + h, { waitUntil: "load" }); await p.waitForTimeout(1500); assert.equal((await p.$$(".leaflet-marker-pane .pin.miss")).length, 0, h); }
+  await p.evaluate(() => { localStorage.removeItem("tl.nospoil"); localStorage.removeItem("tl.mapFilters"); }); await p.close();
+  assert.deepEqual(quiet(), []);
+});

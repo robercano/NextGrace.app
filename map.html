@@ -60,6 +60,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 .pin.miss.got{background:#3b3a33;color:#bdb8a8;box-shadow:none;opacity:.85}
 .pin.ipin.miss{background:#1d1a14;border:2px solid #b8322a}.pin.ipin.miss.got{border-color:#5d7a52;opacity:.75}
 .pin.miss.gone{background:#3b3a33;color:#bdb8a8;box-shadow:none;opacity:.85;outline:2px dashed #b8322a;outline-offset:-2px}.pin.ipin.miss.gone{border:2px dashed #b8322a;opacity:.75}.popup .gone{color:#e06a5f}
+.pin.miss.wait{background:#4a3a5c;color:#d9cdea;box-shadow:none;opacity:.85}.pin.ipin.miss.wait{background:#1d1a14;border-color:#8a6fb0;opacity:.8}.popup .wait{color:#b9a3da}
+.pin.miss.wait::after{content:"";position:absolute;left:-5px;bottom:-5px;width:13px;height:13px;border-radius:50%;background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23d9cdea' stroke-width='1.6'%3E%3Cpath d='M5.5 7.5V5.6a2.5 2.5 0 0 1 5 0v1.9'/%3E%3Crect x='4' y='7.5' width='8' height='5' fill='%23d9cdea'/%3E%3C/svg%3E") center/contain no-repeat}
 .pin.bless{background:#6b5520;color:#f3dc9a;border-radius:50%}.pin.bless.todo{background:#c8952e;color:#1a1408;box-shadow:0 0 0 1px #fff6,0 0 8px #c8952e88}
 .pin.quest{background:#2f5aa8;color:#fff;border-radius:50%}.pin.quest.todo{background:#3a6fd8;box-shadow:0 0 0 1px #fff6,0 0 8px #3a6fd888}
 .pin.quest.qdone{background:#3f7a3b;color:#cfe8c9}.pin.quest.qfail{background:#9b2c25;color:#fff}
@@ -108,7 +110,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 #hereBtn{flex:none;white-space:nowrap}
 #addBtn{flex:none}
 /* the filter controls live in the panel on every screen (applyLayout moves them): their desktop places stay empty */
-body>.sels,.tools>#chips,body>#placeTypes,body>#missTypes,body>#missOrig,body>#questBar,.wrap>.legend{display:none!important}
+body>.sels,.tools>#chips,body>#placeTypes,body>#missTypes,body>#missOrig,body>#missAvail,body>#questBar,.wrap>.legend{display:none!important}
 #hereBtn .lbl{margin-left:.35em}
 @media (max-width:700px){ /* CSS, not body.mob: applies from the first paint, before the script has loaded its data */
 body #addBtn,body #hereBtn .lbl{display:none}
@@ -192,6 +194,7 @@ body #legendBox .legend{grid-template-columns:1fr}
 <div class="tools sub" id="placeTypes" hidden></div>
 <div class="tools sub" id="missTypes" hidden></div>
 <div class="tools sub" id="missOrig" hidden></div>
+<div class="tools sub" id="missAvail" hidden></div>
 <div class="tools sub" id="spoilBar" hidden><span id="spoilNote" class="muted small"></span><button class="chip" id="spoilShow" data-i18n="Mostrar todo">Mostrar todo</button></div>
 <div class="tools sub" id="questBar" hidden><select id="questSel" aria-label="Misión"></select><span id="questNote" class="muted small"></span></div>
 <div class="wrap">
@@ -216,7 +219,7 @@ body #legendBox .legend{grid-template-columns:1fr}
       <div class="lrow" data-row="grace"></div>
       <div class="lrow" data-row="boss"><div class="lsub" data-sub="#bossSel"></div></div>
       <div class="lrow" data-row="place"><div class="lsub" data-sub="#placeTypes"></div></div>
-      <div class="lrow" data-row="miss"><button class="chip" id="missChip" aria-pressed="true"><i style="background:#b8322a"></i><span data-i18n="Objetos">Objetos</span></button><div class="lsub" data-sub="#missTypes"></div><div class="lsub" data-sub="#missOrig"></div></div>
+      <div class="lrow" data-row="miss"><button class="chip" id="missChip" aria-pressed="true"><i style="background:#b8322a"></i><span data-i18n="Objetos">Objetos</span></button><div class="lsub" data-sub="#missTypes"></div><div class="lsub" data-sub="#missOrig"></div><div class="lsub" data-sub="#missAvail"></div></div>
       <div class="lrow" data-row="bless"></div>
       <div class="lrow" data-row="quest"><div class="lsub" data-sub="#questBar"></div></div>
       <div class="lrow" data-row="user"></div>
@@ -381,6 +384,10 @@ body #legendBox .legend{grid-template-columns:1fr}
   const DROP_RE = /\b(guaranteed |rare )?drop\s*:|\bdropped by\b|\bupon defeating\b|\bdrops? (from|by)\b|\bdrop chance\b|^(received|obtained) (after|upon|by) (defeating|killing)\b/i;
   const isDrop = it => DROP_RE.test(it.loc || "");
   let missOrig = null; // null = all, "drop" | "nodrop"
+  // availability (the "Disponibilidad" row, over what is still missing): "now" = no quest holds it back, "wait" = an NPC quest must
+  // move on first, "gone" = no longer obtainable in this playthrough; null = all. Quests.avail + CUR.gone decide
+  const AVAIL = [["now", "Disponibles", "Ninguna misión te impide conseguirlo ahora (no tiene en cuenta si ya puedes llegar a la zona o vencer al jefe)"], ["wait", "Pendientes de misión", "Antes tiene que avanzar la misión de un NPC"], ["gone", "Perdidos", "Ya no se puede conseguir en esta partida."]];
+  let missAvail = null;
   const vis = { grace: true, boss: true, place: false, miss: true, bless: true, user: true, quest: true };
   // filters from the URL hash (set by the progress tab): l=grace,boss,... s=todo|done|all t=main|field|rem q=text
   let state = "all", blessKind = null, bossType = null, hashQ = "", h0q = "", questId = null, spoilReveal = false;
@@ -391,7 +398,7 @@ body #legendBox .legend{grid-template-columns:1fr}
   // changed by hand then drops them from the URL, so a reload shows what was on screen.
   const FILT_LS = "tl.mapFilters", LINK_KEYS = ["l", "k", "s", "t", "q", "b", "item", "bless"];
   function saveFilters() {
-    try { localStorage.setItem(FILT_LS, JSON.stringify({ vis, missKinds: missKinds && [...missKinds], missOrig, placeKinds: placeKinds && [...placeKinds], state, bossType, quest: questId, layer: $("#layerSel").value })); } catch (e) { return; }
+    try { localStorage.setItem(FILT_LS, JSON.stringify({ vis, missKinds: missKinds && [...missKinds], missOrig, missAvail, placeKinds: placeKinds && [...placeKinds], state, bossType, quest: questId, layer: $("#layerSel").value })); } catch (e) { return; }
     const h = new URLSearchParams(location.hash.slice(1)); if (!LINK_KEYS.some(k => h.has(k))) return;
     for (const k of LINK_KEYS) h.delete(k);
     history.replaceState(null, "", h.toString() ? "#" + h.toString() : location.pathname + location.search);
@@ -401,7 +408,7 @@ body #legendBox .legend{grid-template-columns:1fr}
     let f = null; try { f = JSON.parse(localStorage.getItem(FILT_LS) || "null"); } catch (e) {} if (!f || typeof f !== "object") return;
     for (const k in vis) if (f.vis && typeof f.vis[k] === "boolean") vis[k] = f.vis[k];
     const kinds = (a, ok) => { const l = Array.isArray(a) ? a.filter(ok) : []; return l.length ? new Set(l) : null; };
-    missKinds = kinds(f.missKinds, k => MISS_TYPES.some(t => t[0] === k)); if (/^(drop|nodrop)$/.test(f.missOrig)) missOrig = f.missOrig; placeKinds = kinds(f.placeKinds, k => typeof k === "string");
+    missKinds = kinds(f.missKinds, k => MISS_TYPES.some(t => t[0] === k)); if (/^(drop|nodrop)$/.test(f.missOrig)) missOrig = f.missOrig; if (AVAIL.some(a => a[0] === f.missAvail)) missAvail = f.missAvail; placeKinds = kinds(f.placeKinds, k => typeof k === "string");
     if (/^(todo|done|all)$/.test(f.state)) state = f.state;
     if (/^(main|field|rem)$/.test(f.bossType)) bossType = f.bossType;
     if (typeof f.quest === "string") questId = f.quest;
@@ -576,35 +583,46 @@ body #legendBox .legend{grid-template-columns:1fr}
     // A pin with a single item shows that item's icon.
     const kindOf = list => { const n = {}; for (const x of list) { const k = CAT_KIND[x.it.cat] || "item"; n[k] = (n[k] || 0) + 1; } return Object.entries(n).sort((a, b) => b[1] - a[1])[0][0]; };
     // per type / per origin, unique items on this layer for the chosen state: each row counts after the other row's filter, before its own
-    const missCnt = {}, missSeen = new Set(), origCnt = { drop: 0, nodrop: 0 }, origSeen = new Set();
-    const missOk = it => { const k = MISS_OF[it.cat], o = isDrop(it) ? "drop" : "nodrop", okO = !missOrig || missOrig === o, okK = !missKinds || missKinds.has(k);
-      if (okO && !missSeen.has(it.id)) { missSeen.add(it.id); missCnt[k] = (missCnt[k] || 0) + 1; }
-      if (okK && !origSeen.has(it.id)) { origSeen.add(it.id); origCnt[o]++; }
-      return okO && okK; };
+    const missCnt = {}, missSeen = new Set(), origCnt = { drop: 0, nodrop: 0 }, origSeen = new Set(), availCnt = { now: 0, wait: 0, gone: 0 }, availSeen = new Set();
+    const missOk = (it, done) => { const k = MISS_OF[it.cat], o = isDrop(it) ? "drop" : "nodrop", a = done ? "done" : availOf(it).state, okO = !missOrig || missOrig === o, okK = !missKinds || missKinds.has(k), okA = !missAvail || state === "done" || missAvail === a;
+      if (okO && okA && !missSeen.has(it.id)) { missSeen.add(it.id); missCnt[k] = (missCnt[k] || 0) + 1; }
+      if (okK && okA && !origSeen.has(it.id)) { origSeen.add(it.id); origCnt[o]++; }
+      if (okK && okO && a !== "done" && !availSeen.has(it.id)) { availSeen.add(it.id); availCnt[a]++; }
+      return okO && okK && okA; };
     const stateOk = done => state === "all" || (state === "done") === done;
     const locTxt = s => I18N.loc(s).replace(/\s*\[\s*Map Link\s*\]\s*;?/g, "");
     const locHtml = s => esc(locTxt(s)).replace(/ (?=\d{1,2}\. \S)/g, "<br>"); // numbered steps ("1. … 2. …", own texts) one per line // wiki "where to get it" text, in Spanish when the site is
     const markBtn = (it, on) => `<button class="chip" data-mark="item|${it.id}" aria-pressed="${on}" style="font-size:.72rem;padding:1px 7px" title="${T("Marcar a mano que ya lo tienes (si el save no lo refleja)")}">✓ ${on ? T("marcado a mano") : T("marcar conseguido")}</button>`;
+    const atHusks = CUR ? soldAtHusks(CUR) : new Map();
     // items this playthrough can no longer obtain (Pipeline: unobtainable.json + failed quests' rewards), by name → why
     const goneWhy = new Map(); if (CUR && CUR.gone) for (const [id, why] of (CUR.gone instanceof Map ? [...CUR.gone] : Array.isArray(CUR.gone) ? CUR.gone : [])) { const e = DB.items[id]; if (e) goneWhy.set(e.n, why || ""); }
+    // items a quest gives (quests.json `rewards`), by name (or by id when two share the name): Quests.avail's answer, the most
+    // available one when several quests give it. An altered garment follows its base piece (and the other way round).
+    const RANKA = { now: 3, got: 2, wait: 1, lost: 0 }, qAvail = new Map(), questItems = [];
+    if (QD && self.Quests && CUR && CUR.quests && CUR.quests.length) for (const q of QD.quests) for (const w of q.rewards || []) { const a = Quests.avail(QD, CUR.quests, q, w), k = w.id || w.item, old = qAvail.get(k); questItems.push({ q, w }); if (!old || RANKA[a.state] > RANKA[old.state]) qAvail.set(k, a); }
+    const qOf = it => { const twin = / \(Altered\)$/.test(it.name) ? it.name.replace(/ \(Altered\)$/, "") : it.name + " (Altered)", own = qAvail.get(it.id) || qAvail.get(it.name); return own || qAvail.get(twin); };
+    const availMemo = new Map(), availOf = it => { let v = availMemo.get(it.id); if (!v) { const a = qOf(it); v = goneWhy.has(it.name) ? { state: "gone" } : atHusks.has(it.id) || !a || a.state === "now" || a.state === "got" ? { state: "now" } : a.state === "lost" ? { state: "gone", why: Quests.lostWhy(a.quest, a.r, it.name, I18N.lang) } : a; availMemo.set(it.id, v); } return v; };
+    // "waits for X's quest": who, your next step there and a button to see that quest alone
+    const waitTxt = it => { const { quest: q, r } = availOf(it), L0 = I18N.lang === "en" ? "en" : "es", st = r && q.steps.find(s => s.id === r.next);
+      return `<div class="m wait">${T("Depende de la misión de {0}.", `<b>${esc(q.npc)}</b>`)}${st ? " " + T("Tu siguiente paso: {0}", esc(st.t[L0])) + "." : ""} <button class="chip" data-qsel="${esc(q.id)}" style="font-size:.68rem;padding:1px 7px;margin-top:3px">${T("Ver solo esta misión")}</button></div>`; };
     const huskTxt = id => { const [price, cur, bearing] = atHusks.get(id), b = DB.items[bearing] ? DB.items[bearing].n : "";
       return cur === "r" ? T("Lo venden las Twin Maiden Husks en la Mesa Redonda por {0} runas (les diste {1}).", price.toLocaleString(I18N.locale()), b) : T("Lo venden las Twin Maiden Husks en la Mesa Redonda (les diste {0}).", b); };
-    const missLi = ({ it, done, man, gone }) => `<li>${wl(it.name)} ${done && !man ? `<span class="small got">✓ ${T("conseguido")}</span>` : gone ? `<span class="small gone">✕ ${T("ya no se puede conseguir")}</span>` : markBtn(it, man)}${gone ? `<div class="m gone">${esc(T("Ya no se puede conseguir en esta partida."))}${goneWhy.get(it.name) ? " " + esc(goneWhy.get(it.name)) : ""}</div>` : !done && atHusks.has(it.id) && !(PICK_IDS && PICK_IDS.has(it.id)) ? `<div class="m">${esc(huskTxt(it.id))}</div>` : !done && ownSteps(it.id) ? `<ol class="m steps">${ownSteps(it.id).map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : it.loc && !done ? `<div class="m">${locHtml(it.loc)}</div>` : ""}</li>`;
+    const missLi = ({ it, done, man, gone, wait }) => `<li>${wl(it.name)} ${done && !man ? `<span class="small got">✓ ${T("conseguido")}</span>` : gone ? `<span class="small gone">✕ ${T("ya no se puede conseguir")}</span>` : markBtn(it, man)}${gone ? `<div class="m gone">${esc(T("Ya no se puede conseguir en esta partida."))}${goneWhy.get(it.name) || availOf(it).why ? " " + esc(goneWhy.get(it.name) || availOf(it).why) : ""}</div>` : !done && atHusks.has(it.id) && !(PICK_IDS && PICK_IDS.has(it.id)) ? `<div class="m">${esc(huskTxt(it.id))}</div>` : !done && ownSteps(it.id) ? `<ol class="m steps">${ownSteps(it.id).map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : it.loc && !done ? `<div class="m">${locHtml(it.loc)}</div>` : ""}${wait && !done ? waitTxt(it) : ""}</li>`;
     const countTxt = list => { const x = list.filter(y => !y.done && y.gone).length, n = list.filter(y => !y.done).length - x, g = list.length - n - x;
       return [n ? T("{0} objeto{1} que te faltan", n, n > 1 ? "s" : "") : "", x ? T("{0} ya no se puede{1} conseguir", x, x > 1 ? "n" : "") : "", g ? T("{0} conseguido{1}", g, g > 1 ? "s" : "") : ""].filter(Boolean).join(" · "); };
-    const itemMarker = (ll, list, title, note) => { const got = list.every(x => x.done), lost = !got && list.every(x => x.done || x.gone), cls = "miss" + (got ? " got" : lost ? " gone" : "");
+    const itemMarker = (ll, list, title, note) => { const got = list.every(x => x.done), lost = !got && list.every(x => x.done || x.gone), wait = !got && !lost && list.every(x => x.done || x.gone || x.wait), cls = "miss" + (got ? " got" : lost ? " gone" : wait ? " wait" : "");
       const icon = (list.length === 1 && itemPin({ item: list[0].it.name }, cls)) || pin(cls, kindOf(list), list.length > 1 ? list.length : "");
-      L.marker(ll, { icon, zIndexOffset: got || lost ? 0 : 500, itemIds: list.map(x => x.it.id) }).bindPopup(`<div class="popup"><h4>${title}</h4><div class="m">${countTxt(list)}${note || ""}</div><ul>${list.map(missLi).join("")}</ul></div>`, { maxWidth: 320 }).addTo(layers.miss); };
-    const atHusks = CUR ? soldAtHusks(CUR) : new Map();
-    const itemDone = it => { const man = manual.has("item:" + it.id); return { done: have.has(baseKey({ name: it.name, kind: it.kind })) || picked.has(it.id) || man, man, gone: goneWhy.has(it.name) }; };
+      L.marker(ll, { icon, zIndexOffset: got || lost ? 0 : wait ? 250 : 500, itemIds: list.map(x => x.it.id) }).bindPopup(`<div class="popup"><h4>${title}</h4><div class="m">${countTxt(list)}${note || ""}</div><ul>${list.map(missLi).join("")}</ul></div>`, { maxWidth: 320 }).addTo(layers.miss); };
+    const itemDone = it => { const man = manual.has("item:" + it.id); return { done: have.has(baseKey({ name: it.name, kind: it.kind })) || picked.has(it.id) || (qAvail.get(it.id) || qAvail.get(it.name) || {}).state === "got" || man, man, gone: availOf(it).state === "gone", wait: availOf(it).state === "wait" }; };
+    const dark = p => fog && !fog.seen(p.x, p.y, p.layer); // spoiler-free: no item pin at all in the undiscovered part of the map, not even for items already owned
     if (have && vis.miss && PICKUPS) {
       // exact spots: one marker per treasure (chest, corpse, ground); a treasure the save says was taken counts as collected
       const pickedFlags = new Set(CUR && CUR.progress ? CUR.progress.pickedFlags || [] : []), catById = new Map(CATALOG.map(it => [it.id, it]));
       const entr = new Map();
       for (const pk of PICKUPS) {
         if (layerFromName(pk.layer) !== layer) continue; const taken = !!pk.flag && pickedFlags.has(pk.flag);
-        const list = pk.items.map(x => catById.get(x.id)).filter(it => it && (match(it.name) || !q)).map(it => { const d = itemDone(it); return { it, done: d.done || taken, man: d.man, gone: d.gone }; }).filter(x => stateOk(x.done) && missOk(x.it));
-        if (!list.length || (!list.every(x => x.done) && hid(pk))) continue;
+        const list = pk.items.map(x => catById.get(x.id)).filter(it => it && (match(it.name) || !q)).map(it => { const d = itemDone(it); return { it, done: d.done || taken, man: d.man, gone: d.gone, wait: d.wait }; }).filter(x => stateOk(x.done) && missOk(x.it, x.done));
+        if (!list.length || (list.every(x => x.done) ? !taken && dark(pk) : hid(pk))) continue;
         // treasures inside a cave/catacomb/tower without its own calibration sit at the entrance pin: one marker per entrance
         if (pk.entrance) { const g = entr.get(pk.entrance) || entr.set(pk.entrance, { pk, list: [] }).get(pk.entrance); for (const x of list) if (!g.list.some(y => y.it === x.it)) g.list.push(x); continue; }
         itemMarker([pk.y, pk.x], list, pk.chest ? T("Cofre") : T("Objeto en el suelo"), pk.provisional ? " · " + T("posición aproximada") : "");
@@ -616,14 +634,24 @@ body #legendBox .legend{grid-template-columns:1fr}
       const byPlace = new Map();
       for (const it of CATALOG) { if (PICK_IDS && PICK_IDS.has(it.id)) continue; const d = itemDone(it); if (!stateOk(d.done)) continue;
         const pls = atHusks.has(it.id) ? [HUSKS_PLACE] : P.items[it.id]; if (!pls) continue;
-        for (const pi of pls) { const p = P.places[pi]; if (p.region || layerOf(p) !== layer) continue; if (!match(it.name, p.name)) continue; if (!missOk(it)) continue; (byPlace.get(pi) || byPlace.set(pi, []).get(pi)).push({ it, done: d.done, man: d.man, gone: d.gone }); } }
-      for (const [pi, list] of byPlace) { const p = P.places[pi]; if (!list.every(x => x.done) && hid(p)) continue; itemMarker(at(p), list, wl(p.article || p.name, esc(p.name)), ""); }
+        for (const pi of pls) { const p = P.places[pi]; if (p.region || layerOf(p) !== layer) continue; if (!match(it.name, p.name)) continue; if (!missOk(it, d.done)) continue; (byPlace.get(pi) || byPlace.set(pi, []).get(pi)).push({ it, done: d.done, man: d.man, gone: d.gone, wait: d.wait }); } }
+      for (const [pi, list] of byPlace) { const p = P.places[pi]; if (list.every(x => x.done) ? dark(p) : hid(p)) continue; itemMarker(at(p), list, wl(p.article || p.name, esc(p.name)), ""); }
+      // quest rewards no treasure and no text places: where the quest hands them over (the reward's own `at`, else its step's place)
+      const bySpot = new Map(), idOf = new Map(CATALOG.map(it => [it.name, it]));
+      for (const { q, w } of questItems) { const it = w.id ? CATALOG.find(x => x.id === w.id) : idOf.get(w.item); if (!it || (PICK_IDS && PICK_IDS.has(it.id)) || (P.items[it.id] || []).some(pi => !P.places[pi].region)) continue;
+        const [qq, sid] = w.after ? [QD.quests.find(x => x.id === w.after[0]), w.after[1]] : [q, w.step], st = qq && qq.steps.find(s => s.id === sid), pl = !w.at && st && st.at ? resolveStop({ name: st.at }) : null;
+        const p = w.at ? { x: w.at[0], y: w.at[1], layer: w.at[2] } : pl; if (!p || layerFromName(p.layer) !== layer || !match(it.name, q.npc, pl ? pl.name : "")) continue;
+        const d = itemDone(it); if (!stateOk(d.done) || !missOk(it, d.done)) continue;
+        const k = Math.round(p.x) + "," + Math.round(p.y), g = bySpot.get(k) || bySpot.set(k, { p, q, list: [] }).get(k); g.list.push({ it, done: d.done, man: d.man, gone: d.gone, wait: d.wait }); }
+      for (const { p, q, list } of bySpot.values()) { if (list.every(x => x.done) ? dark(p) : hid(p)) continue; itemMarker([p.y, p.x], list, T("Misión de {0}", esc(q.npc)), ""); }
     }
     if (reopen) layers.miss.eachLayer(m => { if (m.getLatLng().equals(reopen)) m.openPopup(); });
     { const box = $("#missTypes"); box.hidden = !have; // counts follow the layer, state, search and spoiler fog
       for (const c of box.querySelectorAll("[data-mk]")) { const k = c.dataset.mk, n = k === "*" ? missSeen.size : missCnt[k] || 0, sp = c.querySelector("span"); if (sp) sp.textContent = vis.miss ? n : ""; c.hidden = k !== "*" && k !== "-" && vis.miss && !n && !(missKinds && missKinds.has(k)); } }
     { const box = $("#missOrig"); box.hidden = !have || !vis.miss;
       for (const c of box.querySelectorAll("[data-mo]")) { const k = c.dataset.mo, sp = c.querySelector("span"); if (sp) sp.textContent = k === "*" ? origSeen.size : origCnt[k]; } }
+    { const box = $("#missAvail"); box.hidden = !have || !vis.miss || state === "done"; // over what is missing: nothing to choose with "Hecho"
+      for (const c of box.querySelectorAll("[data-ma]")) { const k = c.dataset.ma, sp = c.querySelector("span"); if (sp) sp.textContent = k === "*" ? availSeen.size : availCnt[k]; } }
     // DLC blessings: one pin per Scadutree Fragment / Revered Spirit Ash source, gold = still there, dim = picked up (progress.bless
     // from the save, or marked by hand). Sources without a placed treasure (enemy drops) sit at an approximate spot and say so.
     // Golden Seeds / Sacred Tears (tl-v249) on the Lands Between the same way (progress.flask).
@@ -739,6 +767,12 @@ body #legendBox .legend{grid-template-columns:1fr}
     box.onclick = e => { const b = e.target.closest("[data-mo]"); if (!b) return; missOrig = b.dataset.mo === "*" ? null : b.dataset.mo; pressed(); render(); saveFilters(); };
     pressed();
   })();
+  (function buildMissAvail() {
+    const box = $("#missAvail"), pressed = () => { for (const c of box.querySelectorAll("[data-ma]")) c.setAttribute("aria-pressed", c.dataset.ma === (missAvail || "*")); };
+    box.innerHTML = `<span class="muted small" style="align-self:center">${T("Disponibilidad")}:</span>` + [["*", "Todos", ""], ...AVAIL].map(([k, t, tip]) => `<button class="chip" data-ma="${k}" title="${tip ? T(tip) : ""}">${T(t)} <span style="opacity:.6"></span></button>`).join("");
+    box.onclick = e => { const b = e.target.closest("[data-ma]"); if (!b) return; missAvail = b.dataset.ma === "*" ? null : b.dataset.ma; pressed(); render(); saveFilters(); };
+    pressed();
+  })();
   document.addEventListener("click", e => { const b = e.target.closest("[data-mark]"); if (!b || !CUR) return; const [k, id] = b.dataset.mark.split("|"); const on = Marks.toggle(Marks.charKey(CUR), k, id); if (Cloud.user()) (on ? Cloud.syncMarks(Marks.charKey(CUR)) : Cloud.removeMark(Marks.charKey(CUR), k, id)); map.closePopup(); render(); });
   for (const b of document.querySelectorAll(".chip[data-l]")) b.onclick = () => { const k = b.dataset.l; vis[k] = !vis[k]; b.setAttribute("aria-pressed", vis[k]); if (k === "user" && vis[k]) openUser(); if (k === "place") $("#placeTypes").hidden = !vis[k]; if (k === "boss") $("#bossSel").hidden = !vis[k]; render(); saveFilters(); };
   $("#questSel").onchange = e => { pickQuest(e.target.value); saveFilters(); };
@@ -815,7 +849,7 @@ body #legendBox .legend{grid-template-columns:1fr}
   for (const b of document.querySelectorAll(".chip[data-l]")) b.setAttribute("aria-pressed", !!vis[b.dataset.l]);
   if (vis.place) $("#placeTypes").hidden = false;
   if (q) $("#q").value = q;
-  $("#legend").innerHTML = [["here", "grace", "tu última gracia"], ["grace todo", "grace", "gracia pendiente"], ["grace", "grace", "visitada"], ["boss todo", "boss", "jefe pendiente"], ["boss", "boss", "vencido"], ["miss", "weapon", "objetos que te faltan"], ["miss got", "weapon", "objetos conseguidos"], ["place seen", "cave", "lugar visitado"], ["place todo", "cave", "lugar pendiente"], ["place", "cave", "lugar sin datos"], ["bless todo", "seed", "Golden Seed / Sacred Tear"], ["bless todo", "frag", "Scadutree Fragment / Revered Spirit Ash"], ["user", "user", "añadido"], ["quest todo", "quest", "siguiente paso de una misión"], ["quest", "quest", "paso de misión pendiente"], ["quest qdone", "qdone", "paso de misión hecho"], ["quest qfail", "qfail", "paso de misión fallido"]].map(([c, k, t0]) => [c, k, T(t0)]).map(([c, k, t]) => `<span><span class="pin ${c}" style="display:inline-flex;width:16px;height:16px;vertical-align:middle;margin-right:5px">${glyph(k, 10)}</span>${t}</span>`).join("");
+  $("#legend").innerHTML = [["here", "grace", "tu última gracia"], ["grace todo", "grace", "gracia pendiente"], ["grace", "grace", "visitada"], ["boss todo", "boss", "jefe pendiente"], ["boss", "boss", "vencido"], ["miss", "weapon", "objetos que te faltan"], ["miss wait", "weapon", "objetos que esperan a una misión"], ["miss got", "weapon", "objetos conseguidos"], ["place seen", "cave", "lugar visitado"], ["place todo", "cave", "lugar pendiente"], ["place", "cave", "lugar sin datos"], ["bless todo", "seed", "Golden Seed / Sacred Tear"], ["bless todo", "frag", "Scadutree Fragment / Revered Spirit Ash"], ["user", "user", "añadido"], ["quest todo", "quest", "siguiente paso de una misión"], ["quest", "quest", "paso de misión pendiente"], ["quest qdone", "qdone", "paso de misión hecho"], ["quest qfail", "qfail", "paso de misión fallido"]].map(([c, k, t0]) => [c, k, T(t0)]).map(([c, k, t]) => `<span><span class="pin ${c}" style="display:inline-flex;width:16px;height:16px;vertical-align:middle;margin-right:5px">${glyph(k, 10)}</span>${t}</span>`).join("");
   fillQuestSel(); if (questId) pickQuest(questId); else render();
   if (self.Icons) Icons.load().then(() => { if (Icons.size()) render(); }); // item icons for the markers (site icons + browser pack)
   syncMarks();

@@ -516,6 +516,15 @@ test("quests: gamedata/quests.json is served, evaluated from flags/bosses/items,
   q = sk([4001, 4009, 4101], [], ["Daedicar's Woe"]); assert.deepEqual([...q.got], ["Magic Scorpion Charm", "Daedicar's Woe"], "flag or owned = got"); assert.deepEqual([...q.lost], []);
   { const o = Qs.evaluate(Q, ctx([2002, 2001])).find(r => r.id === "other"); assert.deepEqual([...o.lost], ["Arsenal Charm"], "failed quest: its rewards are lost, except a nofail death drop"); assert.match(Qs.lostWhy(Q.quests.find(x => x.id === "other"), o, "Arsenal Charm", "es"), /Misión de Other NPC fallida/);
     assert.deepEqual([...Qs.reconcile(Q, [o]).find(r => r.id === "other").lost], ["Arsenal Charm"], "reconcile keeps the rewards"); }
+  // availability of a reward as far as its quest goes (the map's "Disponibilidad" row)
+  { const SQ = Q.quests.find(x => x.id === "skip"), av = (rs, w, q2 = SQ) => Qs.avail(Q, rs, q2, w).state, m = SQ.rewards[0], at = (...f) => [sk(...f)];
+    assert.equal(av(at([]), m), "wait", "a required step comes first"); assert.equal(av(at([4001]), m), "now", "its step is the next one"); assert.equal(av(at([4001, 4002]), m), "now", "its step is done, not picked up yet");
+    assert.equal(av(at([4001, 4009]), m), "lost"); assert.equal(av(at([4001, 4101]), m), "got"); assert.equal(av(at([4001, 4009]), { ...m, alt: true }), "now", "another source: never lost with the quest");
+    assert.equal(av(at([4001]), { item: "X" }), "wait", "a death drop waits until the quest is closed"); assert.equal(av(at([4001, 4002, 4003]), { item: "X" }), "now");
+    assert.equal(av(at([4001]), { item: "X", after: ["skip", "s2"] }), "wait"); assert.equal(av(at([4001, 4002]), { item: "X", after: ["skip", "s2"] }), "now");
+    const OQ = Q.quests.find(x => x.id === "other"), dead = Qs.evaluate(Q, ctx([2002, 2001])); assert.equal(av(dead, OQ.rewards[0], OQ), "lost"); assert.equal(av(dead, OQ.rewards[1], OQ), "now", "failed quest: the death drop is there"); assert.equal(av(dead, { item: "X", nofail: "unsure" }, OQ), "wait");
+    assert.equal(av([], m), "wait", "no results"); }
+  { const alt = JSON.parse(JSON.stringify(Q)); alt.quests.find(x => x.id === "other").rewards[0].alt = true; assert.deepEqual([...Qs.evaluate(alt, ctx([2002, 2001])).find(r => r.id === "other").lost], [], "alt: a failed quest does not lose it"); }
   const Sk = Qs.summarize(Q, [sk([4001, 4004])]); assert.equal(Sk[0].d, 3); assert.equal(Sk[0].x, 2);
   const rl = await fetch(BASE + "/gamedata/quest_locks.json"); assert.equal(rl.status, 200, "quest locks are public"); const QL = Qs.withLocks(Q, await rl.json());
   const dq = QL.quests.find(x => x.id === "demo"); assert.equal(dq.locks.map(l => l.id).join(), "demo-lock,demo-dep", "none entries are records only");
@@ -538,7 +547,7 @@ test("data: quests.json (nextgrace-assets, when checked out next to this repo) n
   const qids = new Set(Q.quests.map(q => q.id)), lids = QL.locks.map(l => l.id); assert.equal(new Set(lids).size, lids.length, "unique lock ids");
   for (const l of QL.locks) { assert.ok(qids.has(l.quest), "lock " + l.id + " → quest " + l.quest); assert.ok(["lock", "dep", "none"].includes(l.kind), l.id); assert.ok(["game", "community", "rejected"].includes(l.status), l.id); assert.ok(l.t && l.t.es && l.t.en && Array.isArray(l.evidence) && l.evidence.length, l.id); if (l.when != null) walk(l.when); }
   for (const q of Q.quests) { const ids = q.steps.map(s => s.id); assert.equal(new Set(ids).size, ids.length, q.id); for (const s of q.steps) { walk(s.when); if (s.miss != null) walk(s.miss); assert.ok(s.t.es && s.t.en, q.id + "/" + s.id); if (s.at) assert.ok(placeNames.has(s.at.toLowerCase()), "map place " + s.at); } if (q.fail) walk(q.fail);
-    for (const w of q.rewards || []) { assert.ok(names.has(w.item), "reward item " + w.item); if (w.flag != null) walk(w.flag); if (w.step) assert.ok(ids.includes(w.step), q.id + " reward step " + w.step); if (w.lost != null) walk(w.lost); if (w.why) assert.ok(w.why.es && w.why.en, w.item); } }
+    for (const w of q.rewards || []) { assert.ok(names.has(w.item), "reward item " + w.item); if (w.flag != null) walk(w.flag); if (w.after) { const o = Q.quests.find(x => x.id === w.after[0]); assert.ok(o && o.steps.some(x => x.id === w.after[1]), q.id + " reward after " + w.after); } if (w.at) assert.ok(w.at.length === 3 && w.at[0] > 0 && w.at[1] > 0 && /^Layer_(TLB|GUGR|SOTE)$/.test(w.at[2]), q.id + " reward at " + w.at); if (w.id) assert.equal((items[w.id] || {}).n, w.item, "reward id " + w.id); if (w.step) assert.ok(ids.includes(w.step), q.id + " reward step " + w.step); if (w.lost != null) walk(w.lost); if (w.why) assert.ok(w.why.es && w.why.en, w.item); } }
 });
 
 test("data: boss alt flags are well-formed (Lansseax's two spots, Garris)", () => {

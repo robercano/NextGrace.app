@@ -32,6 +32,15 @@ o escribe debajo qué falló (eso abre el arreglo).
   "Origen" con Todos · Drops · Sin drops y sus contadores. Elige Drops (y si quieres un tipo, p. ej. Armas): solo quedan los
   objetos que suelta un enemigo o un jefe (p. ej. el Sacrificial Axe del Deathbird junto a Castle Morne). **Mira**: que no se
   cuele algo que no es drop ni falte alguno que sí lo es (se deduce del texto de la wiki), y que se recuerde al recargar.
+  - **Disponibilidad: lo que puedes conseguir ahora, lo que espera a una misión y lo perdido** (`tl-v291`, 2026-12-26, lo pediste).
+    Debajo de "Origen" hay otra fila: Todos · Disponibles · Pendientes de misión · Perdidos. Para ir al 100% de lo posible: estado
+    Pendiente + Disponibles. Los pendientes de misión llevan pin morado con candado; al pulsarlo sale de qué misión dependen, tu
+    siguiente paso y un botón para verla. Las recompensas de misión que no tenían pin salen donde se entregan (Mesa Redonda,
+    Enir-Ilim…). Vuelve a leer la partida una vez para que cuenten bien las recompensas nuevas. "Disponibles" no sabe si ya puedes
+    llegar a la zona o vencer al jefe. **Mira**: con Arcano, que en Disponibles no salga nada que dependa de una misión a medias, y
+    que en Perdidos esté lo de Seluvis, Rya y Leda. Sin pin queda solo Warrior Jar Shard (solo cae matando a Alexander).
+  - **Sin spoilers: ningún pin de objeto en zonas ocultas** (`tl-v291`, 2026-12-26, lo pediste). Antes los objetos que ya tenías sí
+    salían en zonas sin descubrir. **Mira**: con el modo activado, que no haya pines de objetos en lo oscuro.
 - [ ] **Ranking de armas por AR** (`tl-v270`, 2026-12-21, lo pediste). Ficha → Build → «Ranking de armas», al final.
   Todas las armas (menos bastones y sellos) ordenadas por el AR que tendrían con tus atributos actuales, cada una con su
   mejor afinidad; «▸ N afinidades» despliega las demás. Por defecto al nivel de tu arma más mejorada (las somber a su
