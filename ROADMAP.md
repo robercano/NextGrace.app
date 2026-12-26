@@ -51,7 +51,7 @@ o escribe debajo qué falló (eso abre el arreglo).
     original de una prenda que alteraste salga como conseguida (en la Guía pone «Lo tienes en su versión alterada»). Cinco se
     consiguen aparte, no alterando la original (Banished Knight Helm y Armor, Festive Garb, Aristocrat Garb, Commoner's
     Headband): de momento van como las demás; dilo si quieres contarlas.
-  - **Las cenizas mejoradas ya no son pendientes** (`tl-v294`, 2026-12-26, lo pediste). Cada ceniza de espíritu cuenta una sola vez y
+  - **Las cenizas mejoradas ya no son pendientes** (`tl-v295`, 2026-12-26, lo pediste). Cada ceniza de espíritu cuenta una sola vez y
     vale tenerla a cualquier nivel. Fallaban dos por cómo escribe el juego sus nombres: Miranda Sprout Ashes +1 y Winged Misbegotten
     Ashes de la +1 a la +10 (y, si subías esta última, la básica salía pendiente). **Mira**: con Arcano, que en Caelid Catacombs
     no salga Miranda Sprout Ashes +1 y que en «No tengo» → Cenizas no haya ninguna con «+».

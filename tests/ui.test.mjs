@@ -110,7 +110,7 @@ test("map: an upgraded spirit ash has no pin of its own and any level counts as 
     await p.goto(BASE + "/map.html#l=miss&s=" + state + "&q=" + encodeURIComponent(q), { waitUntil: "load" }); await p.waitForTimeout(1500);
     const out = []; for (const el of await p.$$(".pin.miss")) { await el.evaluate(e => (e.closest(".leaflet-marker-icon") || e).click()); await p.waitForTimeout(250); out.push(await p.$$eval(".leaflet-popup", x => x.length ? x[x.length - 1].innerText : "")); }
     await p.close(); return out.join("\n"); };
-  for (const [n, up] of [["Miranda Sprout Ashes", "Miranda Sprout Ashes +1"], ["Winged Misbegotten Ashes", "Winged Misbegotten Ashes + 3"]]) { // "+ 3": how sheets saved before tl-v294 spell it
+  for (const [n, up] of [["Miranda Sprout Ashes", "Miranda Sprout Ashes +1"], ["Winged Misbegotten Ashes", "Winged Misbegotten Ashes + 3"]]) { // "+ 3": how sheets saved before tl-v295 spell it
     const none = await at([], n, "todo"); assert.ok(none.includes(n), n + " pending when not owned"); assert.doesNotMatch(none, /Ashes \+/, "no upgraded one");
     for (const own of [n, up]) assert.ok(!(await at([own], n, "todo")).includes(n), own + " counts as having it"); }
   assert.deepEqual(quiet(), []);
