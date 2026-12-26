@@ -103,6 +103,19 @@ test("map: what a dead merchant sold is pinned at the Twin Maiden Husks once the
   assert.deepEqual(quiet(), []);
 });
 
+test("map: an upgraded spirit ash has no pin of its own and any level counts as having the ash", async () => {
+  const at = async (names, q, state) => { const p = await ctx.newPage(); p.on("pageerror", e => errors.push(e.message)); await p.route("**/api/**", r => r.fulfill({ status: 401, json: {} }));
+    await p.addInitScript(names => { localStorage.setItem("tl.last", JSON.stringify({ name: "x", when: "", chars: [{ slot: 0, steamId: "1", name: "Test", level: 1, className: "Hero", playtimeSec: 1, spent: [], gone: [], stats: {}, quests: [],
+      progress: { graces: [], bosses: [], picked: [], bought: [], pickedFlags: [], regions: [], bless: [], flask: [] }, enriched: { inventory: names.map((name, i) => ({ id: i + 1, name, kind: "goods", cat: "ashes" })), keyItems: [], storage: [], storageKeys: [], equipped: {}, spells: [] } }] })); }, names);
+    await p.goto(BASE + "/map.html#l=miss&s=" + state + "&q=" + encodeURIComponent(q), { waitUntil: "load" }); await p.waitForTimeout(1500);
+    const out = []; for (const el of await p.$$(".pin.miss")) { await el.evaluate(e => (e.closest(".leaflet-marker-icon") || e).click()); await p.waitForTimeout(250); out.push(await p.$$eval(".leaflet-popup", x => x.length ? x[x.length - 1].innerText : "")); }
+    await p.close(); return out.join("\n"); };
+  for (const [n, up] of [["Miranda Sprout Ashes", "Miranda Sprout Ashes +1"], ["Winged Misbegotten Ashes", "Winged Misbegotten Ashes + 3"]]) { // "+ 3": how sheets saved before tl-v294 spell it
+    const none = await at([], n, "todo"); assert.ok(none.includes(n), n + " pending when not owned"); assert.doesNotMatch(none, /Ashes \+/, "no upgraded one");
+    for (const own of [n, up]) assert.ok(!(await at([own], n, "todo")).includes(n), own + " counts as having it"); }
+  assert.deepEqual(quiet(), []);
+});
+
 test("map: the filters chosen by hand survive a reload; a link with its own filters does not change them", async () => {
   const p = await ctx.newPage(); p.on("pageerror", e => errors.push(e.message));
   const open = async h => { await p.goto("about:blank"); await p.goto(BASE + "/map.html" + h, { waitUntil: "load" }); await p.waitForSelector("#missTypes [data-mk]", { state: "attached" }); await p.waitForTimeout(600); };

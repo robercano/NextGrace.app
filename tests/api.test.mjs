@@ -15,7 +15,7 @@ const j = async (path, opts = {}, cookie = "test-admin") => {
   return { status: r.status, body, headers: r.headers };
 };
 const summary = (level, extra = {}) => ({ level, class: "Prophet", ng: 0, playtime: 3600, deaths: 3, stats: { vig: 20, min: 15, end: 12, str: 10, dex: 10, int: 7, fai: 24, arc: 8 }, hp: 700, fp: 100, sp: 100,
-  equipped: { rh: ["Finger Seal"], lh: [], talismans: [], greatRune: null }, progress: { bosses: [], graces: [], picked: [], regions: [] }, itemCount: 4, haveKeys: [1073742015, 268475456, 268485456, 1000125], weapons: [{ n: "Finger Seal", lvl: 0, max: 25 }], talismans: [], spells: [], spellsOwned: [], ashes: [], stones: {}, keyItems: ["Godrick's Great Rune"],
+  equipped: { rh: ["Finger Seal"], lh: [], talismans: [], greatRune: null }, progress: { bosses: [], graces: [], picked: [], regions: [] }, itemCount: 4, haveKeys: [1073742015, 268475456, 268485456, 1000125, 1073951827, 536871913], weapons: [{ n: "Finger Seal", lvl: 0, max: 25 }], talismans: [], spells: [], spellsOwned: [], ashes: [], stones: {}, keyItems: ["Godrick's Great Rune"],
   armor: [{ n: "Iron Helmet", s: "head", w: 3.8 }, { n: "Kaiden Helm", s: "head", w: 4.6, stored: true }], load: { load: 52.3, max: 85.9, roll: "medium", pct: 61, boosts: ["Great-Jar's Arsenal"], base: { max: 72.2, roll: "heavy", pct: 72 } }, blessings: { scadutree: 7, revered: 3 }, ...extra });
 
 test("health", async () => { const r = await j("/api/health", {}, ""); assert.equal(r.status, 200); assert.equal(r.body.ok, true); assert.equal(r.body.db, true); });
@@ -143,6 +143,9 @@ test("oauth + mcp: registration, consent, PKCE, tools, revocation", async () => 
   const bosses = await rpc("tools/call", { name: "pending_bosses", arguments: { char_key: CK, region: "Limgrave" } }); assert.match(bosses.result.content[0].text, /Tree Sentinel|Agheel/);
   const miss = await rpc("tools/call", { name: "missing_items", arguments: { char_key: CK, category: "talisman", limit: 3 } }); assert.match(miss.result.content[0].text, /missing/);
   const alt = await rpc("tools/call", { name: "missing_items", arguments: { char_key: CK, category: "armor", query: "drake knight" } }); assert.match(alt.result.content[0].text, /- Drake Knight Armor \(/); assert.doesNotMatch(alt.result.content[0].text, /- [^:]*\(Altered\)/, "altered garments are not collectibles");
+  const missOf = async (category, query) => (await rpc("tools/call", { name: "missing_items", arguments: { char_key: CK, category, query, limit: 200 } })).result.content[0].text;
+  const sp = await missOf("spirit ash", "ashes"); assert.match(sp, /- Miranda Sprout Ashes \(/); assert.doesNotMatch(sp, /- [^:(]*\+/, "upgraded ashes are not collectibles"); assert.doesNotMatch(sp, /- Winged Misbegotten/, "owned at +3");
+  const am = await missOf("talisman", "crimson amber"); assert.match(am, /- Crimson Amber Medallion \(/); assert.doesNotMatch(am, /Medallion \+1 \(/, "owned"); assert.match(am, /Medallion \+2 \(/, "talisman tiers are separate items");
   const bl = await rpc("tools/call", { name: "missing_items", arguments: { char_key: CK, category: "scadutree fragment" } }); assert.match(bl.result.content[0].text, /Scadutree Fragment: (this character's summary predates|\d+\/50)/); assert.doesNotMatch(bl.result.content[0].text, /Golden Seed/);
   const sd = await rpc("tools/call", { name: "missing_items", arguments: { char_key: CK, category: "golden seed" } }); assert.match(sd.result.content[0].text, /Golden Seed: (this character's summary predates|\d+\/42)/); assert.doesNotMatch(sd.result.content[0].text, /Sacred Tear|Scadutree/);
   const own = await rpc("tools/call", { name: "owned_items", arguments: { char_key: CK, category: "armor" } }); const ot = own.result.content[0].text;
@@ -243,6 +246,20 @@ test("altered garments: the same garment as the original, whichever of the two t
   assert.ok(run(null).gone.has(id(A)), "a lost altered reward is marked on the original"); assert.ok(!run(null).gone.has(id(ALT)));
   for (const own of [A, ALT]) { const c = run(own); assert.equal(c.quests[0].got.length, 1, own); assert.ok(!c.gone.has(id(A)), own); }
   assert.ok(run(null).gone.has(id("Blaidd's Armor"))); assert.ok(!run("Blaidd's Armor (Altered)").gone.has(id("Blaidd's Armor")));
+});
+
+test("spirit ashes: any upgrade level is the same ash; talisman tiers are not", () => {
+  const sb = { console, TextDecoder }; sb.self = sb; vm.createContext(sb);
+  for (const f of ["src/ersave.js", "src/rules.js", "src/quests.js", "src/pipeline.js"]) vm.runInContext(readFileSync(f, "utf8"), sb, { filename: f });
+  const get = f => JSON.parse(readFileSync(f, "utf8")), DB = get("data/items.json"), R = sb.Rules, ashes = Object.entries(DB.items).filter(([, e]) => e.c === "ashes");
+  for (const [id, e] of ashes) { const lvl = (+id - 0x40000000) % 1000, base = DB.items[+id - lvl]; assert.equal(R.isUpgradedAsh(e), lvl > 0, e.n); assert.equal(e.n, base.n + (lvl ? " +" + lvl : ""), "clean name " + id); }
+  const key = (name, kind) => R.baseKey({ name, kind });
+  for (const n of ["Winged Misbegotten Ashes + 3", "Miranda Sprout Ashes +1 ", "Lone Wolf Ashes +10"]) assert.equal(key(n, "goods"), n.replace(/ \+.*/, "").toLowerCase()); // sheets saved before the names were cleaned
+  assert.notEqual(key("Crimson Amber Medallion +1", "talisman"), key("Crimson Amber Medallion", "talisman"));
+  const id = n => +Object.keys(DB.items).find(k => DB.items[k].n === n), N = "Jarwight Puppet", FLAGS = get("data/flags.json"), boss = FLAGS.bosses.find(b => b.name === "Astel, Naturalborn of the Void").id;
+  const gone = own => { sb.ERSave.enrich = () => ({ inventory: own ? [{ id: id(own), name: own, kind: "goods", cat: "ashes" }] : [], keyItems: [], storage: [], storageKeys: [], equipped: {} }); sb.ERSave.makeFlagReader = () => f => f === boss;
+    const P = sb.Pipeline.create({ DB, FLAGS, REQS: get("data/reqs.json"), UNOBT: get("data/unobtainable.json"), PICKUPS: null, QUESTS: null, lang: "es" }), c = { slot: 0, eventFlags: new Uint8Array(4) }; P.prep({ steamId: "1", chars: [c] }); return c.gone.has(id(N)); };
+  assert.ok(gone(null)); for (const own of [N, N + " +4"]) assert.ok(!gone(own), own + " is owned, not lost");
 });
 
 test("sheets: the account's copy of the sheet (gzip), newest playtime wins, owner only", async () => {

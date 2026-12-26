@@ -16,9 +16,10 @@
 (function (root) {
   function create(o) {
     const { DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS } = o, lang = () => (typeof o.lang === "function" ? o.lang() : o.lang) || "es";
-    const ERSave = root.ERSave, R = root.Rules.create(DB, REQS), garment = root.Rules.garment;
-    // names owned; an altered garment and its original are the same one (Rules.garment), whichever of the two is asked for
-    const ownedNames = c => { const s = new Set(c.all.map(i => garment(i.name))); return { has: n => s.has(garment(n)) }; };
+    const ERSave = root.ERSave, R = root.Rules.create(DB, REQS), { garment, unleveled } = root.Rules;
+    // names owned; an altered garment and its original are the same one (Rules.garment), whichever of the two is asked for;
+    // a spirit ash counts at any level (upgrading replaces the basic one)
+    const ownedNames = c => { const s = new Set(c.all.map(i => garment(i.name))); for (const i of c.all) if (i.cat === "ashes") s.add(unleveled(i.name)); return { has: n => s.has(garment(n)) }; };
     const BY_NAME = new Map(); for (const [id, e] of Object.entries(DB.items)) if (!BY_NAME.has(e.n)) BY_NAME.set(e.n, +id);
     // same, but the catalogue entry when a name has several ids (Rya's Necklace, Unalloyed Gold Needle: hidden `f` copies first)
     const CAT_BY_NAME = new Map(); for (const [id, e] of Object.entries(DB.items)) if (!e.f && !CAT_BY_NAME.has(e.n)) CAT_BY_NAME.set(e.n, +id);

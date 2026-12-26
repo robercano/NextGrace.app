@@ -126,7 +126,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
     tools: "Consumible", crafting_materials: "Material de creación", bolstering_materials: "Material de mejora", gestures: "Gesto", "": "Objeto" };
   $("#cat").innerHTML = GROUPS.map(([k, n]) => `<option value="${k}">${esc(T(n))}</option>`).join("");
   // one entry per item: weapons without affinity variants, spirit ashes without their +N copies
-  const ITEMS = Object.entries(DB.items).filter(([id, e]) => !(e.k === "weapon" && (+id) % 10000) && !(e.c === "ashes" && /\s\+\d+$/.test(e.n)) && e.n !== "Unarmed")
+  const ITEMS = Object.entries(DB.items).filter(([id, e]) => !(e.k === "weapon" && (+id) % 10000) && !(e.c === "ashes" && /\s*\+\s*\d+\s*$/.test(e.n)) && e.n !== "Unarmed")
     .map(([id, e]) => { const t = txt[id], n = t && t.n && !/\?\w+\?/.test(t.n) ? t.n : ""; return { id, e, name: n || e.n.replace(/^\?\w+\?\s*/, ""), s: n + "\n" + e.n }; });
   for (const it of ITEMS) it.s = I18N.fold(it.s);
   ITEMS.sort((a, b) => a.name.localeCompare(b.name, I18N.locale()));
@@ -138,7 +138,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   const chars = (last && last.chars || []).filter(c => !c.error); let cur = null; try { cur = localStorage.getItem("tl.cur"); } catch (e) {}
   const CUR = chars.find(c => String(c.slot) === cur) || chars[0] || null;
   Shell.setChars(chars.map(c => ({ slot: c.slot, name: c.name, level: c.level, className: c.className })), CUR ? CUR.slot : null);
-  const baseKey = i => { let n = i.name || ""; if (i.kind === "weapon" && i.infusion && i.infusion !== "Standard" && n.startsWith(i.infusion + " ")) n = n.slice(i.infusion.length + 1); if (i.kind !== "talisman") n = n.replace(/\s*\+\d+$/, ""); return n.toLowerCase(); };
+  const baseKey = i => { let n = i.name || ""; if (i.kind === "weapon" && i.infusion && i.infusion !== "Standard" && n.startsWith(i.infusion + " ")) n = n.slice(i.infusion.length + 1); if (i.kind !== "talisman") n = n.replace(/\s*\+\s*\d+\s*$/, ""); return n.toLowerCase(); };
   const spentIds = c => !c || !c.spent ? [] : c.spent instanceof Map ? [...c.spent.keys()] : Array.isArray(c.spent) ? c.spent.map(x => x[0]) : []; // key items used up or handed over (Pipeline.computeSpent): obtained
   const allOf = c => c.all || (c.enriched ? [].concat(c.enriched.inventory || [], c.enriched.keyItems || [], c.enriched.storage || [], c.enriched.storageKeys || []) : []); // tl.last keeps the slimmed sheet (Pipeline.slim drops `all`)
   const HAVE = CUR ? new Set(allOf(CUR).map(baseKey).concat(spentIds(CUR).map(id => DB.items[id]).filter(Boolean).map(e => baseKey({ name: e.n, kind: e.k })))) : null;

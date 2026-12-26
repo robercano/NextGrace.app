@@ -25,7 +25,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   const R = P.R; // game rules (requirements, loads, costs…): see src/rules.js
   // game numbers (gamedata/ar.json): requirements, scaling, AR and upgrade costs; optional, the wiki data covers until it loads
   if (self.AR && !AR.asked) { AR.asked = true; AR.load().then(ok => { if (ok && CUR) renderChar(CUR); }); }
-  const { wikiName, baseKey, isAltered, weightOf, canUse, statBonuses, effStats, stoneCounts, costRange, levelCost, spiritInfo, gloveName, RUNE_VALUE, real } = R;
+  const { wikiName, baseKey, isAltered, isUpgradedAsh, weightOf, canUse, statBonuses, effStats, stoneCounts, costRange, levelCost, spiritInfo, gloveName, RUNE_VALUE, real } = R;
   const SOFT = R.SOFT_CAPS;
   const link = (i, text) => `<a class="wl" href="${WIKI}${encodeURIComponent(wikiName(i).replace(/ /g, "_"))}" target="_blank" rel="noopener">${text}</a>`;
 
@@ -55,7 +55,7 @@ async function main(DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS){ // PICKUPS: gameda
   for (const [id, e] of Object.entries(DB.items)) {
     if (e.f || !CATALOG_CATS.has(e.c) || isAltered(e.n)) continue; // altered garments: the original counts for both
     if (e.k === "weapon" && (+id) % 10000) continue;
-    if (e.c === "ashes" && /\s\+\d+$/.test(e.n)) continue;
+    if (isUpgradedAsh(e)) continue; // the basic ash counts at any level
     CATALOG.push({ id: +id, name: e.n, display: e.n, kind: e.k, cat: e.c, sub: e.s || "", dlc: !!e.dlc, qty: 0, missing: true });
   }
   CATALOG.sort((a, b) => a.cat.localeCompare(b.cat) || a.name.localeCompare(b.name));

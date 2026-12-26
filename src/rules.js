@@ -17,10 +17,15 @@
   // ---- names -------------------------------------------------------------------------------------------
   const INFUSION_WORDS = /\b(Heavy|Keen|Quality|Fire|Flame Art|Lightning|Sacred|Magic|Cold|Poison|Blood|Occult|Bloody)\s+/g;
   /** Wiki page title for an item: no affinity prefix, no +N (talismans keep +N: "Crimson Amber Medallion +1" is its own item). */
+  /** Name without its upgrade level ("Lone Wolf Ashes +4" → "Lone Wolf Ashes"). Tolerant with spaces: some game names, and the sheets
+   *  saved with them, come as "Winged Misbegotten Ashes + 3" or "Miranda Sprout Ashes +1 ". Not for talismans: their +1/+2/+3 are separate items. */
+  const unleveled = n => String(n || "").replace(/\s*\+\s*\d+\s*$/, "");
+  /** An upgraded spirit ash is the same ash as the basic one (upgrading replaces it): not a collectible of its own. */
+  const isUpgradedAsh = e => e.c === "ashes" && unleveled(e.n) !== e.n;
   function wikiName(i) {
     let n = i.name || "";
     if (i.kind === "weapon" && i.infusion && i.infusion !== "Standard" && n.startsWith(i.infusion + " ")) n = n.slice(i.infusion.length + 1);
-    if (i.kind !== "talisman") n = n.replace(/\s*\+\d+$/, "");
+    if (i.kind !== "talisman") n = unleveled(n);
     return n;
   }
   /** An altered garment ("X (Altered)") is the same garment as X: tailoring turns one into the other, so a character has one or the
@@ -158,9 +163,9 @@
       return { load, max, ratio, roll: rollClass(ratio), boosts, base: { max: baseMax, ratio: baseRatio, roll: rollClass(baseRatio) } };
     }
     return { DB, RQ, STONE, stoneCounts, weightOf, reqOf, canUse, equipLoad,
-      wikiName, baseKey, garment, isAltered, INFUSION_WORDS, STAT_KEY, STAT_ORDER, SOFT_CAPS, levelCost, STAT_BOOST, LOAD_BOOST, statBonuses, effStats, maxEquipLoad, rollClass,
+      wikiName, baseKey, garment, isAltered, unleveled, isUpgradedAsh, INFUSION_WORDS, STAT_KEY, STAT_ORDER, SOFT_CAPS, levelCost, STAT_BOOST, LOAD_BOOST, statBonuses, effStats, maxEquipLoad, rollClass,
       costStep, costRange, spiritInfo, gloveName, RUNE_VALUE, PLACEHOLDER, real };
   }
 
-  root.Rules = { create, wikiName, baseKey, garment, isAltered, levelCost, statBonuses, effStats, maxEquipLoad, rollClass, costStep, costRange, spiritInfo, gloveName, RUNE_VALUE, STAT_KEY, STAT_ORDER, SOFT_CAPS, STAT_BOOST, PLACEHOLDER, real };
+  root.Rules = { create, wikiName, baseKey, garment, isAltered, unleveled, isUpgradedAsh, levelCost, statBonuses, effStats, maxEquipLoad, rollClass, costStep, costRange, spiritInfo, gloveName, RUNE_VALUE, STAT_KEY, STAT_ORDER, SOFT_CAPS, STAT_BOOST, PLACEHOLDER, real };
 })(typeof self !== "undefined" ? self : this);
