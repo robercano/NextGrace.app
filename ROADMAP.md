@@ -27,6 +27,8 @@ o escribe debajo qué falló (eso abre el arreglo).
     el precio y la campana. **Mira**: con Arcano, p. ej. Hefty Scimitar, Torch y el set Steel están ahí y ya no en Limgrave.
     Desde `tl-v290` (2026-12-26) se mueve toda su lista, también lo ya comprado (✓ con «Mostrar: Todo»): junto a Bellum Church no
     debe quedar nada del mercader. El set Silver Grooved y su escudo salen en las Twin Maiden Husks como pendientes.
+  - **Mercader vivo, muerto o campana sin recoger** (`tl-v292`, 2026-12-26). El save dice si cada uno de los 19 mercaderes está
+    muerto y si recogiste su campana; el conector MCP lo indica en los objetos que faltan, junto con lo comprado que ya no tienes.
   **Mira** también: los pines de los mercaderes que mataste; si queda alguno que recuerdas haber comprado, dime cuál.
 - [ ] **Filtrar objetos por origen: drops** (`tl-v280`, 2026-12-25). Mapa → Filtros → Objetos: debajo de los tipos hay una fila
   "Origen" con Todos · Drops · Sin drops y sus contadores. Elige Drops (y si quieres un tipo, p. ej. Armas): solo quedan los

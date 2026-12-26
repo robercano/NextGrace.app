@@ -228,8 +228,8 @@ def main():
             e = {"lot": p["lot"], "flag": p["flag"], "chest": p["chest"], "x": r[0], "y": r[1], "layer": r[2], "items": p["items"]}
             if r[3]: e["provisional"] = True
             pout.append(e)
-        shops = (load("gamedata/pickups_pos.json") or {}).get("shops")  # written by shopflags_from_gamesrc.py: keep it
-        json.dump({"_source": "map files of the game (treasures) + ItemLotParam_map, calibrated like the graces", "pickups": pout, **({"shops": shops} if shops else {})}, open(os.path.join(OUT, "pickups_pos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+        kept = {k: v for k, v in (load("gamedata/pickups_pos.json") or {}).items() if k in ("shops", "merchants")}  # written by shopflags_from_gamesrc.py
+        json.dump({"_source": "map files of the game (treasures) + ItemLotParam_map, calibrated like the graces", "pickups": pout, **kept}, open(os.path.join(OUT, "pickups_pos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
         print(f"pickups: {len(pout)} placed ({at_ent} at the entrance pin of their cave/catacomb/tower), {pmiss} in frames without calibration → gamedata/pickups_pos.json")
 
     if bosses:

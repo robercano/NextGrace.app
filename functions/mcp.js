@@ -182,6 +182,9 @@ const tools = {
     if (/scadu|revered|bless|fragment|golden seed|sacred tear|^seed|^tear/.test(cat) || /scadu|revered|bless|golden seed|sacred tear/.test(q)) return blessingsMissing(row, FL, cat + " " + q, fog);
     const catKeys = Object.keys(CAT_LABEL).filter(k => !cat || CAT_LABEL[k].includes(cat) || k.includes(cat) || (cat === "armor" && ["head", "chest", "arms", "legs"].includes(k)));
     const out = []; let nHid = 0;
+    // from the save's flags (summary progress, since tl-v284/292): bought once but no longer held; a merchant's Bell Bearing: is he dead?
+    const PR = row.S.progress || {}, bought = new Set(PR.bought || []), dead = Array.isArray(PR.merchants) ? new Map(PR.merchants) : null;
+    const note = (id, e) => bought.has(+id) ? " [bought from a shop before, no longer held]" : dead && /Merchant's Bell Bearing|^Kalé's Bell/.test(e.n) ? (!dead.has(+id) ? " [the save says this merchant is alive]" : dead.get(+id) ? " [merchant dead, bearing picked up]" : " [merchant dead, bearing never picked up]") : "";
     for (const [id, e] of Object.entries(DB.items)) {
       if (e.f || !CATALOG_CATS.has(e.c) || !catKeys.includes(e.c)) continue;
       if (e.k === "weapon" && (+id) % 10000) continue; if (e.c === "ashes" && /\s\+\d+$/.test(e.n)) continue;
@@ -189,7 +192,7 @@ const tools = {
       const loc = (e.loc || "").replace(/\s+/g, " ").trim();
       if (!qm(e.n, loc)) continue;
       if (fog && !fog.item(id)) { nHid++; continue; } // spoiler-free: only items lying in the areas discovered (as the site's Progress tab)
-      out.push(`- ${e.n} (${CAT_LABEL[e.c]}${e.dlc ? ", DLC" : ""})${loc ? ": " + loc.slice(0, 220) : ""}`);
+      out.push(`- ${e.n} (${CAT_LABEL[e.c]}${e.dlc ? ", DLC" : ""})${note(id, e)}${loc ? ": " + loc.slice(0, 220) : ""}`);
     }
     if (!out.length) return (fog ? "Nothing missing in the areas discovered so far for that filter." : "Nothing missing for that filter.") + hidden(nHid);
     return `${out.length} missing${fog ? " in the areas discovered so far" : ""}${out.length > limit ? `, first ${limit}` : ""}:\n` + out.slice(0, limit).join("\n") + hidden(nHid);

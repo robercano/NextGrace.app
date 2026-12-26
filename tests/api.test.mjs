@@ -223,6 +223,8 @@ test("pipeline: a one-off shop item counts as bought by its stock flag, though t
     const c = { slot: 0, eventFlags: bits }; P.prep({ steamId: "1", chars: [c] }); return JSON.parse(JSON.stringify(c.progress.bought)); };
   assert.deepEqual(bought({ pickups: [], shops: { 273805456: [FLAG], 8530000: [OTHER] } }), [273805456]);
   assert.deepEqual(bought({ pickups: [] }), []); assert.deepEqual(bought(null), []);
+  const P = sb.Pipeline.create({ DB: get("data/items.json"), FLAGS, REQS: get("data/reqs.json"), UNOBT: null, PICKUPS: { pickups: [], merchants: { 1: [FLAG, FLAG], 2: [OTHER, FLAG], 3: [FLAG, OTHER] } }, QUESTS: null, lang: "es" });
+  const c = { slot: 0, eventFlags: bits }; P.prep({ steamId: "1", chars: [c] }); assert.deepEqual(JSON.parse(JSON.stringify(c.progress.merchants)), [[1, 1], [2, 0]], "dead merchants, bearing picked up or not");
 });
 
 test("sheets: the account's copy of the sheet (gzip), newest playtime wins, owner only", async () => {

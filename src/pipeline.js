@@ -75,6 +75,8 @@
             // one-off shop items bought, from any seller (PICKUPS.shops: id → stock flags, tools/game/shopflags_from_gamesrc.py): obtained,
             // even if the character sold or altered them since
             bought: Object.entries(PICKUPS && PICKUPS.shops || {}).filter(([, fs]) => fs.some(f => flag(f) === true)).map(([id]) => +id),
+            // merchants the game says are dead: [Bell Bearing id, 1 if the character picked that bearing up] (PICKUPS.merchants, same script)
+            merchants: Object.entries(PICKUPS && PICKUPS.merchants || {}).filter(([, m]) => flag(m[1]) === true).map(([id, m]) => [+id, flag(m[0]) === true ? 1 : 0]),
             // Scadutree Fragments and Revered Spirit Ashes already picked up (FLAGS.blessings: [flag, count, nearest grace, how] per source)
             bless: [...new Set(Object.values(FLAGS.blessings || {}).flat().map(b => b[0]).filter(f => flag(f) === true))],
             // Golden Seeds and Sacred Tears picked up, same shape (FLAGS.flask, since tl-v249)
