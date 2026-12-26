@@ -56,10 +56,6 @@ o escribe debajo qué falló (eso abre el arreglo).
     original de una prenda que alteraste salga como conseguida (en la Guía pone «Lo tienes en su versión alterada»). Cinco se
     consiguen aparte, no alterando la original (Banished Knight Helm y Armor, Festive Garb, Aristocrat Garb, Commoner's
     Headband): de momento van como las demás; dilo si quieres contarlas.
-  - **Las cenizas mejoradas ya no son pendientes** (`tl-v295`, 2026-12-26, lo pediste). Cada ceniza de espíritu cuenta una sola vez y
-    vale tenerla a cualquier nivel. Fallaban dos por cómo escribe el juego sus nombres: Miranda Sprout Ashes +1 y Winged Misbegotten
-    Ashes de la +1 a la +10 (y, si subías esta última, la básica salía pendiente). **Mira**: con Arcano, que en Caelid Catacombs
-    no salga Miranda Sprout Ashes +1 y que en «No tengo» → Cenizas no haya ninguna con «+».
   - **Sin spoilers: ningún pin de objeto en zonas ocultas** (`tl-v291`, 2026-12-26, lo pediste). Antes los objetos que ya tenías sí
     salían en zonas sin descubrir. **Mira**: con el modo activado, que no haya pines de objetos en lo oscuro.
 - [ ] **Ranking de armas por AR** (`tl-v270`, 2026-12-21, lo pediste). Ficha → Build → «Ranking de armas», al final.
@@ -377,6 +373,10 @@ o escribe debajo qué falló (eso abre el arreglo).
 
 Lo que ya probaste (con la fecha y lo que dijiste), para no perderlo de vista.
 
+- [x] **Las cenizas mejoradas ya no son pendientes** ✓ 2026-12-26 («ya no salen como +1, perfecto») (`tl-v295`, 2026-12-26, lo pediste). Cada ceniza de espíritu cuenta una sola vez y
+  vale tenerla a cualquier nivel. Fallaban dos por cómo escribe el juego sus nombres: Miranda Sprout Ashes +1 y Winged Misbegotten
+  Ashes de la +1 a la +10 (y, si subías esta última, la básica salía pendiente). **Mira**: con Arcano, que en Caelid Catacombs
+  no salga Miranda Sprout Ashes +1 y que en «No tengo» → Cenizas no haya ninguna con «+».
 - [x] **Mapa a resolución completa** ✓ 2026-12-22 (marcado en la lista de pruebas) (teselas `20261212`). Abre el mapa y haz zoom máximo en Limgrave, Leyndell y el Reino
   de las Sombras, y luego en el subterráneo (Siofra, Raíz Profunda, Nokron, Mohgwyn): todo nítido, sin cuadros blancos,
   sin casillas desplazadas ni un Leyndell quemado, y los pines de gracias y jefes encima de su dibujo.
