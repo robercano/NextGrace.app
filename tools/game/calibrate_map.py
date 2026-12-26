@@ -13,6 +13,8 @@ their graces and treasures go to the wiki pin of the place's entrance when one o
 
   python tools/game/calibrate_map.py            # prints the fit quality per frame and writes the outputs
   python tools/game/calibrate_map.py --fix-ids  # only rewrites the item ids of an existing gamedata/pickups_pos.json (see fix_item_ids)
+  python tools/game/calibrate_map.py --patch [path/to/pickups_world.json]
+        # cloud-safe fix of an existing pickups_pos.json: ids, duplicates (clean_pickups), chained lots (chain_lots)
 """
 import json, os, sys
 
@@ -122,7 +124,55 @@ def fix_item_ids(pickups, label):
     print(f"{label}: ids rewritten (old lotItemCategory table); rerun pickups_from_msb.py on the PC to refresh pickups_world.json")
     return True
 
+def is_zero(p):
+    """A treasure whose part the MSB reader could not resolve comes out at (0, 0, 0): the frame's origin, not its spot."""
+    return p.get("x") == 0 and p.get("y") == 0 and p.get("z") == 0
+
+def clean_pickups(pickups):
+    """Drops repeated treasures (26 Dec 2026, Rob saw items twice on the map): the same treasure is in every variant of a map
+    (m61_xx_yy_00 / _10, Leyndell m11_00 / Ashen m11_05), so it was pinned once per variant at the same spot. Same lot, flag and
+    position = one treasure. Returns the list without the repeats."""
+    seen, out = set(), []
+    for p in pickups:
+        k = (p["lot"], p["flag"], p.get("map", "")[:3], round(p["x"], 1), round(p.get("z", p["y"]), 1), p.get("layer"))
+        if k in seen: continue
+        seen.add(k); out.append(p)
+    return out
+
+def chain_lots(pickups, lots):
+    """A treasure awards its ItemLotParam_map row and the rows with the next ids (lot+1, lot+2… while they exist): armour sets on a
+    corpse, "found alongside" pairs (Golden Sewing Needle + Golden Tailoring Tools, the Minor Erdtree tears). Only the first row was
+    read, so the rest of each set fell back to the wiki place (a second pin for the same corpse). lots: gamesrc/itemlots.json "map"
+    ({lot: {"flag", "items": [[category, id, n, _]]}}). Rows with the treasure's flag join its items; a row with a flag of its own
+    becomes its own entry at the same spot (it is picked up, and flagged, on its own)."""
+    have, out = {p["lot"] for p in pickups}, []
+    for p in pickups:
+        out.append(p); n = p["lot"] + 1
+        while str(n) in lots and n not in have:
+            r = lots[str(n)]; items = [{"id": CAT[c] + i, "n": k or 1} for c, i, k, *_ in r["items"] if c in CAT and i > 0]
+            if items:
+                if r["flag"] in (0, p["flag"]): p["items"] = p["items"] + [x for x in items if x not in p["items"]]
+                else: out.append({**{k: v for k, v in p.items() if k != "items"}, "lot": n, "flag": r["flag"], "items": items})
+            n += 1
+    return out
+
+CAT = {1: 0x40000000, 2: 0x00000000, 3: 0x10000000, 4: 0x20000000, 5: 0x80000000}  # lotItemCategory → site id offset (as pickups_from_msb.py)
+
 def main():
+    if "--patch" in sys.argv:
+        pos = load("gamedata/pickups_pos.json"); pk = pos["pickups"]; n0 = len(pk)
+        fix_item_ids(pk, "pickups_pos.json")
+        wpath = next((a for a in sys.argv[sys.argv.index("--patch") + 1:] if not a.startswith("--")), None)
+        if wpath:  # treasures that came out at (0, 0, 0) were pinned at their frame's origin: drop those pins
+            world = json.load(open(wpath, encoding="utf-8")); real = {(p["lot"], p["chest"]) for p in world if not is_zero(p)}
+            bad = {(p["lot"], p["chest"]) for p in world if is_zero(p) and p.get("items")} - real
+            pk = [p for p in pk if (p["lot"], p["chest"]) not in bad]; print(f"dropped {n0 - len(pk)} pins of treasures at (0, 0, 0)")
+        n1 = len(pk); pk = clean_pickups(pk); print(f"dropped {n1 - len(pk)} repeated treasures (map variants)")
+        n2 = len(pk); pk = chain_lots(pk, load("gamedata/../gamesrc/itemlots.json")["map"])
+        print(f"chained lots: {sum(len(p['items']) for p in pk)} items now, {len(pk) - n2} new entries for rows with their own flag")
+        pos["pickups"] = pk
+        with open(os.path.join(OUT, "pickups_pos.json"), "w", encoding="utf-8") as f: json.dump(pos, f, ensure_ascii=False, indent=0)
+        return
     if "--fix-ids" in sys.argv:
         pos = load("gamedata/pickups_pos.json")
         if pos and fix_item_ids(pos["pickups"], "pickups_pos.json"):
@@ -130,6 +180,9 @@ def main():
         return
     graces = load("gamedata/graces_world.json"); pickups = load("gamedata/pickups_world.json", []); bosses = load("gamedata/bosses_world.json", [])
     fix_item_ids(pickups, "pickups_world.json")
+    pickups = clean_pickups([p for p in pickups if not is_zero(p)])
+    lots = load("gamedata/../gamesrc/itemlots.json")
+    if lots: pickups = chain_lots(pickups, lots["map"])
     CONV.update(load_conv(load("gamedata/legacy_conv_world.json", [])))
     print(f"{len(CONV)} legacy maps projected onto the overworld (WorldMapLegacyConvParam)" if CONV else
           "no gamedata/legacy_conv_world.json: legacy dungeons need their own anchors (see graces_from_param.py)")

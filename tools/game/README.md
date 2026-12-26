@@ -46,6 +46,9 @@ there (`functions/_icons.js`). Only `data/overrides/map_anchors.json` (hand-made
 4. `py tools\game\calibrate_map.py` again → `gamedata/pickups_pos.json`. It checks the item ids against `data/items.json` and
    rewrites them if `pickups_world.json` comes from the pre-12-Dec-2026 script (wrong `lotItemCategory` table). Only the ids of an
    already published `pickups_pos.json`: `python tools/game/calibrate_map.py --fix-ids` (runs in the cloud).
+   It also drops treasures repeated by map variants and those at (0, 0, 0), and adds the chained `ItemLotParam_map` rows
+   (lot+1, lot+2…: the rest of an armour set) from `gamesrc/itemlots.json`. Same fixes on the published file:
+   `python tools/game/calibrate_map.py --patch [path/to/pickups_world.json]`.
 5. Commit and push `gamedata/` in `nextgrace-assets`. The site then pins missing items at their exact spot and tells picked-up ones apart by their flag.
 
 Shop purchases: `python tools/game/shopflags_from_gamesrc.py` (runs in the cloud, after `itemlots_from_params.py`) adds a `shops` key to

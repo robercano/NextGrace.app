@@ -18,6 +18,11 @@ o escribe debajo qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **Objetos repetidos en el mapa** (`tl-v296`, 2026-12-26). En "Me faltan", el Armorer's Cookbook [5] de Redmane Castle
+  sale una sola vez (en el cadáver de la sala del atajo). Lo mismo para otros tres libros con el mismo fallo: Missionary's
+  Cookbook [3] y Perfumer's Cookbook [1] y [2]. Los tesoros que salían dos veces en el mismo sitio (Leyndell y DLC) ahora salen
+  una vez. Los conjuntos de armadura de un cadáver salen en un solo pin con todas las piezas (p. ej. los
+  conjuntos Drake Knight, Night u Oathseeker Knight). **Mira**: si ves algún otro objeto dos veces, dime su nombre y la zona.
 - [ ] **Objetos comprados a mercaderes ya no salen pendientes** (`tl-v284`, 2026-12-25, lo pediste). El mapa solo miraba si tienes
   el objeto ahora; si lo compraste y luego lo vendiste o lo alteraste, seguía pendiente. Ahora lee también la marca de compra del
   save (410 objetos de venta única, comprados al mercader o a las Twin Maiden Husks). Guarda la partida una vez para que se
@@ -791,6 +796,13 @@ from R2 under `/gamedata/`, like the icons):
    `calibrate_map.py --fix-ids` rewrote the ids (3,660 match), and `calibrate_map.py` now does it to a stale
    `pickups_world.json` too; `itemguide.json` regenerated (items with spots 692 → 916). Still to do on Hoppie: rerun
    `pickups_from_msb.py` so `pickups_world.json` itself is current.
+   **26 Dec 2026 (`tl-v296`)**: items shown twice (Rob: Armorer's Cookbook [5], Redmane Castle). Causes: (1) four dummy goods
+   in `items.json` with the same location text as the real book ("Armorer's Cookbook (5)", "Missionary's Cookbook (3)",
+   "Perfumer's Cookbook (1)/(2)", placeholder game text "Expands crafting repertoire") → `f: 1`; (2) 272 treasures repeated
+   once per map variant (m61 `_00`/`_10`, Leyndell `m11_00`/Ashen `m11_05`) → `clean_pickups`; (3) 5 pins at a frame's origin
+   (MSB part at 0,0,0) → dropped; (4) only the first `ItemLotParam_map` row of a treasure was read, so the rest of an armour set
+   or a "found alongside" item got a second pin at the wiki place → `chain_lots` (lot+1, lot+2…; 108 rows). `calibrate_map.py`
+   does all of it on a full run; `--patch [pickups_world.json]` fixes the published file from the cloud.
 3. [ ] **Full equipment params** (`EquipParamWeapon`, `ReinforceParamWeapon`, `CalcCorrectGraph`, `AttackElementCorrectParam`,
    `EquipParamProtector`, `EquipParamAccessory`, `Magic`): exact requirements and scaling for everything incl. DLC, and a real
    attack-rating calculator for the smithing planner and the advisor. Site side done: `tools/game/equip_from_params.py` reads
