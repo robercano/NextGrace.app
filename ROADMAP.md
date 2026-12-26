@@ -41,6 +41,12 @@ o escribe debajo qué falló (eso abre el arreglo).
     Enir-Ilim…). Vuelve a leer la partida una vez para que cuenten bien las recompensas nuevas. "Disponibles" no sabe si ya puedes
     llegar a la zona o vencer al jefe. **Mira**: con Arcano, que en Disponibles no salga nada que dependa de una misión a medias, y
     que en Perdidos esté lo de Seluvis, Rya y Leda. Sin pin queda solo Warrior Jar Shard (solo cae matando a Alexander).
+  - **Las prendas alteradas ya no son pendientes** (`tl-v293`, 2026-12-26, lo pediste). Una prenda alterada y su original cuentan como
+    la misma: basta con tener una. Las 89 alteradas no tienen pin, ni salen en «No tengo», ni cuentan en la Colección ni en el
+    porcentaje; siguen en la Guía. **Mira**: con Arcano, que no quede ningún «(Altered)» en el mapa ni en «No tengo», y que la
+    original de una prenda que alteraste salga como conseguida (en la Guía pone «Lo tienes en su versión alterada»). Cinco se
+    consiguen aparte, no alterando la original (Banished Knight Helm y Armor, Festive Garb, Aristocrat Garb, Commoner's
+    Headband): de momento van como las demás; dilo si quieres contarlas.
   - **Sin spoilers: ningún pin de objeto en zonas ocultas** (`tl-v291`, 2026-12-26, lo pediste). Antes los objetos que ya tenías sí
     salían en zonas sin descubrir. **Mira**: con el modo activado, que no haya pines de objetos en lo oscuro.
 - [ ] **Ranking de armas por AR** (`tl-v270`, 2026-12-21, lo pediste). Ficha → Build → «Ranking de armas», al final.

@@ -16,7 +16,9 @@
 (function (root) {
   function create(o) {
     const { DB, FLAGS, REQS, UNOBT, PICKUPS, QUESTS } = o, lang = () => (typeof o.lang === "function" ? o.lang() : o.lang) || "es";
-    const ERSave = root.ERSave, R = root.Rules.create(DB, REQS);
+    const ERSave = root.ERSave, R = root.Rules.create(DB, REQS), garment = root.Rules.garment;
+    // names owned; an altered garment and its original are the same one (Rules.garment), whichever of the two is asked for
+    const ownedNames = c => { const s = new Set(c.all.map(i => garment(i.name))); return { has: n => s.has(garment(n)) }; };
     const BY_NAME = new Map(); for (const [id, e] of Object.entries(DB.items)) if (!BY_NAME.has(e.n)) BY_NAME.set(e.n, +id);
     // same, but the catalogue entry when a name has several ids (Rya's Necklace, Unalloyed Gold Needle: hidden `f` copies first)
     const CAT_BY_NAME = new Map(); for (const [id, e] of Object.entries(DB.items)) if (!e.f && !CAT_BY_NAME.has(e.n)) CAT_BY_NAME.set(e.n, +id);
@@ -33,9 +35,9 @@
     const bossesByName = () => { const m = new Map(); for (const b of FLAGS.bosses) if (!m.has(b.name)) m.set(b.name, b); return m; };
     function computeGone(c, flag) { // called while the save's event flags are still in memory (they are dropped after the progress is computed)
       const gone = new Map(); if (!UNOBT || !UNOBT.rules) return gone;
-      const bossByName = bossesByName(), haveNames = new Set(c.all.map(i => i.name));
+      const bossByName = bossesByName(), haveNames = ownedNames(c);
       const holds = w => w.boss ? bossDone(bossByName.get(w.boss), flag) : w.owns ? haveNames.has(w.owns) : w.flag ? !!flag(w.flag) : false;
-      for (const r of UNOBT.rules) if (holds(r.when || {})) for (const n of r.items) { const id = BY_NAME.get(n); if (id && !haveNames.has(n)) gone.set(id, r.why && (r.why[lang()] || r.why.es) || ""); }
+      for (const r of UNOBT.rules) if (holds(r.when || {})) for (const n of r.items) { const id = BY_NAME.get(garment(n)); if (id && !haveNames.has(n)) gone.set(id, r.why && (r.why[lang()] || r.why.es) || ""); }
       return gone;
     }
     // Key items that leave the inventory once used or handed over (Alexander's Innards to Jar-Bairn, the Dark Moon Ring to Ranni…):
@@ -43,7 +45,7 @@
     // {any|all: [...]}, {boss: name}, {item: name} (owned now). Not owned + condition holds → spent (counts as obtained).
     function computeSpent(c, flag) {
       const spent = new Map(); if (!UNOBT || !Array.isArray(UNOBT.spent)) return spent;
-      const bossByName = bossesByName(), haveNames = new Set(c.all.map(i => i.name));
+      const bossByName = bossesByName(), haveNames = ownedNames(c);
       const holds = w => w == null ? false : typeof w === "number" ? flag(w) === true : Array.isArray(w.any) ? w.any.some(holds) : Array.isArray(w.all) ? w.all.length > 0 && w.all.every(holds)
         : w.boss ? bossDone(bossByName.get(w.boss), flag) : w.item ? haveNames.has(w.item) : false;
       for (const r of UNOBT.spent) if (holds(r.when)) for (const n of r.items) { const id = CAT_BY_NAME.get(n); if (id && !haveNames.has(n)) spent.set(id, r.why && (r.why[lang()] || r.why.es) || ""); }
@@ -55,7 +57,7 @@
     function questGone(c) {
       const byId = new Map(QUESTS.quests.map(q => [q.id, q]));
       for (const r of c.quests || []) { const q = byId.get(r.id); if (!q) continue;
-        for (const n of r.lost || []) { const id = BY_NAME.get(n); if (id && !c.gone.has(id)) c.gone.set(id, root.Quests.lostWhy(q, r, n, lang())); } }
+        for (const n of r.lost || []) { const id = BY_NAME.get(garment(n)); if (id && !c.gone.has(id)) c.gone.set(id, root.Quests.lostWhy(q, r, n, lang())); } }
     }
 
     // opts.probe: event-flag ids to report per character (diagnostics, index.html#flags=…) → c.flagProbe
@@ -83,7 +85,7 @@
             flask: [...new Set(Object.values(FLAGS.flask || {}).flat().map(b => b[0]).filter(f => flag(f) === true))] };
           c.gone = computeGone(c, flag);
           c.spent = computeSpent(c, flag);
-          if (QUESTS && root.Quests) { const bossByName = bossesByName(), haveNames = new Set(c.all.map(i => i.name));
+          if (QUESTS && root.Quests) { const bossByName = bossesByName(), haveNames = ownedNames(c);
             c.quests = root.Quests.evaluate(QUESTS, { flag, boss: n => bossDone(bossByName.get(n), flag), item: n => haveNames.has(n) });
             questGone(c); }
           if (opts.probe && opts.probe.length) c.flagProbe = { set: opts.probe.filter(i => flag(i) === true), unknown: opts.probe.filter(i => flag(i) === null) };

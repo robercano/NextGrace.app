@@ -89,7 +89,7 @@
   // Why a quest reward can no longer be obtained, for the item's "gone" note: the quest's failure reason (the locks that failed
   // it) when it failed, else the reward's own text, else a generic line. lang: "es" | "en".
   function lostWhy(q, r, item, lang) {
-    const L = lang === "en" ? "en" : "es", w = (q.rewards || []).find(x => x.item === item);
+    const L = lang === "en" ? "en" : "es", g = n => String(n || "").replace(/ \(Altered\)$/, ""), w = (q.rewards || []).find(x => g(x.item) === g(item)); // an altered garment is its original
     const locks = (q.locks || []).filter(l => (r.why || []).includes(l.id)).map(l => l.t[L] || l.t.es).join(" ");
     if (r.failed) return (L === "en" ? `${q.npc}'s quest failed.` : `Misión de ${q.npc} fallida.`) + (locks ? " " + locks : w && w.why ? " " + (w.why[L] || w.why.es) : "");
     if (w && w.why) return w.why[L] || w.why.es;

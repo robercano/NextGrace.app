@@ -142,6 +142,7 @@ test("oauth + mcp: registration, consent, PKCE, tools, revocation", async () => 
   const foreign = await rpc("tools/call", { name: "get_route", arguments: { char_key: CK2 } }); assert.equal(foreign.result.isError, true);
   const bosses = await rpc("tools/call", { name: "pending_bosses", arguments: { char_key: CK, region: "Limgrave" } }); assert.match(bosses.result.content[0].text, /Tree Sentinel|Agheel/);
   const miss = await rpc("tools/call", { name: "missing_items", arguments: { char_key: CK, category: "talisman", limit: 3 } }); assert.match(miss.result.content[0].text, /missing/);
+  const alt = await rpc("tools/call", { name: "missing_items", arguments: { char_key: CK, category: "armor", query: "drake knight" } }); assert.match(alt.result.content[0].text, /- Drake Knight Armor \(/); assert.doesNotMatch(alt.result.content[0].text, /- [^:]*\(Altered\)/, "altered garments are not collectibles");
   const bl = await rpc("tools/call", { name: "missing_items", arguments: { char_key: CK, category: "scadutree fragment" } }); assert.match(bl.result.content[0].text, /Scadutree Fragment: (this character's summary predates|\d+\/50)/); assert.doesNotMatch(bl.result.content[0].text, /Golden Seed/);
   const sd = await rpc("tools/call", { name: "missing_items", arguments: { char_key: CK, category: "golden seed" } }); assert.match(sd.result.content[0].text, /Golden Seed: (this character's summary predates|\d+\/42)/); assert.doesNotMatch(sd.result.content[0].text, /Sacred Tear|Scadutree/);
   const own = await rpc("tools/call", { name: "owned_items", arguments: { char_key: CK, category: "armor" } }); const ot = own.result.content[0].text;
@@ -225,6 +226,23 @@ test("pipeline: a one-off shop item counts as bought by its stock flag, though t
   assert.deepEqual(bought({ pickups: [] }), []); assert.deepEqual(bought(null), []);
   const P = sb.Pipeline.create({ DB: get("data/items.json"), FLAGS, REQS: get("data/reqs.json"), UNOBT: null, PICKUPS: { pickups: [], merchants: { 1: [FLAG, FLAG], 2: [OTHER, FLAG], 3: [FLAG, OTHER] } }, QUESTS: null, lang: "es" });
   const c = { slot: 0, eventFlags: bits }; P.prep({ steamId: "1", chars: [c] }); assert.deepEqual(JSON.parse(JSON.stringify(c.progress.merchants)), [[1, 1], [2, 0]], "dead merchants, bearing picked up or not");
+});
+
+test("altered garments: the same garment as the original, whichever of the two the character has", () => {
+  const sb = { console, TextDecoder }; sb.self = sb; vm.createContext(sb);
+  for (const f of ["src/ersave.js", "src/rules.js", "src/quests.js", "src/pipeline.js"]) vm.runInContext(readFileSync(f, "utf8"), sb, { filename: f });
+  const get = f => JSON.parse(readFileSync(f, "utf8")), DB = get("data/items.json"), R = sb.Rules;
+  const names = new Set(Object.values(DB.items).map(e => e.n)); for (const n of names) if (R.isAltered(n)) assert.ok(names.has(R.garment(n)), n + " has an original");
+  assert.equal(R.baseKey({ name: "Blaidd's Armor (Altered)", kind: "armor" }), R.baseKey({ name: "Blaidd's Armor", kind: "armor" }));
+  const id = n => +Object.keys(DB.items).find(k => DB.items[k].n === n), A = "Beast Champion Armor", ALT = A + " (Altered)";
+  const QUESTS = { quests: [{ id: "q", npc: "Q", steps: [{ id: "end", when: 1, t: { es: "", en: "" } }], fail: { boss: "Margit, the Fell Omen" }, rewards: [{ item: ALT, step: "end" }] }] };
+  const run = own => { sb.ERSave.enrich = () => ({ inventory: own ? [{ id: id(own), name: own, kind: "armor" }] : [], keyItems: [], storage: [], storageKeys: [], equipped: {} });
+    const FLAGS = get("data/flags.json"); sb.ERSave.makeFlagReader = () => f => f === FLAGS.bosses.find(b => b.name === "Margit, the Fell Omen").id;
+    const P = sb.Pipeline.create({ DB, FLAGS, REQS: get("data/reqs.json"), UNOBT: { rules: [{ when: { boss: "Margit, the Fell Omen" }, items: ["Blaidd's Armor"], why: { es: "x" } }] }, PICKUPS: null, QUESTS, lang: "es" });
+    const c = { slot: 0, eventFlags: new Uint8Array(4) }; P.prep({ steamId: "1", chars: [c] }); return c; };
+  assert.ok(run(null).gone.has(id(A)), "a lost altered reward is marked on the original"); assert.ok(!run(null).gone.has(id(ALT)));
+  for (const own of [A, ALT]) { const c = run(own); assert.equal(c.quests[0].got.length, 1, own); assert.ok(!c.gone.has(id(A)), own); }
+  assert.ok(run(null).gone.has(id("Blaidd's Armor"))); assert.ok(!run("Blaidd's Armor (Altered)").gone.has(id("Blaidd's Armor")));
 });
 
 test("sheets: the account's copy of the sheet (gzip), newest playtime wins, owner only", async () => {

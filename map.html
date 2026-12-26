@@ -289,6 +289,11 @@ body #legendBox .legend{grid-template-columns:1fr}
   if (GPOS && GPOS.graces) { // a grace named like a region label (Deeproot Depths, Altus Plateau, Consecrated Snowfield) gets its own pin; the region label stays a label
     const have = new Set(P.places.filter(p => !p.region).map(p => p.name.toLowerCase())), regions = new Set(P.places.filter(p => p.region).map(p => p.name.toLowerCase()));
     for (const g of GPOS.graces) { const k = g.name.toLowerCase(); const p = P.places.find(p => p.name.toLowerCase() === k && !p.region); if (p) { p.x = g.x; p.y = g.y; p.layer = g.layer; } else if (!have.has(k)) { P.places.push({ id: 100000 + g.flag, name: g.name, x: g.x, y: g.y, layer: g.layer, group: "SiteofGrace", article: g.name, region: false, asRegion: regions.has(k) }); have.add(k); } } }
+  // an altered garment is the same one as its original (you have one or the other): no pin of its own, either counts (src/rules.js)
+  const garment = n => String(n || "").replace(/ \(Altered\)$/i, "");
+  // where only the altered version's text names a place (Errant Sorcerer Robe, found already altered), the original is pinned there
+  { const base = new Map(Object.entries(DB.items).filter(([, e]) => !e.f && e.k === "armor").map(([id, e]) => [e.n, id]));
+    for (const [n, id] of base) { const b = garment(n) !== n && base.get(garment(n)); if (b && P.items[id] && !(P.items[b] || []).some(pi => !P.places[pi].region)) P.items[b] = P.items[id]; } }
   // shop items: pin them at the merchant who sells them (gamedata/npcguide.json spot) instead of the place their wiki text names
   // ("north-west of Fort Haight" used to pin the fort). Only when exactly one NPC named in the text sells it and stands at one spot.
   if (NPCG && NPCG.npcs) { const byName = new Map(), extra = new Map();
@@ -335,11 +340,13 @@ body #legendBox .legend{grid-template-columns:1fr}
   if (Cloud.available()) { try { const cm = await Cloud.markers(); community = community.concat(cm.map(m => ({ x: m.x, y: m.y, layer: m.layer, item: m.item, note: m.note, by: m.by, status: m.status, id: m.id, mine: !!m.mine, remote: true }))); } catch (e) {} }
   async function syncMarks() { if (!Cloud.user() || !CUR) return; const ck = Marks.charKey(CUR), n = Marks.all(ck).length; const r = await Cloud.syncMarks(ck); if (r && !r.error && Marks.all(ck).length !== n) render(); }
 
-  const baseKey = i => { let n = i.name || ""; if (i.kind === "weapon" && i.infusion && i.infusion !== "Standard" && n.startsWith(i.infusion + " ")) n = n.slice(i.infusion.length + 1); if (i.kind !== "talisman") n = n.replace(/\s*\+\d+$/, ""); return n.toLowerCase(); };
+  const baseKey = i => { let n = i.name || ""; if (i.kind === "weapon" && i.infusion && i.infusion !== "Standard" && n.startsWith(i.infusion + " ")) n = n.slice(i.infusion.length + 1); if (i.kind !== "talisman") n = n.replace(/\s*\+\d+$/, ""); return garment(n).toLowerCase(); };
   const CATS = new Set(["melee_armaments", "ranged_and_catalysts", "shields", "head", "chest", "arms", "legs", "talismans", "ashes_of_war", "ashes", "sorceries", "incantations", "key_items"]);
-  const CATALOG = Object.entries(DB.items).filter(([id, e]) => !e.f && CATS.has(e.c) && !(e.k === "weapon" && (+id) % 10000) && !(e.c === "ashes" && /\s\+\d+$/.test(e.n))).map(([id, e]) => ({ id: +id, name: e.n, kind: e.k, cat: e.c, loc: e.loc || "" }));
+  const CATALOG = Object.entries(DB.items).filter(([id, e]) => !e.f && CATS.has(e.c) && garment(e.n) === e.n && !(e.k === "weapon" && (+id) % 10000) && !(e.c === "ashes" && /\s\+\d+$/.test(e.n))).map(([id, e]) => ({ id: +id, name: e.n, kind: e.k, cat: e.c, loc: e.loc || "" }));
   const spentIds = c => !c || !c.spent ? [] : c.spent instanceof Map ? [...c.spent.keys()] : Array.isArray(c.spent) ? c.spent.map(x => x[0]) : []; // key items used up or handed over (Pipeline.computeSpent): obtained
   const allOf = c => c.all || (c.enriched ? [].concat(c.enriched.inventory || [], c.enriched.keyItems || [], c.enriched.storage || [], c.enriched.storageKeys || []) : []); // tl.last keeps the slimmed sheet (Pipeline.slim drops `all`)
+  // the altered version of a garment, by the original's name: bought or marked, it counts
+  const ALTERED = new Map(Object.entries(DB.items).filter(([, e]) => garment(e.n) !== e.n).map(([id, e]) => [garment(e.n), +id])), altId = it => ALTERED.get(it.name);
   const haveSet = c => new Set(allOf(c).map(baseKey).concat(spentIds(c).map(id => DB.items[id]).filter(Boolean).map(e => baseKey({ name: e.n, kind: e.k }))));
 
   // ---- map -----------------------------------------------------------------
@@ -420,7 +427,7 @@ body #legendBox .legend{grid-template-columns:1fr}
     if (h.get("k")) { const ks = h.get("k").split(",").filter(k => MISS_TYPES.some(t => t[0] === k)); if (ks.length) { missKinds = new Set(ks); vis.miss = true; } }
     if (/^(todo|done|all)$/.test(h.get("s") || "")) state = h.get("s");
     if (/^(main|field|rem)$/.test(h.get("t") || "")) bossType = h.get("t");
-    if (h.get("q")) { hashQ = h.get("q").toLowerCase(); h0q = h.get("q"); }
+    if (h.get("q")) { h0q = garment(h.get("q")); hashQ = h0q.toLowerCase(); }
     if (h.get("m")) questId = h.get("m");
     if (/^(frag|ash|seed|tear)$/.test(h.get("b") || "")) { blessKind = h.get("b"); const lay = /^(frag|ash)$/.test(blessKind) ? "sote" : "tlb"; $("#layerSel").value = lay; setBg(lay); } // DLC blessings exist only in the Land of Shadow
   })();
@@ -595,12 +602,12 @@ body #legendBox .legend{grid-template-columns:1fr}
     const markBtn = (it, on) => `<button class="chip" data-mark="item|${it.id}" aria-pressed="${on}" style="font-size:.72rem;padding:1px 7px" title="${T("Marcar a mano que ya lo tienes (si el save no lo refleja)")}">✓ ${on ? T("marcado a mano") : T("marcar conseguido")}</button>`;
     const atHusks = CUR ? soldAtHusks(CUR) : new Map();
     // items this playthrough can no longer obtain (Pipeline: unobtainable.json + failed quests' rewards), by name → why
-    const goneWhy = new Map(); if (CUR && CUR.gone) for (const [id, why] of (CUR.gone instanceof Map ? [...CUR.gone] : Array.isArray(CUR.gone) ? CUR.gone : [])) { const e = DB.items[id]; if (e) goneWhy.set(e.n, why || ""); }
+    const goneWhy = new Map(); if (CUR && CUR.gone) for (const [id, why] of (CUR.gone instanceof Map ? [...CUR.gone] : Array.isArray(CUR.gone) ? CUR.gone : [])) { const e = DB.items[id]; if (e) goneWhy.set(garment(e.n), why || ""); }
     // items a quest gives (quests.json `rewards`), by name (or by id when two share the name): Quests.avail's answer, the most
-    // available one when several quests give it. An altered garment follows its base piece (and the other way round).
+    // available one when several quests give it. An altered garment is its base piece.
     const RANKA = { now: 3, got: 2, wait: 1, lost: 0 }, qAvail = new Map(), questItems = [];
-    if (QD && self.Quests && CUR && CUR.quests && CUR.quests.length) for (const q of QD.quests) for (const w of q.rewards || []) { const a = Quests.avail(QD, CUR.quests, q, w), k = w.id || w.item, old = qAvail.get(k); questItems.push({ q, w }); if (!old || RANKA[a.state] > RANKA[old.state]) qAvail.set(k, a); }
-    const qOf = it => { const twin = / \(Altered\)$/.test(it.name) ? it.name.replace(/ \(Altered\)$/, "") : it.name + " (Altered)", own = qAvail.get(it.id) || qAvail.get(it.name); return own || qAvail.get(twin); };
+    if (QD && self.Quests && CUR && CUR.quests && CUR.quests.length) for (const q of QD.quests) for (const w of q.rewards || []) { const a = Quests.avail(QD, CUR.quests, q, w), k = w.id || garment(w.item), old = qAvail.get(k); questItems.push({ q, w }); if (!old || RANKA[a.state] > RANKA[old.state]) qAvail.set(k, a); }
+    const qOf = it => qAvail.get(it.id) || qAvail.get(it.name);
     const availMemo = new Map(), availOf = it => { let v = availMemo.get(it.id); if (!v) { const a = qOf(it); v = goneWhy.has(it.name) ? { state: "gone" } : atHusks.has(it.id) || !a || a.state === "now" || a.state === "got" ? { state: "now" } : a.state === "lost" ? { state: "gone", why: Quests.lostWhy(a.quest, a.r, it.name, I18N.lang) } : a; availMemo.set(it.id, v); } return v; };
     // "waits for X's quest": who, your next step there and a button to see that quest alone
     const waitTxt = it => { const { quest: q, r } = availOf(it), L0 = I18N.lang === "en" ? "en" : "es", st = r && q.steps.find(s => s.id === r.next);
@@ -613,7 +620,7 @@ body #legendBox .legend{grid-template-columns:1fr}
     const itemMarker = (ll, list, title, note) => { const got = list.every(x => x.done), lost = !got && list.every(x => x.done || x.gone), wait = !got && !lost && list.every(x => x.done || x.gone || x.wait), cls = "miss" + (got ? " got" : lost ? " gone" : wait ? " wait" : "");
       const icon = (list.length === 1 && itemPin({ item: list[0].it.name }, cls)) || pin(cls, kindOf(list), list.length > 1 ? list.length : "");
       L.marker(ll, { icon, zIndexOffset: got || lost ? 0 : wait ? 250 : 500, itemIds: list.map(x => x.it.id) }).bindPopup(`<div class="popup"><h4>${title}</h4><div class="m">${countTxt(list)}${note || ""}</div><ul>${list.map(missLi).join("")}</ul></div>`, { maxWidth: 320 }).addTo(layers.miss); };
-    const itemDone = it => { const man = manual.has("item:" + it.id); return { done: have.has(baseKey({ name: it.name, kind: it.kind })) || picked.has(it.id) || (qAvail.get(it.id) || qAvail.get(it.name) || {}).state === "got" || man, man, gone: availOf(it).state === "gone", wait: availOf(it).state === "wait" }; };
+    const itemDone = it => { const man = manual.has("item:" + it.id); return { done: have.has(baseKey({ name: it.name, kind: it.kind })) || picked.has(it.id) || altId(it) && (picked.has(altId(it)) || manual.has("item:" + altId(it))) || (qAvail.get(it.id) || qAvail.get(it.name) || {}).state === "got" || man, man, gone: availOf(it).state === "gone", wait: availOf(it).state === "wait" }; };
     const dark = p => fog && !fog.seen(p.x, p.y, p.layer); // spoiler-free: no item pin at all in the undiscovered part of the map, not even for items already owned
     if (have && vis.miss && PICKUPS) {
       // exact spots: one marker per treasure (chest, corpse, ground); a treasure the save says was taken counts as collected
@@ -638,7 +645,7 @@ body #legendBox .legend{grid-template-columns:1fr}
       for (const [pi, list] of byPlace) { const p = P.places[pi]; if (list.every(x => x.done) ? dark(p) : hid(p)) continue; itemMarker(at(p), list, wl(p.article || p.name, esc(p.name)), ""); }
       // quest rewards no treasure and no text places: where the quest hands them over (the reward's own `at`, else its step's place)
       const bySpot = new Map(), idOf = new Map(CATALOG.map(it => [it.name, it]));
-      for (const { q, w } of questItems) { const it = w.id ? CATALOG.find(x => x.id === w.id) : idOf.get(w.item); if (!it || (PICK_IDS && PICK_IDS.has(it.id)) || (P.items[it.id] || []).some(pi => !P.places[pi].region)) continue;
+      for (const { q, w } of questItems) { const it = w.id ? CATALOG.find(x => x.id === w.id) : idOf.get(garment(w.item)); if (!it || (PICK_IDS && PICK_IDS.has(it.id)) || (P.items[it.id] || []).some(pi => !P.places[pi].region)) continue;
         const [qq, sid] = w.after ? [QD.quests.find(x => x.id === w.after[0]), w.after[1]] : [q, w.step], st = qq && qq.steps.find(s => s.id === sid), pl = !w.at && st && st.at ? resolveStop({ name: st.at }) : null;
         const p = w.at ? { x: w.at[0], y: w.at[1], layer: w.at[2] } : pl; if (!p || layerFromName(p.layer) !== layer || !match(it.name, q.npc, pl ? pl.name : "")) continue;
         const d = itemDone(it); if (!stateOk(d.done) || !missOk(it, d.done)) continue;
@@ -670,7 +677,7 @@ body #legendBox .legend{grid-template-columns:1fr}
         L.marker(i ? [b.y + 12 * Math.sin(i * 2.1), b.x + 12 * Math.cos(i * 2.1)] : [b.y, b.x], { icon: pin("bless" + (done ? "" : " todo"), kind, b.n > 1 ? "×" + b.n : ""), zIndexOffset: done ? 0 : 600, bflag: b.flag }).bindPopup(`<div class="popup"><h4>${wl(b.name)}${b.n > 1 ? " ×" + b.n : ""}</h4><div class="m">${HOW[b.how] || ""}${b.boss ? " · " + wl(b.boss) : ""}${b.near ? " · " + T("cerca de {0}", esc(b.near)) : ""}${b.approx ? " · " + T("posición aproximada") : ""}${st}</div>${(r => r && r[4] ? `<p class="m" style="margin:4px 0 0">${esc(I18N.lang === "en" ? r[5] : r[4])}${r[6] === 0 ? " " + T("(por confirmar)") : ""}</p>` : "")(TXT.get(b.flag))}<p class="m" style="margin:4px 0 0"><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(`Elden Ring ${b.name} ${b.near || ""}`)}" target="_blank" rel="noopener">${T("Buscar vídeo")}</a></p>${CUR && !got.has(b.flag) ? `<button class="chip" data-mark="bless|${b.flag}" aria-pressed="${man}" style="margin-top:6px">${man ? T("✓ Cogido (a mano)") : T("Marcar como cogido")}</button>` : ""}</div>`, { maxWidth: 300 }).addTo(layers.bless); } }
     // user + community markers
     const remoteIds = new Set(community.filter(m => m.remote).map(m => m.id));
-    for (const m of community.concat(userMarkers.filter(m => !(m.remoteId && remoteIds.has(m.remoteId))))) { if ((m.layer || "tlb") !== layer || !match(m.item, m.note)) continue; const own = have ? have.has((m.item || "").toLowerCase().replace(/\s*\+\d+$/, "")) : false;
+    for (const m of community.concat(userMarkers.filter(m => !(m.remoteId && remoteIds.has(m.remoteId))))) { if ((m.layer || "tlb") !== layer || !match(m.item, m.note)) continue; const own = have ? have.has(garment((m.item || "").replace(/\s*\+\d+$/, "")).toLowerCase()) : false;
       const st = m.status === "pending" ? T(" · pendiente de revisión") : m.status === "rejected" ? T(" · rechazado") : m.remote ? "" : m.remoteId ? T(" · enviado") : T(" · solo en este navegador");
       L.marker([m.y, m.x], { icon: itemPin(m, "user" + (m.status === "pending" ? " todo" : "")) || pin("user" + (m.status === "pending" ? " todo" : ""), "user") }).bindPopup(`<div class="popup"><h4>${m.item ? wl(m.item) : T("Marcador")}</h4><div class="m">${esc(m.note || "")}${own ? " · " + T("ya lo tienes") : ""}${m.by ? " · " + T("por {0}", esc(m.by)) : ""}${st}</div>${m.remote && (Cloud.isAdmin() || m.mine || m.status === "pending") ? `<button class="chip" data-mdel="${m.id}" data-mine="${m.mine ? 1 : ""}" style="margin-top:6px">${T(m.mine ? "Retirar mi marcador" : "Borrar marcador")}</button>` : ""}</div>`).addTo(layers.user); }
     // NPC quests (gamedata/quests.json; results evaluated by the sheet: CUR.quests). Every step with a place (`at`), by state:
@@ -922,7 +929,7 @@ body #legendBox .legend{grid-template-columns:1fr}
       gnote = ` · ${esc(g.region)}${CUR ? " · " + (done ? T("visitada") : T("pendiente")) : ""}`; }
     const item = h.get("q");
     if (item && DB && Object.values(DB.items).some(e => e.n === item)) { kind = T("Objeto"); title = wl(item);
-      const cit = CATALOG.find(it => it.name === item); // its pin stays visible: that type only, pending and collected
+      const cit = CATALOG.find(it => it.name === garment(item)); // its pin stays visible: that type only, pending and collected
       if (cit && MISS_OF[cit.cat]) { vis.miss = true; missKinds = new Set([MISS_OF[cit.cat]]); state = "all"; $("#stateSel").value = "all"; missPressed(); render(); } }
     if (!p) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${gnote ? T("Gracia") + gnote + "<br>" : bnote ? T("Jefe") + bnote + "<br>" : ""}${T("No tengo coordenadas de este sitio todavía.")}</div></div>`).openOn(map); return true; }
     if (kind !== T("Lugar") && p.name.toLowerCase() !== name.toLowerCase() && p.name.toLowerCase() !== norm(name) || kind === T("Objeto")) at0 = " · " + T("en {0}", wl(p.article || p.name, esc(p.name)));

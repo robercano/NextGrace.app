@@ -23,8 +23,11 @@
     if (i.kind !== "talisman") n = n.replace(/\s*\+\d+$/, "");
     return n;
   }
-  /** Lower-case wikiName: two items are "the same thing" for the collection catalogue when their baseKey matches. */
-  const baseKey = i => wikiName(i).toLowerCase();
+  /** An altered garment ("X (Altered)") is the same garment as X: tailoring turns one into the other, so a character has one or the
+   *  other. garment(name) → the original's name. Altered versions are not collectibles: catalogues leave them out (isAltered). */
+  const garment = n => String(n || "").replace(/ \(Altered\)$/i, ""), isAltered = n => garment(n) !== String(n || "");
+  /** Lower-case wikiName, altered garments as their original: two items are "the same thing" for the collection when their baseKey matches. */
+  const baseKey = i => garment(wikiName(i)).toLowerCase();
 
   // ---- attributes ---------------------------------------------------------------------------------------
   /** Requirement keys (reqs.json) → attribute names used by the save parser. */
@@ -155,9 +158,9 @@
       return { load, max, ratio, roll: rollClass(ratio), boosts, base: { max: baseMax, ratio: baseRatio, roll: rollClass(baseRatio) } };
     }
     return { DB, RQ, STONE, stoneCounts, weightOf, reqOf, canUse, equipLoad,
-      wikiName, baseKey, INFUSION_WORDS, STAT_KEY, STAT_ORDER, SOFT_CAPS, levelCost, STAT_BOOST, LOAD_BOOST, statBonuses, effStats, maxEquipLoad, rollClass,
+      wikiName, baseKey, garment, isAltered, INFUSION_WORDS, STAT_KEY, STAT_ORDER, SOFT_CAPS, levelCost, STAT_BOOST, LOAD_BOOST, statBonuses, effStats, maxEquipLoad, rollClass,
       costStep, costRange, spiritInfo, gloveName, RUNE_VALUE, PLACEHOLDER, real };
   }
 
-  root.Rules = { create, wikiName, baseKey, levelCost, statBonuses, effStats, maxEquipLoad, rollClass, costStep, costRange, spiritInfo, gloveName, RUNE_VALUE, STAT_KEY, STAT_ORDER, SOFT_CAPS, STAT_BOOST, PLACEHOLDER, real };
+  root.Rules = { create, wikiName, baseKey, garment, isAltered, levelCost, statBonuses, effStats, maxEquipLoad, rollClass, costStep, costRange, spiritInfo, gloveName, RUNE_VALUE, STAT_KEY, STAT_ORDER, SOFT_CAPS, STAT_BOOST, PLACEHOLDER, real };
 })(typeof self !== "undefined" ? self : this);

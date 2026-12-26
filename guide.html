@@ -142,7 +142,11 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   const spentIds = c => !c || !c.spent ? [] : c.spent instanceof Map ? [...c.spent.keys()] : Array.isArray(c.spent) ? c.spent.map(x => x[0]) : []; // key items used up or handed over (Pipeline.computeSpent): obtained
   const allOf = c => c.all || (c.enriched ? [].concat(c.enriched.inventory || [], c.enriched.keyItems || [], c.enriched.storage || [], c.enriched.storageKeys || []) : []); // tl.last keeps the slimmed sheet (Pipeline.slim drops `all`)
   const HAVE = CUR ? new Set(allOf(CUR).map(baseKey).concat(spentIds(CUR).map(id => DB.items[id]).filter(Boolean).map(e => baseKey({ name: e.n, kind: e.k })))) : null;
-  const has = it => HAVE ? HAVE.has(baseKey({ name: it.e.n, kind: it.e.k })) : null;
+  // an altered garment is the same one as its original (you have one or the other, src/rules.js): it is never missing, and the
+  // original counts as owned through it
+  const garment = n => n.replace(/ \(Altered\)$/, ""), isAlt = it => garment(it.e.n) !== it.e.n;
+  const hasExact = it => HAVE.has(baseKey({ name: it.e.n, kind: it.e.k })), hasAlt = it => HAVE.has(it.e.n.toLowerCase() + " (altered)");
+  const has = it => HAVE ? hasExact(it) || hasAlt(it) : null;
   if (HAVE) $("#missWrap").hidden = false;
 
   if (self.Icons) Icons.load().then(() => { if (Icons.size()) { list(); show(); } });
@@ -151,7 +155,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   const groupOf = c => (GROUPS.find(g => g[2] && g[2].includes(c)) || [""])[0];
   function list() {
     const qm = I18N.matcher($("#q").value), g = $("#cat").value, miss = HAVE && $("#missOnly").checked;
-    const hits = ITEMS.filter(it => (!g || groupOf(it.e.c) === g) && qm(it.s) && (!miss || !has(it)));
+    const hits = ITEMS.filter(it => (!g || groupOf(it.e.c) === g) && qm(it.s) && (!miss || !has(it) && !isAlt(it)));
     $("#count").textContent = T("{0} objetos", hits.length.toLocaleString(I18N.locale())) + (hits.length > 80 ? " · " + T("se muestran los 80 primeros") : "");
     $("#list").innerHTML = hits.slice(0, 80).map(it => { const h = has(it);
       return `<li><a href="#id=${it.id}">${icon(it) || '<span class="noico"></span>'}<span>${esc(it.name)}${h === true ? ` <span class="have" title="${esc(T("Lo tienes"))}">✓</span>` : ""}</span><span class="k">${esc(T(CATNAME[it.e.c] || "Objeto"))}</span></a></li>`; }).join("");
@@ -189,7 +193,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
     const h = has(it);
     box.innerHTML = `<section class="item"><div class="top">${icon(it)}<div><h2 class="name">${esc(it.name)}</h2>${it.name !== e.n ? `<div class="sub">${esc(e.n)}</div>` : ""}<div class="sub">${esc(sub)}</div>`
       + (req ? `<div class="sub">${esc(T("Requisitos"))}: ${esc(req)}${scale ? ` · ${esc(T("Escalado"))}: ${esc(scale)}` : ""}</div>` : "")
-      + (h === null ? "" : `<div class="${h ? "have" : "miss"}">${esc(h ? T("Lo tienes ({0})", CUR.name) : T("Te falta ({0})", CUR.name))}</div>`) + `</div></div>`
+      + (h === null ? "" : h && !hasExact(it) ? `<div class="have">${esc(T("Lo tienes en su versión alterada ({0})", CUR.name))}</div>` : !h && isAlt(it) ? `<div class="sub">${esc(T("Versión alterada: no cuenta como pendiente, basta con tener una de las dos."))}</div>` : `<div class="${h ? "have" : "miss"}">${esc(h ? T("Lo tienes ({0})", CUR.name) : T("Te falta ({0})", CUR.name))}</div>`) + `</div></div>`
       + (t.d ? `<p class="desc">${esc(t.d)}</p>` : "")
       + `</section><section><h2>${esc(T("Dónde se consigue"))}</h2>`
       + (facts.length ? `<ul class="facts">${facts.map(f => `<li>${f}</li>`).join("")}</ul>` : "")
