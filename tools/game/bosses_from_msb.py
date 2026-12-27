@@ -13,7 +13,8 @@ candidate, the first one that is an enemy (or an enemy group) of that map wins. 
 pickups_from_msb.py plus the entity data block (EntityID, then the entity group ids; layout from SoulsFormats MSBE Part).
 
 Output (game data: private assets repo only): gamedata/bosses_world.json
-  [{ "flag": 9140, "name": "Divine Beast Dancing Lion", "map": "m20_00_00_00", "entity": 20000800, "x": …, "y": …, "z": … }]
+  [{ "flag": 9140, "name": "Divine Beast Dancing Lion", "map": "m20_00_00_00", "entity": 20000800, "x": …, "y": …, "z": …, "npc": <NpcParam id> }]
+  (npc: the enemy part's NpcParam row; for a group, its first member's. bossstats_from_params.py reads it.)
 """
 import glob, json, os, struct, sys
 
@@ -25,7 +26,7 @@ from gamefiles import GAMESRC  # noqa: E402
 PART_ENEMY = 2
 
 def enemies(b):
-    """→ [(entity id, [group ids], x, y, z)] of the enemy parts of one MSB."""
+    """→ [(entity id, [group ids], x, y, z, NpcParam id)] of the enemy parts of one MSB."""
     lists, pos = {}, 0x10
     while pos:
         _v, count, no = struct.unpack_from("<iiq", b, pos)
@@ -39,7 +40,9 @@ def enemies(b):
         ent = p + struct.unpack_from("<q", b, p + 0x60)[0]  # entity data: EntityID, 4 unknown bytes, 8 bytes, EntityGroupIDs[8]
         eid = struct.unpack_from("<I", b, ent)[0]
         groups = [g for g in struct.unpack_from("<8I", b, ent + 0x0C) if g]
-        out.append((eid, groups, x, y, z))
+        td = p + struct.unpack_from("<q", b, p + 0x68)[0]  # subtype data (character): 8 pad bytes, ThinkParam id, NpcParam id, talk id (soulstruct CharacterDataStruct)
+        npc = struct.unpack_from("<i", b, td + 0x0C)[0]
+        out.append((eid, groups, x, y, z, npc))
     return out
 
 def event_entities(index, flag):
@@ -76,9 +79,9 @@ def main():
         m = os.path.basename(path).split(".")[0]
         try: raw, _ = decompress(path); es = enemies(raw)
         except Exception as e: print("skip", m, type(e).__name__, str(e)[:80]); continue
-        for eid, groups, x, y, z in es:
-            if eid: by_eid.setdefault(eid, (m, x, y, z))
-            for g in groups: by_group.setdefault((m, g), []).append((x, y, z))
+        for eid, groups, x, y, z, npc in es:
+            if eid: by_eid.setdefault(eid, (m, x, y, z, npc))
+            for g in groups: by_group.setdefault((m, g), []).append((x, y, z, npc))
     out, miss = [], []
     for b in F["bosses"]:
         hit = None
@@ -87,12 +90,12 @@ def main():
             if a in by_eid and by_eid[a][0] == f: hit = (a,) + by_eid[a]; break
             g = by_group.get((f, a))
             if g:  # an enemy group (a duo, a pack): its centre
-                n = len(g); hit = (a, f) + tuple(sum(p[i] for p in g) / n for i in range(3)); break
+                n = len(g); hit = (a, f) + tuple(sum(p[i] for p in g) / n for i in range(3)) + (g[0][3],); break
         if not hit:
             for f, a in event_entities(index, b["id"]):  # same entity in another file of the map (a sub-map)
                 if a in by_eid: hit = (a,) + by_eid[a]; break
         if not hit: miss.append(b["name"] + " (" + str(b["id"]) + ")"); continue
-        out.append({"flag": b["id"], "name": b["name"], "map": hit[1], "entity": hit[0], "x": round(hit[2], 2), "y": round(hit[3], 2), "z": round(hit[4], 2)})
+        out.append({"flag": b["id"], "name": b["name"], "map": hit[1], "entity": hit[0], "x": round(hit[2], 2), "y": round(hit[3], 2), "z": round(hit[4], 2), "npc": hit[5]})
     os.makedirs(OUT, exist_ok=True); dst = os.path.join(OUT, "bosses_world.json")
     json.dump(out, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(f"{len(out)} of {len(F['bosses'])} bosses found → {dst}")

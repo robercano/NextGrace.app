@@ -60,6 +60,10 @@ index ties the 9xxx boss flags to the enemy of their map) → `gamedata/bosses_w
 `gamedata/bosses_pos.json`, which the map pins before any wiki pin or `data/overrides/boss_places.json` alias. Overworld
 enemies can sit in medium/large tiles (`m60_13_09_02`: Radahn, Borealis): `calibrate_map.py` scales those by the tile size.
 
+Boss weaknesses: `params_from_regulation.py regulation.bin WORK NpcParam SpEffectParam`, then (after `bosses_from_msb.py`, which
+records each boss's NpcParam row) `py tools\game\bossstats_from_params.py WORK` → `gamedata/bossstats.json` (damage negation per
+type from the row's special effects, base status resistance, 999 = immune). Commit only that file; the guide's boss pages read it.
+
 Legacy dungeons (Leyndell, Farum Azula, Haligtree, Volcano Manor…) are placed the way the game draws them on its own map: pass
 `WorldMapLegacyConvParam.csv` as the second argument of `graces_from_param.py` (it writes `gamedata/legacy_conv_world.json`,
 never committed) and `calibrate_map.py` moves them into the overworld frame. The underground (m12: Ainsel, Siofra, Deeproot,
