@@ -378,6 +378,10 @@ o escribe debajo qué falló (eso abre el arreglo).
 
 Lo que ya probaste (con la fecha y lo que dijiste), para no perderlo de vista.
 
+- [x] **Ruta al Minor Erdtree de Mt. Gelmir** ✓ 2026-12-27 («sí he llegado») (`tl-v299`, 2026-12-27, lo pediste). Pasos desde la gracia
+  Road of Iniquity (en Torrent, al este, ladera abajo; no se entra por Seethewater Cave) en Leaden Hardtear y Cerulean Hidden Tear
+  (`data/obtain.json`, marcados ok, y texto del mapa) y en la página de Guía del Ulcerated Tree Spirit (Mt. Gelmir). Las dos
+  lágrimas cuentan ahora como drops en el filtro «Origen» del mapa. El último tramo no tiene más referencias: no las inventamos.
 - [x] **Las cenizas mejoradas ya no son pendientes** ✓ 2026-12-26 («ya no salen como +1, perfecto») (`tl-v295`, 2026-12-26, lo pediste). Cada ceniza de espíritu cuenta una sola vez y
   vale tenerla a cualquier nivel. Fallaban dos por cómo escribe el juego sus nombres: Miranda Sprout Ashes +1 y Winged Misbegotten
   Ashes de la +1 a la +10 (y, si subías esta última, la básica salía pendiente). **Mira**: con Arcano, que en Caelid Catacombs

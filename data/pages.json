@@ -334,6 +334,33 @@
      "After the fight the Morne Moangrave grace lights up."
     ]
    }
+  },
+  "1037540810": {
+   "status": "ok",
+   "who": {
+    "es": "Un espíritu arbóreo ulcerado que guarda el Minor Erdtree de Mt. Gelmir, encima de Seethewater Cave. Opcional.",
+    "en": "An ulcerated tree spirit guarding the Minor Erdtree of Mt. Gelmir, above Seethewater Cave. Optional."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Road of Iniquity (Mt. Gelmir). Al árbol se llega desde arriba, no por Seethewater Cave, que queda debajo.",
+     "Monta en Torrent y ve hacia el este, bajando por la ladera, hasta el Minor Erdtree de Mt. Gelmir.",
+     "El jefe aparece al acercarte al árbol."
+    ],
+    "en": [
+     "Travel to the Road of Iniquity grace (Mt. Gelmir). The tree is reached from above, not through Seethewater Cave, which lies below it.",
+     "Mount Torrent and ride east, down the slope, to the Minor Erdtree of Mt. Gelmir.",
+     "The boss appears as you get close to the tree."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Suelta a la vez la Leaden Hardtear y la Cerulean Hidden Tear."
+    ],
+    "en": [
+     "It drops both the Leaden Hardtear and the Cerulean Hidden Tear."
+    ]
+   }
   }
  },
  "place": {
