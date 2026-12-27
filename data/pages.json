@@ -361,6 +361,659 @@
      "It drops both the Leaden Hardtear and the Cerulean Hidden Tear."
     ]
    }
+  },
+  "9104": {
+   "status": "draft",
+   "who": {
+    "es": "El rey que guarda el trono de Leyndell, Royal Capital. Hay que vencerlo para seguir la historia.",
+    "en": "The king guarding the throne of Leyndell, Royal Capital. You must beat him to move the story on."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Queen's Bedchamber (Leyndell, Royal Capital).",
+     "Sal de la estancia y sigue hasta la niebla dorada del jefe."
+    ],
+    "en": [
+     "Travel to the Queen's Bedchamber grace (Leyndell, Royal Capital).",
+     "Leave the room and carry on to the boss's golden fog."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Al 50 % de vida cambia de fase: suelta sangre maldita y añade ataques de llamas de sangre.",
+     "Da 120.000 runas, la Remembrance of the Omen King y Morgott's Great Rune."
+    ],
+    "en": [
+     "At 50 % health he changes phase: he spills cursed blood and adds bloodflame attacks.",
+     "He gives 120,000 runes, the Remembrance of the Omen King and Morgott's Great Rune."
+    ]
+   },
+   "warn": {
+    "es": [
+     "Si no venciste a Margit en su día, Morgott también suelta la Talisman Pouch."
+    ],
+    "en": [
+     "If you never beat Margit, Morgott also drops the Talisman Pouch."
+    ]
+   }
+  },
+  "9105": {
+   "status": "draft",
+   "who": {
+    "es": "La sombra dorada del primer Señor del Círculo, en el Erdtree Sanctuary de Leyndell, Royal Capital.",
+    "en": "The golden shade of the first Elden Lord, in the Erdtree Sanctuary of Leyndell, Royal Capital."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia West Capital Rampart.",
+     "Al sur de la gracia, sube por la gran raíz del árbol hasta el Erdtree Sanctuary: allí espera."
+    ],
+    "en": [
+     "Travel to the West Capital Rampart grace.",
+     "South of the grace, climb the great root up to the Erdtree Sanctuary: he waits there."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Combate de una sola fase.",
+     "Da 80.000 runas y la Talisman Pouch."
+    ],
+    "en": [
+     "A single-phase fight.",
+     "He gives 80,000 runes and the Talisman Pouch."
+    ]
+   }
+  },
+  "9106": {
+   "status": "draft",
+   "who": {
+    "es": "El sabio que lo sabe todo. Te corta el paso en el Erdtree Sanctuary de la Leyndell, Ashen Capital.",
+    "en": "The sage who knows everything. He bars your way in the Erdtree Sanctuary of Leyndell, Ashen Capital."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Leyndell, Capital of Ash.",
+     "Avanza hasta el Erdtree Sanctuary: Gideon espera dentro."
+    ],
+    "en": [
+     "Travel to the Leyndell, Capital of Ash grace.",
+     "Go on to the Erdtree Sanctuary: Gideon waits inside."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Lucha con hechicerías y encantamientos. Si ya venciste a Rykard, Malenia o Mohg, usa también sus conjuros.",
+     "Da 150.000 runas y suelta el All-Knowing Set y el Scepter of the All-Knowing."
+    ],
+    "en": [
+     "He fights with sorceries and incantations. If you have beaten Rykard, Malenia or Mohg, he also casts their spells.",
+     "He gives 150,000 runes and drops the All-Knowing Set and the Scepter of the All-Knowing."
+    ]
+   },
+   "warn": {
+    "es": [
+     "No se puede evitar: hay que vencerlo para llegar a Hoarah Loux."
+    ],
+    "en": [
+     "You can't skip him: you must beat him to reach Hoarah Loux."
+    ]
+   }
+  },
+  "9107": {
+   "status": "draft",
+   "who": {
+    "es": "Godfrey sin la máscara de rey: el guerrero que fue antes de ser Señor del Círculo. Penúltima gran pelea del juego.",
+    "en": "Godfrey without the king's mask: the warrior he was before becoming Elden Lord. The game's next-to-last big fight."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Erdtree Sanctuary (Leyndell, Ashen Capital), que se enciende tras vencer a Sir Gideon Ofnir.",
+     "Sigue hasta la niebla dorada del Elden Throne."
+    ],
+    "en": [
+     "Travel to the Erdtree Sanctuary grace (Leyndell, Ashen Capital), which lights up after beating Sir Gideon Ofnir.",
+     "Carry on to the golden fog of the Elden Throne."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Por debajo del 50 % de vida suelta el hacha y a su león, Serosh, y lucha a puñetazos y agarres.",
+     "Puedes invocar a Nepheli Loux y a Shabriri si acabaste sus misiones.",
+     "Da 300.000 runas y la Remembrance of Hoarah Loux."
+    ],
+    "en": [
+     "Below 50 % health he drops his axe and his lion, Serosh, and fights with fists and grabs.",
+     "You can summon Nepheli Loux and Shabriri if you finished their quests.",
+     "He gives 300,000 runes and the Remembrance of Hoarah Loux."
+    ]
+   }
+  },
+  "9108": {
+   "status": "draft",
+   "who": {
+    "es": "Una criatura del vacío que espera en una caverna estrellada al otro lado del Lake of Rot. Opcional, pero hace falta para la misión de Ranni.",
+    "en": "A creature of the void waiting in a starry cavern past the Lake of Rot. Optional, but needed for Ranni's quest."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Grand Cloister.",
+     "Ve al ataúd de piedra que hay al borde de la cascada y descansa en él: te lleva a la caverna del jefe."
+    ],
+    "en": [
+     "Travel to the Grand Cloister grace.",
+     "Go to the stone coffin at the edge of the waterfall and rest in it: it carries you to the boss's cavern."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Hacia la mitad del combate hace caer meteoritos desde una grieta del techo.",
+     "Da 80.000 runas y la Remembrance of the Naturalborn."
+    ],
+    "en": [
+     "Around halfway through it calls meteorites down from a rift above.",
+     "It gives 80,000 runes and the Remembrance of the Naturalborn."
+    ]
+   },
+   "warn": {
+    "es": [
+     "Hay que vencerlo para llegar al Moonlight Altar y acabar la misión de Ranni."
+    ],
+    "en": [
+     "You must beat it to reach the Moonlight Altar and finish Ranni's quest."
+    ]
+   }
+  },
+  "9111": {
+   "status": "draft",
+   "who": {
+    "es": "Un dragón no muerto al que se llega en sueños, durante la misión de Fia en Deeproot Depths.",
+    "en": "An undead dragon you reach in a dream, during Fia's quest in Deeproot Depths."
+   },
+   "steps": {
+    "es": [
+     "Consigue la Cursemark of Death y dásela a Fia (gracia Prince of Death's Throne, en Deeproot Depths).",
+     "Habla con ella y acuéstate a su lado: el sueño te lleva al combate."
+    ],
+    "en": [
+     "Get the Cursemark of Death and give it to Fia (Prince of Death's Throne grace, in Deeproot Depths).",
+     "Talk to her and lie down beside her: the dream takes you to the fight."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Sus rayos rojos y negros causan muerte súbita (death blight): llévalos con cuidado.",
+     "Por debajo del 60 % de vida añade lanzas de rayo y un ataque en picado.",
+     "Da 90.000 runas y la Remembrance of the Lichdragon."
+    ],
+    "en": [
+     "Its red and black lightning inflicts death blight: be careful with it.",
+     "Below 60 % health it adds lightning spears and a dive-bomb.",
+     "It gives 90,000 runes and the Remembrance of the Lichdragon."
+    ]
+   },
+   "warn": {
+    "es": [
+     "Vencerlo te da acceso a la Mending Rune of the Death-Prince, la de uno de los finales."
+    ],
+    "en": [
+     "Beating it gives you the Mending Rune of the Death-Prince, the one for one of the endings."
+    ]
+   }
+  },
+  "9112": {
+   "status": "draft",
+   "who": {
+    "es": "El señor de la sangre, en lo más hondo de Mohgwyn Palace. Opcional.",
+    "en": "The Lord of Blood, deep in Mohgwyn Palace. Optional."
+   },
+   "steps": {
+    "es": [
+     "Llega a Mohgwyn Palace: con la Pureblood Knight's Medal (misión de White Mask Varré) o por el portal del Consecrated Snowfield.",
+     "Viaja a la gracia Dynasty Mausoleum Midpoint y sigue hasta la niebla dorada del jefe."
+    ],
+    "en": [
+     "Reach Mohgwyn Palace: with the Pureblood Knight's Medal (White Mask Varré's quest) or through the waygate in the Consecrated Snowfield.",
+     "Travel to the Dynasty Mausoleum Midpoint grace and carry on to the boss's golden fog."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tres veces marca tu cuerpo con un anillo rojo (cuenta atrás) y, al 50 %, lanza su ritual: te quita vida y él se cura. La Purifying Crystal Tear en tu frasco reduce lo que te quita.",
+     "En la segunda fase le salen alas y su lanza arde con llamas de sangre.",
+     "Da 420.000 runas, la Remembrance of the Blood Lord y Mohg's Great Rune."
+    ],
+    "en": [
+     "Three times he marks you with a red ring (a countdown) and at 50 % he casts his ritual: it drains your health and heals him. The Purifying Crystal Tear in your flask reduces the drain.",
+     "In the second phase he grows wings and his spear burns with bloodflame.",
+     "He gives 420,000 runes, the Remembrance of the Blood Lord and Mohg's Great Rune."
+    ]
+   }
+  },
+  "9114": {
+   "status": "draft",
+   "who": {
+    "es": "Un Godskin Apostle y un Godskin Noble a la vez, en Crumbling Farum Azula. Hay que vencerlos para seguir.",
+    "en": "A Godskin Apostle and a Godskin Noble at once, in Crumbling Farum Azula. You must beat them to go on."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Dragon Temple Altar.",
+     "La niebla dorada del combate está a pocos pasos."
+    ],
+    "en": [
+     "Travel to the Dragon Temple Altar grace.",
+     "The fight's golden fog is a few steps away."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Comparten una barra de vida. Si cae uno, vuelve a los pocos segundos: baja la barra común, no te centres en rematar a uno.",
+     "Los pilares de la sala sirven para separarlos. Los dos se pueden contraatacar (parry) y los Sleep Pots los dejan quietos un rato.",
+     "Dan 170.000 runas, la Smithing-Stone Miner's Bell Bearing [4] y la ceniza de guerra Black Flame Tornado."
+    ],
+    "en": [
+     "They share one health bar. If one falls, it comes back within seconds: wear down the shared bar rather than finishing one off.",
+     "The pillars in the room help split them up. Both can be parried, and Sleep Pots hold them still for a while.",
+     "They give 170,000 runes, the Smithing-Stone Miner's Bell Bearing [4] and the Ash of War Black Flame Tornado."
+    ]
+   }
+  },
+  "9115": {
+   "status": "draft",
+   "who": {
+    "es": "Un señor dragón antiguo, escondido fuera del tiempo en Crumbling Farum Azula. Opcional.",
+    "en": "An ancient dragonlord, hidden out of time in Crumbling Farum Azula. Optional."
+   },
+   "tips": {
+    "es": [
+     "En la segunda fase desaparece entre la niebla y cae en picado entre nubes de tormenta.",
+     "Da 280.000 runas y la Remembrance of the Dragonlord."
+    ],
+    "en": [
+     "In the second phase it vanishes into fog and dives out of thunderclouds.",
+     "It gives 280,000 runes and the Remembrance of the Dragonlord."
+    ]
+   }
+  },
+  "9116": {
+   "status": "draft",
+   "who": {
+    "es": "La espada negra, guardián de la Runa de la Muerte, al final de Crumbling Farum Azula. Hay que vencerlo para seguir.",
+    "en": "The Black Blade, keeper of the Rune of Death, at the end of Crumbling Farum Azula. You must beat him to go on."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Beside the Great Bridge.",
+     "Cruza el gran puente y sigue hasta la niebla dorada del jefe."
+    ],
+    "en": [
+     "Travel to the Beside the Great Bridge grace.",
+     "Cross the great bridge and carry on to the boss's golden fog."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Empieza como Beast Clergyman; a mitad de combate saca la Black Blade y se vuelve mucho más rápido. Sus cortes reducen tu vida máxima un rato.",
+     "Suelta la Remembrance of the Black Blade."
+    ],
+    "en": [
+     "He starts as the Beast Clergyman; halfway through he draws the Black Blade and becomes much faster. His slashes lower your maximum health for a while.",
+     "He drops the Remembrance of the Black Blade."
+    ]
+   }
+  },
+  "9117": {
+   "status": "draft",
+   "who": {
+    "es": "Un lobo rojo que guarda el paso dentro de la Academy of Raya Lucaria.",
+    "en": "A red wolf guarding the way inside the Academy of Raya Lucaria."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Schoolhouse Classroom (Academy of Raya Lucaria).",
+     "Sigue hasta la niebla dorada: el lobo espera en la sala de detrás."
+    ],
+    "en": [
+     "Travel to the Schoolhouse Classroom grace (Academy of Raya Lucaria).",
+     "Carry on to the golden fog: the wolf waits in the hall beyond."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Debate Parlour."
+    ],
+    "en": [
+     "After the fight the Debate Parlour grace lights up."
+    ]
+   }
+  },
+  "9118": {
+   "status": "draft",
+   "who": {
+    "es": "La reina de la luna llena, en la Grand Library de la Academy of Raya Lucaria. Guarda una Gran Runa.",
+    "en": "The Queen of the Full Moon, in the Grand Library of the Academy of Raya Lucaria. She holds a Great Rune."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Debate Parlour (Academy of Raya Lucaria).",
+     "Sigue por la academia hasta la niebla dorada de la Grand Library."
+    ],
+    "en": [
+     "Travel to the Debate Parlour grace (Academy of Raya Lucaria).",
+     "Go on through the academy to the golden fog of the Grand Library."
+    ]
+   },
+   "tips": {
+    "es": [
+     "En la primera fase la protege un escudo: golpea a los alumnos que brillan en dorado para romperlo.",
+     "En la segunda fase lanza hechizos fuertes e invoca espíritus.",
+     "Suelta la Remembrance of the Full Moon Queen y la Great Rune of the Unborn."
+    ],
+    "en": [
+     "In the first phase a shield protects her: hit the students glowing gold to break it.",
+     "In the second phase she casts strong sorceries and summons spirits.",
+     "She drops the Remembrance of the Full Moon Queen and the Great Rune of the Unborn."
+    ]
+   },
+   "warn": {
+    "es": [
+     "Después, en la misma sala, puede cambiarte la distribución de atributos (renacer) a cambio de Larval Tears."
+    ],
+    "en": [
+     "Afterwards, in the same hall, she can redistribute your attributes (rebirth) in exchange for Larval Tears."
+    ]
+   }
+  },
+  "9120": {
+   "status": "draft",
+   "who": {
+    "es": "La espada de Miquella, en las raíces de Miquella's Haligtree. Opcional y de las más duras del juego.",
+    "en": "Miquella's blade, at the roots of Miquella's Haligtree. Optional and one of the hardest fights in the game."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Haligtree Roots.",
+     "Sigue hasta la niebla dorada del jefe."
+    ],
+    "en": [
+     "Travel to the Haligtree Roots grace.",
+     "Carry on to the boss's golden fog."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Se cura con cada golpe que te da, aunque bloquees.",
+     "Su Waterfowl Dance (una ráfaga en el aire) es el ataque más peligroso: aléjate o esquiva a tiempo.",
+     "En la segunda fase lanza Scarlet Aeonia, que causa putrefacción escarlata.",
+     "Suelta la Remembrance of the Rot Goddess."
+    ],
+    "en": [
+     "She heals with every hit she lands on you, even when you block.",
+     "Her Waterfowl Dance (an airborne flurry) is the deadliest attack: get away or dodge on time.",
+     "In the second phase she casts Scarlet Aeonia, which inflicts scarlet rot.",
+     "She drops the Remembrance of the Rot Goddess."
+    ]
+   },
+   "warn": {
+    "es": [
+     "Si acabaste la misión de Millicent, su señal de invocación está junto a la niebla."
+    ],
+    "en": [
+     "If you finished Millicent's quest, her summon sign is by the fog."
+    ]
+   }
+  },
+  "9122": {
+   "status": "draft",
+   "who": {
+    "es": "El señor de la blasfemia, fundido con una serpiente gigante bajo Volcano Manor. Guarda una Gran Runa.",
+    "en": "The Lord of Blasphemy, fused with a giant serpent under Volcano Manor. He holds a Great Rune."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Audience Pathway (Volcano Manor).",
+     "Sigue hasta la niebla dorada del jefe."
+    ],
+    "en": [
+     "Travel to the Audience Pathway grace (Volcano Manor).",
+     "Carry on to the boss's golden fog."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Al empezar el combate, coge la Serpent-Hunter que hay en el suelo de la sala: hace mucho daño a la serpiente.",
+     "Suelta la Remembrance of the Blasphemous y Rykard's Great Rune."
+    ],
+    "en": [
+     "When the fight starts, pick up the Serpent-Hunter lying in the arena: it deals heavy damage to the serpent.",
+     "He drops the Remembrance of the Blasphemous and Rykard's Great Rune."
+    ]
+   }
+  },
+  "9123": {
+   "status": "draft",
+   "who": {
+    "es": "La última pelea del juego, justo después de Radagon of the Golden Order.",
+    "en": "The game's final fight, right after Radagon of the Golden Order."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Elden Throne (Leyndell, Ashen Capital).",
+     "Entra por la niebla dorada: primero Radagon y, sin pausa, la Elden Beast."
+    ],
+    "en": [
+     "Travel to the Elden Throne grace (Leyndell, Ashen Capital).",
+     "Go through the golden fog: Radagon first and then, without a break, the Elden Beast."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Suelta la Elden Remembrance. Después eliges el final."
+    ],
+    "en": [
+     "It drops the Elden Remembrance. Then you choose the ending."
+    ]
+   }
+  },
+  "9130": {
+   "status": "draft",
+   "who": {
+    "es": "El general de Caelid, en el campo de batalla tras Redmane Castle. Guarda una Gran Runa.",
+    "en": "Caelid's general, on the battlefield past Redmane Castle. He holds a Great Rune."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Chamber Outside the Plaza (Redmane Castle) cuando haya festival.",
+     "Sal a la plaza y usa el portal (waygate) de la iglesia: te lleva al campo de batalla."
+    ],
+    "en": [
+     "Travel to the Chamber Outside the Plaza grace (Redmane Castle) while the festival is on.",
+     "Go out to the plaza and use the waygate in the church: it takes you to the battlefield."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Por el campo hay señales de invocación de varios personajes: úsalas, ayudan mucho.",
+     "En la segunda fase vuela por el cielo y cae como un meteorito.",
+     "Suelta la Remembrance of the Starscourge y Radahn's Great Rune."
+    ],
+    "en": [
+     "Summon signs of several characters are scattered on the field: use them, they help a lot.",
+     "In the second phase he flies into the sky and crashes down like a meteor.",
+     "He drops the Remembrance of the Starscourge and Radahn's Great Rune."
+    ]
+   }
+  },
+  "9140": {
+   "status": "draft",
+   "who": {
+    "es": "Una bestia divina con cuerpo de león, en Belurat, Tower Settlement. El primer gran jefe del DLC.",
+    "en": "A divine beast with a lion's body, in Belurat, Tower Settlement. The DLC's first big boss."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Stagefront (Belurat, Tower Settlement).",
+     "La niebla dorada del jefe está a pocos pasos."
+    ],
+    "en": [
+     "Travel to the Stagefront grace (Belurat, Tower Settlement).",
+     "The boss's golden fog is a few steps away."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Cambia de elemento según la fase (escarcha, rayo y viento): ten cuidado con las nubes de escarcha."
+    ],
+    "en": [
+     "It switches element by phase (frost, lightning, wind): watch out for the frost clouds."
+    ]
+   }
+  },
+  "9143": {
+   "status": "draft",
+   "who": {
+    "es": "El jefe final del DLC, en Enir-Ilim.",
+    "en": "The DLC's final boss, in Enir-Ilim."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Gate of Divinity (Enir-Ilim).",
+     "Cruza la puerta hasta la niebla dorada del jefe."
+    ],
+    "en": [
+     "Travel to the Gate of Divinity grace (Enir-Ilim).",
+     "Go through the gate to the boss's golden fog."
+    ]
+   }
+  },
+  "9144": {
+   "status": "draft",
+   "who": {
+    "es": "Un hipopótamo dorado que guarda la entrada de Shadow Keep.",
+    "en": "A golden hippopotamus guarding the entrance of Shadow Keep."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Shadow Keep Main Gate.",
+     "La niebla dorada del jefe está a pocos pasos."
+    ],
+    "en": [
+     "Travel to the Shadow Keep Main Gate grace.",
+     "The boss's golden fog is a few steps away."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Main Gate Plaza."
+    ],
+    "en": [
+     "After the fight the Main Gate Plaza grace lights up."
+    ]
+   }
+  },
+  "9146": {
+   "status": "draft",
+   "who": {
+    "es": "El empalador, señor de Shadow Keep. Uno de los jefes obligatorios del DLC.",
+    "en": "The Impaler, lord of Shadow Keep. One of the DLC's required bosses."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Dark Chamber Entrance (Shadow Keep).",
+     "Sigue hasta la niebla dorada del jefe."
+    ],
+    "en": [
+     "Travel to the Dark Chamber Entrance grace (Shadow Keep).",
+     "Carry on to the boss's golden fog."
+    ]
+   },
+   "tips": {
+    "es": [
+     "En la segunda fase le salen serpientes y añade llamas en área.",
+     "Tras vencerlo se enciende la gracia Messmer's Dark Chamber."
+    ],
+    "en": [
+     "In the second phase serpents sprout from him and he adds area flames.",
+     "After the fight the Messmer's Dark Chamber grace lights up."
+    ]
+   }
+  },
+  "9160": {
+   "status": "draft",
+   "who": {
+    "es": "La santa del capullo, en la Church of the Bud, a las puertas de Enir-Ilim. Hay que vencerla para seguir.",
+    "en": "The Saint of the Bud, in the Church of the Bud, at the gates of Enir-Ilim. You must beat her to go on."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Church of the Bud, Main Entrance.",
+     "Entra en la iglesia hasta la niebla dorada de la jefa."
+    ],
+    "en": [
+     "Travel to the Church of the Bud, Main Entrance grace.",
+     "Go into the church to the boss's golden fog."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Causa putrefacción escarlata: llévate algo que la cure o la resista."
+    ],
+    "en": [
+     "She inflicts scarlet rot: bring something that cures or resists it."
+    ]
+   }
+  },
+  "9163": {
+   "status": "draft",
+   "who": {
+    "es": "Un dragón legendario encadenado en la cima del Jagged Peak. Opcional.",
+    "en": "A legendary dragon chained at the top of the Jagged Peak. Optional."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Jagged Peak Summit.",
+     "Sigue hasta la niebla dorada del jefe."
+    ],
+    "en": [
+     "Travel to the Jagged Peak Summit grace.",
+     "Carry on to the boss's golden fog."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Si hablaste con Igon (misión de Igon), su señal de invocación está junto a la niebla: ayuda mucho.",
+     "Tras vencerlo se enciende la gracia Rest of the Dread Dragon."
+    ],
+    "en": [
+     "If you talked to Igon (his quest), his summon sign is by the fog: he helps a lot.",
+     "After the fight the Rest of the Dread Dragon grace lights up."
+    ]
+   }
+  },
+  "9190": {
+   "status": "draft",
+   "who": {
+    "es": "Una caballera de las dos lunas que guarda Castle Ensis.",
+    "en": "A twin-moon knight guarding Castle Ensis."
+   },
+   "steps": {
+    "es": [
+     "Viaja a la gracia Ensis Moongazing Grounds (Castle Ensis).",
+     "La niebla dorada de la jefa está a pocos pasos."
+    ],
+    "en": [
+     "Travel to the Ensis Moongazing Grounds grace (Castle Ensis).",
+     "The boss's golden fog is a few steps away."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Combina espada de fuego y espada de magia; en la segunda fase lanza dos lunas."
+    ],
+    "en": [
+     "She mixes a fire sword and a magic sword; in the second phase she casts twin moons."
+    ]
+   }
   }
  },
  "place": {

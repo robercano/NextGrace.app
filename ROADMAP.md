@@ -17,6 +17,7 @@ tu prueba añade aquí una línea con la versión, qué abrir y qué mirar. Al p
 o escribe debajo qué falló (eso abre el arreglo).
 
 ### Prioridad alta
+- [ ] **Guía: debilidades de los jefes y textos de los jefes principales** (`tl-v302`, 2026-12-27, lo pediste). En https://nextgrace.app/guide.html → **Jefes**, abre cualquiera (p. ej. Godrick, Malenia, Rennala). **Mira**: la sección «Debilidades y resistencias» con los 8 tipos de daño (verde = le entra bien, rojo = lo aguanta), la línea Mejor/Peor, «Inmune a…» y las resistencias a estados. Los 16 jefes humanos (Gideon, Vyke, Patches…) no enseñan cifras de daño porque dependen de su armadura. Con «✎ Borradores»: 27 jefes principales más con texto propio (cómo llegar, qué saber), que se suman a los 5 del piloto.
 
 - [ ] **La ruta en el pin del jefe** (`tl-v300`, 2026-12-27, elegido por Rob: «Pasos a la vista»). Si el jefe tiene página propia en la
   Guía (`data/pages.json`), su pin enseña «Cómo llegar» mientras está pendiente y el enlace «Ver en la Guía»; vencido, solo el
@@ -1229,6 +1230,10 @@ from R2 under `/gamedata/`, like the icons):
     graces, graces/bosses/NPCs of a place, items tied to a boss (item loc texts) or a place (places.json items); NPC pages show
     the own block. Spoiler-free mode filters the lists and gates untouched pages. Pilot (Limgrave, 15 pages) in draft,
     waiting for Rob's check; then the rest (~89 NPCs, 154 bosses, 220 places, est. 6–9 % of his usage meter).
+    27 Dec (`tl-v302`, Rob: "dale a las páginas de jefes"): boss weaknesses from the game data
+    (`tools/game/bossstats_from_params.py` → `gamedata/bossstats.json`: NpcParam damage negation per type and base status
+    resistance, 206/208 bosses; `human` = armoured NPC bosses whose numbers are not shown, `crystal` = Crystalian shell note),
+    shown as damage chips + best/worst line + immunities (Rob's pick). Own text for 27 more main bosses (draft). Next: field bosses.
 - [ ] Python tools (`tools/*.py`): docstrings and log messages are still in Spanish; translate when touched.
 - [x] Self-hosted fonts (2026-12-11, `tl-v134`): Cinzel and EB Garamond (OFL) as variable woff2, latin + latin-ext, in `vendor/fonts/` (`fonts.css` + licences); the pages no longer call Google Fonts and the privacy page says no third-party requests are made on load.
 - [x] ~~Optional on PC: watch the .sl2 with the File System Access API~~: not possible, Chrome blocks `%APPDATA%`; replaced by the desktop companion (above).

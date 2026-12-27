@@ -52,6 +52,7 @@ a{color:var(--gold-2)}
 .draftbtn[aria-pressed="true"]{border-color:var(--gold-2);color:var(--gold-2)}
 .lorelist.scroll{max-height:230px;overflow:auto}
 details.seal{margin:0 0 10px;border:1px dashed var(--line-2);padding:6px 10px}details.seal summary{cursor:pointer;color:var(--muted)}details.seal[open] summary{margin-bottom:8px}
+.dmg{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}.dmg span{border:1px solid var(--line-2);padding:2px 8px;font-size:.88rem;white-space:nowrap}.dmg .lo{border-color:var(--good);color:var(--good)}.dmg .hi{border-color:var(--bad);color:var(--bad)}
 details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2)}
 </style>
 </head>
@@ -103,7 +104,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lang = I18N.lang === "en" ? "en" : "es";
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  const [DB, REQS, TXT, GUIDE, LORE, NG, QD, OBT, ME, PAGES, FL, PLACES, GPOS, BPOS] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json"), get("/gamedata/npcguide.json"), get("/gamedata/quests.json"), get("data/obtain.json"), Cloud.init().then(u => u ? { user: u } : null), get("data/pages.json"), get("data/flags.json"), get("data/places.json"), get("/gamedata/graces_pos.json"), get("/gamedata/bosses_pos.json"), I18N.loadLoc()]);
+  const [DB, REQS, TXT, GUIDE, LORE, NG, QD, OBT, ME, PAGES, FL, PLACES, GPOS, BPOS, BST] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json"), get("/gamedata/npcguide.json"), get("/gamedata/quests.json"), get("data/obtain.json"), Cloud.init().then(u => u ? { user: u } : null), get("data/pages.json"), get("data/flags.json"), get("data/places.json"), get("/gamedata/graces_pos.json"), get("/gamedata/bosses_pos.json"), get("/gamedata/bossstats.json"), I18N.loadLoc()]);
   if (!DB) { $("#count").textContent = T("Los datos del juego no están disponibles ahora mismo."); return; }
   const txt = TXT || {}, guide = GUIDE || {};
   // draft mode (own texts and lore summaries not yet reviewed): admins only, switched with the header button (localStorage tl.draft)
@@ -352,6 +353,26 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   }
   if (BOSSES.length) { $("#bossBox").hidden = false; bossList(); $("#bossQ").oninput = bossList; }
   const TYPE = { main: "Jefe principal", field: "Jefe de campo" };
+  // weaknesses (gamedata/bossstats.json, tools/game/bossstats_from_params.py): negation % per damage type (≤ 0 takes it well, green;
+  // ≥ 35 shrugs it off, red), the best and worst types, and status immunities; base values (no area or NG+ scaling)
+  const DMG = [["std", "Estándar"], ["slash", "Corte"], ["strike", "Golpe"], ["pierce", "Perforante"], ["magic", "Magia"], ["fire", "Fuego"], ["light", "Rayo"], ["holy", "Sagrado"]];
+  const STS = [["poison", "Veneno"], ["rot", "Putrefacción"], ["blood", "Sangrado"], ["frost", "Congelación"], ["sleep", "Sueño"], ["madness", "Locura"], ["deathblight", "Muerte súbita"]];
+  function statsBlock(b) {
+    const st = BST && BST.bosses && BST.bosses[String(b.id)]; if (!st) return "";
+    const names = ks => ks.map(([, n]) => esc(T(n))).join(", ");
+    let h = `<section><h2>${esc(T("Debilidades y resistencias"))}</h2>`;
+    if (st.human) h += `<p class="muted">${esc(T("Lleva armadura: cuánto daño le quita depende de lo que tenga puesto, así que no hay cifras fiables."))}</p>`;
+    else {
+      const v = DMG.map(([k, n]) => [k, n, st.neg[k]]), lo = Math.min(...v.map(x => x[2])), hi = Math.max(...v.map(x => x[2]));
+      h += `<div class="dmg">${v.map(([, n, x]) => `<span class="${x <= 0 ? "lo" : x >= 35 ? "hi" : ""}">${esc(T(n))} ${x} %</span>`).join("")}</div>`;
+      if (hi > lo) h += `<p>${esc(T("Mejor:"))} ${names(v.filter(x => x[2] === lo))} (${lo} %) · ${esc(T("Peor:"))} ${names(v.filter(x => x[2] === hi))} (${hi} %)</p>`;
+      if (st.crystal) h += `<p class="muted">${esc(T("Con la coraza de cristal recibe solo un 10 % de ese daño, salvo el de golpe: rómpela con armas contundentes."))}</p>`;
+    }
+    const imm = STS.filter(([k]) => st.res[k] >= 999), rest = STS.filter(([k]) => st.res[k] < 999);
+    if (imm.length) h += `<p>${esc(T("Inmune a:"))} ${names(imm)}</p>`;
+    if (rest.length) h += `<p class="muted">${esc(T("Resistencia a estados (base, más alto = aguanta más):"))} ${rest.map(([k, n]) => `${esc(T(n))} ${st.res[k]}`).join(" · ")}</p>`;
+    return h + `<div class="src">${esc(T("Datos del juego (NpcParam). Reducción de daño en %; valores base, sin el aumento por zona ni NG+."))}</div></section>`;
+  }
   function showBoss(k, box) {
     const b = FB.find(x => String(x.id) === String(k)); if (!b) return false;
     document.title = b.name + " · Next Grace";
@@ -365,6 +386,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
       + (p ? `<li><a href="${pin(p, b.name, "boss", b.id)}">${esc(T("Ver en el mapa"))}</a> <span class="muted">(${esc(T("sitio exacto, de los datos del juego"))})</span></li>` : "")
       + (p && ng.length ? `<li>${esc(T("Gracias más cercanas:"))}<ul>${ng.map(graceLink).join("")}</ul></li>` : "")
       + `</ul></section>`
+      + statsBlock(b)
       + ownHtmlBlock(ownOf("boss", String(b.id)))
       + (drops.length ? `<section><h2>${esc(T("Objetos ligados a este jefe"))}</h2><p class="muted">${esc(T("Lo que suelta, su recuerdo y lo que se canjea con él, según el texto de cada objeto."))}</p><div class="lorelist">${itemChips(drops)}</div></section>` : "");
     box.scrollIntoView({ block: "start" }); return true;
