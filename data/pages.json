@@ -1,5 +1,5 @@
 {
- "_doc": "Own guide pages for NPCs, bosses and places, written by Next Grace (CC BY-SA 4.0). Facts from the game data the site serves (flags.json, places.json, graces_pos/bosses_pos/npcguide.json); wikis only to cross-check, nothing copied. Keys: npc = gamedata/npcguide.json slug, boss = data/flags.json boss id, place = data/places.json name. Fields (each {es, en}): who (string), steps (numbered, from a grace), tips, warn (lists). status draft|ok: drafts only in guide.html draft mode (admins). Map directions: north = up on the game map.",
+ "_doc": "Own guide pages for NPCs, bosses and places, written by Next Grace (CC BY-SA 4.0). Facts from the game data the site serves (flags.json, places.json, graces_pos/bosses_pos/npcguide.json); wikis only to cross-check, nothing copied. Keys: npc = gamedata/npcguide.json slug, boss = data/flags.json boss id, place = data/places.json name. Fields (each {es, en}): who (string), steps (numbered, from a grace), tips, warn (lists). status draft|ok: drafts only in guide.html draft mode (admins). Map directions: north = up on the game map. gen=auto: steps generated from the game positions (nearest grace outside dungeons and boss arenas, straight-line compass direction).",
  "npc": {
   "merchant-kale": {
    "status": "draft",
@@ -1012,6 +1012,2852 @@
     ],
     "en": [
      "She mixes a fire sword and a magic sword; in the second phase she casts twin moons."
+    ]
+   }
+  },
+  "9109": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Nokstella, Eternal City.",
+     "Dragonkin Soldier of Nokstella está cerca, hacia el oeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Nokstella, Eternal City grace.",
+     "Dragonkin Soldier of Nokstella is close by, to the west of the grace."
+    ]
+   }
+  },
+  "9110": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Aqueduct-Facing Cliffs.",
+     "Valiant Gargoyles está cerca, hacia el norte de la gracia."
+    ],
+    "en": [
+     "Travel to the Aqueduct-Facing Cliffs grace.",
+     "Valiant Gargoyles is close by, to the north of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Great Waterfall Basin."
+    ],
+    "en": [
+     "After the fight the Great Waterfall Basin grace lights up."
+    ]
+   }
+  },
+  "9119": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Haligtree Town.",
+     "Loretta, Knight of the Haligtree está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Haligtree Town grace.",
+     "Loretta, Knight of the Haligtree is close by, to the northeast of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Haligtree Promenade."
+    ],
+    "en": [
+     "After the fight the Haligtree Promenade grace lights up."
+    ]
+   }
+  },
+  "9121": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Subterranean Inquisition Chamber.",
+     "Godskin Noble está cerca, hacia el suroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Subterranean Inquisition Chamber grace.",
+     "Godskin Noble is close by, to the southwest of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Temple of Eiglay."
+    ],
+    "en": [
+     "After the fight the Temple of Eiglay grace lights up."
+    ]
+   }
+  },
+  "9125": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia East Capital Rampart.",
+     "Mohg, the Omen está cerca, hacia el este de la gracia."
+    ],
+    "en": [
+     "Travel to the East Capital Rampart grace.",
+     "Mohg, the Omen is close by, to the east of the grace."
+    ]
+   }
+  },
+  "9126": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Ravine-Veiled Village; Ruin-Strewn Precipice queda a pocos pasos, hacia el norte. Dentro está la gracia Ruin-Strewn Precipice.",
+     "Recorre Ruin-Strewn Precipice hasta el final: allí espera Magma Wyrm Makar."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Ravine-Veiled Village grace; Ruin-Strewn Precipice lies a few steps away to the north. The Ruin-Strewn Precipice grace is inside.",
+     "Go through Ruin-Strewn Precipice to the end: Magma Wyrm Makar waits there."
+    ]
+   }
+  },
+  "9128": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia The First Step; Fringefolk Hero's Grave queda cerca, hacia el este.",
+     "Recorre Fringefolk Hero's Grave hasta el final: allí espera Ulcerated Tree Spirit."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the The First Step grace; Fringefolk Hero's Grave lies close by to the east.",
+     "Go through Fringefolk Hero's Grave to the end: Ulcerated Tree Spirit waits there."
+    ]
+   }
+  },
+  "9129": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Seethewater River.",
+     "Abductor Virgins está cerca, hacia el noroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Seethewater River grace.",
+     "Abductor Virgins is close by, to the northwest of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Abductor Virgin."
+    ],
+    "en": [
+     "After the fight the Abductor Virgin grace lights up."
+    ]
+   }
+  },
+  "9131": {
+   "status": "draft",
+   "gen": "auto",
+   "who": {
+    "es": "Un gigante de fuego que guarda la forja en Mountaintops of the Giants. Hay que vencerlo para seguir la historia.",
+    "en": "A fire giant guarding the forge in the Mountaintops of the Giants. You must beat it to move the story on."
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Foot of the Forge."
+    ],
+    "en": [
+     "After the fight the Foot of the Forge grace lights up."
+    ]
+   }
+  },
+  "9132": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Dynasty Mausoleum Midpoint.",
+     "Ancestor Spirit está algo lejos, hacia el suroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Dynasty Mausoleum Midpoint grace.",
+     "Ancestor Spirit is a fair way off, to the southwest of the grace."
+    ]
+   }
+  },
+  "9133": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Aqueduct-Facing Cliffs.",
+     "Regal Ancestor Spirit está cerca, hacia el norte de la gracia."
+    ],
+    "en": [
+     "Travel to the Aqueduct-Facing Cliffs grace.",
+     "Regal Ancestor Spirit is close by, to the north of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Great Waterfall Basin."
+    ],
+    "en": [
+     "After the fight the Great Waterfall Basin grace lights up."
+    ]
+   }
+  },
+  "9134": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Siofra River Bank.",
+     "Mimic Tear está cerca, hacia el suroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Siofra River Bank grace.",
+     "Mimic Tear is close by, to the southwest of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Mimic Tear."
+    ],
+    "en": [
+     "After the fight the Mimic Tear grace lights up."
+    ]
+   }
+  },
+  "9135": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Across the Roots.",
+     "Fia's Champions está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Across the Roots grace.",
+     "Fia's Champions is close by, to the northeast of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Prince of Death's Throne."
+    ],
+    "en": [
+     "After the fight the Prince of Death's Throne grace lights up."
+    ]
+   }
+  },
+  "9173": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Divine Tower of Caelid: Basement.",
+     "Godskin Apostle está cerca, hacia el sur de la gracia."
+    ],
+    "en": [
+     "Travel to the Divine Tower of Caelid: Basement grace.",
+     "Godskin Apostle is close by, to the south of the grace."
+    ]
+   }
+  },
+  "9174": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Divine Tower of the East Altus: Gate.",
+     "Fell Twins está cerca, hacia el norte de la gracia."
+    ],
+    "en": [
+     "Travel to the Divine Tower of the East Altus: Gate grace.",
+     "Fell Twins is close by, to the north of the grace."
+    ]
+   }
+  },
+  "9181": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Manor Lower Level.",
+     "Royal Knight Loretta está cerca, hacia el norte de la gracia."
+    ],
+    "en": [
+     "Travel to the Manor Lower Level grace.",
+     "Royal Knight Loretta is close by, to the north of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Royal Moongazing Grounds."
+    ],
+    "en": [
+     "After the fight the Royal Moongazing Grounds grace lights up."
+    ]
+   }
+  },
+  "9182": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Shaded Castle Ramparts.",
+     "Elemer of the Briar está cerca, hacia el noroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Shaded Castle Ramparts grace.",
+     "Elemer of the Briar is close by, to the northwest of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Castellan's Hall."
+    ],
+    "en": [
+     "After the fight the Castellan's Hall grace lights up."
+    ]
+   }
+  },
+  "9183": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Chamber Outside the Plaza.",
+     "Crucible Knight & Misbegotten Warrior está cerca, hacia el norte de la gracia."
+    ],
+    "en": [
+     "Travel to the Chamber Outside the Plaza grace.",
+     "Crucible Knight & Misbegotten Warrior is close by, to the north of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Redmane Castle Plaza."
+    ],
+    "en": [
+     "After the fight the Redmane Castle Plaza grace lights up."
+    ]
+   }
+  },
+  "9184": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Church of the Eclipse.",
+     "Commander Niall está cerca, hacia el norte de la gracia."
+    ],
+    "en": [
+     "Travel to the Church of the Eclipse grace.",
+     "Commander Niall is close by, to the north of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Castle Sol Rooftop."
+    ],
+    "en": [
+     "After the fight the Castle Sol Rooftop grace lights up."
+    ]
+   }
+  },
+  "9200": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Tombsward; Tombsward Catacombs queda cerca, hacia el norte.",
+     "Recorre Tombsward Catacombs hasta el final: allí espera Cemetery Shade."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Tombsward grace; Tombsward Catacombs lies close by to the north.",
+     "Go through Tombsward Catacombs to the end: Cemetery Shade waits there."
+    ]
+   }
+  },
+  "9201": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Bridge of Sacrifice; Impaler's Catacombs queda cerca, hacia el este.",
+     "Recorre Impaler's Catacombs hasta el final: allí espera Erdtree Burial Watchdog."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Bridge of Sacrifice grace; Impaler's Catacombs lies close by to the east.",
+     "Go through Impaler's Catacombs to the end: Erdtree Burial Watchdog waits there."
+    ]
+   }
+  },
+  "9202": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Church of Elleh; Stormfoot Catacombs queda algo lejos, hacia el noroeste.",
+     "Recorre Stormfoot Catacombs hasta el final: allí espera Erdtree Burial Watchdog."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Church of Elleh grace; Stormfoot Catacombs lies a fair way off to the northwest.",
+     "Go through Stormfoot Catacombs to the end: Erdtree Burial Watchdog waits there."
+    ]
+   }
+  },
+  "9203": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Saintsbridge; Deathtouched Catacombs queda cerca, hacia el oeste.",
+     "Recorre Deathtouched Catacombs hasta el final: allí espera Black Knife Assassin."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Saintsbridge grace; Deathtouched Catacombs lies close by to the west.",
+     "Go through Deathtouched Catacombs to the end: Black Knife Assassin waits there."
+    ]
+   }
+  },
+  "9204": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Murkwater Coast; Murkwater Catacombs queda cerca, hacia el norte.",
+     "Recorre Murkwater Catacombs hasta el final: allí espera Grave Warden Duelist."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Murkwater Coast grace; Murkwater Catacombs lies close by to the north.",
+     "Go through Murkwater Catacombs to the end: Grave Warden Duelist waits there."
+    ]
+   }
+  },
+  "9205": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Frenzied Flame Village Outskirts; Black Knife Catacombs queda cerca, hacia el este.",
+     "Recorre Black Knife Catacombs hasta el final: allí espera Cemetery Shade."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Frenzied Flame Village Outskirts grace; Black Knife Catacombs lies close by to the east.",
+     "Go through Black Knife Catacombs to the end: Cemetery Shade waits there."
+    ]
+   }
+  },
+  "9206": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Converted Tower; Road's End Catacombs queda cerca, hacia el noroeste.",
+     "Recorre Road's End Catacombs hasta el final: allí espera Spirit-Caller Snail."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Converted Tower grace; Road's End Catacombs lies close by to the northwest.",
+     "Go through Road's End Catacombs to the end: Spirit-Caller Snail waits there."
+    ]
+   }
+  },
+  "9207": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Liurnia Highway South; Cliffbottom Catacombs queda cerca, hacia el norte.",
+     "Recorre Cliffbottom Catacombs hasta el final: allí espera Erdtree Burial Watchdog."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Liurnia Highway South grace; Cliffbottom Catacombs lies close by to the north.",
+     "Go through Cliffbottom Catacombs to the end: Erdtree Burial Watchdog waits there."
+    ]
+   }
+  },
+  "9208": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Forest-Spanning Greatbridge; Sainted Hero's Grave queda cerca, hacia el suroeste.",
+     "Recorre Sainted Hero's Grave hasta el final: allí espera Ancient Hero of Zamor."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Forest-Spanning Greatbridge grace; Sainted Hero's Grave lies close by to the southwest.",
+     "Go through Sainted Hero's Grave to the end: Ancient Hero of Zamor waits there."
+    ]
+   }
+  },
+  "9209": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Primeval Sorcerer Azur; Gelmir Hero's Grave queda cerca, hacia el noreste.",
+     "Recorre Gelmir Hero's Grave hasta el final: allí espera Red Wolf of the Champion."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Primeval Sorcerer Azur grace; Gelmir Hero's Grave lies close by to the northeast.",
+     "Go through Gelmir Hero's Grave to the end: Red Wolf of the Champion waits there."
+    ]
+   }
+  },
+  "9210": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia East Capital Rampart; Auriza Hero's Grave queda cerca, hacia el noreste.",
+     "Recorre Auriza Hero's Grave hasta el final: allí espera Crucible Knight & Crucible Knight Ordovis."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the East Capital Rampart grace; Auriza Hero's Grave lies close by to the northeast.",
+     "Go through Auriza Hero's Grave to the end: Crucible Knight & Crucible Knight Ordovis waits there."
+    ]
+   }
+  },
+  "9211": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Craftsman's Shack; Unsightly Catacombs queda cerca, hacia el suroeste.",
+     "Recorre Unsightly Catacombs hasta el final: allí espera Perfumer Tricia & Misbegotten Warrior."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Craftsman's Shack grace; Unsightly Catacombs lies close by to the southwest.",
+     "Go through Unsightly Catacombs to the end: Perfumer Tricia & Misbegotten Warrior waits there."
+    ]
+   }
+  },
+  "9212": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Seethewater River; Wyndham Catacombs queda cerca, hacia el noreste.",
+     "Recorre Wyndham Catacombs hasta el final: allí espera Erdtree Burial Watchdog."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Seethewater River grace; Wyndham Catacombs lies close by to the northeast.",
+     "Go through Wyndham Catacombs to the end: Erdtree Burial Watchdog waits there."
+    ]
+   }
+  },
+  "9213": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Capital Rampart; Auriza Side Tomb queda cerca, hacia el noreste.",
+     "Recorre Auriza Side Tomb hasta el final: allí espera Grave Warden Duelist."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Capital Rampart grace; Auriza Side Tomb lies close by to the northeast.",
+     "Go through Auriza Side Tomb to the end: Grave Warden Duelist waits there."
+    ]
+   }
+  },
+  "9214": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Rotview Balcony; Minor Erdtree Catacombs queda cerca, hacia el noreste.",
+     "Recorre Minor Erdtree Catacombs hasta el final: allí espera Erdtree Burial Watchdogs."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Rotview Balcony grace; Minor Erdtree Catacombs lies close by to the northeast.",
+     "Go through Minor Erdtree Catacombs to the end: Erdtree Burial Watchdogs waits there."
+    ]
+   }
+  },
+  "9215": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Cathedral of Dragon Communion; Caelid Catacombs queda cerca, hacia el este.",
+     "Recorre Caelid Catacombs hasta el final: allí espera Cemetery Shade."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Cathedral of Dragon Communion grace; Caelid Catacombs lies close by to the east.",
+     "Go through Caelid Catacombs to the end: Cemetery Shade waits there."
+    ]
+   }
+  },
+  "9216": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Lenne's Rise; War-Dead Catacombs queda cerca, hacia el sur.",
+     "Recorre War-Dead Catacombs hasta el final: allí espera Putrid Tree Spirit."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Lenne's Rise grace; War-Dead Catacombs lies close by to the south.",
+     "Go through War-Dead Catacombs to the end: Putrid Tree Spirit waits there."
+    ]
+   }
+  },
+  "9217": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Zamor Ruins; Giant-Conquering Hero's Grave queda cerca, hacia el este.",
+     "Recorre Giant-Conquering Hero's Grave hasta el final: allí espera Ancient Hero of Zamor."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Zamor Ruins grace; Giant-Conquering Hero's Grave lies close by to the east.",
+     "Go through Giant-Conquering Hero's Grave to the end: Ancient Hero of Zamor waits there."
+    ]
+   }
+  },
+  "9218": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Zamor Ruins; Giants' Mountaintop Catacombs queda algo lejos, hacia el este.",
+     "Recorre Giants' Mountaintop Catacombs hasta el final: allí espera Ulcerated Tree Spirit."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Zamor Ruins grace; Giants' Mountaintop Catacombs lies a fair way off to the east.",
+     "Go through Giants' Mountaintop Catacombs to the end: Ulcerated Tree Spirit waits there."
+    ]
+   }
+  },
+  "9219": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Consecrated Snowfield; Consecrated Snowfield Catacombs queda algo lejos, hacia el noreste.",
+     "Recorre Consecrated Snowfield Catacombs hasta el final: allí espera Putrid Grave Warden Duelist."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Consecrated Snowfield grace; Consecrated Snowfield Catacombs lies a fair way off to the northeast.",
+     "Go through Consecrated Snowfield Catacombs to the end: Putrid Grave Warden Duelist waits there."
+    ]
+   }
+  },
+  "9220": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Grand Lift of Rold.",
+     "Stray Mimic Tear está cerca, hacia el noroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Grand Lift of Rold grace.",
+     "Stray Mimic Tear is close by, to the northwest of the grace."
+    ]
+   }
+  },
+  "9221": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Frenzied Flame Village Outskirts; Black Knife Catacombs queda cerca, hacia el este.",
+     "Recorre Black Knife Catacombs hasta el final: allí espera Black Knife Assassin."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Frenzied Flame Village Outskirts grace; Black Knife Catacombs lies close by to the east.",
+     "Go through Black Knife Catacombs to the end: Black Knife Assassin waits there."
+    ]
+   }
+  },
+  "9222": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Avenue Balcony; Leyndell Catacombs queda a pocos pasos, hacia el sureste. Dentro está la gracia Leyndell Catacombs.",
+     "Recorre Leyndell Catacombs hasta el final: allí espera Esgar, Priest of Blood."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Avenue Balcony grace; Leyndell Catacombs lies a few steps away to the southeast. The Leyndell Catacombs grace is inside.",
+     "Go through Leyndell Catacombs to the end: Esgar, Priest of Blood waits there."
+    ]
+   }
+  },
+  "9230": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Fourth Church of Marika; Tombsward Cave queda cerca, hacia el este. Dentro está la gracia Tombsward Cave.",
+     "Recorre Tombsward Cave hasta el final: allí espera Miranda the Blighted Bloom."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Fourth Church of Marika grace; Tombsward Cave lies close by to the east. The Tombsward Cave grace is inside.",
+     "Go through Tombsward Cave to the end: Miranda the Blighted Bloom waits there."
+    ]
+   }
+  },
+  "9231": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Ailing Village Outskirts; Earthbore Cave queda cerca, hacia el norte. Dentro está la gracia Earthbore Cave.",
+     "Recorre Earthbore Cave hasta el final: allí espera Runebear."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Ailing Village Outskirts grace; Earthbore Cave lies close by to the north. The Earthbore Cave grace is inside.",
+     "Go through Earthbore Cave to the end: Runebear waits there."
+    ]
+   }
+  },
+  "9233": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Gatefront; Groveside Cave queda cerca, hacia el suroeste. Dentro está la gracia Groveside Cave.",
+     "Recorre Groveside Cave hasta el final: allí espera Beastman of Farum Azula."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Gatefront grace; Groveside Cave lies close by to the southwest. The Groveside Cave grace is inside.",
+     "Go through Groveside Cave to the end: Beastman of Farum Azula waits there."
+    ]
+   }
+  },
+  "9234": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia The First Step; Coastal Cave queda cerca, hacia el oeste. Dentro está la gracia Coastal Cave.",
+     "Recorre Coastal Cave hasta el final: allí espera Demi-Human Chiefs."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the The First Step grace; Coastal Cave lies close by to the west. The Coastal Cave grace is inside.",
+     "Go through Coastal Cave to the end: Demi-Human Chiefs waits there."
+    ]
+   }
+  },
+  "9235": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Saintsbridge; Highroad Cave queda cerca, hacia el noreste. Dentro está la gracia Highroad Cave.",
+     "Recorre Highroad Cave hasta el final: allí espera Guardian Golem."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Saintsbridge grace; Highroad Cave lies close by to the northeast. The Highroad Cave grace is inside.",
+     "Go through Highroad Cave to the end: Guardian Golem waits there."
+    ]
+   }
+  },
+  "9236": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Lake-Facing Cliffs; Stillwater Cave queda a pocos pasos, hacia el noroeste. Dentro está la gracia Stillwater Cave.",
+     "Recorre Stillwater Cave hasta el final: allí espera Cleanrot Knight."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Lake-Facing Cliffs grace; Stillwater Cave lies a few steps away to the northwest. The Stillwater Cave grace is inside.",
+     "Go through Stillwater Cave to the end: Cleanrot Knight waits there."
+    ]
+   }
+  },
+  "9237": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Scenic Isle; Lakeside Crystal Cave queda algo lejos, hacia el sur. Dentro está la gracia Lakeside Crystal Cave.",
+     "Recorre Lakeside Crystal Cave hasta el final: allí espera Bloodhound Knight."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Scenic Isle grace; Lakeside Crystal Cave lies a fair way off to the south. The Lakeside Crystal Cave grace is inside.",
+     "Go through Lakeside Crystal Cave to the end: Bloodhound Knight waits there."
+    ]
+   }
+  },
+  "9238": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Crystalline Woods; Academy Crystal Cave queda cerca, hacia el sureste. Dentro está la gracia Academy Crystal Cave.",
+     "Recorre Academy Crystal Cave hasta el final: allí espera Crystalian Duo."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Crystalline Woods grace; Academy Crystal Cave lies close by to the southeast. The Academy Crystal Cave grace is inside.",
+     "Go through Academy Crystal Cave to the end: Crystalian Duo waits there."
+    ]
+   }
+  },
+  "9239": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Audience Pathway; Seethewater Cave queda cerca, hacia el este. Dentro está la gracia Seethewater Cave.",
+     "Recorre Seethewater Cave hasta el final: allí espera Kindred of Rot Duo."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Audience Pathway grace; Seethewater Cave lies close by to the east. The Seethewater Cave grace is inside.",
+     "Go through Seethewater Cave to the end: Kindred of Rot Duo waits there."
+    ]
+   }
+  },
+  "9240": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Ninth Mt. Gelmir Campsite; Volcano Cave queda cerca, hacia el noreste. Dentro está la gracia Volcano Cave.",
+     "Recorre Volcano Cave hasta el final: allí espera Demi-Human Queen Margot."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Ninth Mt. Gelmir Campsite grace; Volcano Cave lies close by to the northeast. The Volcano Cave grace is inside.",
+     "Go through Volcano Cave to the end: Demi-Human Queen Margot waits there."
+    ]
+   }
+  },
+  "9241": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Outer Wall Phantom Tree; Perfumer's Grotto queda cerca, hacia el oeste. Dentro está la gracia Perfumer's Grotto.",
+     "Recorre Perfumer's Grotto hasta el final: allí espera Omenkiller & Miranda, the Blighted Bloom."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Outer Wall Phantom Tree grace; Perfumer's Grotto lies close by to the west. The Perfumer's Grotto grace is inside.",
+     "Go through Perfumer's Grotto to the end: Omenkiller & Miranda, the Blighted Bloom waits there."
+    ]
+   }
+  },
+  "9242": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Seethewater River; Sage's Cave queda cerca, hacia el sur. Dentro está la gracia Sage's Cave.",
+     "Recorre Sage's Cave hasta el final: allí espera Black Knife Assassin."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Seethewater River grace; Sage's Cave lies close by to the south. The Sage's Cave grace is inside.",
+     "Go through Sage's Cave to the end: Black Knife Assassin waits there."
+    ]
+   }
+  },
+  "9243": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Fort Gael North; Gaol Cave queda cerca, hacia el sureste. Dentro está la gracia Gaol Cave.",
+     "Recorre Gaol Cave hasta el final: allí espera Frenzied Duelist."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Fort Gael North grace; Gaol Cave lies close by to the southeast. The Gaol Cave grace is inside.",
+     "Go through Gaol Cave to the end: Frenzied Duelist waits there."
+    ]
+   }
+  },
+  "9244": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Dragonbarrow Fork; Dragonbarrow Cave queda cerca, hacia el este. Dentro está la gracia Dragonbarrow Cave.",
+     "Recorre Dragonbarrow Cave hasta el final: allí espera Beastmen of Farum Azula."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Dragonbarrow Fork grace; Dragonbarrow Cave lies close by to the east. The Dragonbarrow Cave grace is inside.",
+     "Go through Dragonbarrow Cave to the end: Beastmen of Farum Azula waits there."
+    ]
+   }
+  },
+  "9245": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Deep Siofra Well; Abandoned Cave queda cerca, hacia el sur. Dentro está la gracia Abandoned Cave.",
+     "Recorre Abandoned Cave hasta el final: allí espera Cleanrot Knight Duo."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Deep Siofra Well grace; Abandoned Cave lies close by to the south. The Abandoned Cave grace is inside.",
+     "Go through Abandoned Cave to the end: Cleanrot Knight Duo waits there."
+    ]
+   }
+  },
+  "9246": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Fort Faroth; Sellia Hideaway queda cerca, hacia el suroeste. Dentro está la gracia Sellia Hideaway.",
+     "Recorre Sellia Hideaway hasta el final: allí espera Putrid Crystalian Trio."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Fort Faroth grace; Sellia Hideaway lies close by to the southwest. The Sellia Hideaway grace is inside.",
+     "Go through Sellia Hideaway to the end: Putrid Crystalian Trio waits there."
+    ]
+   }
+  },
+  "9247": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Ancient Snow Valley Ruins; Cave of the Forlorn queda algo lejos, hacia el oeste. Dentro está la gracia Cave of the Forlorn.",
+     "Recorre Cave of the Forlorn hasta el final: allí espera Misbegotten Crusader."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Ancient Snow Valley Ruins grace; Cave of the Forlorn lies a fair way off to the west. The Cave of the Forlorn grace is inside.",
+     "Go through Cave of the Forlorn to the end: Misbegotten Crusader waits there."
+    ]
+   }
+  },
+  "9249": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Seethewater River; Sage's Cave queda cerca, hacia el sur. Dentro está la gracia Sage's Cave.",
+     "Recorre Sage's Cave hasta el final: allí espera Necromancer Garris."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Seethewater River grace; Sage's Cave lies close by to the south. The Sage's Cave grace is inside.",
+     "Go through Sage's Cave to the end: Necromancer Garris waits there."
+    ]
+   }
+  },
+  "9260": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Ailing Village Outskirts; Morne Tunnel queda algo lejos, hacia el suroeste. Dentro está la gracia Morne Tunnel.",
+     "Recorre Morne Tunnel hasta el final: allí espera Scaly Misbegotten."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Ailing Village Outskirts grace; Morne Tunnel lies a fair way off to the southwest. The Morne Tunnel grace is inside.",
+     "Go through Morne Tunnel to the end: Scaly Misbegotten waits there."
+    ]
+   }
+  },
+  "9261": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Agheel Lake North; Limgrave Tunnels queda cerca, hacia el suroeste. Dentro está la gracia Limgrave Tunnels.",
+     "Recorre Limgrave Tunnels hasta el final: allí espera Stonedigger Troll."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Agheel Lake North grace; Limgrave Tunnels lies close by to the southwest. The Limgrave Tunnels grace is inside.",
+     "Go through Limgrave Tunnels to the end: Stonedigger Troll waits there."
+    ]
+   }
+  },
+  "9262": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Mausoleum Compound; Raya Lucaria Crystal Tunnel queda algo lejos, hacia el suroeste. Dentro está la gracia Raya Lucaria Crystal Tunnel.",
+     "Recorre Raya Lucaria Crystal Tunnel hasta el final: allí espera Crystalian."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Mausoleum Compound grace; Raya Lucaria Crystal Tunnel lies a fair way off to the southwest. The Raya Lucaria Crystal Tunnel grace is inside.",
+     "Go through Raya Lucaria Crystal Tunnel to the end: Crystalian waits there."
+    ]
+   }
+  },
+  "9263": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Bridge of Iniquity; Old Altus Tunnel queda cerca, hacia el sur. Dentro está la gracia Old Altus Tunnel.",
+     "Recorre Old Altus Tunnel hasta el final: allí espera Stonedigger Troll."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Bridge of Iniquity grace; Old Altus Tunnel lies close by to the south. The Old Altus Tunnel grace is inside.",
+     "Go through Old Altus Tunnel to the end: Stonedigger Troll waits there."
+    ]
+   }
+  },
+  "9264": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Minor Erdtree Church; Sealed Tunnel queda cerca, hacia el noreste. Dentro está la gracia Sealed Tunnel.",
+     "Recorre Sealed Tunnel hasta el final: allí espera Onyx Lord."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Minor Erdtree Church grace; Sealed Tunnel lies close by to the northeast. The Sealed Tunnel grace is inside.",
+     "Go through Sealed Tunnel to the end: Onyx Lord waits there."
+    ]
+   }
+  },
+  "9265": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Forest-Spanning Greatbridge; Altus Tunnel queda cerca, hacia el sureste. Dentro está la gracia Altus Tunnel.",
+     "Recorre Altus Tunnel hasta el final: allí espera Crystalian Duo."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Forest-Spanning Greatbridge grace; Altus Tunnel lies close by to the southeast. The Altus Tunnel grace is inside.",
+     "Go through Altus Tunnel to the end: Crystalian Duo waits there."
+    ]
+   }
+  },
+  "9266": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Rotview Balcony; Gael Tunnel queda cerca, hacia el sur. Dentro está la gracia Gael Tunnel.",
+     "Recorre Gael Tunnel hasta el final: allí espera Magma Wyrm."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Rotview Balcony grace; Gael Tunnel lies close by to the south. The Gael Tunnel grace is inside.",
+     "Go through Gael Tunnel to the end: Magma Wyrm waits there."
+    ]
+   }
+  },
+  "9267": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Chair-Crypt of Sellia; Sellia Crystal Tunnel queda cerca, hacia el noroeste. Dentro está la gracia Sellia Crystal Tunnel.",
+     "Recorre Sellia Crystal Tunnel hasta el final: allí espera Fallingstar Beast."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Chair-Crypt of Sellia grace; Sellia Crystal Tunnel lies close by to the northwest. The Sellia Crystal Tunnel grace is inside.",
+     "Go through Sellia Crystal Tunnel to the end: Fallingstar Beast waits there."
+    ]
+   }
+  },
+  "9268": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Inner Consecrated Snowfield; Yelough Anix Tunnel queda algo lejos, hacia el suroeste. Dentro está la gracia Yelough Anix Tunnel.",
+     "Recorre Yelough Anix Tunnel hasta el final: allí espera Astel, Stars of Darkness."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Inner Consecrated Snowfield grace; Yelough Anix Tunnel lies a fair way off to the southwest. The Yelough Anix Tunnel grace is inside.",
+     "Go through Yelough Anix Tunnel to the end: Astel, Stars of Darkness waits there."
+    ]
+   }
+  },
+  "9148": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Fissure Cross.",
+     "Putrescent Knight está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Fissure Cross grace.",
+     "Putrescent Knight is close by, to the northeast of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Garden of Deep Purple."
+    ],
+    "en": [
+     "After the fight the Garden of Deep Purple grace lights up."
+    ]
+   }
+  },
+  "9155": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Cathedral of Manus Metyr.",
+     "Metyr, Mother of Fingers está cerca, hacia el norte de la gracia."
+    ],
+    "en": [
+     "Travel to the Cathedral of Manus Metyr grace.",
+     "Metyr, Mother of Fingers is close by, to the north of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Finger Birthing Grounds."
+    ],
+    "en": [
+     "After the fight the Finger Birthing Grounds grace lights up."
+    ]
+   }
+  },
+  "9156": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Second Floor Chamber.",
+     "Midra, Lord of Frenzied Flame está cerca, hacia el sur de la gracia."
+    ],
+    "en": [
+     "Travel to the Second Floor Chamber grace.",
+     "Midra, Lord of Frenzied Flame is close by, to the south of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Discussion Chamber."
+    ],
+    "en": [
+     "After the fight the Discussion Chamber grace lights up."
+    ]
+   }
+  },
+  "9161": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Woodland Trail.",
+     "Jori, Elder Inquisitor está algo lejos, hacia el norte de la gracia."
+    ],
+    "en": [
+     "Travel to the Woodland Trail grace.",
+     "Jori, Elder Inquisitor is a fair way off, to the north of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Forsaken Graveyard."
+    ],
+    "en": [
+     "After the fight the Forsaken Graveyard grace lights up."
+    ]
+   }
+  },
+  "9162": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Hinterland.",
+     "Scadutree Avatar está cerca, hacia el norte de la gracia."
+    ],
+    "en": [
+     "Travel to the Hinterland grace.",
+     "Scadutree Avatar is close by, to the north of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Tree-Worship Sanctum."
+    ],
+    "en": [
+     "After the fight the Tree-Worship Sanctum grace lights up."
+    ]
+   }
+  },
+  "9164": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Shadow Keep, Back Gate.",
+     "Commander Gaius está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Shadow Keep, Back Gate grace.",
+     "Commander Gaius is close by, to the northeast of the grace."
+    ]
+   }
+  },
+  "9270": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Temple Town Ruins.",
+     "Death Knight está cerca, hacia el norte de la gracia."
+    ],
+    "en": [
+     "Travel to the Temple Town Ruins grace.",
+     "Death Knight is close by, to the north of the grace."
+    ]
+   }
+  },
+  "9271": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Rauh Ancient Ruins, West.",
+     "Death Knight está cerca, hacia el noroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Rauh Ancient Ruins, West grace.",
+     "Death Knight is close by, to the northwest of the grace."
+    ]
+   }
+  },
+  "9275": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Belurat, Tower Settlement.",
+     "Demi-Human Swordmaster Onze está cerca, hacia el sureste de la gracia."
+    ],
+    "en": [
+     "Travel to the Belurat, Tower Settlement grace.",
+     "Demi-Human Swordmaster Onze is close by, to the southeast of the grace."
+    ]
+   }
+  },
+  "9276": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Moorth Highway, South.",
+     "Curseblade Labirith está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Moorth Highway, South grace.",
+     "Curseblade Labirith is close by, to the northeast of the grace."
+    ]
+   }
+  },
+  "9277": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Gravesite Plain.",
+     "Lamenter está cerca, hacia el sureste de la gracia."
+    ],
+    "en": [
+     "Travel to the Gravesite Plain grace.",
+     "Lamenter is close by, to the southeast of the grace."
+    ]
+   }
+  },
+  "9280": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Scadu Altus, West.",
+     "Chief Bloodfiend está cerca, hacia el suroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Scadu Altus, West grace.",
+     "Chief Bloodfiend is close by, to the southwest of the grace."
+    ]
+   }
+  },
+  "9281": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Midra's Library.",
+     "Ancient Dragon-Man está algo lejos, hacia el noroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Midra's Library grace.",
+     "Ancient Dragon-Man is a fair way off, to the northwest of the grace."
+    ]
+   }
+  },
+  "1036500800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Behind Caria Manor.",
+     "El Royal Grave Evergaol queda cerca, hacia el este: es una plataforma circular de piedra.",
+     "Acércate a la plataforma y entra: dentro te espera Alabaster Lord."
+    ],
+    "en": [
+     "Travel to the Behind Caria Manor grace.",
+     "Royal Grave Evergaol lies close by to the east: a round stone platform.",
+     "Walk up to the platform and enter: Alabaster Lord waits inside."
+    ]
+   }
+  },
+  "1042380850": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Gatefront; Warmaster's Shack queda algo lejos, hacia el norte. Dentro está la gracia Warmaster's Shack.",
+     "Recorre Warmaster's Shack hasta el final: allí espera Bell Bearing Hunter."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Gatefront grace; Warmaster's Shack lies a fair way off to the north. The Warmaster's Shack grace is inside.",
+     "Go through Warmaster's Shack to the end: Bell Bearing Hunter waits there."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1044350800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Agheel Lake South.",
+     "El Forlorn Hound Evergaol queda cerca, hacia el sur: es una plataforma circular de piedra.",
+     "Acércate a la plataforma y entra: dentro te espera Bloodhound Knight Darriwil."
+    ],
+    "en": [
+     "Travel to the Agheel Lake South grace.",
+     "Forlorn Hound Evergaol lies close by to the south: a round stone platform.",
+     "Walk up to the platform and enter: Bloodhound Knight Darriwil waits inside."
+    ]
+   }
+  },
+  "1042370800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Gatefront.",
+     "El Stormhill Evergaol queda cerca, hacia el suroeste: es una plataforma circular de piedra.",
+     "Acércate a la plataforma y entra: dentro te espera Crucible Knight."
+    ],
+    "en": [
+     "Travel to the Gatefront grace.",
+     "Stormhill Evergaol lies close by to the southwest: a round stone platform.",
+     "Walk up to the platform and enter: Crucible Knight waits inside."
+    ]
+   }
+  },
+  "1042380800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Warmaster's Shack.",
+     "Deathbird está cerca, hacia el este de la gracia."
+    ],
+    "en": [
+     "Travel to the Warmaster's Shack grace.",
+     "Deathbird is close by, to the east of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1043360800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Church of Elleh.",
+     "Flying Dragon Agheel está algo lejos, hacia el este de la gracia."
+    ],
+    "en": [
+     "Travel to the Church of Elleh grace.",
+     "Flying Dragon Agheel is a fair way off, to the east of the grace."
+    ]
+   }
+  },
+  "1044360800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Waypoint Ruins Cellar; Waypoint Ruins queda a pocos pasos, hacia el norte.",
+     "Recorre Waypoint Ruins hasta el final: allí espera Mad Pumpkin Head."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Waypoint Ruins Cellar grace; Waypoint Ruins lies a few steps away to the north.",
+     "Go through Waypoint Ruins to the end: Mad Pumpkin Head waits there."
+    ]
+   }
+  },
+  "1043370800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Agheel Lake North.",
+     "Night's Cavalry está algo lejos, hacia el sureste de la gracia."
+    ],
+    "en": [
+     "Travel to the Agheel Lake North grace.",
+     "Night's Cavalry is a fair way off, to the southeast of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "31000800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Murkwater Coast; Murkwater Cave queda cerca, hacia el sur. Dentro está la gracia Murkwater Cave.",
+     "Recorre Murkwater Cave hasta el final: allí espera Patches."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Murkwater Coast grace; Murkwater Cave lies close by to the south. The Murkwater Cave grace is inside.",
+     "Go through Murkwater Cave to the end: Patches waits there."
+    ]
+   }
+  },
+  "18000850": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia The First Step.",
+     "Soldier of Godrick está cerca, hacia el este de la gracia."
+    ],
+    "en": [
+     "Travel to the The First Step grace.",
+     "Soldier of Godrick is close by, to the east of the grace."
+    ]
+   }
+  },
+  "1045390800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Summonwater Village Outskirts.",
+     "Tibia Mariner está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Summonwater Village Outskirts grace.",
+     "Tibia Mariner is close by, to the northeast of the grace."
+    ]
+   }
+  },
+  "1043330800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Tombsward.",
+     "Erdtree Avatar está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Tombsward grace.",
+     "Erdtree Avatar is close by, to the northeast of the grace."
+    ]
+   }
+  },
+  "1038410800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Liurnia Lake Shore.",
+     "El Malefactor's Evergaol queda a pocos pasos, hacia el noroeste: es una plataforma circular de piedra.",
+     "Acércate a la plataforma y entra: dentro te espera Adan, Thief of Fire."
+    ],
+    "en": [
+     "Travel to the Liurnia Lake Shore grace.",
+     "Malefactor's Evergaol lies a few steps away to the northwest: a round stone platform.",
+     "Walk up to the platform and enter: Adan, Thief of Fire waits inside."
+    ]
+   }
+  },
+  "1033420800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Converted Tower.",
+     "El Ringleader's Evergaol queda algo lejos, hacia el suroeste: es una plataforma circular de piedra.",
+     "Acércate a la plataforma y entra: dentro te espera Alecto, Black Knife Ringleader."
+    ],
+    "en": [
+     "Travel to the Converted Tower grace.",
+     "Ringleader's Evergaol lies a fair way off to the southwest: a round stone platform.",
+     "Walk up to the platform and enter: Alecto, Black Knife Ringleader waits inside."
+    ]
+   }
+  },
+  "1033450800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Revenger's Shack.",
+     "El Cuckoo's Evergaol queda cerca, hacia el norte: es una plataforma circular de piedra.",
+     "Acércate a la plataforma y entra: dentro te espera Bols, Carian Knight."
+    ],
+    "en": [
+     "Travel to the Revenger's Shack grace.",
+     "Cuckoo's Evergaol lies close by to the north: a round stone platform.",
+     "Walk up to the platform and enter: Bols, Carian Knight waits inside."
+    ]
+   }
+  },
+  "1036450800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Gate Town North.",
+     "Death Rite Bird está cerca, hacia el sur de la gracia."
+    ],
+    "en": [
+     "Travel to the Gate Town North grace.",
+     "Death Rite Bird is close by, to the south of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1034500800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Ranni's Chamber.",
+     "Glintstone Dragon Adula está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Ranni's Chamber grace.",
+     "Glintstone Dragon Adula is close by, to the northeast of the grace."
+    ]
+   }
+  },
+  "1034450800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Crystalline Woods.",
+     "Glintstone Dragon Smarag está cerca, hacia el sur de la gracia."
+    ],
+    "en": [
+     "Travel to the Crystalline Woods grace.",
+     "Glintstone Dragon Smarag is close by, to the south of the grace."
+    ]
+   }
+  },
+  "1035420800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Folly on the Lake.",
+     "Omenkiller está cerca, hacia el sur de la gracia."
+    ],
+    "en": [
+     "Travel to the Folly on the Lake grace.",
+     "Omenkiller is close by, to the south of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Cathedral of Manus Celes."
+    ],
+    "en": [
+     "After the fight the Cathedral of Manus Celes grace lights up."
+    ]
+   }
+  },
+  "1034480800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Road to the Manor; Kingsrealm Ruins queda cerca, hacia el sur.",
+     "Recorre Kingsrealm Ruins hasta el final: allí espera Royal Revenant."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Road to the Manor grace; Kingsrealm Ruins lies close by to the south.",
+     "Go through Kingsrealm Ruins to the end: Royal Revenant waits there."
+    ]
+   }
+  },
+  "1049380800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Inner Aeonia.",
+     "Commander O'Neil está cerca, hacia el sureste de la gracia."
+    ],
+    "en": [
+     "Travel to the Inner Aeonia grace.",
+     "Commander O'Neil is close by, to the southeast of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Heart of Aeonia."
+    ],
+    "en": [
+     "After the fight the Heart of Aeonia grace lights up."
+    ]
+   }
+  },
+  "1048370800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Caelid Highway South.",
+     "Decaying Ekzykes está cerca, hacia el sureste de la gracia."
+    ],
+    "en": [
+     "Travel to the Caelid Highway South grace.",
+     "Decaying Ekzykes is close by, to the southeast of the grace."
+    ]
+   }
+  },
+  "1050400800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Fort Faroth.",
+     "Elder Dragon Greyoll está cerca, hacia el noroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Fort Faroth grace.",
+     "Elder Dragon Greyoll is close by, to the northwest of the grace."
+    ]
+   }
+  },
+  "1048400800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Smoldering Wall; Caelem Ruins queda cerca, hacia el norte. Dentro está la gracia Caelem Ruins.",
+     "Recorre Caelem Ruins hasta el final: allí espera Mad Pumpkin Heads."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Smoldering Wall grace; Caelem Ruins lies close by to the north. The Caelem Ruins grace is inside.",
+     "Go through Caelem Ruins to the end: Mad Pumpkin Heads waits there."
+    ]
+   }
+  },
+  "1049390800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Sellia Backstreets.",
+     "Nox Swordstress and Nox Priest está a pocos pasos, hacia el noroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Sellia Backstreets grace.",
+     "Nox Swordstress and Nox Priest is a few steps away, to the northwest of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Chair-Crypt of Sellia."
+    ],
+    "en": [
+     "After the fight the Chair-Crypt of Sellia grace lights up."
+    ]
+   }
+  },
+  "1047400800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Rotview Balcony.",
+     "Putrid Avatar está cerca, hacia el norte de la gracia."
+    ],
+    "en": [
+     "Travel to the Rotview Balcony grace.",
+     "Putrid Avatar is close by, to the north of the grace."
+    ]
+   }
+  },
+  "1049390850": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Inner Aeonia.",
+     "El Sellia Evergaol queda cerca, hacia el norte: es una plataforma circular de piedra.",
+     "Acércate a la plataforma y entra: dentro te espera Battlemage Hugues."
+    ],
+    "en": [
+     "Travel to the Inner Aeonia grace.",
+     "Sellia Evergaol lies close by to the north: a round stone platform.",
+     "Walk up to the platform and enter: Battlemage Hugues waits inside."
+    ]
+   }
+  },
+  "1051430800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Bestial Sanctum.",
+     "Black Blade Kindred está a pocos pasos, hacia el sureste de la gracia."
+    ],
+    "en": [
+     "Travel to the Bestial Sanctum grace.",
+     "Black Blade Kindred is a few steps away, to the southeast of the grace."
+    ]
+   }
+  },
+  "1052410800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Farum Greatbridge.",
+     "Flying Dragon Greyll está cerca, hacia el sur de la gracia."
+    ],
+    "en": [
+     "Travel to the Farum Greatbridge grace.",
+     "Flying Dragon Greyll is close by, to the south of the grace."
+    ]
+   }
+  },
+  "1041520800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Rampartside Path.",
+     "Ancient Dragon Lansseax está cerca, hacia el suroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Rampartside Path grace.",
+     "Ancient Dragon Lansseax is close by, to the southwest of the grace."
+    ]
+   }
+  },
+  "1038510800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Erdtree-Gazing Hill; Lux Ruins queda a pocos pasos, hacia el sur.",
+     "Recorre Lux Ruins hasta el final: allí espera Demi-Human Queen Gilika."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Erdtree-Gazing Hill grace; Lux Ruins lies a few steps away to the south.",
+     "Go through Lux Ruins to the end: Demi-Human Queen Gilika waits there."
+    ]
+   }
+  },
+  "1039500800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Grand Lift of Dectus.",
+     "El Golden Lineage Evergaol queda algo lejos, hacia el este: es una plataforma circular de piedra.",
+     "Acércate a la plataforma y entra: dentro te espera Godefroy the Grafted."
+    ],
+    "en": [
+     "Travel to the Grand Lift of Dectus grace.",
+     "Golden Lineage Evergaol lies a fair way off to the east: a round stone platform.",
+     "Walk up to the platform and enter: Godefroy the Grafted waits inside."
+    ]
+   }
+  },
+  "1040530800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Si aún no conoces la entrada: viaja a la gracia Bower of Bounty; Writheblood Ruins queda cerca, hacia el noroeste.",
+     "Recorre Writheblood Ruins hasta el final: allí espera Sanguine Noble."
+    ],
+    "en": [
+     "If you don't know the entrance yet: travel to the Bower of Bounty grace; Writheblood Ruins lies close by to the northwest.",
+     "Go through Writheblood Ruins to the end: Sanguine Noble waits there."
+    ]
+   }
+  },
+  "1041510800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Outer Wall Phantom Tree.",
+     "Tree Sentinels está cerca, hacia el oeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Outer Wall Phantom Tree grace.",
+     "Tree Sentinels is close by, to the west of the grace."
+    ]
+   }
+  },
+  "1045520800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Capital Rampart.",
+     "Draconic Tree Sentinel está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Capital Rampart grace.",
+     "Draconic Tree Sentinel is close by, to the northeast of the grace."
+    ]
+   }
+  },
+  "1037530800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Subterranean Inquisition Chamber.",
+     "Demi-Human Queen Maggie está cerca, hacia el sureste de la gracia."
+    ],
+    "en": [
+     "Travel to the Subterranean Inquisition Chamber grace.",
+     "Demi-Human Queen Maggie is close by, to the southeast of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Primeval Sorcerer Azur."
+    ],
+    "en": [
+     "After the fight the Primeval Sorcerer Azur grace lights up."
+    ]
+   }
+  },
+  "1036540800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Ninth Mt. Gelmir Campsite.",
+     "Full-Grown Fallingstar Beast está cerca, hacia el sur de la gracia."
+    ],
+    "en": [
+     "Travel to the Ninth Mt. Gelmir Campsite grace.",
+     "Full-Grown Fallingstar Beast is close by, to the south of the grace."
+    ]
+   }
+  },
+  "1254560800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Freezing Lake.",
+     "Borealis the Freezing Fog está algo lejos, hacia el sureste de la gracia."
+    ],
+    "en": [
+     "Travel to the Freezing Lake grace.",
+     "Borealis the Freezing Fog is a fair way off, to the southeast of the grace."
+    ]
+   }
+  },
+  "1053560800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Whiteridge Road.",
+     "El Lord Contender's Evergaol queda cerca, hacia el este: es una plataforma circular de piedra.",
+     "Acércate a la plataforma y entra: dentro te espera Vyke, Knight of the Roundtable."
+    ],
+    "en": [
+     "Travel to the Whiteridge Road grace.",
+     "Lord Contender's Evergaol lies close by to the east: a round stone platform.",
+     "Walk up to the platform and enter: Vyke, Knight of the Roundtable waits inside."
+    ]
+   }
+  },
+  "1050560800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Ancient Snow Valley Ruins.",
+     "Great Wyrm Theodorix está algo lejos, hacia el oeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Ancient Snow Valley Ruins grace.",
+     "Great Wyrm Theodorix is a fair way off, to the west of the grace."
+    ]
+   }
+  },
+  "1248550800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Inner Consecrated Snowfield.",
+     "Night's Cavalry Duo está cerca, hacia el sur de la gracia."
+    ],
+    "en": [
+     "Travel to the Inner Consecrated Snowfield grace.",
+     "Night's Cavalry Duo is close by, to the south of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "12020830": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Aqueduct-Facing Cliffs.",
+     "Dragonkin Soldier está cerca, hacia el este de la gracia."
+    ],
+    "en": [
+     "Travel to the Aqueduct-Facing Cliffs grace.",
+     "Dragonkin Soldier is close by, to the east of the grace."
+    ]
+   }
+  },
+  "12030390": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia The Nameless Eternal City.",
+     "Crucible Knight Siluria está algo lejos, hacia el noroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the The Nameless Eternal City grace.",
+     "Crucible Knight Siluria is a fair way off, to the northwest of the grace."
+    ]
+   }
+  },
+  "12010850": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Lake of Rot Shoreside.",
+     "Dragonkin Soldier está algo lejos, hacia el sur de la gracia."
+    ],
+    "en": [
+     "Travel to the Lake of Rot Shoreside grace.",
+     "Dragonkin Soldier is a fair way off, to the south of the grace."
+    ]
+   }
+  },
+  "1042330800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Fourth Church of Marika.",
+     "Ancient Hero of Zamor está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Fourth Church of Marika grace.",
+     "Ancient Hero of Zamor is close by, to the northeast of the grace."
+    ]
+   }
+  },
+  "1044320800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Castle Morne Rampart.",
+     "Deathbird está algo lejos, hacia el suroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Castle Morne Rampart grace.",
+     "Deathbird is a fair way off, to the southwest of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1044320850": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Castle Morne Rampart.",
+     "Night's Cavalry está cerca, hacia el suroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Castle Morne Rampart grace.",
+     "Night's Cavalry is close by, to the southwest of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1033430800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Converted Tower.",
+     "Erdtree Avatar está cerca, hacia el noroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Converted Tower grace.",
+     "Erdtree Avatar is close by, to the northwest of the grace."
+    ]
+   }
+  },
+  "1038480800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Ruined Labyrinth.",
+     "Erdtree Avatar está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Ruined Labyrinth grace.",
+     "Erdtree Avatar is close by, to the northeast of the grace."
+    ]
+   }
+  },
+  "1037460800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Church of Vows.",
+     "Bell Bearing Hunter está a pocos pasos, hacia el oeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Church of Vows grace.",
+     "Bell Bearing Hunter is a few steps away, to the west of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1039430800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Gate Town Bridge.",
+     "Night's Cavalry está cerca, hacia el sureste de la gracia."
+    ],
+    "en": [
+     "Travel to the Gate Town Bridge grace.",
+     "Night's Cavalry is close by, to the southeast of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1036480800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Bellum Church.",
+     "Night's Cavalry está cerca, hacia el sur de la gracia."
+    ],
+    "en": [
+     "Travel to the Bellum Church grace.",
+     "Night's Cavalry is close by, to the south of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1037420800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Scenic Isle.",
+     "Deathbird está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Scenic Isle grace.",
+     "Deathbird is close by, to the northeast of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1039440800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Jarburg.",
+     "Tibia Mariner está cerca, hacia el oeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Jarburg grace.",
+     "Tibia Mariner is close by, to the west of the grace."
+    ]
+   }
+  },
+  "1041500800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Outer Wall Phantom Tree.",
+     "Fallingstar Beast está cerca, hacia el suroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Outer Wall Phantom Tree grace.",
+     "Fallingstar Beast is close by, to the southwest of the grace."
+    ]
+   }
+  },
+  "1042550800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Windmill Village.",
+     "Godskin Apostle está algo lejos, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Windmill Village grace.",
+     "Godskin Apostle is a fair way off, to the northeast of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Windmill Heights."
+    ],
+    "en": [
+     "After the fight the Windmill Heights grace lights up."
+    ]
+   }
+  },
+  "1040520800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Forest-Spanning Greatbridge.",
+     "Black Knife Assassin está cerca, hacia el suroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Forest-Spanning Greatbridge grace.",
+     "Black Knife Assassin is close by, to the southwest of the grace."
+    ]
+   }
+  },
+  "1041530800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Forest-Spanning Greatbridge.",
+     "Wormface está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Forest-Spanning Greatbridge grace.",
+     "Wormface is close by, to the northeast of the grace."
+    ]
+   }
+  },
+  "1039510800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Altus Highway Junction.",
+     "Night's Cavalry está cerca, hacia el suroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Altus Highway Junction grace.",
+     "Night's Cavalry is close by, to the southwest of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1038520800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Seethewater River.",
+     "Tibia Mariner está cerca, hacia el sureste de la gracia."
+    ],
+    "en": [
+     "Travel to the Seethewater River grace.",
+     "Tibia Mariner is close by, to the southeast of the grace."
+    ]
+   }
+  },
+  "1044530800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Hermit Merchant's Shack.",
+     "Deathbird está algo lejos, hacia el este de la gracia."
+    ],
+    "en": [
+     "Travel to the Hermit Merchant's Shack grace.",
+     "Deathbird is a fair way off, to the east of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1043530800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Outer Wall Battleground.",
+     "Bell Bearing Hunter está cerca, hacia el norte de la gracia."
+    ],
+    "en": [
+     "Travel to the Outer Wall Battleground grace.",
+     "Bell Bearing Hunter is close by, to the north of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Hermit Merchant's Shack.",
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "After the fight the Hermit Merchant's Shack grace lights up.",
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1035530800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Guest Hall.",
+     "Magma Wyrm está cerca, hacia el oeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Guest Hall grace.",
+     "Magma Wyrm is close by, to the west of the grace."
+    ]
+   }
+  },
+  "1049370800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Southern Aeonia Swamp Bank.",
+     "Night's Cavalry está cerca, hacia el suroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Southern Aeonia Swamp Bank grace.",
+     "Night's Cavalry is close by, to the southwest of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1049370850": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Southern Aeonia Swamp Bank.",
+     "Death Rite Bird está cerca, hacia el sureste de la gracia."
+    ],
+    "en": [
+     "Travel to the Southern Aeonia Swamp Bank grace.",
+     "Death Rite Bird is close by, to the southeast of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1048410800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Caelem Ruins.",
+     "Bell Bearing Hunter está algo lejos, hacia el norte de la gracia."
+    ],
+    "en": [
+     "Travel to the Caelem Ruins grace.",
+     "Bell Bearing Hunter is a fair way off, to the north of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Isolated Merchant's Shack.",
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "After the fight the Isolated Merchant's Shack grace lights up.",
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1051400800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Dragonbarrow Fork.",
+     "Putrid Avatar está algo lejos, hacia el este de la gracia."
+    ],
+    "en": [
+     "Travel to the Dragonbarrow Fork grace.",
+     "Putrid Avatar is a fair way off, to the east of the grace."
+    ]
+   }
+  },
+  "1052410850": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Lenne's Rise.",
+     "Night's Cavalry está cerca, hacia el norte de la gracia."
+    ],
+    "en": [
+     "Travel to the Lenne's Rise grace.",
+     "Night's Cavalry is close by, to the north of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1048510800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Forbidden Lands.",
+     "Night's Cavalry está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Forbidden Lands grace.",
+     "Night's Cavalry is close by, to the northeast of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "1049520800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Grand Lift of Rold.",
+     "Black Blade Kindred está cerca, hacia el sur de la gracia."
+    ],
+    "en": [
+     "Travel to the Grand Lift of Rold grace.",
+     "Black Blade Kindred is close by, to the south of the grace."
+    ]
+   }
+  },
+  "1052560800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Snow Valley Ruins Overlook.",
+     "Erdtree Avatar está cerca, hacia el sureste de la gracia."
+    ],
+    "en": [
+     "Travel to the Snow Valley Ruins Overlook grace.",
+     "Erdtree Avatar is close by, to the southeast of the grace."
+    ]
+   }
+  },
+  "1050570800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Castle Sol Main Gate.",
+     "Death Rite Bird está algo lejos, hacia el suroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Castle Sol Main Gate grace.",
+     "Death Rite Bird is a fair way off, to the southwest of the grace."
+    ]
+   }
+  },
+  "1050570850": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Castle Sol Main Gate.",
+     "Putrid Avatar está algo lejos, hacia el oeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Castle Sol Main Gate grace.",
+     "Putrid Avatar is a fair way off, to the west of the grace."
+    ]
+   }
+  },
+  "1048570800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Apostate Derelict.",
+     "Death Rite Bird está cerca, hacia el sureste de la gracia."
+    ],
+    "en": [
+     "Travel to the Apostate Derelict grace.",
+     "Death Rite Bird is close by, to the southeast of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Solo aparece de noche: descansa en una gracia y elige esperar hasta la noche."
+    ],
+    "en": [
+     "It only appears at night: rest at a grace and choose to wait until nightfall."
+    ]
+   }
+  },
+  "2045440800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Greatbridge, North.",
+     "Ghostflame Dragon está cerca, hacia el oeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Greatbridge, North grace.",
+     "Ghostflame Dragon is close by, to the west of the grace."
+    ]
+   }
+  },
+  "2046410800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Cliffroad Terminus.",
+     "Blackgaol Knight está cerca, hacia el este de la gracia."
+    ],
+    "en": [
+     "Travel to the Cliffroad Terminus grace.",
+     "Blackgaol Knight is close by, to the east of the grace."
+    ]
+   }
+  },
+  "2049430800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Moorth Highway, South.",
+     "Ghostflame Dragon está cerca, hacia el norte de la gracia."
+    ],
+    "en": [
+     "Travel to the Moorth Highway, South grace.",
+     "Ghostflame Dragon is close by, to the north of the grace."
+    ]
+   }
+  },
+  "2049450800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Recluses' River Upstream.",
+     "Ralva the Great Red Bear está cerca, hacia el oeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Recluses' River Upstream grace.",
+     "Ralva the Great Red Bear is close by, to the west of the grace."
+    ]
+   }
+  },
+  "2049440800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Moorth Ruins.",
+     "Dryleaf Dane está a pocos pasos, hacia el sureste de la gracia."
+    ],
+    "en": [
+     "Travel to the Moorth Ruins grace.",
+     "Dryleaf Dane is a few steps away, to the southeast of the grace."
+    ]
+   }
+  },
+  "2049430850": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Fort of Reprimand.",
+     "Black Knight Edredd está a pocos pasos, hacia el sur de la gracia."
+    ],
+    "en": [
+     "Travel to the Fort of Reprimand grace.",
+     "Black Knight Edredd is a few steps away, to the south of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Behind the Fort of Reprimand."
+    ],
+    "en": [
+     "After the fight the Behind the Fort of Reprimand grace lights up."
+    ]
+   }
+  },
+  "2047450800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Scadu Altus, West.",
+     "Black Knight Garrew está cerca, hacia el sur de la gracia."
+    ],
+    "en": [
+     "Travel to the Scadu Altus, West grace.",
+     "Black Knight Garrew is close by, to the south of the grace."
+    ]
+   }
+  },
+  "2051440800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Recluses' River Downstream.",
+     "Rakshasa está algo lejos, hacia el este de la gracia."
+    ],
+    "en": [
+     "Travel to the Recluses' River Downstream grace.",
+     "Rakshasa is a fair way off, to the east of the grace."
+    ]
+   },
+   "tips": {
+    "es": [
+     "Tras vencerlo se enciende la gracia Bridge Leading to the Village."
+    ],
+    "en": [
+     "After the fight the Bridge Leading to the Village grace lights up."
+    ]
+   }
+  },
+  "2044470800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Ravine North.",
+     "Rugalea the Great Red Bear está algo lejos, hacia el oeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Ravine North grace.",
+     "Rugalea the Great Red Bear is a fair way off, to the west of the grace."
+    ]
+   }
+  },
+  "2046450800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Scadu Altus, West.",
+     "Red Bear está cerca, hacia el oeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Scadu Altus, West grace.",
+     "Red Bear is close by, to the west of the grace."
+    ]
+   }
+  },
+  "2046460800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Temple Town Ruins.",
+     "Divine Beast Dancing Lion está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Temple Town Ruins grace.",
+     "Divine Beast Dancing Lion is close by, to the northeast of the grace."
+    ]
+   }
+  },
+  "2048380850": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Cerulean Coast.",
+     "Ghostflame Dragon está algo lejos, hacia el sur de la gracia."
+    ],
+    "en": [
+     "Travel to the Cerulean Coast grace.",
+     "Ghostflame Dragon is a fair way off, to the south of the grace."
+    ]
+   }
+  },
+  "2046380800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Cerulean Coast West.",
+     "Dancer of Ranah está algo lejos, hacia el sur de la gracia."
+    ],
+    "en": [
+     "Travel to the Cerulean Coast West grace.",
+     "Dancer of Ranah is a fair way off, to the south of the grace."
+    ]
+   }
+  },
+  "2047390800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Cerulean Coast.",
+     "Death Rite Bird está cerca, hacia el noroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Cerulean Coast grace.",
+     "Death Rite Bird is close by, to the northwest of the grace."
+    ]
+   }
+  },
+  "2046400800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Gravesite Plain.",
+     "Demi-Human Queen Marigga está cerca, hacia el oeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Gravesite Plain grace.",
+     "Demi-Human Queen Marigga is close by, to the west of the grace."
+    ]
+   }
+  },
+  "2049410800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Manse Hall.",
+     "Jagged Peak Drake está cerca, hacia el este de la gracia."
+    ],
+    "en": [
+     "Travel to the Manse Hall grace.",
+     "Jagged Peak Drake is close by, to the east of the grace."
+    ]
+   }
+  },
+  "2052400800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Foot of the Jagged Peak.",
+     "Jagged Peak Drake está cerca, hacia el sureste de la gracia."
+    ],
+    "en": [
+     "Travel to the Foot of the Jagged Peak grace.",
+     "Jagged Peak Drake is close by, to the southeast of the grace."
+    ]
+   }
+  },
+  "2054390850": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Jagged Peak Summit.",
+     "Ancient Dragon Senessax está cerca, hacia el suroeste de la gracia."
+    ],
+    "en": [
+     "Travel to the Jagged Peak Summit grace.",
+     "Ancient Dragon Senessax is close by, to the southwest of the grace."
+    ]
+   }
+  },
+  "2050470800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Church District Entrance.",
+     "Tree Sentinel está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Church District Entrance grace.",
+     "Tree Sentinel is close by, to the northeast of the grace."
+    ]
+   }
+  },
+  "2050480860": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Tree-Worship Sanctum.",
+     "Tree Sentinel está cerca, hacia el sureste de la gracia."
+    ],
+    "en": [
+     "Travel to the Tree-Worship Sanctum grace.",
+     "Tree Sentinel is close by, to the southeast of the grace."
+    ]
+   }
+  },
+  "2052480800": {
+   "status": "draft",
+   "gen": "auto",
+   "steps": {
+    "es": [
+     "Viaja a la gracia Fingerstone Hill.",
+     "Fallingstar Beast está cerca, hacia el noreste de la gracia."
+    ],
+    "en": [
+     "Travel to the Fingerstone Hill grace.",
+     "Fallingstar Beast is close by, to the northeast of the grace."
     ]
    }
   }
