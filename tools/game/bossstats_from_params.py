@@ -12,14 +12,18 @@ How it is computed:
   darkDamageCutRate, 1 = takes full damage); negation = (1 − multiplier) × 100, rounded. Negative = weak to it.
   "std" is neutralDamageCutRate (standard physical), "holy" is darkDamageCutRate (the game's internal name for holy).
   The special effects of the row (spEffectID0…31) are not applied: checked for the 208 bosses, only the Crystalians carry one
-  that changes these rates (11550, ×0.1 to all but strike), the crystal shell that breaks in the fight. They are listed on
-  the console, so a game patch that adds another one is noticed.
+  that changes these rates (11550, ×0.1 to all but strike), the crystal shell that breaks in the fight. Any
+  other one is listed on the console, so a game patch that adds it is noticed.
 - Status resistance: NpcParam resist_poison, resist_desease (scarlet rot), resist_blood, resist_freeze, resist_sleep,
   resist_madness, resist_curse (death blight). Base values, before the area scaling; 999 = immune.
+- "human": true on the human NPC bosses (NpcParam 52xxxxxxx: Gideon, Vyke, Patches…): their row is generic and the armour they
+  wear is not included, so the negation is not the real one.
+- "crystal": true on the Crystalians (special effect 11550): the values are without the crystal shell; with it they take 10 % of
+  that damage, except strike.
 
 Output (game data: private assets repo only, served as /gamedata/bossstats.json):
   { "_source": …, "bosses": { "<flags.json boss id>": { "npc": 21000020, "neg": {"std": 0, "slash": 0, "strike": 0, "pierce": 0,
-    "magic": 20, "fire": 20, "light": 20, "holy": 40}, "res": {"poison": 154, …, "deathblight": 999} } } }
+    "magic": 20, "fire": 20, "light": 20, "holy": 40}, "res": {"poison": 154, …, "deathblight": 999}, "human": true, "crystal": true } } }  (the last two only where they apply)
 """
 import csv, json, os, sys
 
@@ -34,6 +38,8 @@ RES = {"poison": "resist_poison", "rot": "resist_desease", "blood": "resist_bloo
 # bosses whose bosses_world.json entity is not the boss itself (fine for the map pin, wrong for the stats): left out
 SKIP = {9248: "Godskin Apostle & Noble: 31220800 is a 190 HP helper; the bosses are 31220801 (NpcParam 35600950) and 31220802 (35700950)",
         2051450800: "Count Ymir: the group 2051455300 is what he summons (NpcParam 55600390, 296 HP)"}
+
+CRYSTAL = 11550  # SpEffectParam row of the Crystalians' shell
 
 def rows(path):
     with open(path, encoding="utf-8", newline="") as f:
@@ -56,11 +62,15 @@ def main():
         r = npc.get(b.get("npc") or -1)
         if not r: miss.append(f"{b['name']} ({b['flag']}, npc {b.get('npc')})"); continue
         mult = {k: num(r, col, 1.0) for k, col in NEG.items()}
+        shell = False
         for i in range(32):
             e = sp.get(int(num(r, f"spEffectID{i}", -1)))
-            if e and any(num(e, col, 1.0) != 1 for col in NEG.values()): extra.append(f"{b['name']} ({b['flag']}): {e['ID']}")
+            if e and int(e["ID"]) == CRYSTAL: shell = True
+            elif e and any(num(e, col, 1.0) != 1 for col in NEG.values()): extra.append(f"{b['name']} ({b['flag']}): {e['ID']}")
         out[str(b["flag"])] = {"npc": b["npc"], "neg": {k: round((1 - m) * 100) for k, m in mult.items()},
                                "res": {k: int(num(r, col)) for k, col in RES.items()}}
+        if 520000000 <= b["npc"] < 530000000: out[str(b["flag"])]["human"] = True
+        if shell: out[str(b["flag"])]["crystal"] = True
     dst = os.path.join(OUT, "bossstats.json")
     json.dump({"_source": "NpcParam of the game (tools/game/bossstats_from_params.py): damage negation % and base status resistance (999 = immune)",
                "bosses": out}, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
