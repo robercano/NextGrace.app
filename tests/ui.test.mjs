@@ -116,6 +116,22 @@ test("map: an upgraded spirit ash has no pin of its own and any level counts as 
   assert.deepEqual(quiet(), []);
 });
 
+test("map: a boss with an own guide page shows its route while pending, and only the guide link once beaten", async () => {
+  const at = async (bosses, hash) => { const p = await ctx.newPage(); p.on("pageerror", e => errors.push(e.message)); await p.route("**/api/**", r => r.fulfill({ status: 401, json: {} }));
+    await p.addInitScript(bosses => { localStorage.setItem("tl.last", JSON.stringify({ name: "x", when: "", chars: [{ slot: 0, steamId: "1", name: "Test", level: 1, className: "Hero", playtimeSec: 1, spent: [], gone: [], stats: {}, quests: [],
+      progress: { graces: [], bosses, picked: [], bought: [], pickedFlags: [], regions: [], bless: [], flask: [] }, enriched: { inventory: [], keyItems: [], storage: [], storageKeys: [], equipped: {}, spells: [] } }] })); }, bosses);
+    await p.goto(BASE + "/map.html?lang=es#" + hash, { waitUntil: "load" }); await p.waitForTimeout(1500);
+    const read = () => p.$$eval(".leaflet-popup", x => x.length ? x[x.length - 1].innerText + " " + [...x[x.length - 1].querySelectorAll("a")].map(a => a.getAttribute("href")).join(" ") : "");
+    let out = hash.startsWith("focus") ? await read() : "";
+    if (!out) for (const el of await p.$$(".pin.boss")) { await el.evaluate(e => (e.closest(".leaflet-marker-icon") || e).click()); await p.waitForTimeout(250); const t = await read(); if (t.includes("Mt. Gelmir")) { out = t; break; } }
+    await p.close(); return out; };
+  const ID = 1037540810, pins = "l=boss&s=all&q=Ulcerated", GUIDE = new RegExp("guide\\.html#boss=" + ID);
+  for (const h of [pins, "focus=" + encodeURIComponent("Ulcerated Tree Spirit (Mt. Gelmir)")]) {
+    const todo = await at([], h); assert.match(todo, /Cómo llegar/, h); assert.match(todo, /Road of Iniquity/); assert.match(todo, GUIDE);
+    const done = await at([ID], h); assert.match(done, /vencido/, h); assert.doesNotMatch(done, /Cómo llegar/); assert.match(done, GUIDE); }
+  assert.deepEqual(quiet(), []);
+});
+
 test("map: the filters chosen by hand survive a reload; a link with its own filters does not change them", async () => {
   const p = await ctx.newPage(); p.on("pageerror", e => errors.push(e.message));
   const open = async h => { await p.goto("about:blank"); await p.goto(BASE + "/map.html" + h, { waitUntil: "load" }); await p.waitForSelector("#missTypes [data-mk]", { state: "attached" }); await p.waitForTimeout(600); };

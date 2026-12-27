@@ -78,7 +78,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 .popup .m{color:var(--muted);font-size:.85rem}
 .popup ul{margin:6px 0 0;padding-left:18px}
 .popup li.have{color:var(--muted);text-decoration:line-through}
-.popup ol.steps{margin:2px 0 4px;padding-left:18px}.popup ol.steps li{margin:1px 0}.popup .got{color:var(--ok);font-weight:600}.popup .chip[data-mark^="item|"][aria-pressed=true]{background:#7fb06914;color:var(--ok);border-color:var(--ok)} /* obtained items: green tick */
+.popup .how{margin-top:8px;color:var(--fg);font-weight:600}.popup ol.steps{margin:2px 0 4px;padding-left:18px}.popup ol.steps li{margin:1px 0}.popup .got{color:var(--ok);font-weight:600}.popup .chip[data-mark^="item|"][aria-pressed=true]{background:#7fb06914;color:var(--ok);border-color:var(--ok)} /* obtained items: green tick */
 .sheet{position:fixed;inset:auto 0 0 0;background:#121110;border-top:1px solid var(--accent);padding:12px max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:1100;display:flex;flex-direction:column;gap:8px;box-shadow:0 -6px 24px #000a;max-height:70vh;overflow:auto}
 .sheet h3{margin:0;font-family:var(--display);font-size:1rem}
 .sheet .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -280,7 +280,7 @@ body #legendBox .legend{grid-template-columns:1fr}
   { const setPos0 = L.Marker.prototype._setPos;
     L.Marker.include({ _setPos(pos) { setPos0.call(this, pos); this._zIndex = Math.round((H - this._latlng.lat) / 20) + this.options.zIndexOffset; this._resetZIndex(); } }); }
 
-  const [DB, P, F, MAPMETA, GPOS, PK, BPL, QD0, QLOCKS, BPOS, BLS, NPCG, OBT] = await Promise.all(["data/items.json", "data/places.json", "data/flags.json", "data/map.json", "gamedata/graces_pos.json", "gamedata/pickups_pos.json", "data/overrides/boss_places.json", "gamedata/quests.json", "gamedata/quest_locks.json", "gamedata/bosses_pos.json", "gamedata/blessings_pos.json", "gamedata/npcguide.json", "data/obtain.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)).concat(I18N.loadLoc()));
+  const [DB, P, F, MAPMETA, GPOS, PK, BPL, QD0, QLOCKS, BPOS, BLS, NPCG, OBT, PAGES] = await Promise.all(["data/items.json", "data/places.json", "data/flags.json", "data/map.json", "gamedata/graces_pos.json", "gamedata/pickups_pos.json", "data/overrides/boss_places.json", "gamedata/quests.json", "gamedata/quest_locks.json", "gamedata/bosses_pos.json", "gamedata/blessings_pos.json", "gamedata/npcguide.json", "data/obtain.json", "data/pages.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)).concat(I18N.loadLoc()));
   const PICKUPS = PK && PK.pickups ? PK.pickups : null; // exact item spots extracted from the game (private assets repo → R2); null until the owner extracts them
   // items that have a game-extracted spot: the place-based markers (wiki location text) cover only the rest (boss drops, shops,
   // treasures in maps without calibration), so nothing disappears from the map once pickups_pos.json is published
@@ -314,6 +314,10 @@ body #legendBox .legend{grid-template-columns:1fr}
   // own "where to get it" steps (data/obtain.json, as in guide.html): reviewed ones for everyone, drafts for admins in draft mode (tl.draft)
   const DRAFT = !!(ME && ME.role === "admin") && localStorage.getItem("tl.draft") === "1";
   const ownSteps = id => { const o = ((OBT && OBT.items) || {})[id]; if (!o || (o.status !== "ok" && !DRAFT)) return null; const t = o[I18N.lang === "en" ? "en" : "es"] || o.en; return t ? (Array.isArray(t) ? t : [t]) : null; };
+  // a boss with an own guide page (data/pages.json, same draft rule): its route while it is pending, and the link to the page
+  const bossRoute = (b, done) => { const o = ((PAGES && PAGES.boss) || {})[b.id]; if (!o || (o.status !== "ok" && !DRAFT)) return "";
+    const st = !done && o.steps ? o.steps[I18N.lang === "en" ? "en" : "es"] || o.steps.en : null;
+    return `${st ? `<div class="m how">${T("Cómo llegar")}</div><ol class="m steps">${st.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}<div class="m"><a href="guide.html#boss=${b.id}">${T("Ver en la Guía")}</a></div>`; };
 
   // ---- save data (written by index page) ---------------------------------
   let last = null; try { last = JSON.parse(localStorage.getItem("tl.last") || "null"); } catch (e) {}
@@ -354,6 +358,7 @@ body #legendBox .legend{grid-template-columns:1fr}
   const haveSet = c => new Set(allOf(c).map(baseKey).concat(spentIds(c).map(id => DB.items[id]).filter(Boolean).map(e => baseKey({ name: e.n, kind: e.k }))));
 
   // ---- map -----------------------------------------------------------------
+  L.Popup.mergeOptions({ autoPanPaddingTopLeft: L.point(50, 8), autoPanPaddingBottomRight: L.point(8, 8) }); // a popup never opens under the zoom buttons
   const map = L.map("map", { crs: L.CRS.Simple, minZoom: -4, maxZoom: 2, zoomSnap: 0.25, attributionControl: true, zoomControl: false });
   if (!matchMedia("(pointer: coarse)").matches) L.control.zoom({ zoomInTitle: T("Acercar"), zoomOutTitle: T("Alejar") }).addTo(map); // touch screens pinch; the +/− buttons only confuse there
   map.attributionControl.setPrefix("").addAttribution('Lugares: <a href="https://eldenring.wiki.gg" target="_blank" rel="noopener">eldenring.wiki.gg</a> (CC BY-NC-SA)');
@@ -585,7 +590,7 @@ body #legendBox .legend{grid-template-columns:1fr}
       const p = bossPlace(b); if (!p || layerOf(p) !== layer || !match(b.name, b.region, b.near || "")) continue;
       const k = p.x + "," + p.y, i = bossAt.get(k) || 0; bossAt.set(k, i + 1); // several bosses at one place: fan them out so none hides another
       const pos = i ? [p.y + 14 * Math.sin(i * 2.1), p.x + 14 * Math.cos(i * 2.1)] : at(p), approx = bossLoc(b).approx; const done = bd.has(b.id) || manual.has("boss:" + b.id); if (state !== "all" && (state === "done") !== done) continue; if (!done && hid(p)) continue;
-      L.marker(pos, { icon: pin("boss" + (done ? "" : " todo"), "boss") }).bindPopup(`<div class="popup"><h4>${wl(b.name)}</h4><div class="m">${T("Jefe")} · ${esc(b.region)}${bossHint(b)}${approx ? " · " + T("cerca de {0}", esc(p.name)) : ""} · ${done ? T("vencido") : T("pendiente")}${b.rem ? " · " + T("remembranza") : ""}</div></div>`).addTo(layers.boss); }
+      L.marker(pos, { icon: pin("boss" + (done ? "" : " todo"), "boss") }).bindPopup(`<div class="popup"><h4>${wl(b.name)}</h4><div class="m">${T("Jefe")} · ${esc(b.region)}${bossHint(b)}${approx ? " · " + T("cerca de {0}", esc(p.name)) : ""} · ${done ? T("vencido") : T("pendiente")}${b.rem ? " · " + T("remembranza") : ""}</div>${bossRoute(b, done)}</div>`).addTo(layers.boss); }
     // places
     for (const p of P.places) { if (p.region || layerOf(p) !== layer || graceNames.has(p.name.toLowerCase()) || !match(p.name)) continue; const pk = GROUP_KIND[p.group] || "place"; if (placeKinds && !placeKinds.has(pk)) continue;
       const k = p.name.toLowerCase(), man = manual.has("place:" + p.id), st = seen.has(k) || man ? "seen" : known.has(k) && CUR ? "todo" : "";
@@ -625,7 +630,7 @@ body #legendBox .legend{grid-template-columns:1fr}
       return [n ? T("{0} objeto{1} que te faltan", n, n > 1 ? "s" : "") : "", x ? T("{0} ya no se puede{1} conseguir", x, x > 1 ? "n" : "") : "", g ? T("{0} conseguido{1}", g, g > 1 ? "s" : "") : ""].filter(Boolean).join(" · "); };
     const itemMarker = (ll, list, title, note) => { const got = list.every(x => x.done), lost = !got && list.every(x => x.done || x.gone), wait = !got && !lost && list.every(x => x.done || x.gone || x.wait), cls = "miss" + (got ? " got" : lost ? " gone" : wait ? " wait" : "");
       const icon = (list.length === 1 && itemPin({ item: list[0].it.name }, cls)) || pin(cls, kindOf(list), list.length > 1 ? list.length : "");
-      L.marker(ll, { icon, zIndexOffset: got || lost ? 0 : wait ? 250 : 500, itemIds: list.map(x => x.it.id) }).bindPopup(`<div class="popup"><h4>${title}</h4><div class="m">${countTxt(list)}${note || ""}</div><ul>${list.map(missLi).join("")}</ul></div>`, { maxWidth: 320 }).addTo(layers.miss); };
+      L.marker(ll, { icon, zIndexOffset: got || lost ? 0 : wait ? 250 : 500, itemIds: list.map(x => x.it.id) }).bindPopup(`<div class="popup"><h4>${title}</h4><div class="m">${countTxt(list)}${note || ""}</div><ul>${list.map(missLi).join("")}</ul></div>`, { maxWidth: Math.min(320, map.getSize().x - 90) }).addTo(layers.miss); };
     const itemDone = it => { const man = manual.has("item:" + it.id); return { done: have.has(baseKey({ name: it.name, kind: it.kind })) || picked.has(it.id) || altId(it) && (picked.has(altId(it)) || manual.has("item:" + altId(it))) || (qAvail.get(it.id) || qAvail.get(it.name) || {}).state === "got" || man, man, gone: availOf(it).state === "gone", wait: availOf(it).state === "wait" }; };
     const dark = p => fog && !fog.seen(p.x, p.y, p.layer); // spoiler-free: no item pin at all in the undiscovered part of the map, not even for items already owned
     if (have && vis.miss && PICKUPS) {
@@ -706,7 +711,7 @@ body #legendBox .legend{grid-template-columns:1fr}
         const top = list.reduce((a, x) => RANK[x.k] > RANK[a] ? x.k : a, "done"), cls = "quest" + (top === "next" ? " todo" : top === "done" ? " qdone" : top === "fail" ? " qfail" : "");
         const icon = questId ? L.divIcon({ className: "", html: `<div class="pin qn ${cls}">${list.map(x => x.i + 1).join("·")}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] })
           : pin(cls, top === "done" ? "qdone" : top === "fail" ? "qfail" : "quest", list.length > 1 ? list.length : "");
-        L.marker(at(p), { icon, zIndexOffset: 800 + RANK[top] * 10 }).bindPopup(`<div class="popup"><h4>${wl(p.article || p.name, esc(p.name))}</h4><ul>${list.map(({ qq, st, i, k }) => `<li class="q${k}"><b>${esc(qq.npc)}</b> · ${T("paso {0}", i + 1)}: ${esc(st.t[L0])}${TAG[k] ? `<span class="tag">${TAG[k]}</span>` : ""}${st.h ? `<div class="m">${esc(st.h[L0])}</div>` : ""}${questId ? "" : `<button class="chip" data-qsel="${esc(qq.id)}" style="font-size:.68rem;padding:1px 7px;margin-top:3px">${T("Ver solo esta misión")}</button>`}</li>`).join("")}</ul></div>`, { maxWidth: 320 }).addTo(layers.quest); }
+        L.marker(at(p), { icon, zIndexOffset: 800 + RANK[top] * 10 }).bindPopup(`<div class="popup"><h4>${wl(p.article || p.name, esc(p.name))}</h4><ul>${list.map(({ qq, st, i, k }) => `<li class="q${k}"><b>${esc(qq.npc)}</b> · ${T("paso {0}", i + 1)}: ${esc(st.t[L0])}${TAG[k] ? `<span class="tag">${TAG[k]}</span>` : ""}${st.h ? `<div class="m">${esc(st.h[L0])}</div>` : ""}${questId ? "" : `<button class="chip" data-qsel="${esc(qq.id)}" style="font-size:.68rem;padding:1px 7px;margin-top:3px">${T("Ver solo esta misión")}</button>`}</li>`).join("")}</ul></div>`, { maxWidth: Math.min(320, map.getSize().x - 90) }).addTo(layers.quest); }
       const pts = seq.filter((p, i) => !i || p !== seq[i - 1]).map(at);
       if (pts.length > 1) layers.quest.addLayer(L.polyline(pts, { color: "#7fb0ff", weight: 2, opacity: .8, dashArray: "4 6", interactive: false }));
     }
@@ -931,10 +936,10 @@ body #legendBox .legend{grid-template-columns:1fr}
     const name = h.get("focus"); if (!name) return false;
     // the heading names what the link was about (boss, grace or item from &q=) and links to ITS wiki page; the place it is
     // shown at goes on the second line with its own wiki link
-    let bnote = "", p = findPlace(name), title = wl(p ? p.article || p.name : name, esc(p ? p.name : name)), kind = T("Lugar"), at0 = "";
+    let bnote = "", broute = "", p = findPlace(name), title = wl(p ? p.article || p.name : name, esc(p ? p.name : name)), kind = T("Lugar"), at0 = "";
     // a boss wins over a place or grace of the same name (Margit, the Fell Omen and Godrick the Grafted are graces too)
     { const b = F.bosses.find(x => (x.label || "").toLowerCase() === name.toLowerCase()) || F.bosses.find(x => x.name.toLowerCase() === name.toLowerCase()); if (b) { p = bossPlace(b) || p; kind = T("Jefe"); title = wl(b.name); const CK = CUR ? Marks.charKey(CUR) : null, done = CUR && CUR.progress && CUR.progress.bosses.includes(b.id) || CK && Marks.load(CK).has("boss:" + b.id);
-      bnote = ` · ${esc(b.region)}${bossHint(b)}${CUR ? " · " + (done ? T("vencido") : T("pendiente")) : ""}${b.rem ? " · " + T("remembranza") : ""}`; } }
+      bnote = ` · ${esc(b.region)}${bossHint(b)}${CUR ? " · " + (done ? T("vencido") : T("pendiente")) : ""}${b.rem ? " · " + T("remembranza") : ""}`; broute = bossRoute(b, done); } }
     // a grace (from the progress list): its own pin when it has one, else its region; the popup reads like the grace marker's
     const g = F.graces.find(x => x.name.toLowerCase() === name.toLowerCase()); let gnote = "";
     if (g && kind !== T("Jefe")) { p = p || findPlace(g.region); kind = T("Gracia"); title = wl(g.name);
@@ -948,7 +953,7 @@ body #legendBox .legend{grid-template-columns:1fr}
     if (kind !== T("Lugar") && p.name.toLowerCase() !== name.toLowerCase() && p.name.toLowerCase() !== norm(name) || kind === T("Objeto")) at0 = " · " + T("en {0}", wl(p.article || p.name, esc(p.name)));
     const lay = layerOf(p); if ($("#layerSel").value !== lay) { $("#layerSel").value = lay; setBg(lay); render(); }
     map.setView(at(p), 0, { animate: false });
-    L.popup({ offset: [0, -8] }).setLatLng(at(p)).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${kind}${at0}${gnote || bnote || " · " + esc(placeKind(p))}</div></div>`).openOn(map);
+    L.popup({ offset: [0, -8] }).setLatLng(at(p)).setContent(`<div class="popup"><h4>${title}</h4><div class="m">${kind}${at0}${gnote || bnote || " · " + esc(placeKind(p))}</div>${kind === T("Jefe") ? broute : ""}</div>`).openOn(map);
     return true;
   })() || searchFocus() || (() => { // no focus asked: say why the map is empty (a focus popup from the advisor/report wins over these notes)
     if (CUR && !CUR.progress) { L.popup().setLatLng([H / 2, W / 2]).setContent(`<div class="popup"><h4>${T("Falta el progreso")}</h4><div class="m">${T('Esta copia de la partida se guardó con una versión anterior. Vuelve a abrir tu .sl2 en la <a href="./">ficha</a> para ver gracias y jefes visitados.')}</div></div>`).openOn(map); }

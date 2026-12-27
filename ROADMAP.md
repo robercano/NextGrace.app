@@ -18,6 +18,10 @@ o escribe debajo qué falló (eso abre el arreglo).
 
 ### Prioridad alta
 
+- [ ] **La ruta en el pin del jefe** (`tl-v300`, 2026-12-27, elegido por Rob: «Pasos a la vista»). Si el jefe tiene página propia en la
+  Guía (`data/pages.json`), su pin enseña «Cómo llegar» mientras está pendiente y el enlace «Ver en la Guía»; vencido, solo el
+  enlace. Hoy: Ulcerated Tree Spirit (Mt. Gelmir) y, con «✎ Borradores», cinco más. En el móvil las fichas ya no se abren debajo de los
+  botones de zoom. **Mira**: con Arcano, el pin del Ulcerated Tree Spirit de Mt. Gelmir, en el móvil, y Margit con Borradores activado.
 - [ ] **Objetos repetidos en el mapa** (`tl-v296`, 2026-12-26). En "Me faltan", el Armorer's Cookbook [5] de Redmane Castle
   sale una sola vez (en el cadáver de la sala del atajo). Lo mismo para otros tres libros con el mismo fallo: Missionary's
   Cookbook [3] y Perfumer's Cookbook [1] y [2]. Los tesoros que salían dos veces en el mismo sitio (Leyndell y DLC) ahora salen

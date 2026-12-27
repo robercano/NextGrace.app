@@ -58,7 +58,7 @@
     "Precios y existencias: datos del juego (ShopLineupParam), versión actual.": "Prices and stock: game data (ShopLineupParam), current version.",
     "Con las campanas de otros comerciantes": "With other merchants' Bell Bearings", "Al entregarles la Campana de un comerciante o personaje (al morir o al acabar su historia), venden lo mismo que él.": "Hand them a merchant's or character's Bell Bearing (dropped when they die or their story ends) and they sell the same stock.",
     "Te da (al hablar o en su misión)": "Gives you (talking or in their quest)", "Personaje": "Character", "Ver en la guía": "See in the guide",
-    "Ver en la wiki ↗": "See on the wiki ↗", "Ver en la wiki": "See on the wiki", "Ver en el mapa": "See on the map",
+    "Ver en la wiki ↗": "See on the wiki ↗", "Ver en la wiki": "See on the wiki", "Ver en el mapa": "See on the map", "Ver en la Guía": "See in the Guide",
     // planner
     "cap {0}/{1}": "cap {0}/{1}", "base; con bonus {0}": "base; with bonus {0}", "por encima del segundo soft cap: rinde muy poco": "above the second soft cap: very little gain", "por encima del primer soft cap: rinde menos": "above the first soft cap: diminishing returns",
     "Coste en runas": "Rune cost", "Runas disponibles": "Runes available", " (incl. {0} en objetos)": " (incl. {0} in items)", "Te sobrarían": "You'd have left", "Te faltarían": "You'd be short",
