@@ -3968,17 +3968,32 @@
   "16020000": {
    "n": "Crystal Spear",
    "en": [
-    "Enter Sellia Hideaway (Caelid).",
-    "Find the illusory wall (hit it to make it vanish).",
-    "The spear is in a chest behind it."
+    "Travel to the Sellia Hideaway grace (Caelid) and go to step 3. If you don't have it yet, start from the Church of the Plague grace: go north up the hill, pass under the wooden arch and look to the northeast for a small graveyard with one sorcerer.",
+    "Hit the rock wall behind the main headstone, against the cliff: it is illusory and hides the cave. The Sellia Hideaway grace is just inside.",
+    "Go down the cave past a miner and a Golden Rune [3]. The passage looks closed: hit the wall at the end, it is illusory. After the next miner there is a second illusory wall: hit it too.",
+    "You come out into a big cave with huge purple crystals. Cross them to the right, turn right, drop onto a shorter crystal, jump to a longer one and drop into the pit. Down there is a magic barrier: that is Lusat's (Sellen's quest), you don't need it.",
+    "Turn around, cross the crystal and get past the Revenant. Head for the silver fireflies and follow the path back up, past a Somber Smithing Stone [4].",
+    "Drop from the crystal at the end (three Crystal Snails below) and go left, to two miners and some Glowstone. Cross the crystal below and take the corridor on the right: there is a Stake of Marika in it.",
+    "The corridor leads to another cave full of giant crystals. Keep to the right wall, over the rubble. On your left you pass two very large crystals; walk up the third one, which leans at a gentle angle, almost to its tip.",
+    "Jump off to the right onto a small crystal and from there to the ground, next to a body with Preserving Boluses.",
+    "Hit the bare wall to the left of the body: it is the third illusory wall inside the cave. The chest with the Crystal Spear is in the room behind it.",
+    "If you reach a room with several sorcerers and a chest with the Crystalian Ashes, you have gone too far: the spear is about 50 m north of that chest."
    ],
    "es": [
-    "Entra en Sellia Hideaway (Caelid).",
-    "Busca el muro ilusorio (golpéalo para que desaparezca).",
-    "La lanza está en un cofre detrás."
+    "Viaja a la gracia Sellia Hideaway (Caelid) y ve al paso 3. Si aún no la tienes, sal de la gracia Church of the Plague: sube la colina hacia el norte, pasa bajo el arco de madera y busca al noreste un cementerio pequeño con un hechicero.",
+    "Golpea la pared de roca que hay detrás de la lápida principal, contra el acantilado: es ilusoria y esconde la cueva. La gracia Sellia Hideaway está nada más entrar.",
+    "Baja por la cueva, pasando un minero y una Golden Rune [3]. El paso parece cerrado: golpea la pared del fondo, es ilusoria. Tras el siguiente minero hay un segundo muro ilusorio: golpéalo también.",
+    "Sales a una cueva grande con cristales morados enormes. Crúzalos hacia la derecha, gira a la derecha, déjate caer a un cristal más corto, salta a otro más largo y baja al foso. Abajo hay una barrera mágica: es la de Lusat (misión de Sellen), no te hace falta.",
+    "Date la vuelta, cruza el cristal y deja atrás al Revenant. Ve hacia las luciérnagas plateadas y sigue el camino que vuelve a subir, pasando una Somber Smithing Stone [4].",
+    "Déjate caer desde el cristal del final (abajo hay tres Crystal Snails) y ve a la izquierda, hasta dos mineros y unas Glowstone. Cruza el cristal de abajo y entra por el pasillo de la derecha: en él hay una Stake of Marika.",
+    "El pasillo da a otra cueva llena de cristales gigantes. Ve pegado a la pared derecha, por encima de los escombros. A tu izquierda pasas dos cristales enormes; sube andando por el tercero, el menos inclinado, casi hasta la punta.",
+    "Salta a la derecha a un cristal pequeño y de ahí al suelo, junto a un cadáver con Preserving Boluses.",
+    "Golpea la pared lisa a la izquierda del cadáver: es el tercer muro ilusorio dentro de la cueva. El cofre con la Crystal Spear está en la sala de detrás.",
+    "Si llegas a una sala con varios hechiceros y un cofre con las Crystalian Ashes, te has pasado: la lanza está unos 50 m al norte de ese cofre."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31",
+   "note": "Chest, bolus body and item order checked against pickups_pos.json (lots 311100xx/31110200); turns, crystals, walls and the Stake of Marika only from the Fextralife walkthrough."
   },
   "2150000": {
    "n": "Crystal Sword",
