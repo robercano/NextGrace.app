@@ -10870,17 +10870,15 @@
   "30100000": {
    "n": "Blue-White Wooden Shield",
    "en": [
-    "Academy Gate Town (Liurnia): go to the far west of the town.",
-    "Just before the bridge to the Academy's locked gate, on the left, there is a building.",
-    "The shield is behind it."
+    "Start at the South Raya Lucaria Gate grace (Liurnia) and go back over the bridge towards the town.",
+    "The shield is behind the building next to the bridge."
    ],
    "es": [
-    "Academy Gate Town (Liurnia): ve al extremo oeste del pueblo.",
-    "Justo antes del puente a la puerta cerrada de la Academia, a la izquierda, hay un edificio.",
-    "El escudo está detrás."
+    "Desde la gracia South Raya Lucaria Gate (Liurnia), vuelve por el puente hacia el pueblo.",
+    "El escudo está detrás del edificio que hay junto al puente."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "31130000": {
    "n": "Brass Shield",
