@@ -400,10 +400,22 @@
   },
   "536873112": {
    "n": "Curved Sword Talisman",
-   "en": "Stormveil Castle: chest in the room where a Banished Knight locks you in, on Gostoc's side path near the Rampart Tower grace.",
-   "es": "Stormveil Castle: cofre en la sala donde te encierra un Banished Knight, por el camino lateral de Gostoc, cerca de la gracia Rampart Tower.",
+   "en": [
+    "Stormveil Castle: start at the Stormveil Cliffside grace (the side path Gostoc recommends).",
+    "Go up the slope and the wooden steps on the right and enter the castle through the wine cellar.",
+    "Climb to the third floor of the cellar and go through the door in the east wall: it leads to a dark room, and the door locks behind you.",
+    "Kill the Banished Knight inside (a torch helps). He drops the Rusty Key, which opens the way out.",
+    "The talisman is in the chest in the left corner of that same room."
+   ],
+   "es": [
+    "Stormveil Castle: empieza en la gracia Stormveil Cliffside (el camino lateral que recomienda Gostoc).",
+    "Sube por la cuesta y los escalones de madera de la derecha y entra en el castillo por la bodega.",
+    "Sube a la tercera planta de la bodega y cruza la puerta de la pared este: da a una sala a oscuras y la puerta se cierra detrás de ti.",
+    "Mata al Banished Knight que hay dentro (una antorcha ayuda). Suelta la Rusty Key, que abre la salida.",
+    "El talismán está en el cofre de la esquina izquierda de esa misma sala."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-31"
   },
   "536876972": {
    "n": "Daedicar's Woe",
@@ -988,10 +1000,22 @@
   },
   "536872102": {
    "n": "Prince of Death's Pustule",
-   "en": "Under Stormveil Castle: corpse next to the giant root face, close to the Rampart Tower grace.",
-   "es": "Bajo Stormveil Castle: cadáver junto a la enorme cara de raíces, cerca de la gracia Rampart Tower.",
+   "en": [
+    "Stormveil Castle: travel to the Liftside Chamber grace.",
+    "Go out through the doorway toward the courtyard and turn hard right: there is a corpse by the ledge.",
+    "Drop down there, from platform to platform, until you reach the ground under the castle. There are rats, one of them giant.",
+    "Go on and drop into the pit: an Ulcerated Tree Spirit comes out. Kill it or run past it.",
+    "Go past the giant face made of roots: the talisman is on a corpse on the right."
+   ],
+   "es": [
+    "Stormveil Castle: viaja a la gracia Liftside Chamber.",
+    "Sal por la puerta que da al patio y gira del todo a la derecha: hay un cadáver junto al borde.",
+    "Déjate caer por ahí, de plataforma en plataforma, hasta el suelo de debajo del castillo. Hay ratas, una de ellas gigante.",
+    "Sigue y déjate caer al foso: sale un Ulcerated Tree Spirit. Mátalo o pasa de largo.",
+    "Pasa la cara gigante hecha de raíces: el talismán está en un cadáver a la derecha."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-31"
   },
   "536871982": {
    "n": "Prosthesis-Wearer Heirloom",
@@ -6368,15 +6392,19 @@
   "22000000": {
    "n": "Hookclaws",
    "en": [
-    "Start at the Rampart Tower grace (Stormveil Castle); Stormveil Cliffside is also close.",
-    "The claws are on a corpse nearby (exact pin on the map)."
+    "Stormveil Castle: start at the Stormveil Cliffside grace (the side path Gostoc recommends).",
+    "Go up the slope and the wooden steps on the right until you enter the castle: you come into the lowest floor of the wine cellar.",
+    "Break the barrels under the stairs. An Exile Soldier with an axe guards this floor.",
+    "The claws are on a corpse slumped against the wall, in the left corner."
    ],
    "es": [
-    "Empieza en la gracia Rampart Tower (Stormveil Castle); Stormveil Cliffside también está cerca.",
-    "Las garras están en un cadáver cerca (pin exacto en el mapa)."
+    "Stormveil Castle: empieza en la gracia Stormveil Cliffside (el camino lateral que recomienda Gostoc).",
+    "Sube por la cuesta y los escalones de madera de la derecha hasta entrar en el castillo: llegas a la planta más baja de la bodega.",
+    "Rompe los barriles que hay bajo la escalera. Un Exile Soldier con hacha vigila esta planta.",
+    "Las garras están en un cadáver apoyado en la pared, en la esquina izquierda."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "8520000": {
    "n": "Horned Warrior's Greatsword",
@@ -9655,17 +9683,21 @@
   "40500000": {
    "n": "Bone Bow",
    "en": [
-    "Belurat, Tower Settlement (Realm of Shadow): start at the Stagefront grace.",
-    "Go to the tower with the spiral staircase at the northwestern edge of the settlement.",
-    "Go down to its bottom floor: two giant Spider Scorpions guard the bow."
+    "Belurat, Tower Settlement (Realm of Shadow): travel to the Small Private Altar grace.",
+    "Go out through the door and climb the flights of stairs until you see a path on the right, next to some rubble.",
+    "Follow that path to its end, turn left and go through the door in an alcove on your right.",
+    "Climb the ladder, go through the door ahead and up the stairs. At the top, take the stairs going down on the left and then turn right.",
+    "Go straight on to the door of the tower with the broken spiral staircase: the bow is on a corpse in that room. Two giant Spider Scorpions drop in as you approach."
    ],
    "es": [
-    "Belurat, Tower Settlement (Reino de las Sombras): empieza en la gracia Stagefront.",
-    "Ve a la torre de la escalera de caracol, en el borde noroeste del asentamiento.",
-    "Baja a su planta más baja: dos escorpiones araña gigantes vigilan el arco."
+    "Belurat, Tower Settlement (Reino de las Sombras): viaja a la gracia Small Private Altar.",
+    "Sal por la puerta y sube los tramos de escalera hasta ver un camino a la derecha, junto a unos escombros.",
+    "Sigue ese camino hasta el final, gira a la izquierda y entra por la puerta de un hueco a tu derecha.",
+    "Sube la escalera de mano, cruza la puerta de enfrente y sube las escaleras. Arriba, baja por las escaleras de la izquierda y luego gira a la derecha.",
+    "Sigue recto hasta la puerta de la torre con la escalera de caracol rota: el arco está en un cadáver de esa sala. Al acercarte caen dos Spider Scorpions gigantes."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "33170000": {
    "n": "Carian Glintblade Staff",
@@ -36359,165 +36391,231 @@
   "1073955824": {
    "n": "Oracle Envoy Ashes",
    "en": [
-    "Miquella's Haligtree: travel to the Haligtree Promenade grace.",
-    "Near the start of the area, several Oracle Envoys guard the ashes."
+    "Miquella's Haligtree: travel to the Haligtree Town grace (not Haligtree Promenade, which only lights up after beating Loretta).",
+    "Climb the ladder to the east of the grace.",
+    "At the top, run up the large branch, past the scarlet rot flowers. A Giant Oracle Envoy behind you fires bubbles: keep moving.",
+    "Drop down to the left, onto a small branch with fungi, and kill the Giant Oracle Envoy that was above you.",
+    "Keep climbing the branch to the east. At its end, four Envoys guard the ashes: two small, one large and one giant."
    ],
    "es": [
-    "Miquella's Haligtree: viaja a la gracia Haligtree Promenade.",
-    "Cerca del inicio de la zona, varios Oracle Envoys guardan las cenizas."
+    "Miquella's Haligtree: viaja a la gracia Haligtree Town (no a Haligtree Promenade, que solo se enciende tras vencer a Loretta).",
+    "Sube la escalera de mano que hay al este de la gracia.",
+    "Arriba, sube corriendo por la rama gruesa, junto a las flores de putrefacción roja. Un Giant Oracle Envoy te dispara burbujas por la espalda: no te pares.",
+    "Déjate caer a la izquierda, a una rama pequeña con hongos, y mata al Giant Oracle Envoy que quedaba por encima de ti.",
+    "Sigue subiendo por la rama hacia el este. Al final, cuatro Envoys guardan las cenizas: dos pequeños, uno grande y uno gigante."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073955825": {
    "n": "Oracle Envoy Ashes +1",
    "en": [
     "These are the Oracle Envoy Ashes ashes upgraded: get Oracle Envoy Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Miquella's Haligtree: travel to the Haligtree Promenade grace.",
-    "Near the start of the area, several Oracle Envoys guard the ashes."
+    "Miquella's Haligtree: travel to the Haligtree Town grace (not Haligtree Promenade, which only lights up after beating Loretta).",
+    "Climb the ladder to the east of the grace.",
+    "At the top, run up the large branch, past the scarlet rot flowers. A Giant Oracle Envoy behind you fires bubbles: keep moving.",
+    "Drop down to the left, onto a small branch with fungi, and kill the Giant Oracle Envoy that was above you.",
+    "Keep climbing the branch to the east. At its end, four Envoys guard the ashes: two small, one large and one giant."
    ],
    "es": [
     "Son las cenizas Oracle Envoy Ashes mejoradas: consigue Oracle Envoy Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Miquella's Haligtree: viaja a la gracia Haligtree Promenade.",
-    "Cerca del inicio de la zona, varios Oracle Envoys guardan las cenizas."
+    "Miquella's Haligtree: viaja a la gracia Haligtree Town (no a Haligtree Promenade, que solo se enciende tras vencer a Loretta).",
+    "Sube la escalera de mano que hay al este de la gracia.",
+    "Arriba, sube corriendo por la rama gruesa, junto a las flores de putrefacción roja. Un Giant Oracle Envoy te dispara burbujas por la espalda: no te pares.",
+    "Déjate caer a la izquierda, a una rama pequeña con hongos, y mata al Giant Oracle Envoy que quedaba por encima de ti.",
+    "Sigue subiendo por la rama hacia el este. Al final, cuatro Envoys guardan las cenizas: dos pequeños, uno grande y uno gigante."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073955826": {
    "n": "Oracle Envoy Ashes +2",
    "en": [
     "These are the Oracle Envoy Ashes ashes upgraded: get Oracle Envoy Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Miquella's Haligtree: travel to the Haligtree Promenade grace.",
-    "Near the start of the area, several Oracle Envoys guard the ashes."
+    "Miquella's Haligtree: travel to the Haligtree Town grace (not Haligtree Promenade, which only lights up after beating Loretta).",
+    "Climb the ladder to the east of the grace.",
+    "At the top, run up the large branch, past the scarlet rot flowers. A Giant Oracle Envoy behind you fires bubbles: keep moving.",
+    "Drop down to the left, onto a small branch with fungi, and kill the Giant Oracle Envoy that was above you.",
+    "Keep climbing the branch to the east. At its end, four Envoys guard the ashes: two small, one large and one giant."
    ],
    "es": [
     "Son las cenizas Oracle Envoy Ashes mejoradas: consigue Oracle Envoy Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Miquella's Haligtree: viaja a la gracia Haligtree Promenade.",
-    "Cerca del inicio de la zona, varios Oracle Envoys guardan las cenizas."
+    "Miquella's Haligtree: viaja a la gracia Haligtree Town (no a Haligtree Promenade, que solo se enciende tras vencer a Loretta).",
+    "Sube la escalera de mano que hay al este de la gracia.",
+    "Arriba, sube corriendo por la rama gruesa, junto a las flores de putrefacción roja. Un Giant Oracle Envoy te dispara burbujas por la espalda: no te pares.",
+    "Déjate caer a la izquierda, a una rama pequeña con hongos, y mata al Giant Oracle Envoy que quedaba por encima de ti.",
+    "Sigue subiendo por la rama hacia el este. Al final, cuatro Envoys guardan las cenizas: dos pequeños, uno grande y uno gigante."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073955827": {
    "n": "Oracle Envoy Ashes +3",
    "en": [
     "These are the Oracle Envoy Ashes ashes upgraded: get Oracle Envoy Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Miquella's Haligtree: travel to the Haligtree Promenade grace.",
-    "Near the start of the area, several Oracle Envoys guard the ashes."
+    "Miquella's Haligtree: travel to the Haligtree Town grace (not Haligtree Promenade, which only lights up after beating Loretta).",
+    "Climb the ladder to the east of the grace.",
+    "At the top, run up the large branch, past the scarlet rot flowers. A Giant Oracle Envoy behind you fires bubbles: keep moving.",
+    "Drop down to the left, onto a small branch with fungi, and kill the Giant Oracle Envoy that was above you.",
+    "Keep climbing the branch to the east. At its end, four Envoys guard the ashes: two small, one large and one giant."
    ],
    "es": [
     "Son las cenizas Oracle Envoy Ashes mejoradas: consigue Oracle Envoy Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Miquella's Haligtree: viaja a la gracia Haligtree Promenade.",
-    "Cerca del inicio de la zona, varios Oracle Envoys guardan las cenizas."
+    "Miquella's Haligtree: viaja a la gracia Haligtree Town (no a Haligtree Promenade, que solo se enciende tras vencer a Loretta).",
+    "Sube la escalera de mano que hay al este de la gracia.",
+    "Arriba, sube corriendo por la rama gruesa, junto a las flores de putrefacción roja. Un Giant Oracle Envoy te dispara burbujas por la espalda: no te pares.",
+    "Déjate caer a la izquierda, a una rama pequeña con hongos, y mata al Giant Oracle Envoy que quedaba por encima de ti.",
+    "Sigue subiendo por la rama hacia el este. Al final, cuatro Envoys guardan las cenizas: dos pequeños, uno grande y uno gigante."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073955828": {
    "n": "Oracle Envoy Ashes +4",
    "en": [
     "These are the Oracle Envoy Ashes ashes upgraded: get Oracle Envoy Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Miquella's Haligtree: travel to the Haligtree Promenade grace.",
-    "Near the start of the area, several Oracle Envoys guard the ashes."
+    "Miquella's Haligtree: travel to the Haligtree Town grace (not Haligtree Promenade, which only lights up after beating Loretta).",
+    "Climb the ladder to the east of the grace.",
+    "At the top, run up the large branch, past the scarlet rot flowers. A Giant Oracle Envoy behind you fires bubbles: keep moving.",
+    "Drop down to the left, onto a small branch with fungi, and kill the Giant Oracle Envoy that was above you.",
+    "Keep climbing the branch to the east. At its end, four Envoys guard the ashes: two small, one large and one giant."
    ],
    "es": [
     "Son las cenizas Oracle Envoy Ashes mejoradas: consigue Oracle Envoy Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Miquella's Haligtree: viaja a la gracia Haligtree Promenade.",
-    "Cerca del inicio de la zona, varios Oracle Envoys guardan las cenizas."
+    "Miquella's Haligtree: viaja a la gracia Haligtree Town (no a Haligtree Promenade, que solo se enciende tras vencer a Loretta).",
+    "Sube la escalera de mano que hay al este de la gracia.",
+    "Arriba, sube corriendo por la rama gruesa, junto a las flores de putrefacción roja. Un Giant Oracle Envoy te dispara burbujas por la espalda: no te pares.",
+    "Déjate caer a la izquierda, a una rama pequeña con hongos, y mata al Giant Oracle Envoy que quedaba por encima de ti.",
+    "Sigue subiendo por la rama hacia el este. Al final, cuatro Envoys guardan las cenizas: dos pequeños, uno grande y uno gigante."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073955829": {
    "n": "Oracle Envoy Ashes +5",
    "en": [
     "These are the Oracle Envoy Ashes ashes upgraded: get Oracle Envoy Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Miquella's Haligtree: travel to the Haligtree Promenade grace.",
-    "Near the start of the area, several Oracle Envoys guard the ashes."
+    "Miquella's Haligtree: travel to the Haligtree Town grace (not Haligtree Promenade, which only lights up after beating Loretta).",
+    "Climb the ladder to the east of the grace.",
+    "At the top, run up the large branch, past the scarlet rot flowers. A Giant Oracle Envoy behind you fires bubbles: keep moving.",
+    "Drop down to the left, onto a small branch with fungi, and kill the Giant Oracle Envoy that was above you.",
+    "Keep climbing the branch to the east. At its end, four Envoys guard the ashes: two small, one large and one giant."
    ],
    "es": [
     "Son las cenizas Oracle Envoy Ashes mejoradas: consigue Oracle Envoy Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Miquella's Haligtree: viaja a la gracia Haligtree Promenade.",
-    "Cerca del inicio de la zona, varios Oracle Envoys guardan las cenizas."
+    "Miquella's Haligtree: viaja a la gracia Haligtree Town (no a Haligtree Promenade, que solo se enciende tras vencer a Loretta).",
+    "Sube la escalera de mano que hay al este de la gracia.",
+    "Arriba, sube corriendo por la rama gruesa, junto a las flores de putrefacción roja. Un Giant Oracle Envoy te dispara burbujas por la espalda: no te pares.",
+    "Déjate caer a la izquierda, a una rama pequeña con hongos, y mata al Giant Oracle Envoy que quedaba por encima de ti.",
+    "Sigue subiendo por la rama hacia el este. Al final, cuatro Envoys guardan las cenizas: dos pequeños, uno grande y uno gigante."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073955830": {
    "n": "Oracle Envoy Ashes +6",
    "en": [
     "These are the Oracle Envoy Ashes ashes upgraded: get Oracle Envoy Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Miquella's Haligtree: travel to the Haligtree Promenade grace.",
-    "Near the start of the area, several Oracle Envoys guard the ashes."
+    "Miquella's Haligtree: travel to the Haligtree Town grace (not Haligtree Promenade, which only lights up after beating Loretta).",
+    "Climb the ladder to the east of the grace.",
+    "At the top, run up the large branch, past the scarlet rot flowers. A Giant Oracle Envoy behind you fires bubbles: keep moving.",
+    "Drop down to the left, onto a small branch with fungi, and kill the Giant Oracle Envoy that was above you.",
+    "Keep climbing the branch to the east. At its end, four Envoys guard the ashes: two small, one large and one giant."
    ],
    "es": [
     "Son las cenizas Oracle Envoy Ashes mejoradas: consigue Oracle Envoy Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Miquella's Haligtree: viaja a la gracia Haligtree Promenade.",
-    "Cerca del inicio de la zona, varios Oracle Envoys guardan las cenizas."
+    "Miquella's Haligtree: viaja a la gracia Haligtree Town (no a Haligtree Promenade, que solo se enciende tras vencer a Loretta).",
+    "Sube la escalera de mano que hay al este de la gracia.",
+    "Arriba, sube corriendo por la rama gruesa, junto a las flores de putrefacción roja. Un Giant Oracle Envoy te dispara burbujas por la espalda: no te pares.",
+    "Déjate caer a la izquierda, a una rama pequeña con hongos, y mata al Giant Oracle Envoy que quedaba por encima de ti.",
+    "Sigue subiendo por la rama hacia el este. Al final, cuatro Envoys guardan las cenizas: dos pequeños, uno grande y uno gigante."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073955831": {
    "n": "Oracle Envoy Ashes +7",
    "en": [
     "These are the Oracle Envoy Ashes ashes upgraded: get Oracle Envoy Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Miquella's Haligtree: travel to the Haligtree Promenade grace.",
-    "Near the start of the area, several Oracle Envoys guard the ashes."
+    "Miquella's Haligtree: travel to the Haligtree Town grace (not Haligtree Promenade, which only lights up after beating Loretta).",
+    "Climb the ladder to the east of the grace.",
+    "At the top, run up the large branch, past the scarlet rot flowers. A Giant Oracle Envoy behind you fires bubbles: keep moving.",
+    "Drop down to the left, onto a small branch with fungi, and kill the Giant Oracle Envoy that was above you.",
+    "Keep climbing the branch to the east. At its end, four Envoys guard the ashes: two small, one large and one giant."
    ],
    "es": [
     "Son las cenizas Oracle Envoy Ashes mejoradas: consigue Oracle Envoy Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Miquella's Haligtree: viaja a la gracia Haligtree Promenade.",
-    "Cerca del inicio de la zona, varios Oracle Envoys guardan las cenizas."
+    "Miquella's Haligtree: viaja a la gracia Haligtree Town (no a Haligtree Promenade, que solo se enciende tras vencer a Loretta).",
+    "Sube la escalera de mano que hay al este de la gracia.",
+    "Arriba, sube corriendo por la rama gruesa, junto a las flores de putrefacción roja. Un Giant Oracle Envoy te dispara burbujas por la espalda: no te pares.",
+    "Déjate caer a la izquierda, a una rama pequeña con hongos, y mata al Giant Oracle Envoy que quedaba por encima de ti.",
+    "Sigue subiendo por la rama hacia el este. Al final, cuatro Envoys guardan las cenizas: dos pequeños, uno grande y uno gigante."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073955832": {
    "n": "Oracle Envoy Ashes +8",
    "en": [
     "These are the Oracle Envoy Ashes ashes upgraded: get Oracle Envoy Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Miquella's Haligtree: travel to the Haligtree Promenade grace.",
-    "Near the start of the area, several Oracle Envoys guard the ashes."
+    "Miquella's Haligtree: travel to the Haligtree Town grace (not Haligtree Promenade, which only lights up after beating Loretta).",
+    "Climb the ladder to the east of the grace.",
+    "At the top, run up the large branch, past the scarlet rot flowers. A Giant Oracle Envoy behind you fires bubbles: keep moving.",
+    "Drop down to the left, onto a small branch with fungi, and kill the Giant Oracle Envoy that was above you.",
+    "Keep climbing the branch to the east. At its end, four Envoys guard the ashes: two small, one large and one giant."
    ],
    "es": [
     "Son las cenizas Oracle Envoy Ashes mejoradas: consigue Oracle Envoy Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Miquella's Haligtree: viaja a la gracia Haligtree Promenade.",
-    "Cerca del inicio de la zona, varios Oracle Envoys guardan las cenizas."
+    "Miquella's Haligtree: viaja a la gracia Haligtree Town (no a Haligtree Promenade, que solo se enciende tras vencer a Loretta).",
+    "Sube la escalera de mano que hay al este de la gracia.",
+    "Arriba, sube corriendo por la rama gruesa, junto a las flores de putrefacción roja. Un Giant Oracle Envoy te dispara burbujas por la espalda: no te pares.",
+    "Déjate caer a la izquierda, a una rama pequeña con hongos, y mata al Giant Oracle Envoy que quedaba por encima de ti.",
+    "Sigue subiendo por la rama hacia el este. Al final, cuatro Envoys guardan las cenizas: dos pequeños, uno grande y uno gigante."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073955833": {
    "n": "Oracle Envoy Ashes +9",
    "en": [
     "These are the Oracle Envoy Ashes ashes upgraded: get Oracle Envoy Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Miquella's Haligtree: travel to the Haligtree Promenade grace.",
-    "Near the start of the area, several Oracle Envoys guard the ashes."
+    "Miquella's Haligtree: travel to the Haligtree Town grace (not Haligtree Promenade, which only lights up after beating Loretta).",
+    "Climb the ladder to the east of the grace.",
+    "At the top, run up the large branch, past the scarlet rot flowers. A Giant Oracle Envoy behind you fires bubbles: keep moving.",
+    "Drop down to the left, onto a small branch with fungi, and kill the Giant Oracle Envoy that was above you.",
+    "Keep climbing the branch to the east. At its end, four Envoys guard the ashes: two small, one large and one giant."
    ],
    "es": [
     "Son las cenizas Oracle Envoy Ashes mejoradas: consigue Oracle Envoy Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Miquella's Haligtree: viaja a la gracia Haligtree Promenade.",
-    "Cerca del inicio de la zona, varios Oracle Envoys guardan las cenizas."
+    "Miquella's Haligtree: viaja a la gracia Haligtree Town (no a Haligtree Promenade, que solo se enciende tras vencer a Loretta).",
+    "Sube la escalera de mano que hay al este de la gracia.",
+    "Arriba, sube corriendo por la rama gruesa, junto a las flores de putrefacción roja. Un Giant Oracle Envoy te dispara burbujas por la espalda: no te pares.",
+    "Déjate caer a la izquierda, a una rama pequeña con hongos, y mata al Giant Oracle Envoy que quedaba por encima de ti.",
+    "Sigue subiendo por la rama hacia el este. Al final, cuatro Envoys guardan las cenizas: dos pequeños, uno grande y uno gigante."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073955834": {
    "n": "Oracle Envoy Ashes +10",
    "en": [
     "These are the Oracle Envoy Ashes ashes upgraded: get Oracle Envoy Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Miquella's Haligtree: travel to the Haligtree Promenade grace.",
-    "Near the start of the area, several Oracle Envoys guard the ashes."
+    "Miquella's Haligtree: travel to the Haligtree Town grace (not Haligtree Promenade, which only lights up after beating Loretta).",
+    "Climb the ladder to the east of the grace.",
+    "At the top, run up the large branch, past the scarlet rot flowers. A Giant Oracle Envoy behind you fires bubbles: keep moving.",
+    "Drop down to the left, onto a small branch with fungi, and kill the Giant Oracle Envoy that was above you.",
+    "Keep climbing the branch to the east. At its end, four Envoys guard the ashes: two small, one large and one giant."
    ],
    "es": [
     "Son las cenizas Oracle Envoy Ashes mejoradas: consigue Oracle Envoy Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Miquella's Haligtree: viaja a la gracia Haligtree Promenade.",
-    "Cerca del inicio de la zona, varios Oracle Envoys guardan las cenizas."
+    "Miquella's Haligtree: viaja a la gracia Haligtree Town (no a Haligtree Promenade, que solo se enciende tras vencer a Loretta).",
+    "Sube la escalera de mano que hay al este de la gracia.",
+    "Arriba, sube corriendo por la rama gruesa, junto a las flores de putrefacción roja. Un Giant Oracle Envoy te dispara burbujas por la espalda: no te pares.",
+    "Déjate caer a la izquierda, a una rama pequeña con hongos, y mata al Giant Oracle Envoy que quedaba por encima de ti.",
+    "Sigue subiendo por la rama hacia el este. Al final, cuatro Envoys guardan las cenizas: dos pequeños, uno grande y uno gigante."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073956824": {
    "n": "Putrid Corpse Ashes",

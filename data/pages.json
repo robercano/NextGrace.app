@@ -1017,29 +1017,35 @@
   },
   "9109": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Nokstella, Eternal City.",
-     "Dragonkin Soldier of Nokstella está cerca, hacia el oeste de la gracia."
+     "Viaja a la gracia Ainsel River Downstream.",
+     "Déjate caer al río y síguelo corriente abajo hasta la cueva del oeste.",
+     "Cruza la cueva, llena de Giant Ants.",
+     "Ve al norte hasta la puerta del jefe. Cae del techo al entrar."
     ],
     "en": [
-     "Travel to the Nokstella, Eternal City grace.",
-     "Dragonkin Soldier of Nokstella is close by, to the west of the grace."
+     "Travel to the Ainsel River Downstream grace.",
+     "Drop off the ledge into the river and follow it downstream to the cave to the west.",
+     "Cross the cave, full of Giant Ants.",
+     "Go north to the boss's door. It drops from the ceiling as you enter."
     ]
    }
   },
   "9110": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
      "Viaja a la gracia Aqueduct-Facing Cliffs.",
-     "Valiant Gargoyles está cerca, hacia el norte de la gracia."
+     "Ve al este por el túnel y la cresta, déjate caer a un contrafuerte y sigue hasta una plataforma más baja.",
+     "Sube dos tramos de escaleras hacia el noreste, entra por la primera puerta a la derecha y sigue al norte por el pasillo inundado.",
+     "Pasado un balcón, sube las escaleras del noroeste: la sala grande con una cascada es la arena, y la primera Gargoyle salta desde arriba."
     ],
     "en": [
      "Travel to the Aqueduct-Facing Cliffs grace.",
-     "Valiant Gargoyles is close by, to the north of the grace."
+     "Go east through the tunnel and along the ridge, drop onto a buttress and go on to a lower platform.",
+     "Head northeast up two staircases, take the first door on the right and go north along the flooded passage.",
+     "Past a balcony, climb the stairs to the northwest: the large room with a waterfall is the arena, and the first Gargoyle jumps down."
     ]
    },
    "tips": {
@@ -1053,15 +1059,18 @@
   },
   "9119": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
      "Viaja a la gracia Haligtree Town.",
-     "Loretta, Knight of the Haligtree está cerca, hacia el noreste de la gracia."
+     "Ve al sureste hasta el ascensor y baja al segundo nivel inferior.",
+     "Cruza el puente de madera, rodea la glorieta y cruza el puente del noreste.",
+     "Loretta está tras el gran portón que hay justo después de ese puente."
     ],
     "en": [
      "Travel to the Haligtree Town grace.",
-     "Loretta, Knight of the Haligtree is close by, to the northeast of the grace."
+     "Go southeast to the lift and ride it down to the second lower level.",
+     "Cross the wooden bridge, go around the gazebo and cross the bridge to the northeast.",
+     "Loretta is through the large gateway just past that bridge."
     ]
    },
    "tips": {
@@ -1075,15 +1084,16 @@
   },
   "9121": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Subterranean Inquisition Chamber.",
-     "Godskin Noble está cerca, hacia el suroeste de la gracia."
+     "Viaja a la gracia Prison Town Church (Volcano Manor).",
+     "Si el puente levadizo ya está bajado, crúzalo y sube el último tramo de escaleras: el Godskin Noble está en la iglesia de arriba.",
+     "Si sigue subido, empieza en la gracia Guest Hall: ve al este cruzando la lava y sube por los tejados hasta una plataforma de piedra con un ascensor de jaula. Súbelo, sube las escaleras y acciona el interruptor que baja el puente."
     ],
     "en": [
-     "Travel to the Subterranean Inquisition Chamber grace.",
-     "Godskin Noble is close by, to the southwest of the grace."
+     "Travel to the Prison Town Church grace (Volcano Manor).",
+     "If the drawbridge is already down, cross it and climb the last set of stairs: the Godskin Noble is in the church at the top.",
+     "If it is still up, start at the Guest Hall grace: go east across the lava and up over the rooftops to a stone platform with a cage lift. Ride it up, climb the stairs and flip the switch that lowers the drawbridge."
     ]
    },
    "tips": {
@@ -1097,15 +1107,14 @@
   },
   "9125": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia East Capital Rampart.",
-     "Mohg, the Omen está cerca, hacia el este de la gracia."
+     "Viaja a la gracia Forsaken Depths, en los Subterranean Shunning-Grounds (las alcantarillas de Leyndell).",
+     "Baja las escaleras desde la gracia hasta la Cathedral of the Forsaken: Mohg está ahí mismo."
     ],
     "en": [
-     "Travel to the East Capital Rampart grace.",
-     "Mohg, the Omen is close by, to the east of the grace."
+     "Travel to the Forsaken Depths grace, in the Subterranean Shunning-Grounds (the sewers under Leyndell).",
+     "Go down the stairs from the grace into the Cathedral of the Forsaken: Mohg is right there."
     ]
    }
   },
@@ -1139,15 +1148,16 @@
   },
   "9129": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Seethewater River.",
-     "Abductor Virgins está cerca, hacia el noroeste de la gracia."
+     "Viaja a la gracia Subterranean Inquisition Chamber (Volcano Manor).",
+     "Salta de pilar en pilar hacia el sur, entra en la cueva y déjate caer por el suelo del final.",
+     "Sigue al sur hasta la puerta del jefe."
     ],
     "en": [
-     "Travel to the Seethewater River grace.",
-     "Abductor Virgins is close by, to the northwest of the grace."
+     "Travel to the Subterranean Inquisition Chamber grace (Volcano Manor).",
+     "Jump along the pillars to the south, enter the cave and drop through the floor at its end.",
+     "Keep going south to the boss's door."
     ]
    },
    "tips": {
@@ -1177,51 +1187,48 @@
   },
   "9132": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Dynasty Mausoleum Midpoint.",
-     "Ancestor Spirit está algo lejos, hacia el suroeste de la gracia."
+     "Viaja a la gracia Siofra River Bank.",
+     "Enciende los ocho obeliscos repartidos por Siofra River: el primero está junto a esta gracia, y hay otros cerca de Worshippers' Woods y a ambos lados del camino a Below the Well.",
+     "Sube las escaleras al templo de Hallowhorn Grounds, al este de la gracia: con los ocho encendidos, el cadáver de ciervo del fondo brilla.",
+     "Tócalo: te lleva a la arena del jefe."
     ],
     "en": [
-     "Travel to the Dynasty Mausoleum Midpoint grace.",
-     "Ancestor Spirit is a fair way off, to the southwest of the grace."
+     "Travel to the Siofra River Bank grace.",
+     "Light the eight obelisks spread around Siofra River: the first is right by this grace, and there are others near Worshippers' Woods and on both sides of the path to Below the Well.",
+     "Go up the stairs to the Hallowhorn Grounds temple, east of the grace: with all eight lit, the deer carcass at the back glows.",
+     "Touch it: it takes you to the boss's arena."
     ]
    }
   },
   "9133": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Aqueduct-Facing Cliffs.",
-     "Regal Ancestor Spirit está cerca, hacia el norte de la gracia."
+     "Viaja a la gracia Ancestral Woods.",
+     "Enciende los seis obeliscos repartidos por la zona: uno está al borde del precipicio, junto al puente roto, y otro junto al camino de ladrillo, justo al este de la gracia.",
+     "Ve al templo de Hallowhorn Grounds, al noreste de la gracia: con los seis encendidos, el cadáver de ciervo del fondo brilla.",
+     "Tócalo: te lleva a la arena del jefe."
     ],
     "en": [
-     "Travel to the Aqueduct-Facing Cliffs grace.",
-     "Regal Ancestor Spirit is close by, to the north of the grace."
-    ]
-   },
-   "tips": {
-    "es": [
-     "Tras vencerlo se enciende la gracia Great Waterfall Basin."
-    ],
-    "en": [
-     "After the fight the Great Waterfall Basin grace lights up."
+     "Travel to the Ancestral Woods grace.",
+     "Light the six obelisks spread around the area: one is by the cliff's edge, next to the broken bridge, and another beside the brick road, due east of the grace.",
+     "Go to the Hallowhorn Grounds temple, northeast of the grace: with all six lit, the deer carcass at the back glows.",
+     "Touch it: it takes you to the boss's arena."
     ]
    }
   },
   "9134": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Siofra River Bank.",
-     "Mimic Tear está cerca, hacia el suroeste de la gracia."
+     "Viaja a la gracia Nokron, Eternal City.",
+     "La Mimic Tear está al este, tras la niebla dorada de un templo en ruinas. No ataca hasta que llegas al centro, donde te copia."
     ],
     "en": [
-     "Travel to the Siofra River Bank grace.",
-     "Mimic Tear is close by, to the southwest of the grace."
+     "Travel to the Nokron, Eternal City grace.",
+     "The Mimic Tear is to the east, behind the golden fog of a ruined temple. It does not attack until you walk to the middle, where it copies you."
     ]
    },
    "tips": {
@@ -1513,14 +1520,13 @@
   },
   "9210": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Si aún no conoces la entrada: viaja a la gracia East Capital Rampart; Auriza Hero's Grave queda cerca, hacia el noreste.",
+     "Si aún no conoces la entrada: viaja a la gracia Hermit Merchant's Shack (Capital Outskirts) y toma el camino del sureste, por debajo del puente de la capital. Auriza Hero's Grave está al pie del acantilado.",
      "Recorre Auriza Hero's Grave hasta el final: allí espera Crucible Knight & Crucible Knight Ordovis."
     ],
     "en": [
-     "If you don't know the entrance yet: travel to the East Capital Rampart grace; Auriza Hero's Grave lies close by to the northeast.",
+     "If you don't know the entrance yet: travel to the Hermit Merchant's Shack grace (Capital Outskirts) and take the path southeast, under the capital's bridge. Auriza Hero's Grave is at the foot of the cliff.",
      "Go through Auriza Hero's Grave to the end: Crucible Knight & Crucible Knight Ordovis waits there."
     ]
    }
@@ -1681,14 +1687,15 @@
   },
   "9222": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Si aún no conoces la entrada: viaja a la gracia Avenue Balcony; Leyndell Catacombs queda a pocos pasos, hacia el sureste. Dentro está la gracia Leyndell Catacombs.",
+     "Si aún no conoces la entrada: viaja a la gracia Underground Roadside, en las alcantarillas de Leyndell. Ve al sureste hasta la zona grande con tuberías y baja por ellas hasta el fondo.",
+     "Ve al sur, más allá del Giant Crayfish: a Leyndell Catacombs se entra por una grieta de la pared. Dentro está la gracia Leyndell Catacombs.",
      "Recorre Leyndell Catacombs hasta el final: allí espera Esgar, Priest of Blood."
     ],
     "en": [
-     "If you don't know the entrance yet: travel to the Avenue Balcony grace; Leyndell Catacombs lies a few steps away to the southeast. The Leyndell Catacombs grace is inside.",
+     "If you don't know the entrance yet: travel to the Underground Roadside grace, in the sewers under Leyndell. Head southeast to the large area with pipes and drop down the pipes to the very bottom.",
+     "Go south past the Giant Crayfish: the entrance to Leyndell Catacombs is through a crack in the wall. The Leyndell Catacombs grace is inside.",
      "Go through Leyndell Catacombs to the end: Esgar, Priest of Blood waits there."
     ]
    }
@@ -1807,14 +1814,13 @@
   },
   "9239": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Si aún no conoces la entrada: viaja a la gracia Audience Pathway; Seethewater Cave queda cerca, hacia el este. Dentro está la gracia Seethewater Cave.",
+     "Si aún no conoces la entrada: viaja a la gracia Seethewater River y sigue el barranco hacia el norte. Una estatua de diablillo sella Seethewater Cave: necesitas 2 Stonesword Keys. Dentro está la gracia Seethewater Cave.",
      "Recorre Seethewater Cave hasta el final: allí espera Kindred of Rot Duo."
     ],
     "en": [
-     "If you don't know the entrance yet: travel to the Audience Pathway grace; Seethewater Cave lies close by to the east. The Seethewater Cave grace is inside.",
+     "If you don't know the entrance yet: travel to the Seethewater River grace and follow the ravine north. Seethewater Cave is sealed by an imp statue: you need 2 Stonesword Keys. The Seethewater Cave grace is inside.",
      "Go through Seethewater Cave to the end: Kindred of Rot Duo waits there."
     ]
    }
@@ -2084,15 +2090,14 @@
   },
   "9148": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Fissure Cross.",
-     "Putrescent Knight está cerca, hacia el noreste de la gracia."
+     "Viaja a la gracia Fissure Depths (Stone Coffin Fissure).",
+     "Salta por el precipicio que hay delante de la gracia: caes en la arena del jefe."
     ],
     "en": [
-     "Travel to the Fissure Cross grace.",
-     "Putrescent Knight is close by, to the northeast of the grace."
+     "Travel to the Fissure Depths grace (Stone Coffin Fissure).",
+     "Jump off the cliff in front of the grace: you land in the boss's arena."
     ]
    },
    "tips": {
@@ -2150,15 +2155,16 @@
   },
   "9161": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Woodland Trail.",
-     "Jori, Elder Inquisitor está algo lejos, hacia el norte de la gracia."
+     "Entra en Darklight Catacombs, en Scadu Altus. Dentro hay una gracia.",
+     "Entra en los túneles oscuros y toma la primera a la derecha, escaleras abajo. Acciona las palancas para iluminar las zonas y sigue bajando por ascensores y escaleras.",
+     "Abajo del todo, Jori está tras el arco y la niebla."
     ],
     "en": [
-     "Travel to the Woodland Trail grace.",
-     "Jori, Elder Inquisitor is a fair way off, to the north of the grace."
+     "Go into the Darklight Catacombs, in Scadu Altus. There is a grace inside.",
+     "Go into the dark tunnels and take the first right, down the stairs. Pull the levers to light up the areas and keep going down by the lifts, ladders and stairs.",
+     "At the bottom, Jori is through the archway and the fog."
     ]
    },
    "tips": {
@@ -2236,15 +2242,14 @@
   },
   "9275": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Belurat, Tower Settlement.",
-     "Demi-Human Swordmaster Onze está cerca, hacia el sureste de la gracia."
+     "Si aún no conoces la entrada: viaja a la gracia Greatbridge, North y ve al oeste, más allá del Ghostflame Dragon y del lago, hasta unas jaulas de prisión destrozadas. Al final está la entrada a Belurat Gaol.",
+     "Baja por Belurat Gaol hasta la niebla dorada del fondo: allí espera Demi-Human Swordmaster Onze."
     ],
     "en": [
-     "Travel to the Belurat, Tower Settlement grace.",
-     "Demi-Human Swordmaster Onze is close by, to the southeast of the grace."
+     "If you don't know the entrance yet: travel to the Greatbridge, North grace and head west, past the Ghostflame Dragon and the lake, to some destroyed prison cages. The entrance to Belurat Gaol is at the end.",
+     "Go down through Belurat Gaol to the golden fog at the bottom: Demi-Human Swordmaster Onze waits there."
     ]
    }
   },
@@ -2292,15 +2297,16 @@
   },
   "9281": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Midra's Library.",
-     "Ancient Dragon-Man está algo lejos, hacia el noroeste de la gracia."
+     "Viaja a la gracia Dragon's Pit.",
+     "Sigue el camino hasta una sala grande con velas y un foso profundo en el centro.",
+     "Baja con cuidado y déjate caer al foso: la niebla del jefe está en el fondo."
     ],
     "en": [
-     "Travel to the Midra's Library grace.",
-     "Ancient Dragon-Man is a fair way off, to the northwest of the grace."
+     "Travel to the Dragon's Pit grace.",
+     "Follow the path to a large candle-lit room with a deep pit in the middle.",
+     "Go down carefully and drop into the pit: the boss's fog is at the bottom."
     ]
    }
   },
@@ -2868,15 +2874,14 @@
   },
   "1037530800": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Subterranean Inquisition Chamber.",
-     "Demi-Human Queen Maggie está cerca, hacia el sureste de la gracia."
+     "Viaja a la gracia Craftsman's Shack (Mt. Gelmir).",
+     "Ve al noreste, más allá de Hermit Village: Demi-Human Queen Maggie está al otro lado."
     ],
     "en": [
-     "Travel to the Subterranean Inquisition Chamber grace.",
-     "Demi-Human Queen Maggie is close by, to the southeast of the grace."
+     "Travel to the Craftsman's Shack grace (Mt. Gelmir).",
+     "Head northeast, past Hermit Village: Demi-Human Queen Maggie is on the far side."
     ]
    },
    "tips": {
@@ -2970,15 +2975,16 @@
   },
   "12020830": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Aqueduct-Facing Cliffs.",
-     "Dragonkin Soldier está cerca, hacia el este de la gracia."
+     "Viaja a la gracia Worshippers' Woods (Siofra River).",
+     "Ve al sur hasta un pilar derrumbado con un arquero Ancestral Follower encima. Sube a su base: allí hay un portal.",
+     "Cruza el portal a la meseta central y ve al noroeste, a la llanura de agua poco profunda: allí está tumbado el Dragonkin Soldier."
     ],
     "en": [
-     "Travel to the Aqueduct-Facing Cliffs grace.",
-     "Dragonkin Soldier is close by, to the east of the grace."
+     "Travel to the Worshippers' Woods grace (Siofra River).",
+     "Go south to a collapsed pillar with an Ancestral Follower archer on top. Climb to its base: there is a waygate there.",
+     "Take the waygate to the central plateau and go northwest, to the plain of shallow water: the Dragonkin Soldier lies there."
     ]
    }
   },
@@ -3346,15 +3352,14 @@
   },
   "1035530800": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Guest Hall.",
-     "Magma Wyrm está cerca, hacia el oeste de la gracia."
+     "Viaja a la gracia Seethewater Terminus (Mt. Gelmir).",
+     "Ve al suroeste cruzando el campamento de soldados y una arboleda quemada: el Magma Wyrm está en el lago de lava."
     ],
     "en": [
-     "Travel to the Guest Hall grace.",
-     "Magma Wyrm is close by, to the west of the grace."
+     "Travel to the Seethewater Terminus grace (Mt. Gelmir).",
+     "Head southwest through the army camp and past a grove of burnt trees: the Magma Wyrm is in the lava lake."
     ]
    }
   },
@@ -3790,15 +3795,14 @@
   },
   "2049410800": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Manse Hall.",
-     "Jagged Peak Drake está cerca, hacia el este de la gracia."
+     "Viaja a la gracia Dragon's Pit Terminus.",
+     "Sal del túnel, sigue el camino hacia arriba y baja con cuidado el precipicio hasta un campo abierto, al este: Jagged Peak Drake está en el centro."
     ],
     "en": [
-     "Travel to the Manse Hall grace.",
-     "Jagged Peak Drake is close by, to the east of the grace."
+     "Travel to the Dragon's Pit Terminus grace.",
+     "Leave the tunnel, follow the path up and climb down the cliff carefully to an open field to the east: Jagged Peak Drake is in the middle."
     ]
    }
   },
@@ -3832,29 +3836,27 @@
   },
   "2050470800": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Church District Entrance.",
-     "Tree Sentinel está cerca, hacia el noreste de la gracia."
+     "Viaja a la gracia Hinterland.",
+     "Ve al este por la franja estrecha de tierra pegada al muro de Shadow Keep: por allí cabalgan dos Tree Sentinels, uno que baja de Shaman Village y otro que sube de Hinterland Bridge. Puedes enfrentarte a ellos por separado."
     ],
     "en": [
-     "Travel to the Church District Entrance grace.",
-     "Tree Sentinel is close by, to the northeast of the grace."
+     "Travel to the Hinterland grace.",
+     "Go east along the narrow strip of land that runs by the wall of Shadow Keep: two Tree Sentinels ride there, one coming down from Shaman Village and the other up from Hinterland Bridge. You can fight them separately."
     ]
    }
   },
   "2050480860": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Tree-Worship Sanctum.",
-     "Tree Sentinel está cerca, hacia el sureste de la gracia."
+     "Viaja a la gracia Hinterland.",
+     "Ve al este por la franja estrecha de tierra pegada al muro de Shadow Keep: por allí cabalgan dos Tree Sentinels, uno que baja de Shaman Village y otro que sube de Hinterland Bridge. Puedes enfrentarte a ellos por separado."
     ],
     "en": [
-     "Travel to the Tree-Worship Sanctum grace.",
-     "Tree Sentinel is close by, to the southeast of the grace."
+     "Travel to the Hinterland grace.",
+     "Go east along the narrow strip of land that runs by the wall of Shadow Keep: two Tree Sentinels ride there, one coming down from Shaman Village and the other up from Hinterland Bridge. You can fight them separately."
     ]
    }
   },
