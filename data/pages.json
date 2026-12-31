@@ -1905,15 +1905,26 @@
   },
   "9246": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Si aún no conoces la entrada: viaja a la gracia Fort Faroth; Sellia Hideaway queda cerca, hacia el suroeste. Dentro está la gracia Sellia Hideaway.",
-     "Recorre Sellia Hideaway hasta el final: allí espera Putrid Crystalian Trio."
+     "Viaja a la gracia Sellia Hideaway (Caelid) y ve al paso 3. Si aún no la tienes, sal de la gracia Church of the Plague: sube la colina hacia el norte, pasa bajo el arco de madera y busca al noreste un cementerio pequeño con un hechicero.",
+     "Golpea la pared de roca que hay detrás de la lápida principal, contra el acantilado: es ilusoria y esconde la cueva. La gracia Sellia Hideaway está nada más entrar.",
+     "Baja por la cueva, pasando un minero y una Golden Rune [3]. El paso parece cerrado: golpea la pared del fondo, es ilusoria. Tras el siguiente minero hay un segundo muro ilusorio: golpéalo también.",
+     "Sales a una cueva grande con cristales morados enormes. Crúzalos hacia la derecha, gira a la derecha, déjate caer a un cristal más corto, salta a otro más largo y baja al foso. Abajo hay una barrera mágica: es la de Lusat (misión de Sellen), no te hace falta.",
+     "Date la vuelta, cruza el cristal y deja atrás al Revenant. Ve hacia las luciérnagas plateadas y sigue el camino que vuelve a subir, pasando una Somber Smithing Stone [4].",
+     "Déjate caer desde el cristal del final (abajo hay tres Crystal Snails) y ve a la izquierda, hasta dos mineros y unas Glowstone. Cruza el cristal de abajo y entra por el pasillo de la derecha: en él hay una Stake of Marika.",
+     "El pasillo da a otra cueva llena de cristales gigantes. Sal de ella por el túnel del suroeste: cuatro Crystal Snails te emboscan justo antes del muro de niebla del jefe.",
+     "Cruza el muro de niebla: dentro espera Putrid Crystalian Trio."
     ],
     "en": [
-     "If you don't know the entrance yet: travel to the Fort Faroth grace; Sellia Hideaway lies close by to the southwest. The Sellia Hideaway grace is inside.",
-     "Go through Sellia Hideaway to the end: Putrid Crystalian Trio waits there."
+     "Travel to the Sellia Hideaway grace (Caelid) and go to step 3. If you don't have it yet, start from the Church of the Plague grace: go north up the hill, pass under the wooden arch and look to the northeast for a small graveyard with one sorcerer.",
+     "Hit the rock wall behind the main headstone, against the cliff: it is illusory and hides the cave. The Sellia Hideaway grace is just inside.",
+     "Go down the cave past a miner and a Golden Rune [3]. The passage looks closed: hit the wall at the end, it is illusory. After the next miner there is a second illusory wall: hit it too.",
+     "You come out into a big cave with huge purple crystals. Cross them to the right, turn right, drop onto a shorter crystal, jump to a longer one and drop into the pit. Down there is a magic barrier: that is Lusat's (Sellen's quest), you don't need it.",
+     "Turn around, cross the crystal and get past the Revenant. Head for the silver fireflies and follow the path back up, past a Somber Smithing Stone [4].",
+     "Drop from the crystal at the end (three Crystal Snails below) and go left, to two miners and some Glowstone. Cross the crystal below and take the corridor on the right: there is a Stake of Marika in it.",
+     "The corridor leads to another cave full of giant crystals. Leave it by the tunnel to the southwest: four Crystal Snails ambush you just before the fog wall of the boss.",
+     "Cross the fog wall: the Putrid Crystalian Trio waits inside."
     ]
    }
   },

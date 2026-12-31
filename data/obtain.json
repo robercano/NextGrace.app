@@ -15238,15 +15238,28 @@
   "1073746344": {
    "n": "Crystal Torrent",
    "en": [
-    "Go to the bottom of Sellia Hideaway (Caelid).",
-    "Defeat the Putrid Crystalians: you get the spell."
+    "Travel to the Sellia Hideaway grace (Caelid) and go to step 3. If you don't have it yet, start from the Church of the Plague grace: go north up the hill, pass under the wooden arch and look to the northeast for a small graveyard with one sorcerer.",
+    "Hit the rock wall behind the main headstone, against the cliff: it is illusory and hides the cave. The Sellia Hideaway grace is just inside.",
+    "Go down the cave past a miner and a Golden Rune [3]. The passage looks closed: hit the wall at the end, it is illusory. After the next miner there is a second illusory wall: hit it too.",
+    "You come out into a big cave with huge purple crystals. Cross them to the right, turn right, drop onto a shorter crystal, jump to a longer one and drop into the pit. Down there is a magic barrier: that is Lusat's (Sellen's quest), you don't need it.",
+    "Turn around, cross the crystal and get past the Revenant. Head for the silver fireflies and follow the path back up, past a Somber Smithing Stone [4].",
+    "Drop from the crystal at the end (three Crystal Snails below) and go left, to two miners and some Glowstone. Cross the crystal below and take the corridor on the right: there is a Stake of Marika in it.",
+    "The corridor leads to another cave full of giant crystals. Leave it by the tunnel to the southwest: four Crystal Snails ambush you just before the fog wall of the boss.",
+    "Defeat the three Putrid Crystalians: you get the spell."
    ],
    "es": [
-    "Ve a el fondo de Sellia Hideaway (Caelid).",
-    "Derrota al Putrid Crystalians: te da el hechizo."
+    "Viaja a la gracia Sellia Hideaway (Caelid) y ve al paso 3. Si aún no la tienes, sal de la gracia Church of the Plague: sube la colina hacia el norte, pasa bajo el arco de madera y busca al noreste un cementerio pequeño con un hechicero.",
+    "Golpea la pared de roca que hay detrás de la lápida principal, contra el acantilado: es ilusoria y esconde la cueva. La gracia Sellia Hideaway está nada más entrar.",
+    "Baja por la cueva, pasando un minero y una Golden Rune [3]. El paso parece cerrado: golpea la pared del fondo, es ilusoria. Tras el siguiente minero hay un segundo muro ilusorio: golpéalo también.",
+    "Sales a una cueva grande con cristales morados enormes. Crúzalos hacia la derecha, gira a la derecha, déjate caer a un cristal más corto, salta a otro más largo y baja al foso. Abajo hay una barrera mágica: es la de Lusat (misión de Sellen), no te hace falta.",
+    "Date la vuelta, cruza el cristal y deja atrás al Revenant. Ve hacia las luciérnagas plateadas y sigue el camino que vuelve a subir, pasando una Somber Smithing Stone [4].",
+    "Déjate caer desde el cristal del final (abajo hay tres Crystal Snails) y ve a la izquierda, hasta dos mineros y unas Glowstone. Cruza el cristal de abajo y entra por el pasillo de la derecha: en él hay una Stake of Marika.",
+    "El pasillo da a otra cueva llena de cristales gigantes. Sal de ella por el túnel del suroeste: cuatro Crystal Snails te emboscan justo antes del muro de niebla del jefe.",
+    "Derrota a los tres Putrid Crystalians: te dan el hechizo."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31",
+   "note": "Route up to the giant crystal cave = the Crystal Spear one (confirmed by Rob). The rest: turns only from the Fextralife walkthrough, chest and boss positions from the game data."
   },
   "1073746474": {
    "n": "Eternal Darkness",
@@ -16030,16 +16043,23 @@
    "n": "Stars of Ruin",
    "en": [
     "Get the Sellian Sealbreaker from Sorceress Sellen (her quest).",
-    "Go to Sellia Hideaway (Caelid) and use it to reach Primeval Sorcerer Lusat.",
-    "Interact with him: you get the sorcery."
+    "Travel to the Sellia Hideaway grace (Caelid) and go to step 4. If you don't have it yet, start from the Church of the Plague grace: go north up the hill, pass under the wooden arch and look to the northeast for a small graveyard with one sorcerer.",
+    "Hit the rock wall behind the main headstone, against the cliff: it is illusory and hides the cave. The Sellia Hideaway grace is just inside.",
+    "Go down the cave past a miner and a Golden Rune [3]. The passage looks closed: hit the wall at the end, it is illusory. After the next miner there is a second illusory wall: hit it too.",
+    "You come out into a big cave with huge purple crystals. Cross them to the right, turn right, drop onto a shorter crystal, jump to a longer one and drop into the pit. Down there is a magic barrier.",
+    "Open the barrier with the Sellian Sealbreaker and talk to Primeval Sorcerer Lusat behind it: he gives you the sorcery."
    ],
    "es": [
     "Consigue el Sellian Sealbreaker de Sorceress Sellen (su misión).",
-    "Ve a Sellia Hideaway (Caelid) y úsalo para llegar a Primeval Sorcerer Lusat.",
-    "Interactúa con él: te da el hechizo."
+    "Viaja a la gracia Sellia Hideaway (Caelid) y ve al paso 4. Si aún no la tienes, sal de la gracia Church of the Plague: sube la colina hacia el norte, pasa bajo el arco de madera y busca al noreste un cementerio pequeño con un hechicero.",
+    "Golpea la pared de roca que hay detrás de la lápida principal, contra el acantilado: es ilusoria y esconde la cueva. La gracia Sellia Hideaway está nada más entrar.",
+    "Baja por la cueva, pasando un minero y una Golden Rune [3]. El paso parece cerrado: golpea la pared del fondo, es ilusoria. Tras el siguiente minero hay un segundo muro ilusorio: golpéalo también.",
+    "Sales a una cueva grande con cristales morados enormes. Crúzalos hacia la derecha, gira a la derecha, déjate caer a un cristal más corto, salta a otro más largo y baja al foso. Abajo hay una barrera mágica.",
+    "Abre la barrera con el Sellian Sealbreaker y habla con Primeval Sorcerer Lusat, detrás de ella: te da el hechizo."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31",
+   "note": "Route up to the giant crystal cave = the Crystal Spear one (confirmed by Rob). The rest: turns only from the Fextralife walkthrough, chest and boss positions from the game data."
   },
   "1073745834": {
    "n": "Swift Glintstone Shard",
@@ -35166,165 +35186,330 @@
   "1073949824": {
    "n": "Crystalian Ashes",
    "en": [
-    "Caelid: go into Sellia Hideaway.",
-    "Glintstone Sorcerers guard a chest there: the ashes are inside."
+    "Travel to the Sellia Hideaway grace (Caelid) and go to step 3. If you don't have it yet, start from the Church of the Plague grace: go north up the hill, pass under the wooden arch and look to the northeast for a small graveyard with one sorcerer.",
+    "Hit the rock wall behind the main headstone, against the cliff: it is illusory and hides the cave. The Sellia Hideaway grace is just inside.",
+    "Go down the cave past a miner and a Golden Rune [3]. The passage looks closed: hit the wall at the end, it is illusory. After the next miner there is a second illusory wall: hit it too.",
+    "You come out into a big cave with huge purple crystals. Cross them to the right, turn right, drop onto a shorter crystal, jump to a longer one and drop into the pit. Down there is a magic barrier: that is Lusat's (Sellen's quest), you don't need it.",
+    "Turn around, cross the crystal and get past the Revenant. Head for the silver fireflies and follow the path back up, past a Somber Smithing Stone [4].",
+    "Drop from the crystal at the end (three Crystal Snails below) and go left, to two miners and some Glowstone. Cross the crystal below and take the corridor on the right: there is a Stake of Marika in it.",
+    "The corridor leads to another cave full of giant crystals. Keep to the right wall, over the rubble. On your left you pass two very large crystals; walk up the third one, which leans at a gentle angle, almost to its tip.",
+    "Near the tip, go off to the left (the right side is the way to the Crystal Spear): a short drop onto another crystal, then south onto another short one, and up onto solid ground.",
+    "Go past a pit with a faint light at the bottom and a campfire, to a room with several Glintstone Sorcerers. Kill them and open the chest: the ashes are inside."
    ],
    "es": [
-    "Caelid: entra en Sellia Hideaway.",
-    "Unos Glintstone Sorcerers guardan allí un cofre: las cenizas están dentro."
+    "Viaja a la gracia Sellia Hideaway (Caelid) y ve al paso 3. Si aún no la tienes, sal de la gracia Church of the Plague: sube la colina hacia el norte, pasa bajo el arco de madera y busca al noreste un cementerio pequeño con un hechicero.",
+    "Golpea la pared de roca que hay detrás de la lápida principal, contra el acantilado: es ilusoria y esconde la cueva. La gracia Sellia Hideaway está nada más entrar.",
+    "Baja por la cueva, pasando un minero y una Golden Rune [3]. El paso parece cerrado: golpea la pared del fondo, es ilusoria. Tras el siguiente minero hay un segundo muro ilusorio: golpéalo también.",
+    "Sales a una cueva grande con cristales morados enormes. Crúzalos hacia la derecha, gira a la derecha, déjate caer a un cristal más corto, salta a otro más largo y baja al foso. Abajo hay una barrera mágica: es la de Lusat (misión de Sellen), no te hace falta.",
+    "Date la vuelta, cruza el cristal y deja atrás al Revenant. Ve hacia las luciérnagas plateadas y sigue el camino que vuelve a subir, pasando una Somber Smithing Stone [4].",
+    "Déjate caer desde el cristal del final (abajo hay tres Crystal Snails) y ve a la izquierda, hasta dos mineros y unas Glowstone. Cruza el cristal de abajo y entra por el pasillo de la derecha: en él hay una Stake of Marika.",
+    "El pasillo da a otra cueva llena de cristales gigantes. Ve pegado a la pared derecha, por encima de los escombros. A tu izquierda pasas dos cristales enormes; sube andando por el tercero, el menos inclinado, casi hasta la punta.",
+    "Cerca de la punta, baja por la izquierda (por la derecha se va a la Crystal Spear): una caída corta a otro cristal, luego al sur a otro cristal corto, y sube a suelo firme.",
+    "Pasa un foso con una luz tenue al fondo y una hoguera, hasta una sala con varios Glintstone Sorcerers. Mátalos y abre el cofre: las cenizas están dentro."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31",
+   "note": "Route up to the giant crystal cave = the Crystal Spear one (confirmed by Rob). The rest: turns only from the Fextralife walkthrough, chest and boss positions from the game data."
   },
   "1073949825": {
    "n": "Crystalian Ashes +1",
    "en": [
     "These are the Crystalian Ashes ashes upgraded: get Crystalian Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Caelid: go into Sellia Hideaway.",
-    "Glintstone Sorcerers guard a chest there: the ashes are inside."
+    "Travel to the Sellia Hideaway grace (Caelid) and go to step 4. If you don't have it yet, start from the Church of the Plague grace: go north up the hill, pass under the wooden arch and look to the northeast for a small graveyard with one sorcerer.",
+    "Hit the rock wall behind the main headstone, against the cliff: it is illusory and hides the cave. The Sellia Hideaway grace is just inside.",
+    "Go down the cave past a miner and a Golden Rune [3]. The passage looks closed: hit the wall at the end, it is illusory. After the next miner there is a second illusory wall: hit it too.",
+    "You come out into a big cave with huge purple crystals. Cross them to the right, turn right, drop onto a shorter crystal, jump to a longer one and drop into the pit. Down there is a magic barrier: that is Lusat's (Sellen's quest), you don't need it.",
+    "Turn around, cross the crystal and get past the Revenant. Head for the silver fireflies and follow the path back up, past a Somber Smithing Stone [4].",
+    "Drop from the crystal at the end (three Crystal Snails below) and go left, to two miners and some Glowstone. Cross the crystal below and take the corridor on the right: there is a Stake of Marika in it.",
+    "The corridor leads to another cave full of giant crystals. Keep to the right wall, over the rubble. On your left you pass two very large crystals; walk up the third one, which leans at a gentle angle, almost to its tip.",
+    "Near the tip, go off to the left (the right side is the way to the Crystal Spear): a short drop onto another crystal, then south onto another short one, and up onto solid ground.",
+    "Go past a pit with a faint light at the bottom and a campfire, to a room with several Glintstone Sorcerers. Kill them and open the chest: the ashes are inside."
    ],
    "es": [
     "Son las cenizas Crystalian Ashes mejoradas: consigue Crystalian Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Caelid: entra en Sellia Hideaway.",
-    "Unos Glintstone Sorcerers guardan allí un cofre: las cenizas están dentro."
+    "Viaja a la gracia Sellia Hideaway (Caelid) y ve al paso 4. Si aún no la tienes, sal de la gracia Church of the Plague: sube la colina hacia el norte, pasa bajo el arco de madera y busca al noreste un cementerio pequeño con un hechicero.",
+    "Golpea la pared de roca que hay detrás de la lápida principal, contra el acantilado: es ilusoria y esconde la cueva. La gracia Sellia Hideaway está nada más entrar.",
+    "Baja por la cueva, pasando un minero y una Golden Rune [3]. El paso parece cerrado: golpea la pared del fondo, es ilusoria. Tras el siguiente minero hay un segundo muro ilusorio: golpéalo también.",
+    "Sales a una cueva grande con cristales morados enormes. Crúzalos hacia la derecha, gira a la derecha, déjate caer a un cristal más corto, salta a otro más largo y baja al foso. Abajo hay una barrera mágica: es la de Lusat (misión de Sellen), no te hace falta.",
+    "Date la vuelta, cruza el cristal y deja atrás al Revenant. Ve hacia las luciérnagas plateadas y sigue el camino que vuelve a subir, pasando una Somber Smithing Stone [4].",
+    "Déjate caer desde el cristal del final (abajo hay tres Crystal Snails) y ve a la izquierda, hasta dos mineros y unas Glowstone. Cruza el cristal de abajo y entra por el pasillo de la derecha: en él hay una Stake of Marika.",
+    "El pasillo da a otra cueva llena de cristales gigantes. Ve pegado a la pared derecha, por encima de los escombros. A tu izquierda pasas dos cristales enormes; sube andando por el tercero, el menos inclinado, casi hasta la punta.",
+    "Cerca de la punta, baja por la izquierda (por la derecha se va a la Crystal Spear): una caída corta a otro cristal, luego al sur a otro cristal corto, y sube a suelo firme.",
+    "Pasa un foso con una luz tenue al fondo y una hoguera, hasta una sala con varios Glintstone Sorcerers. Mátalos y abre el cofre: las cenizas están dentro."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31",
+   "note": "Route up to the giant crystal cave = the Crystal Spear one (confirmed by Rob). The rest: turns only from the Fextralife walkthrough, chest and boss positions from the game data."
   },
   "1073949826": {
    "n": "Crystalian Ashes +2",
    "en": [
     "These are the Crystalian Ashes ashes upgraded: get Crystalian Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Caelid: go into Sellia Hideaway.",
-    "Glintstone Sorcerers guard a chest there: the ashes are inside."
+    "Travel to the Sellia Hideaway grace (Caelid) and go to step 4. If you don't have it yet, start from the Church of the Plague grace: go north up the hill, pass under the wooden arch and look to the northeast for a small graveyard with one sorcerer.",
+    "Hit the rock wall behind the main headstone, against the cliff: it is illusory and hides the cave. The Sellia Hideaway grace is just inside.",
+    "Go down the cave past a miner and a Golden Rune [3]. The passage looks closed: hit the wall at the end, it is illusory. After the next miner there is a second illusory wall: hit it too.",
+    "You come out into a big cave with huge purple crystals. Cross them to the right, turn right, drop onto a shorter crystal, jump to a longer one and drop into the pit. Down there is a magic barrier: that is Lusat's (Sellen's quest), you don't need it.",
+    "Turn around, cross the crystal and get past the Revenant. Head for the silver fireflies and follow the path back up, past a Somber Smithing Stone [4].",
+    "Drop from the crystal at the end (three Crystal Snails below) and go left, to two miners and some Glowstone. Cross the crystal below and take the corridor on the right: there is a Stake of Marika in it.",
+    "The corridor leads to another cave full of giant crystals. Keep to the right wall, over the rubble. On your left you pass two very large crystals; walk up the third one, which leans at a gentle angle, almost to its tip.",
+    "Near the tip, go off to the left (the right side is the way to the Crystal Spear): a short drop onto another crystal, then south onto another short one, and up onto solid ground.",
+    "Go past a pit with a faint light at the bottom and a campfire, to a room with several Glintstone Sorcerers. Kill them and open the chest: the ashes are inside."
    ],
    "es": [
     "Son las cenizas Crystalian Ashes mejoradas: consigue Crystalian Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Caelid: entra en Sellia Hideaway.",
-    "Unos Glintstone Sorcerers guardan allí un cofre: las cenizas están dentro."
+    "Viaja a la gracia Sellia Hideaway (Caelid) y ve al paso 4. Si aún no la tienes, sal de la gracia Church of the Plague: sube la colina hacia el norte, pasa bajo el arco de madera y busca al noreste un cementerio pequeño con un hechicero.",
+    "Golpea la pared de roca que hay detrás de la lápida principal, contra el acantilado: es ilusoria y esconde la cueva. La gracia Sellia Hideaway está nada más entrar.",
+    "Baja por la cueva, pasando un minero y una Golden Rune [3]. El paso parece cerrado: golpea la pared del fondo, es ilusoria. Tras el siguiente minero hay un segundo muro ilusorio: golpéalo también.",
+    "Sales a una cueva grande con cristales morados enormes. Crúzalos hacia la derecha, gira a la derecha, déjate caer a un cristal más corto, salta a otro más largo y baja al foso. Abajo hay una barrera mágica: es la de Lusat (misión de Sellen), no te hace falta.",
+    "Date la vuelta, cruza el cristal y deja atrás al Revenant. Ve hacia las luciérnagas plateadas y sigue el camino que vuelve a subir, pasando una Somber Smithing Stone [4].",
+    "Déjate caer desde el cristal del final (abajo hay tres Crystal Snails) y ve a la izquierda, hasta dos mineros y unas Glowstone. Cruza el cristal de abajo y entra por el pasillo de la derecha: en él hay una Stake of Marika.",
+    "El pasillo da a otra cueva llena de cristales gigantes. Ve pegado a la pared derecha, por encima de los escombros. A tu izquierda pasas dos cristales enormes; sube andando por el tercero, el menos inclinado, casi hasta la punta.",
+    "Cerca de la punta, baja por la izquierda (por la derecha se va a la Crystal Spear): una caída corta a otro cristal, luego al sur a otro cristal corto, y sube a suelo firme.",
+    "Pasa un foso con una luz tenue al fondo y una hoguera, hasta una sala con varios Glintstone Sorcerers. Mátalos y abre el cofre: las cenizas están dentro."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31",
+   "note": "Route up to the giant crystal cave = the Crystal Spear one (confirmed by Rob). The rest: turns only from the Fextralife walkthrough, chest and boss positions from the game data."
   },
   "1073949827": {
    "n": "Crystalian Ashes +3",
    "en": [
     "These are the Crystalian Ashes ashes upgraded: get Crystalian Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Caelid: go into Sellia Hideaway.",
-    "Glintstone Sorcerers guard a chest there: the ashes are inside."
+    "Travel to the Sellia Hideaway grace (Caelid) and go to step 4. If you don't have it yet, start from the Church of the Plague grace: go north up the hill, pass under the wooden arch and look to the northeast for a small graveyard with one sorcerer.",
+    "Hit the rock wall behind the main headstone, against the cliff: it is illusory and hides the cave. The Sellia Hideaway grace is just inside.",
+    "Go down the cave past a miner and a Golden Rune [3]. The passage looks closed: hit the wall at the end, it is illusory. After the next miner there is a second illusory wall: hit it too.",
+    "You come out into a big cave with huge purple crystals. Cross them to the right, turn right, drop onto a shorter crystal, jump to a longer one and drop into the pit. Down there is a magic barrier: that is Lusat's (Sellen's quest), you don't need it.",
+    "Turn around, cross the crystal and get past the Revenant. Head for the silver fireflies and follow the path back up, past a Somber Smithing Stone [4].",
+    "Drop from the crystal at the end (three Crystal Snails below) and go left, to two miners and some Glowstone. Cross the crystal below and take the corridor on the right: there is a Stake of Marika in it.",
+    "The corridor leads to another cave full of giant crystals. Keep to the right wall, over the rubble. On your left you pass two very large crystals; walk up the third one, which leans at a gentle angle, almost to its tip.",
+    "Near the tip, go off to the left (the right side is the way to the Crystal Spear): a short drop onto another crystal, then south onto another short one, and up onto solid ground.",
+    "Go past a pit with a faint light at the bottom and a campfire, to a room with several Glintstone Sorcerers. Kill them and open the chest: the ashes are inside."
    ],
    "es": [
     "Son las cenizas Crystalian Ashes mejoradas: consigue Crystalian Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Caelid: entra en Sellia Hideaway.",
-    "Unos Glintstone Sorcerers guardan allí un cofre: las cenizas están dentro."
+    "Viaja a la gracia Sellia Hideaway (Caelid) y ve al paso 4. Si aún no la tienes, sal de la gracia Church of the Plague: sube la colina hacia el norte, pasa bajo el arco de madera y busca al noreste un cementerio pequeño con un hechicero.",
+    "Golpea la pared de roca que hay detrás de la lápida principal, contra el acantilado: es ilusoria y esconde la cueva. La gracia Sellia Hideaway está nada más entrar.",
+    "Baja por la cueva, pasando un minero y una Golden Rune [3]. El paso parece cerrado: golpea la pared del fondo, es ilusoria. Tras el siguiente minero hay un segundo muro ilusorio: golpéalo también.",
+    "Sales a una cueva grande con cristales morados enormes. Crúzalos hacia la derecha, gira a la derecha, déjate caer a un cristal más corto, salta a otro más largo y baja al foso. Abajo hay una barrera mágica: es la de Lusat (misión de Sellen), no te hace falta.",
+    "Date la vuelta, cruza el cristal y deja atrás al Revenant. Ve hacia las luciérnagas plateadas y sigue el camino que vuelve a subir, pasando una Somber Smithing Stone [4].",
+    "Déjate caer desde el cristal del final (abajo hay tres Crystal Snails) y ve a la izquierda, hasta dos mineros y unas Glowstone. Cruza el cristal de abajo y entra por el pasillo de la derecha: en él hay una Stake of Marika.",
+    "El pasillo da a otra cueva llena de cristales gigantes. Ve pegado a la pared derecha, por encima de los escombros. A tu izquierda pasas dos cristales enormes; sube andando por el tercero, el menos inclinado, casi hasta la punta.",
+    "Cerca de la punta, baja por la izquierda (por la derecha se va a la Crystal Spear): una caída corta a otro cristal, luego al sur a otro cristal corto, y sube a suelo firme.",
+    "Pasa un foso con una luz tenue al fondo y una hoguera, hasta una sala con varios Glintstone Sorcerers. Mátalos y abre el cofre: las cenizas están dentro."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31",
+   "note": "Route up to the giant crystal cave = the Crystal Spear one (confirmed by Rob). The rest: turns only from the Fextralife walkthrough, chest and boss positions from the game data."
   },
   "1073949828": {
    "n": "Crystalian Ashes +4",
    "en": [
     "These are the Crystalian Ashes ashes upgraded: get Crystalian Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Caelid: go into Sellia Hideaway.",
-    "Glintstone Sorcerers guard a chest there: the ashes are inside."
+    "Travel to the Sellia Hideaway grace (Caelid) and go to step 4. If you don't have it yet, start from the Church of the Plague grace: go north up the hill, pass under the wooden arch and look to the northeast for a small graveyard with one sorcerer.",
+    "Hit the rock wall behind the main headstone, against the cliff: it is illusory and hides the cave. The Sellia Hideaway grace is just inside.",
+    "Go down the cave past a miner and a Golden Rune [3]. The passage looks closed: hit the wall at the end, it is illusory. After the next miner there is a second illusory wall: hit it too.",
+    "You come out into a big cave with huge purple crystals. Cross them to the right, turn right, drop onto a shorter crystal, jump to a longer one and drop into the pit. Down there is a magic barrier: that is Lusat's (Sellen's quest), you don't need it.",
+    "Turn around, cross the crystal and get past the Revenant. Head for the silver fireflies and follow the path back up, past a Somber Smithing Stone [4].",
+    "Drop from the crystal at the end (three Crystal Snails below) and go left, to two miners and some Glowstone. Cross the crystal below and take the corridor on the right: there is a Stake of Marika in it.",
+    "The corridor leads to another cave full of giant crystals. Keep to the right wall, over the rubble. On your left you pass two very large crystals; walk up the third one, which leans at a gentle angle, almost to its tip.",
+    "Near the tip, go off to the left (the right side is the way to the Crystal Spear): a short drop onto another crystal, then south onto another short one, and up onto solid ground.",
+    "Go past a pit with a faint light at the bottom and a campfire, to a room with several Glintstone Sorcerers. Kill them and open the chest: the ashes are inside."
    ],
    "es": [
     "Son las cenizas Crystalian Ashes mejoradas: consigue Crystalian Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Caelid: entra en Sellia Hideaway.",
-    "Unos Glintstone Sorcerers guardan allí un cofre: las cenizas están dentro."
+    "Viaja a la gracia Sellia Hideaway (Caelid) y ve al paso 4. Si aún no la tienes, sal de la gracia Church of the Plague: sube la colina hacia el norte, pasa bajo el arco de madera y busca al noreste un cementerio pequeño con un hechicero.",
+    "Golpea la pared de roca que hay detrás de la lápida principal, contra el acantilado: es ilusoria y esconde la cueva. La gracia Sellia Hideaway está nada más entrar.",
+    "Baja por la cueva, pasando un minero y una Golden Rune [3]. El paso parece cerrado: golpea la pared del fondo, es ilusoria. Tras el siguiente minero hay un segundo muro ilusorio: golpéalo también.",
+    "Sales a una cueva grande con cristales morados enormes. Crúzalos hacia la derecha, gira a la derecha, déjate caer a un cristal más corto, salta a otro más largo y baja al foso. Abajo hay una barrera mágica: es la de Lusat (misión de Sellen), no te hace falta.",
+    "Date la vuelta, cruza el cristal y deja atrás al Revenant. Ve hacia las luciérnagas plateadas y sigue el camino que vuelve a subir, pasando una Somber Smithing Stone [4].",
+    "Déjate caer desde el cristal del final (abajo hay tres Crystal Snails) y ve a la izquierda, hasta dos mineros y unas Glowstone. Cruza el cristal de abajo y entra por el pasillo de la derecha: en él hay una Stake of Marika.",
+    "El pasillo da a otra cueva llena de cristales gigantes. Ve pegado a la pared derecha, por encima de los escombros. A tu izquierda pasas dos cristales enormes; sube andando por el tercero, el menos inclinado, casi hasta la punta.",
+    "Cerca de la punta, baja por la izquierda (por la derecha se va a la Crystal Spear): una caída corta a otro cristal, luego al sur a otro cristal corto, y sube a suelo firme.",
+    "Pasa un foso con una luz tenue al fondo y una hoguera, hasta una sala con varios Glintstone Sorcerers. Mátalos y abre el cofre: las cenizas están dentro."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31",
+   "note": "Route up to the giant crystal cave = the Crystal Spear one (confirmed by Rob). The rest: turns only from the Fextralife walkthrough, chest and boss positions from the game data."
   },
   "1073949829": {
    "n": "Crystalian Ashes +5",
    "en": [
     "These are the Crystalian Ashes ashes upgraded: get Crystalian Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Caelid: go into Sellia Hideaway.",
-    "Glintstone Sorcerers guard a chest there: the ashes are inside."
+    "Travel to the Sellia Hideaway grace (Caelid) and go to step 4. If you don't have it yet, start from the Church of the Plague grace: go north up the hill, pass under the wooden arch and look to the northeast for a small graveyard with one sorcerer.",
+    "Hit the rock wall behind the main headstone, against the cliff: it is illusory and hides the cave. The Sellia Hideaway grace is just inside.",
+    "Go down the cave past a miner and a Golden Rune [3]. The passage looks closed: hit the wall at the end, it is illusory. After the next miner there is a second illusory wall: hit it too.",
+    "You come out into a big cave with huge purple crystals. Cross them to the right, turn right, drop onto a shorter crystal, jump to a longer one and drop into the pit. Down there is a magic barrier: that is Lusat's (Sellen's quest), you don't need it.",
+    "Turn around, cross the crystal and get past the Revenant. Head for the silver fireflies and follow the path back up, past a Somber Smithing Stone [4].",
+    "Drop from the crystal at the end (three Crystal Snails below) and go left, to two miners and some Glowstone. Cross the crystal below and take the corridor on the right: there is a Stake of Marika in it.",
+    "The corridor leads to another cave full of giant crystals. Keep to the right wall, over the rubble. On your left you pass two very large crystals; walk up the third one, which leans at a gentle angle, almost to its tip.",
+    "Near the tip, go off to the left (the right side is the way to the Crystal Spear): a short drop onto another crystal, then south onto another short one, and up onto solid ground.",
+    "Go past a pit with a faint light at the bottom and a campfire, to a room with several Glintstone Sorcerers. Kill them and open the chest: the ashes are inside."
    ],
    "es": [
     "Son las cenizas Crystalian Ashes mejoradas: consigue Crystalian Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Caelid: entra en Sellia Hideaway.",
-    "Unos Glintstone Sorcerers guardan allí un cofre: las cenizas están dentro."
+    "Viaja a la gracia Sellia Hideaway (Caelid) y ve al paso 4. Si aún no la tienes, sal de la gracia Church of the Plague: sube la colina hacia el norte, pasa bajo el arco de madera y busca al noreste un cementerio pequeño con un hechicero.",
+    "Golpea la pared de roca que hay detrás de la lápida principal, contra el acantilado: es ilusoria y esconde la cueva. La gracia Sellia Hideaway está nada más entrar.",
+    "Baja por la cueva, pasando un minero y una Golden Rune [3]. El paso parece cerrado: golpea la pared del fondo, es ilusoria. Tras el siguiente minero hay un segundo muro ilusorio: golpéalo también.",
+    "Sales a una cueva grande con cristales morados enormes. Crúzalos hacia la derecha, gira a la derecha, déjate caer a un cristal más corto, salta a otro más largo y baja al foso. Abajo hay una barrera mágica: es la de Lusat (misión de Sellen), no te hace falta.",
+    "Date la vuelta, cruza el cristal y deja atrás al Revenant. Ve hacia las luciérnagas plateadas y sigue el camino que vuelve a subir, pasando una Somber Smithing Stone [4].",
+    "Déjate caer desde el cristal del final (abajo hay tres Crystal Snails) y ve a la izquierda, hasta dos mineros y unas Glowstone. Cruza el cristal de abajo y entra por el pasillo de la derecha: en él hay una Stake of Marika.",
+    "El pasillo da a otra cueva llena de cristales gigantes. Ve pegado a la pared derecha, por encima de los escombros. A tu izquierda pasas dos cristales enormes; sube andando por el tercero, el menos inclinado, casi hasta la punta.",
+    "Cerca de la punta, baja por la izquierda (por la derecha se va a la Crystal Spear): una caída corta a otro cristal, luego al sur a otro cristal corto, y sube a suelo firme.",
+    "Pasa un foso con una luz tenue al fondo y una hoguera, hasta una sala con varios Glintstone Sorcerers. Mátalos y abre el cofre: las cenizas están dentro."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31",
+   "note": "Route up to the giant crystal cave = the Crystal Spear one (confirmed by Rob). The rest: turns only from the Fextralife walkthrough, chest and boss positions from the game data."
   },
   "1073949830": {
    "n": "Crystalian Ashes +6",
    "en": [
     "These are the Crystalian Ashes ashes upgraded: get Crystalian Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Caelid: go into Sellia Hideaway.",
-    "Glintstone Sorcerers guard a chest there: the ashes are inside."
+    "Travel to the Sellia Hideaway grace (Caelid) and go to step 4. If you don't have it yet, start from the Church of the Plague grace: go north up the hill, pass under the wooden arch and look to the northeast for a small graveyard with one sorcerer.",
+    "Hit the rock wall behind the main headstone, against the cliff: it is illusory and hides the cave. The Sellia Hideaway grace is just inside.",
+    "Go down the cave past a miner and a Golden Rune [3]. The passage looks closed: hit the wall at the end, it is illusory. After the next miner there is a second illusory wall: hit it too.",
+    "You come out into a big cave with huge purple crystals. Cross them to the right, turn right, drop onto a shorter crystal, jump to a longer one and drop into the pit. Down there is a magic barrier: that is Lusat's (Sellen's quest), you don't need it.",
+    "Turn around, cross the crystal and get past the Revenant. Head for the silver fireflies and follow the path back up, past a Somber Smithing Stone [4].",
+    "Drop from the crystal at the end (three Crystal Snails below) and go left, to two miners and some Glowstone. Cross the crystal below and take the corridor on the right: there is a Stake of Marika in it.",
+    "The corridor leads to another cave full of giant crystals. Keep to the right wall, over the rubble. On your left you pass two very large crystals; walk up the third one, which leans at a gentle angle, almost to its tip.",
+    "Near the tip, go off to the left (the right side is the way to the Crystal Spear): a short drop onto another crystal, then south onto another short one, and up onto solid ground.",
+    "Go past a pit with a faint light at the bottom and a campfire, to a room with several Glintstone Sorcerers. Kill them and open the chest: the ashes are inside."
    ],
    "es": [
     "Son las cenizas Crystalian Ashes mejoradas: consigue Crystalian Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Caelid: entra en Sellia Hideaway.",
-    "Unos Glintstone Sorcerers guardan allí un cofre: las cenizas están dentro."
+    "Viaja a la gracia Sellia Hideaway (Caelid) y ve al paso 4. Si aún no la tienes, sal de la gracia Church of the Plague: sube la colina hacia el norte, pasa bajo el arco de madera y busca al noreste un cementerio pequeño con un hechicero.",
+    "Golpea la pared de roca que hay detrás de la lápida principal, contra el acantilado: es ilusoria y esconde la cueva. La gracia Sellia Hideaway está nada más entrar.",
+    "Baja por la cueva, pasando un minero y una Golden Rune [3]. El paso parece cerrado: golpea la pared del fondo, es ilusoria. Tras el siguiente minero hay un segundo muro ilusorio: golpéalo también.",
+    "Sales a una cueva grande con cristales morados enormes. Crúzalos hacia la derecha, gira a la derecha, déjate caer a un cristal más corto, salta a otro más largo y baja al foso. Abajo hay una barrera mágica: es la de Lusat (misión de Sellen), no te hace falta.",
+    "Date la vuelta, cruza el cristal y deja atrás al Revenant. Ve hacia las luciérnagas plateadas y sigue el camino que vuelve a subir, pasando una Somber Smithing Stone [4].",
+    "Déjate caer desde el cristal del final (abajo hay tres Crystal Snails) y ve a la izquierda, hasta dos mineros y unas Glowstone. Cruza el cristal de abajo y entra por el pasillo de la derecha: en él hay una Stake of Marika.",
+    "El pasillo da a otra cueva llena de cristales gigantes. Ve pegado a la pared derecha, por encima de los escombros. A tu izquierda pasas dos cristales enormes; sube andando por el tercero, el menos inclinado, casi hasta la punta.",
+    "Cerca de la punta, baja por la izquierda (por la derecha se va a la Crystal Spear): una caída corta a otro cristal, luego al sur a otro cristal corto, y sube a suelo firme.",
+    "Pasa un foso con una luz tenue al fondo y una hoguera, hasta una sala con varios Glintstone Sorcerers. Mátalos y abre el cofre: las cenizas están dentro."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31",
+   "note": "Route up to the giant crystal cave = the Crystal Spear one (confirmed by Rob). The rest: turns only from the Fextralife walkthrough, chest and boss positions from the game data."
   },
   "1073949831": {
    "n": "Crystalian Ashes +7",
    "en": [
     "These are the Crystalian Ashes ashes upgraded: get Crystalian Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Caelid: go into Sellia Hideaway.",
-    "Glintstone Sorcerers guard a chest there: the ashes are inside."
+    "Travel to the Sellia Hideaway grace (Caelid) and go to step 4. If you don't have it yet, start from the Church of the Plague grace: go north up the hill, pass under the wooden arch and look to the northeast for a small graveyard with one sorcerer.",
+    "Hit the rock wall behind the main headstone, against the cliff: it is illusory and hides the cave. The Sellia Hideaway grace is just inside.",
+    "Go down the cave past a miner and a Golden Rune [3]. The passage looks closed: hit the wall at the end, it is illusory. After the next miner there is a second illusory wall: hit it too.",
+    "You come out into a big cave with huge purple crystals. Cross them to the right, turn right, drop onto a shorter crystal, jump to a longer one and drop into the pit. Down there is a magic barrier: that is Lusat's (Sellen's quest), you don't need it.",
+    "Turn around, cross the crystal and get past the Revenant. Head for the silver fireflies and follow the path back up, past a Somber Smithing Stone [4].",
+    "Drop from the crystal at the end (three Crystal Snails below) and go left, to two miners and some Glowstone. Cross the crystal below and take the corridor on the right: there is a Stake of Marika in it.",
+    "The corridor leads to another cave full of giant crystals. Keep to the right wall, over the rubble. On your left you pass two very large crystals; walk up the third one, which leans at a gentle angle, almost to its tip.",
+    "Near the tip, go off to the left (the right side is the way to the Crystal Spear): a short drop onto another crystal, then south onto another short one, and up onto solid ground.",
+    "Go past a pit with a faint light at the bottom and a campfire, to a room with several Glintstone Sorcerers. Kill them and open the chest: the ashes are inside."
    ],
    "es": [
     "Son las cenizas Crystalian Ashes mejoradas: consigue Crystalian Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Caelid: entra en Sellia Hideaway.",
-    "Unos Glintstone Sorcerers guardan allí un cofre: las cenizas están dentro."
+    "Viaja a la gracia Sellia Hideaway (Caelid) y ve al paso 4. Si aún no la tienes, sal de la gracia Church of the Plague: sube la colina hacia el norte, pasa bajo el arco de madera y busca al noreste un cementerio pequeño con un hechicero.",
+    "Golpea la pared de roca que hay detrás de la lápida principal, contra el acantilado: es ilusoria y esconde la cueva. La gracia Sellia Hideaway está nada más entrar.",
+    "Baja por la cueva, pasando un minero y una Golden Rune [3]. El paso parece cerrado: golpea la pared del fondo, es ilusoria. Tras el siguiente minero hay un segundo muro ilusorio: golpéalo también.",
+    "Sales a una cueva grande con cristales morados enormes. Crúzalos hacia la derecha, gira a la derecha, déjate caer a un cristal más corto, salta a otro más largo y baja al foso. Abajo hay una barrera mágica: es la de Lusat (misión de Sellen), no te hace falta.",
+    "Date la vuelta, cruza el cristal y deja atrás al Revenant. Ve hacia las luciérnagas plateadas y sigue el camino que vuelve a subir, pasando una Somber Smithing Stone [4].",
+    "Déjate caer desde el cristal del final (abajo hay tres Crystal Snails) y ve a la izquierda, hasta dos mineros y unas Glowstone. Cruza el cristal de abajo y entra por el pasillo de la derecha: en él hay una Stake of Marika.",
+    "El pasillo da a otra cueva llena de cristales gigantes. Ve pegado a la pared derecha, por encima de los escombros. A tu izquierda pasas dos cristales enormes; sube andando por el tercero, el menos inclinado, casi hasta la punta.",
+    "Cerca de la punta, baja por la izquierda (por la derecha se va a la Crystal Spear): una caída corta a otro cristal, luego al sur a otro cristal corto, y sube a suelo firme.",
+    "Pasa un foso con una luz tenue al fondo y una hoguera, hasta una sala con varios Glintstone Sorcerers. Mátalos y abre el cofre: las cenizas están dentro."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31",
+   "note": "Route up to the giant crystal cave = the Crystal Spear one (confirmed by Rob). The rest: turns only from the Fextralife walkthrough, chest and boss positions from the game data."
   },
   "1073949832": {
    "n": "Crystalian Ashes +8",
    "en": [
     "These are the Crystalian Ashes ashes upgraded: get Crystalian Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Caelid: go into Sellia Hideaway.",
-    "Glintstone Sorcerers guard a chest there: the ashes are inside."
+    "Travel to the Sellia Hideaway grace (Caelid) and go to step 4. If you don't have it yet, start from the Church of the Plague grace: go north up the hill, pass under the wooden arch and look to the northeast for a small graveyard with one sorcerer.",
+    "Hit the rock wall behind the main headstone, against the cliff: it is illusory and hides the cave. The Sellia Hideaway grace is just inside.",
+    "Go down the cave past a miner and a Golden Rune [3]. The passage looks closed: hit the wall at the end, it is illusory. After the next miner there is a second illusory wall: hit it too.",
+    "You come out into a big cave with huge purple crystals. Cross them to the right, turn right, drop onto a shorter crystal, jump to a longer one and drop into the pit. Down there is a magic barrier: that is Lusat's (Sellen's quest), you don't need it.",
+    "Turn around, cross the crystal and get past the Revenant. Head for the silver fireflies and follow the path back up, past a Somber Smithing Stone [4].",
+    "Drop from the crystal at the end (three Crystal Snails below) and go left, to two miners and some Glowstone. Cross the crystal below and take the corridor on the right: there is a Stake of Marika in it.",
+    "The corridor leads to another cave full of giant crystals. Keep to the right wall, over the rubble. On your left you pass two very large crystals; walk up the third one, which leans at a gentle angle, almost to its tip.",
+    "Near the tip, go off to the left (the right side is the way to the Crystal Spear): a short drop onto another crystal, then south onto another short one, and up onto solid ground.",
+    "Go past a pit with a faint light at the bottom and a campfire, to a room with several Glintstone Sorcerers. Kill them and open the chest: the ashes are inside."
    ],
    "es": [
     "Son las cenizas Crystalian Ashes mejoradas: consigue Crystalian Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Caelid: entra en Sellia Hideaway.",
-    "Unos Glintstone Sorcerers guardan allí un cofre: las cenizas están dentro."
+    "Viaja a la gracia Sellia Hideaway (Caelid) y ve al paso 4. Si aún no la tienes, sal de la gracia Church of the Plague: sube la colina hacia el norte, pasa bajo el arco de madera y busca al noreste un cementerio pequeño con un hechicero.",
+    "Golpea la pared de roca que hay detrás de la lápida principal, contra el acantilado: es ilusoria y esconde la cueva. La gracia Sellia Hideaway está nada más entrar.",
+    "Baja por la cueva, pasando un minero y una Golden Rune [3]. El paso parece cerrado: golpea la pared del fondo, es ilusoria. Tras el siguiente minero hay un segundo muro ilusorio: golpéalo también.",
+    "Sales a una cueva grande con cristales morados enormes. Crúzalos hacia la derecha, gira a la derecha, déjate caer a un cristal más corto, salta a otro más largo y baja al foso. Abajo hay una barrera mágica: es la de Lusat (misión de Sellen), no te hace falta.",
+    "Date la vuelta, cruza el cristal y deja atrás al Revenant. Ve hacia las luciérnagas plateadas y sigue el camino que vuelve a subir, pasando una Somber Smithing Stone [4].",
+    "Déjate caer desde el cristal del final (abajo hay tres Crystal Snails) y ve a la izquierda, hasta dos mineros y unas Glowstone. Cruza el cristal de abajo y entra por el pasillo de la derecha: en él hay una Stake of Marika.",
+    "El pasillo da a otra cueva llena de cristales gigantes. Ve pegado a la pared derecha, por encima de los escombros. A tu izquierda pasas dos cristales enormes; sube andando por el tercero, el menos inclinado, casi hasta la punta.",
+    "Cerca de la punta, baja por la izquierda (por la derecha se va a la Crystal Spear): una caída corta a otro cristal, luego al sur a otro cristal corto, y sube a suelo firme.",
+    "Pasa un foso con una luz tenue al fondo y una hoguera, hasta una sala con varios Glintstone Sorcerers. Mátalos y abre el cofre: las cenizas están dentro."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31",
+   "note": "Route up to the giant crystal cave = the Crystal Spear one (confirmed by Rob). The rest: turns only from the Fextralife walkthrough, chest and boss positions from the game data."
   },
   "1073949833": {
    "n": "Crystalian Ashes +9",
    "en": [
     "These are the Crystalian Ashes ashes upgraded: get Crystalian Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Caelid: go into Sellia Hideaway.",
-    "Glintstone Sorcerers guard a chest there: the ashes are inside."
+    "Travel to the Sellia Hideaway grace (Caelid) and go to step 4. If you don't have it yet, start from the Church of the Plague grace: go north up the hill, pass under the wooden arch and look to the northeast for a small graveyard with one sorcerer.",
+    "Hit the rock wall behind the main headstone, against the cliff: it is illusory and hides the cave. The Sellia Hideaway grace is just inside.",
+    "Go down the cave past a miner and a Golden Rune [3]. The passage looks closed: hit the wall at the end, it is illusory. After the next miner there is a second illusory wall: hit it too.",
+    "You come out into a big cave with huge purple crystals. Cross them to the right, turn right, drop onto a shorter crystal, jump to a longer one and drop into the pit. Down there is a magic barrier: that is Lusat's (Sellen's quest), you don't need it.",
+    "Turn around, cross the crystal and get past the Revenant. Head for the silver fireflies and follow the path back up, past a Somber Smithing Stone [4].",
+    "Drop from the crystal at the end (three Crystal Snails below) and go left, to two miners and some Glowstone. Cross the crystal below and take the corridor on the right: there is a Stake of Marika in it.",
+    "The corridor leads to another cave full of giant crystals. Keep to the right wall, over the rubble. On your left you pass two very large crystals; walk up the third one, which leans at a gentle angle, almost to its tip.",
+    "Near the tip, go off to the left (the right side is the way to the Crystal Spear): a short drop onto another crystal, then south onto another short one, and up onto solid ground.",
+    "Go past a pit with a faint light at the bottom and a campfire, to a room with several Glintstone Sorcerers. Kill them and open the chest: the ashes are inside."
    ],
    "es": [
     "Son las cenizas Crystalian Ashes mejoradas: consigue Crystalian Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Caelid: entra en Sellia Hideaway.",
-    "Unos Glintstone Sorcerers guardan allí un cofre: las cenizas están dentro."
+    "Viaja a la gracia Sellia Hideaway (Caelid) y ve al paso 4. Si aún no la tienes, sal de la gracia Church of the Plague: sube la colina hacia el norte, pasa bajo el arco de madera y busca al noreste un cementerio pequeño con un hechicero.",
+    "Golpea la pared de roca que hay detrás de la lápida principal, contra el acantilado: es ilusoria y esconde la cueva. La gracia Sellia Hideaway está nada más entrar.",
+    "Baja por la cueva, pasando un minero y una Golden Rune [3]. El paso parece cerrado: golpea la pared del fondo, es ilusoria. Tras el siguiente minero hay un segundo muro ilusorio: golpéalo también.",
+    "Sales a una cueva grande con cristales morados enormes. Crúzalos hacia la derecha, gira a la derecha, déjate caer a un cristal más corto, salta a otro más largo y baja al foso. Abajo hay una barrera mágica: es la de Lusat (misión de Sellen), no te hace falta.",
+    "Date la vuelta, cruza el cristal y deja atrás al Revenant. Ve hacia las luciérnagas plateadas y sigue el camino que vuelve a subir, pasando una Somber Smithing Stone [4].",
+    "Déjate caer desde el cristal del final (abajo hay tres Crystal Snails) y ve a la izquierda, hasta dos mineros y unas Glowstone. Cruza el cristal de abajo y entra por el pasillo de la derecha: en él hay una Stake of Marika.",
+    "El pasillo da a otra cueva llena de cristales gigantes. Ve pegado a la pared derecha, por encima de los escombros. A tu izquierda pasas dos cristales enormes; sube andando por el tercero, el menos inclinado, casi hasta la punta.",
+    "Cerca de la punta, baja por la izquierda (por la derecha se va a la Crystal Spear): una caída corta a otro cristal, luego al sur a otro cristal corto, y sube a suelo firme.",
+    "Pasa un foso con una luz tenue al fondo y una hoguera, hasta una sala con varios Glintstone Sorcerers. Mátalos y abre el cofre: las cenizas están dentro."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31",
+   "note": "Route up to the giant crystal cave = the Crystal Spear one (confirmed by Rob). The rest: turns only from the Fextralife walkthrough, chest and boss positions from the game data."
   },
   "1073949834": {
    "n": "Crystalian Ashes +10",
    "en": [
     "These are the Crystalian Ashes ashes upgraded: get Crystalian Ashes and upgrade them with Roderika at the Roundtable Hold (Grave Gloveworts or Ghost Gloveworts).",
-    "Caelid: go into Sellia Hideaway.",
-    "Glintstone Sorcerers guard a chest there: the ashes are inside."
+    "Travel to the Sellia Hideaway grace (Caelid) and go to step 4. If you don't have it yet, start from the Church of the Plague grace: go north up the hill, pass under the wooden arch and look to the northeast for a small graveyard with one sorcerer.",
+    "Hit the rock wall behind the main headstone, against the cliff: it is illusory and hides the cave. The Sellia Hideaway grace is just inside.",
+    "Go down the cave past a miner and a Golden Rune [3]. The passage looks closed: hit the wall at the end, it is illusory. After the next miner there is a second illusory wall: hit it too.",
+    "You come out into a big cave with huge purple crystals. Cross them to the right, turn right, drop onto a shorter crystal, jump to a longer one and drop into the pit. Down there is a magic barrier: that is Lusat's (Sellen's quest), you don't need it.",
+    "Turn around, cross the crystal and get past the Revenant. Head for the silver fireflies and follow the path back up, past a Somber Smithing Stone [4].",
+    "Drop from the crystal at the end (three Crystal Snails below) and go left, to two miners and some Glowstone. Cross the crystal below and take the corridor on the right: there is a Stake of Marika in it.",
+    "The corridor leads to another cave full of giant crystals. Keep to the right wall, over the rubble. On your left you pass two very large crystals; walk up the third one, which leans at a gentle angle, almost to its tip.",
+    "Near the tip, go off to the left (the right side is the way to the Crystal Spear): a short drop onto another crystal, then south onto another short one, and up onto solid ground.",
+    "Go past a pit with a faint light at the bottom and a campfire, to a room with several Glintstone Sorcerers. Kill them and open the chest: the ashes are inside."
    ],
    "es": [
     "Son las cenizas Crystalian Ashes mejoradas: consigue Crystalian Ashes y mejóralas con Roderika en Roundtable Hold (Grave Gloveworts o Ghost Gloveworts).",
-    "Caelid: entra en Sellia Hideaway.",
-    "Unos Glintstone Sorcerers guardan allí un cofre: las cenizas están dentro."
+    "Viaja a la gracia Sellia Hideaway (Caelid) y ve al paso 4. Si aún no la tienes, sal de la gracia Church of the Plague: sube la colina hacia el norte, pasa bajo el arco de madera y busca al noreste un cementerio pequeño con un hechicero.",
+    "Golpea la pared de roca que hay detrás de la lápida principal, contra el acantilado: es ilusoria y esconde la cueva. La gracia Sellia Hideaway está nada más entrar.",
+    "Baja por la cueva, pasando un minero y una Golden Rune [3]. El paso parece cerrado: golpea la pared del fondo, es ilusoria. Tras el siguiente minero hay un segundo muro ilusorio: golpéalo también.",
+    "Sales a una cueva grande con cristales morados enormes. Crúzalos hacia la derecha, gira a la derecha, déjate caer a un cristal más corto, salta a otro más largo y baja al foso. Abajo hay una barrera mágica: es la de Lusat (misión de Sellen), no te hace falta.",
+    "Date la vuelta, cruza el cristal y deja atrás al Revenant. Ve hacia las luciérnagas plateadas y sigue el camino que vuelve a subir, pasando una Somber Smithing Stone [4].",
+    "Déjate caer desde el cristal del final (abajo hay tres Crystal Snails) y ve a la izquierda, hasta dos mineros y unas Glowstone. Cruza el cristal de abajo y entra por el pasillo de la derecha: en él hay una Stake of Marika.",
+    "El pasillo da a otra cueva llena de cristales gigantes. Ve pegado a la pared derecha, por encima de los escombros. A tu izquierda pasas dos cristales enormes; sube andando por el tercero, el menos inclinado, casi hasta la punta.",
+    "Cerca de la punta, baja por la izquierda (por la derecha se va a la Crystal Spear): una caída corta a otro cristal, luego al sur a otro cristal corto, y sube a suelo firme.",
+    "Pasa un foso con una luz tenue al fondo y una hoguera, hasta una sala con varios Glintstone Sorcerers. Mátalos y abre el cofre: las cenizas están dentro."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31",
+   "note": "Route up to the giant crystal cave = the Crystal Spear one (confirmed by Rob). The rest: turns only from the Fextralife walkthrough, chest and boss positions from the game data."
   },
   "1073950824": {
    "n": "Ancestral Follower Ashes",
