@@ -18,12 +18,20 @@ How a lot gets its spot (the item's wiki text is never used: it names Gaius for 
   common_func 90005300/301 [flag, enemy, lot…]          the enemy whose death hands the lot out (scarabs, named enemies)
   common_func 90005792 [flag, …, …, invader, lot…]      the invader
   NpcParam itemLotId_enemy / itemLotId_map              an enemy (not a human NPC, model c0000) standing in ≤ 4 places
-An entity only counts when it stands in the map file that makes the call. Anything else (NPC gifts, shops, random drops of
-common enemies, events with no entity) is left to the other sources of the map, so this file only holds what is certain.
+An entity only counts when it stands in the map file that makes the call. Items none of those rules place get a second
+pass, less direct but still read from the game (how: gift | npc | event):
+  common_func 90005750 [asset or NPC, action, lot…]     gift: the body, bundle or NPC you interact with to receive the lot
+  a talk script that awards the lot                     gift: the NPC of that script, when it stands in one place only
+  a human NPC (model c0000) with the item in its lot    npc: where that NPC or invader stands, when it is one place
+  any other event of a map file                         event: the enemies (else assets) of that map the event names, when
+                                                        they all stand within 150 px; also reached through a flag the
+                                                        awarding call only checks (90005774: the invader that sets it)
+Shops, random drops of common enemies and whatever stays ambiguous are left to the other sources of the map.
 
 Output: gamedata/item_spots.json
-  { "items": { "<item id>": [[x, y, layer, how, who]...] } }   how: boss | enemy | invader | drop; who: boss name, enemy
-                                                               model, or the chance in percent for a drop
+  { "items": { "<item id>": [[x, y, layer, how, who]...] } }   how: boss | enemy | invader | drop | gift | npc | event;
+                                                               who: boss or NPC name, enemy model, or the chance in
+                                                               percent for a drop
 Items that also lie in the world as a treasure (gamedata/pickups_pos.json) are left out: the map already pins them there.
 """
 import collections, json, math, os, sys
@@ -52,11 +60,13 @@ def build():
     known = {int(i) for i in J(ROOT, "data", "items.json")["items"]}
     custom = {int(k): v for k, v in dp.get("custom", {}).items()}
     ents, groups = dp["entities"], dp["groups"]
-    mk = lambda m: m[:9]  # m60_43_36_00 and its variant m60_43_36_10 are the same place
+    mk = lambda m: m[:3] if m[:3] in ("m60", "m61") else m[:9]  # a legacy map and its variants; the open world as a whole:
+    # an enemy of a tile can live in the bigger tile that covers it (entity 1248550800 of m60_48_55 is in a large tile)
+    u32 = lambda i: i + (1 << 32) if isinstance(i, int) and i < 0 else i  # ids past 2^31 come out of the event files as negatives
 
     def in_map(eid, caller):
-        rows = [(r[0], r[1], r[2], r[5]) for r in ents.get(str(eid), []) if r[4] == "e" and mk(r[3]) == mk(caller)]
-        return rows or [(r[0], r[1], r[2], r[5]) for r in groups.get(str(eid), []) if mk(r[3]) == mk(caller)]
+        rows = [(r[0], r[1], r[2], r[5]) for r in ents.get(str(u32(eid)), []) if r[4] == "e" and mk(r[3]) == mk(caller)]
+        return rows or [(r[0], r[1], r[2], r[5]) for r in groups.get(str(u32(eid)), []) if mk(r[3]) == mk(caller)]
 
     def award(lot, ref):
         """→ ([(x, y, layer, who)], how) for one event reference of a lot, or ([], None)."""
@@ -75,6 +85,49 @@ def build():
             elif fn == "common_func/90005792" and len(a) > 3 and in_map(a[3], cmap): return in_map(a[3], cmap), "invader"
         return [], None
 
+    def near(eid, cmap, kinds):
+        return [(r[0], r[1], r[2], r[5]) for r in ents.get(str(u32(eid)), []) if r[4] in kinds and mk(r[3]) == mk(cmap)]
+
+    def one(rows):
+        """The rows when they all stand within 150 px of the first (one place), else nothing."""
+        return rows[:1] if rows and all(r[2] == rows[0][2] and math.hypot(r[0] - rows[0][0], r[1] - rows[0][1]) < 150 for r in rows) else []
+
+    def event_ids(ref):
+        """(map file, ids) an event reference names: the arguments of its call, or the event's own instructions."""
+        if "@" in ref:
+            fn, caller = ref.split("@"); return caller.split("/")[0], [a for c in idx["calls"].get(fn, []) if c[0] == caller for a in c[2] if isinstance(a, int)]
+        f, ev = ref.split("/"); ids = []
+        try: E = EV.setdefault(f, J(ASSETS, "gamesrc", "events", f + ".json")["events"]).get(ev, {})
+        except OSError: E = EV.setdefault(f, {})
+        def walk(v):
+            if isinstance(v, bool): return
+            if isinstance(v, int): ids.append(v)
+            elif isinstance(v, list):
+                for a in v: walk(a)
+        walk([i[2] for i in E.get("instrs", [])])
+        return f, ids + [a for c in idx["calls"].get(ref, []) for a in c[2] if isinstance(a, int)]
+
+    def soft(lot, ref):
+        """Second pass → ([(x, y, layer, who)], how)."""
+        fn = ref.split("@")[0]; cmap, ids = event_ids(ref)
+        if "@" in ref: ids = [a for c in idx["calls"].get(fn, []) if c[0] == ref.split("@")[1] and lot in c[2] for a in c[2]]
+        ids = [i for i in ids if i != lot]
+        if not cmap.startswith("m"): return [], None
+        if fn == "common_func/90005750":
+            r = near(ids[0], cmap, "ae") if ids else []
+            return (r[:1], "gift") if r else ([], None)
+        for kinds in ("e", "a"):
+            r = one([x for i in ids for x in near(i, cmap, kinds)])
+            if r: return r, "event"
+        for i in ids:  # a flag the call only checks: the event of a map file that sets it names who
+            for r2 in (idx["flags"].get(str(i), {}).get("set") or [])[:4]:
+                if r2 == ref or not r2.split("@")[-1].startswith("m"): continue
+                m2, ids2 = event_ids(r2)
+                r = one([x for j in ids2 if j != i for x in near(j, m2, "e")])
+                if r: return r, "event"
+        return [], None
+
+    EV = {}
     out = collections.defaultdict(list)
     def add(iid, x, y, layer, how, who):
         iid = base_id(iid)
@@ -119,6 +172,38 @@ def build():
         if not pts or len(pts) > MAX_PLACES: continue
         if any(m == "c0000" for npc in by for *_, m in where.get(npc, ())): continue  # a human NPC also carries it: not ours to decide
         for x, y, layer, pct in sorted(pts.values()): add(iid, x, y, layer, "drop", pct)
+
+    # second pass: only for items the direct rules left without a spot
+    hard = {k for k, v in out.items() if v}; more = collections.defaultdict(list)
+    def add2(iid, x, y, layer, how, who):
+        iid = base_id(iid)
+        if iid in hard or iid in picked or iid not in known: return
+        if not any(s[2] == layer and math.hypot(s[0] - x, s[1] - y) < MERGE for s in more[iid]): more[iid].append([round(x, 1), round(y, 1), layer, how, who])
+    for lot, refs in idx["lots"].items():
+        rows = []; l = int(lot)
+        while str(l) in lots: rows.append(str(l)); l += 1
+        for ref in refs:
+            spots, how = soft(int(lot), ref)
+            for x, y, layer, who in spots:
+                for r in rows:
+                    for iid in items_of(r): add2(iid, x, y, layer, how, who)
+    npcg = J(ASSETS, "gamedata", "npcguide.json")["npcs"]; by_talk = collections.defaultdict(list)
+    for k, n in npcg.items():
+        for t in n.get("talk", []): by_talk[t].append(n)
+    for sid, sc in J(ASSETS, "gamesrc", "talk", "index.json")["scripts"].items():
+        for lot in sc.get("lots") or []:
+            for n in by_talk.get(int(sid[1:]), []):
+                if len(n.get("spots", [])) != 1 or str(lot) not in lots: continue
+                l = int(lot)
+                while str(l) in lots:
+                    for iid in items_of(str(l)): add2(iid, n["spots"][0][0], n["spots"][0][1], n["spots"][0][2], "gift", n["n"]["en"])
+                    l += 1
+    for iid, by in drops.items():
+        rows = sorted((x, y, layer, "c0000") for npc in by for _a, _b, layer, x, y, model in where.get(npc, ()) if model == "c0000")
+        if rows and not any(m != "c0000" for npc in by for *_, m in where.get(npc, ())):
+            for x, y, layer, who in one(rows): add2(iid, x, y, layer, "npc", "")
+    for k, v in more.items():
+        if v and len(v) <= 2: out[k] = v  # more than two candidate places: not certain enough
     return {str(k): v for k, v in sorted(out.items()) if v}
 
 
@@ -127,14 +212,14 @@ def main():
     n = sum(len(v) for v in items.values()); kinds = collections.Counter(s[3] for v in items.values() for s in v)
     for iid, spots in items.items():
         for x, y, layer, how, who in spots:
-            assert layer in ("Layer_TLB", "Layer_GUGR", "Layer_SOTE") and how in ("boss", "enemy", "invader", "drop"), (iid, spots)
+            assert layer in ("Layer_TLB", "Layer_GUGR", "Layer_SOTE") and how in ("boss", "enemy", "invader", "drop", "gift", "npc", "event"), (iid, spots)
     if "--check" in sys.argv:
         old = J(dst)["items"]
         diff = [k for k in set(old) | set(items) if old.get(k) != items.get(k)]
         if diff: sys.exit(f"gamedata/item_spots.json differs from the game data for {len(diff)} items: {sorted(diff)[:10]}")
         print(f"ok: {len(items)} items, {n} spots match the game data"); return
     with open(dst, "w", encoding="utf-8") as f:
-        json.dump({"_source": "events and enemy lots of the game (tools/game/item_spots.py): boss rewards, enemies an event watches, invaders, enemies in at most 4 places", "items": items}, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"_source": "events and enemy lots of the game (tools/game/item_spots.py): boss rewards, enemies an event watches, invaders, enemies in at most 4 places; then gifts, NPCs and map events with one place", "items": items}, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(items)} items, {n} spots {dict(kinds)} → {dst}")
 
 

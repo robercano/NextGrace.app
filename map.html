@@ -289,7 +289,8 @@ body #legendBox .legend{grid-template-columns:1fr}
   // boss, a scarab's Ash of War at the scarab, an invader's or a rare enemy's drop where it stands. They take the place of the
   // marker their wiki text would give (the dungeon's entrance, or a place the text only mentions). id → [[x, y, layer, how, who]]
   const SPOT = new Map(SPOTS && SPOTS.items ? Object.entries(SPOTS.items).filter(([id]) => !(PICK_IDS && PICK_IDS.has(+id))).map(([id, v]) => [+id, v]) : []);
-  const spotTitle = s => s[3] === "boss" ? T("Lo suelta {0}", wl(s[4])) : s[3] === "invader" ? T("Lo suelta un invasor") : s[3] === "drop" ? T("Lo suelta un enemigo de aquí") : /^c419/.test(s[4]) ? T("Lo suelta un escarabajo") : T("Lo suelta un enemigo de aquí");
+  const SOFT = { gift: 1, npc: 1, event: 1 }; // read from the game too, but through a gift, an NPC or a map event: a quest's own pin wins over them
+  const spotTitle = s => s[3] === "gift" ? (/^(AEG|c\d)/.test(s[4]) ? T("Se recoge aquí") : T("Te lo da {0}", wl(s[4]))) : s[3] === "npc" ? T("Lo lleva un PNJ o invasor de aquí") : s[3] === "event" ? T("Se consigue aquí") : s[3] === "boss" ? T("Lo suelta {0}", wl(s[4])) : s[3] === "invader" ? T("Lo suelta un invasor") : s[3] === "drop" ? T("Lo suelta un enemigo de aquí") : /^c419/.test(s[4]) ? T("Lo suelta un escarabajo") : T("Lo suelta un enemigo de aquí");
   const spotNote = s => s[3] === "drop" && s[4] < 100 ? " · " + T("{0} % de probabilidad", String(s[4]).replace(".", I18N.lang === "en" ? "." : ",")) : "";
   // graces placed from the game's own data (tools/game/calibrate_map.py) take precedence over the wiki's handful: add them as places
   const GRACE_AT = new Map(); // grace flag → its place: two graces can share a name (Artist's Shack in Limgrave and in Liurnia), so the name alone is not enough
@@ -307,14 +308,19 @@ body #legendBox .legend{grid-template-columns:1fr}
   { const base = new Map(Object.entries(DB.items).filter(([, e]) => !e.f && e.k === "armor").map(([id, e]) => [e.n, id]));
     for (const [n, id] of base) { const b = garment(n) !== n && base.get(garment(n)); if (b && P.items[id] && !(P.items[b] || []).some(pi => !P.places[pi].region)) P.items[b] = P.items[id]; } }
   // shop items: pin them at the merchant who sells them (gamedata/npcguide.json spot) instead of the place their wiki text names
-  // ("north-west of Fort Haight" used to pin the fort). Only when exactly one NPC named in the text sells it and stands at one spot.
+  // ("north-west of Fort Haight" used to pin the fort): the sellers the text names, or the game's own when no text places the item.
   // Copies paid with Lost Ashes of War ("la": Hewg duplicates an Ash of War you already found) are not where the item is found.
+  // A seller who moves (Corhyn, Seluvis, D, Thiollier…) is pinned at every place the game puts them. Boc only alters garments.
   if (NPCG && NPCG.npcs) { const byName = new Map(), extra = new Map();
-    for (const [k, n] of Object.entries(NPCG.npcs)) if (n.shop && n.spots && n.spots.length === 1 && n.n && n.n.en) for (const r of n.shop) { if (r[2] === "la") continue; const id = String(r[0]); (byName.get(id) || byName.set(id, []).get(id)).push([k, n]); }
-    for (const it of DB.items ? Object.entries(DB.items) : []) { const [id, v] = it, sellers = (byName.get(id) || []).filter(([, n]) => (v.loc || "").includes(n.n.en)); if (sellers.length !== 1) continue;
-      const [k, n] = sellers[0], [x, y, layer] = n.spots[0];
-      if (!extra.has(k)) { extra.set(k, P.places.length); P.places.push({ id: 200000 + P.places.length, name: n.n.en + (n.near ? " (" + n.near + ")" : ""), x, y, layer, group: "Merchant", article: n.n.en, region: false }); }
-      P.items[id] = [extra.get(k)]; } }
+    for (const [k, n] of Object.entries(NPCG.npcs)) if (n.shop && n.spots && n.spots.length && n.n && n.n.en && k !== "boc-the-seamster") for (const r of n.shop) { if (r[2] === "la") continue; const id = String(r[0]); (byName.get(id) || byName.set(id, []).get(id)).push([k, n]); }
+    for (const it of DB.items ? Object.entries(DB.items) : []) { const [id, v] = it, all = byName.get(id) || [], named = all.filter(([, n]) => (v.loc || "").includes(n.n.en));
+      // the sellers the text names; when it names none (the wiki calls Recusant Bernahl "Knight Bernahl"), all the game lists
+      const sellers = named.length ? named : all; if (!sellers.length) continue;
+      const pls = [];
+      for (const [k, n] of sellers) n.spots.forEach(([x, y, layer], i) => { const key = k + "#" + i;
+        if (!extra.has(key)) { extra.set(key, P.places.length); P.places.push({ id: 200000 + P.places.length, name: n.n.en + (n.spots.length === 1 && n.near ? " (" + n.near + ")" : ""), x, y, layer, group: "Merchant", article: n.n.en, region: false }); }
+        pls.push(extra.get(key)); });
+      P.items[id] = pls; } }
   // the Twin Maiden Husks sell a dead merchant's stock once given his Bell Bearing (npcguide "bell": [owner, rows, bearing id]):
   // all of it, bought or not, is pinned at them (soldAtHusks, render), not where the merchant used to stand
   const HUSKS = NPCG && NPCG.npcs && Object.values(NPCG.npcs).find(n => n.bell && n.spots && n.spots.length);
@@ -663,8 +669,9 @@ body #legendBox .legend{grid-template-columns:1fr}
     }
     if (have && vis.miss && SPOT.size) {
       // exact spots of items handed out by a boss, a scarab, an invader or a rare enemy: one marker per spot
-      const byS = new Map();
-      for (const it of CATALOG) { const sp = SPOT.get(it.id); if (!sp || atHusks.has(it.id) || !(match(it.name) || !q)) continue; const d = itemDone(it); if (!stateOk(d.done) || !missOk(it, d.done)) continue;
+      const byS = new Map(), qPinned = new Set();
+      for (const { q, w } of questItems) { const [qq, sid] = w.after ? [QD.quests.find(x => x.id === w.after[0]), w.after[1]] : [q, w.step], st = qq && qq.steps.find(x => x.id === sid); if (w.at || st && st.at) qPinned.add(w.id || garment(w.item)); }
+      for (const it of CATALOG) { const sp = SPOT.get(it.id); if (!sp || atHusks.has(it.id) || SOFT[sp[0][3]] && (qPinned.has(it.id) || qPinned.has(it.name)) || !(match(it.name) || !q)) continue; const d = itemDone(it); if (!stateOk(d.done) || !missOk(it, d.done)) continue;
         for (const s of sp) { if (layerFromName(s[2]) !== layer) continue; const k = s[0] + "," + s[1]; (byS.get(k) || byS.set(k, { s, list: [] }).get(k)).list.push({ it, done: d.done, man: d.man, gone: d.gone, wait: d.wait }); } }
       for (const { s, list } of byS.values()) { const p = { x: s[0], y: s[1], layer: s[2] }; if (list.every(x => x.done) ? dark(p) : hid(p)) continue; itemMarker([s[1], s[0]], list, spotTitle(s), spotNote(s)); }
     }
@@ -677,7 +684,7 @@ body #legendBox .legend{grid-template-columns:1fr}
       for (const [pi, list] of byPlace) { const p = P.places[pi]; if (list.every(x => x.done) ? dark(p) : hid(p)) continue; itemMarker(at(p), list, wl(p.article || p.name, esc(p.name)), ""); }
       // quest rewards no treasure and no text places: where the quest hands them over (the reward's own `at`, else its step's place)
       const bySpot = new Map(), idOf = new Map(CATALOG.map(it => [it.name, it]));
-      for (const { q, w } of questItems) { const it = w.id ? CATALOG.find(x => x.id === w.id) : idOf.get(garment(w.item)); if (!it || (PICK_IDS && PICK_IDS.has(it.id)) || SPOT.has(it.id) || (P.items[it.id] || []).some(pi => !P.places[pi].region)) continue;
+      for (const { q, w } of questItems) { const it = w.id ? CATALOG.find(x => x.id === w.id) : idOf.get(garment(w.item)); if (!it || (PICK_IDS && PICK_IDS.has(it.id)) || SPOT.has(it.id) && !SOFT[SPOT.get(it.id)[0][3]] || (P.items[it.id] || []).some(pi => !P.places[pi].region)) continue;
         const [qq, sid] = w.after ? [QD.quests.find(x => x.id === w.after[0]), w.after[1]] : [q, w.step], st = qq && qq.steps.find(s => s.id === sid), pl = !w.at && st && st.at ? resolveStop({ name: st.at }) : null;
         const p = w.at ? { x: w.at[0], y: w.at[1], layer: w.at[2] } : pl; if (!p || layerFromName(p.layer) !== layer || !match(it.name, q.npc, pl ? pl.name : "")) continue;
         const d = itemDone(it); if (!stateOk(d.done) || !missOk(it, d.done)) continue;
