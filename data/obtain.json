@@ -1323,10 +1323,22 @@
   },
   "536879082": {
    "n": "Talisman of the Dread",
-   "en": "Elder's Hovel, Gravesite Plain, near the Behind the Fort of Reprimand grace.",
-   "es": "Elder's Hovel, Gravesite Plain, cerca de la gracia Behind the Fort of Reprimand.",
+   "en": [
+    "Realm of Shadow (DLC), Gravesite Plain: start at the Castle Front grace. Do not start at Behind the Fort of Reprimand: it looks closest on the map, but the hovel is about 180 m below it.",
+    "Follow the road south, then east.",
+    "Where the slope gets steeper, leave the normal road east and take the way down.",
+    "Go through a short tunnel to a poison swamp on a lower level.",
+    "Go to the eastern end of the swamp: Elder's Hovel is there. The talisman is on a corpse inside."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC), Gravesite Plain: empieza en la gracia Castle Front. No salgas de Behind the Fort of Reprimand: en el mapa parece la más cercana, pero la cabaña está unos 180 m más abajo.",
+    "Sigue el camino hacia el sur y luego hacia el este.",
+    "Donde la cuesta se hace más empinada, deja el camino normal del este y baja por el desvío.",
+    "Cruza un túnel corto hasta un pantano de veneno, en un nivel más bajo.",
+    "Ve hasta el extremo este del pantano: allí está Elder's Hovel. El talismán está en un cadáver dentro."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-31"
   },
   "536873032": {
    "n": "Twinblade Talisman",
@@ -1376,10 +1388,20 @@
   },
   "536879122": {
    "n": "Verdigris Discus",
-   "en": "Ancient Ruins of Rauh: in front of the giant goddess statue past the Divine Bird Warrior. Way in: sending gate near the Highroad Cross grace (Imbued Sword Key), then uphill between the twin waterfalls.",
-   "es": "Ancient Ruins of Rauh: delante de la estatua gigante de la diosa, pasado el Divine Bird Warrior. Acceso: puerta de teletransporte cerca de la gracia Highroad Cross (Imbued Sword Key) y cuesta arriba entre las dos cascadas.",
+   "en": [
+    "Realm of Shadow (DLC): start at the Highroad Cross grace and go due west to a sealed waygate. Open it with an Imbued Sword Key: it leads to the Ancient Ruins of Rauh.",
+    "Go uphill to two waterfalls and pass between them.",
+    "Keep going past the Divine Bird Warrior.",
+    "The talisman is in front of the base of the giant goddess statue."
+   ],
+   "es": [
+    "Reino de las Sombras (DLC): empieza en la gracia Highroad Cross y ve recto al oeste hasta una puerta de teletransporte cerrada. Ábrela con una Imbued Sword Key: lleva a Ancient Ruins of Rauh.",
+    "Ve cuesta arriba hasta dos cascadas y pasa entre las dos.",
+    "Sigue hasta más allá del Divine Bird Warrior.",
+    "El talismán está delante de la base de la estatua gigante de la diosa."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-31"
   },
   "536871932": {
    "n": "Viridian Amber Medallion",
@@ -1390,10 +1412,20 @@
   },
   "536871933": {
    "n": "Viridian Amber Medallion +1",
-   "en": "Capital Outskirts, NW Altus Plateau, south of the Outer Wall Battleground grace: dropped by Margit, the Fell Omen, disguised as a Commoner until you get close. He is there even after Morgott dies.",
-   "es": "Capital Outskirts, NO del Altus Plateau, al sur de la gracia Outer Wall Battleground: lo suelta Margit, the Fell Omen, disfrazado de Commoner hasta que te acercas. Sigue allí aunque Morgott haya muerto.",
+   "en": [
+    "Capital Outskirts (not the Altus Plateau): start at the Outer Wall Battleground grace.",
+    "Follow the road south, downhill: about 100 m southwest of the grace there is a Commoner.",
+    "Get close: it is Margit, the Fell Omen, in disguise. He speaks to you before he appears.",
+    "Defeat him: he drops the talisman. He is still there even if Morgott is dead."
+   ],
+   "es": [
+    "Capital Outskirts (no Altus Plateau): empieza en la gracia Outer Wall Battleground.",
+    "Sigue el camino hacia el sur, cuesta abajo: a unos 100 m al suroeste de la gracia hay un Commoner.",
+    "Acércate: es Margit, the Fell Omen, disfrazado. Te habla antes de aparecer.",
+    "Derrótalo: suelta el talismán. Sigue allí aunque Morgott haya muerto."
+   ],
    "status": "draft",
-   "date": "2026-12-19"
+   "date": "2026-12-31"
   },
   "536871934": {
    "n": "Viridian Amber Medallion +2",
@@ -1730,16 +1762,16 @@
    "n": "Beast Claw",
    "en": [
     "Start at the Gravesite Plain grace (DLC).",
-    "Head southeast into the forest.",
+    "Head southeast to the woods, about 230 m away and about 48 m below the grace.",
     "Logur, the Beast Claw, is there; defeat him and he drops it."
    ],
    "es": [
     "Empieza en la gracia Gravesite Plain (DLC).",
-    "Ve hacia el sureste, al bosque.",
+    "Ve hacia el sureste, al bosque, a unos 230 m y unos 48 m más abajo que la gracia.",
     "Allí está Logur, the Beast Claw; derrótalo y lo suelta."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "12150000": {
    "n": "Beastclaw Greathammer",
@@ -3655,17 +3687,17 @@
   "2180000": {
    "n": "Carian Knight's Sword",
    "en": [
-    "Go to northwest Liurnia, between the Northern Liurnia Lake Shore and The Four Belfries graces (The Four Belfries is the closest).",
-    "Find the carriage on the road.",
-    "Open the chest on the carriage (kill or avoid its escort)."
+    "Liurnia: start at the Foot of the Four Belfries grace (not The Four Belfries, which is about 100 m higher up).",
+    "Go north about 300 m to a carriage pulled by two trolls.",
+    "Open the chest at the back of the carriage (kill or dodge its escort)."
    ],
    "es": [
-    "Ve al noroeste de Liurnia, entre las gracias Northern Liurnia Lake Shore y The Four Belfries (la más cercana es The Four Belfries).",
-    "Busca el carruaje del camino.",
-    "Abre el cofre del carruaje (mata o esquiva a su escolta)."
+    "Liurnia: empieza en la gracia Foot of the Four Belfries (no en The Four Belfries, que está unos 100 m más arriba).",
+    "Ve al norte unos 300 m hasta un carruaje tirado por dos trols.",
+    "Abre el cofre de la parte de atrás del carruaje (mata o esquiva a la escolta)."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "2530000": {
    "n": "Carian Sorcery Sword",
@@ -5254,38 +5286,38 @@
   "12500000": {
    "n": "Smithscript Greathammer",
    "en": [
-    "Start at the Taylew's Ruined Forge grace (Rauh Base).",
-    "Follow the path to the giant metal pillar lying on the ground.",
-    "Go to its other side and around the left corner.",
-    "The greathammer is behind a Molten Tear that drops from the ceiling."
+    "Realm of Shadow (DLC), Rauh Base: start at the Taylew's Ruined Forge grace.",
+    "Go on to the giant platform in the middle and use it to jump to the other side.",
+    "Keep going forward. A Molten Tear stands guard on the left.",
+    "The hammer is on a corpse behind it, about 34 m below the grace."
    ],
    "es": [
-    "Empieza en la gracia Taylew's Ruined Forge (Rauh Base).",
-    "Sigue el camino hasta el pilar gigante de metal tumbado.",
-    "Pasa al otro lado y dobla la esquina de la izquierda.",
-    "El martillo está detrás de una Molten Tear que cae del techo."
+    "Reino de las Sombras (DLC), Rauh Base: empieza en la gracia Taylew's Ruined Forge.",
+    "Avanza hasta la plataforma gigante del centro y úsala para saltar al otro lado.",
+    "Sigue de frente. A la izquierda hay una Molten Tear vigilando.",
+    "El martillo está en un cadáver detrás de ella, unos 34 m por debajo de la gracia."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "12500500": {
    "n": "Flame Art Smithscript Greathammer",
    "en": [
     "This is the Smithscript Greathammer with another affinity: get the Smithscript Greathammer and change its affinity with an Ash of War.",
-    "Start at the Taylew's Ruined Forge grace (Rauh Base).",
-    "Follow the path to the giant metal pillar lying on the ground.",
-    "Go to its other side and around the left corner.",
-    "The greathammer is behind a Molten Tear that drops from the ceiling."
+    "Realm of Shadow (DLC), Rauh Base: start at the Taylew's Ruined Forge grace.",
+    "Go on to the giant platform in the middle and use it to jump to the other side.",
+    "Keep going forward. A Molten Tear stands guard on the left.",
+    "The hammer is on a corpse behind it, about 34 m below the grace."
    ],
    "es": [
     "Es el arma Smithscript Greathammer con otra afinidad: consigue Smithscript Greathammer y cámbiale la afinidad con una Ash of War.",
-    "Empieza en la gracia Taylew's Ruined Forge (Rauh Base).",
-    "Sigue el camino hasta el pilar gigante de metal tumbado.",
-    "Pasa al otro lado y dobla la esquina de la izquierda.",
-    "El martillo está detrás de una Molten Tear que cae del techo."
+    "Reino de las Sombras (DLC), Rauh Base: empieza en la gracia Taylew's Ruined Forge.",
+    "Avanza hasta la plataforma gigante del centro y úsala para saltar al otro lado.",
+    "Sigue de frente. A la izquierda hay una Molten Tear vigilando.",
+    "El martillo está en un cadáver detrás de ella, unos 34 m por debajo de la gracia."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "16500000": {
    "n": "Smithscript Spear",
@@ -6674,19 +6706,19 @@
   "61530000": {
    "n": "Lightning Perfume Bottle",
    "en": [
-    "Realm of Shadow (DLC), Gravesite Plain.",
-    "Start at the Ellac River Downstream grace and head southeast (it is also northeast of the Cerulean Coast grace).",
-    "Look for a small pond with Lightning Sheep around it.",
-    "The bottle is in the pond."
+    "Realm of Shadow (DLC): start at the Cerulean Coast grace.",
+    "Go northeast about 350 m, slightly downhill (about 23 m).",
+    "Look for a pool guarded by a lightning ram.",
+    "The bottle is on a corpse in the pool."
    ],
    "es": [
-    "Reino de las Sombras (DLC), Gravesite Plain.",
-    "Empieza en la gracia Ellac River Downstream y ve al sureste (también queda al noreste de la gracia Cerulean Coast).",
-    "Busca un estanque pequeño rodeado de ovejas de rayo (Lightning Sheep).",
-    "La botella está en el estanque."
+    "Reino de las Sombras (DLC): empieza en la gracia Cerulean Coast.",
+    "Ve al noreste unos 350 m, bajando un poco (unos 23 m).",
+    "Busca un estanque vigilado por un carnero de rayo.",
+    "La botella está en un cadáver dentro del estanque."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "15050000": {
    "n": "Longhaft Axe",
@@ -8542,17 +8574,19 @@
   "1080000": {
    "n": "Scorpion's Stinger",
    "en": [
-    "Start at the Grand Cloister grace (Lake of Rot).",
-    "Go west to a small shrine guarded by a large group of Kindred of Rot.",
-    "The chest inside holds the dagger."
+    "Lake of Rot: start at the Grand Cloister grace.",
+    "Drop down to the bottom from ledge to ledge (about 36 m below).",
+    "Once down, go straight west, about 220 m, to a small shrine guarded by Kindred of Rot.",
+    "The dagger is in the chest inside."
    ],
    "es": [
-    "Empieza en la gracia Grand Cloister (Lake of Rot).",
-    "Ve al oeste a un santuario pequeño vigilado por muchos Kindred of Rot.",
-    "El cofre de dentro tiene la daga."
+    "Lake of Rot: empieza en la gracia Grand Cloister.",
+    "Baja al fondo saltando de saliente en saliente (unos 36 m más abajo).",
+    "Una vez abajo, ve recto al oeste, unos 220 m, hasta un santuario pequeño vigilado por Kindred of Rot.",
+    "La daga está en el cofre de dentro."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "19000000": {
    "n": "Scythe",
@@ -8647,17 +8681,19 @@
   "7030000": {
    "n": "Shamshir",
    "en": [
-    "Start at the Highroad Cave grace (Limgrave) and go into the cave.",
-    "Reach the body of water with pillars, guarded by two Giant Bats.",
-    "The sword is on a corpse on the biggest pillar."
+    "Limgrave: start at the Highroad Cave grace and enter the cave.",
+    "Go all the way down: the sword is about 100 m below the grace.",
+    "Go past the waterfalls to the water with pillars, guarded by giant bats.",
+    "The sword is on a corpse on top of the largest pillar."
    ],
    "es": [
-    "Empieza en la gracia Highroad Cave (Limgrave) y entra en la cueva.",
-    "Llega al agua con pilares, vigilada por dos murciélagos gigantes.",
+    "Limgrave: empieza en la gracia Highroad Cave y entra en la cueva.",
+    "Baja hasta el fondo: la espada está unos 100 m por debajo de la gracia.",
+    "Pasa la zona de las cascadas hasta el agua con pilares, vigilada por murciélagos gigantes.",
     "La espada está en un cadáver sobre el pilar más grande."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "16000000": {
    "n": "Short Spear",
@@ -9100,17 +9136,19 @@
   "20500000": {
    "n": "Tooth Whip",
    "en": [
-    "Realm of Shadow (DLC), Scadu Altus: start at the Recluses' River Downstream grace.",
-    "Go to the Whipping Hut nearby.",
-    "The whip is on a corpse inside the hut."
+    "Realm of Shadow (DLC), Scadu Altus: start at the Bonny Village grace (not Recluses' River Downstream, which is almost 100 m below).",
+    "Cross the bridge to the east.",
+    "Head for the cliff on the right: Whipping Hut is there, about 265 m east of the grace.",
+    "The whip is on a corpse inside."
    ],
    "es": [
-    "Reino de las Sombras (DLC), Scadu Altus: empieza en la gracia Recluses' River Downstream.",
-    "Ve a la cabaña de los látigos (Whipping Hut) cercana.",
+    "Reino de las Sombras (DLC), Scadu Altus: empieza en la gracia Bonny Village (no en Recluses' River Downstream, que está casi 100 m más abajo).",
+    "Cruza el puente hacia el este.",
+    "Ve hacia el acantilado que queda a la derecha: allí está la cabaña Whipping Hut, a unos 265 m al este de la gracia.",
     "El látigo está en un cadáver dentro."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "16080000": {
    "n": "Torchpole",
@@ -9128,17 +9166,19 @@
   "17070000": {
    "n": "Treespear",
    "en": [
-    "Start at the Liurnia Highway South grace (Liurnia of the Lakes).",
-    "Head south to a caravan.",
-    "The spear is in the chest inside the caravan."
+    "Liurnia: start at the Liurnia Highway South grace.",
+    "Follow the road southeast about 280 m, downhill (about 44 m).",
+    "There is a carriage at the edge of the collapsed bridge.",
+    "The spear is in the carriage's chest."
    ],
    "es": [
-    "Empieza en la gracia Liurnia Highway South (Liurnia of the Lakes).",
-    "Ve al sur hasta una caravana.",
-    "La lanza está en el cofre de la caravana."
+    "Liurnia: empieza en la gracia Liurnia Highway South.",
+    "Sigue el camino hacia el sureste unos 280 m, cuesta abajo (unos 44 m).",
+    "Hay un carruaje al borde del puente derrumbado.",
+    "La lanza está en el cofre del carruaje."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "4110000": {
    "n": "Troll Knight's Sword",
@@ -9159,16 +9199,16 @@
    "n": "Troll's Golden Sword",
    "en": [
     "Altus Plateau: start at the Erdtree-Gazing Hill grace.",
-    "Head toward the Altus Highway Junction grace: between them is a Leyndell Soldier camp.",
+    "Go east about 170 m, downhill (about 33 m), to a camp of Leyndell soldiers.",
     "The sword is in the chest at the back of the camp's carriage."
    ],
    "es": [
     "Altus Plateau: empieza en la gracia Erdtree-Gazing Hill.",
-    "Ve hacia la gracia Altus Highway Junction: entre las dos hay un campamento de soldados de Leyndell.",
+    "Ve al este unos 170 m, cuesta abajo (unos 33 m), hasta un campamento de soldados de Leyndell.",
     "La espada está en el cofre de la parte de atrás del carruaje del campamento."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "23130000": {
    "n": "Troll's Hammer",
@@ -9265,15 +9305,19 @@
   "22010000": {
    "n": "Venomous Fang",
    "en": [
-    "Start at the Abandoned Cave grace (Caelid) and go through the cave.",
-    "The weapon is on a corpse inside."
+    "Caelid: start at the Abandoned Cave grace and enter the cave. Bring Preserving Boluses: there is scarlet rot.",
+    "Above the swamp, move on by walking along a branch.",
+    "Look for a Giant Poison Flower. Behind it is a pile of dead Abductor Virgins.",
+    "Jump up the pile: the weapon is on a corpse, about 37 m below the grace."
    ],
    "es": [
-    "Empieza en la gracia Abandoned Cave (Caelid) y recorre la cueva.",
-    "El arma está en un cadáver dentro."
+    "Caelid: empieza en la gracia Abandoned Cave y entra en la cueva. Lleva Preserving Boluses: hay putrefacción roja.",
+    "Sobre el pantano, avanza caminando por una rama.",
+    "Busca una Giant Poison Flower. Detrás hay un montón de Abductor Virgins muertas.",
+    "Sube a saltos por el montón: el arma está en un cadáver, unos 37 m por debajo de la gracia."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "21120000": {
    "n": "Veteran's Prosthesis",
@@ -14974,15 +15018,21 @@
   "1075748514": {
    "n": "Wrath from Afar",
    "en": [
-    "Realm of Shadow (DLC): go to the Storehouse, Loft grace (Specimen Storehouse, Shadow Keep).",
-    "The incantation is on one of the giant cogs there."
+    "Realm of Shadow (DLC), Shadow Keep: start at the Storehouse, Loft grace.",
+    "Take the elevator up and go left.",
+    "Cross to the far side and climb the ladder. Careful: there is a bat on the ceiling.",
+    "Go left to the giant gear that has no bat.",
+    "Line up above it and drop onto it: the incantation is behind the gear's column."
    ],
    "es": [
-    "Reino de las Sombras (DLC): ve a la gracia Storehouse, Loft (Specimen Storehouse, Shadow Keep).",
-    "El conjuro está en uno de los engranajes gigantes."
+    "Reino de las Sombras (DLC), Shadow Keep: empieza en la gracia Storehouse, Loft.",
+    "Sube en el ascensor y ve a la izquierda.",
+    "Cruza hasta el otro lado y sube la escalera de mano. Cuidado: hay un murciélago en el techo.",
+    "Ve a la izquierda hasta el engranaje gigante que no tiene murciélago.",
+    "Colócate encima y déjate caer sobre él: el conjuro está detrás de la columna del engranaje."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "1073748234": {
    "n": "Wrath of Gold",
@@ -15606,19 +15656,19 @@
   "1073746934": {
    "n": "Great Oracular Bubble",
    "en": [
-    "Siofra River: start at the Worshippers' Woods grace and go south to some ruins with a waygate.",
-    "Take the waygate to the level with the Dragonkin Soldier.",
-    "In the southwestern part, a large building has Claymen around a scarab.",
-    "Kill the scarab: it drops the sorcery."
+    "Siofra River: start at the Worshippers' Woods grace and go south to a toppled pillar you can walk up (there is a ghostly archer).",
+    "Go up the pillar and take the waygate on top: it leads to the Dragonkin Soldier's level.",
+    "There, look for an archway beside another collapsed pillar and go in: the room is full of Claymen, around a scarab.",
+    "Kill the scarab: it drops the spell."
    ],
    "es": [
-    "Siofra River: empieza en la gracia Worshippers' Woods y ve al sur a unas ruinas con un portal.",
-    "Coge el portal al nivel del Dragonkin Soldier.",
-    "En la parte suroeste, un edificio grande tiene Claymen alrededor de un escarabajo.",
+    "Siofra River: empieza en la gracia Worshippers' Woods y ve al sur hasta un pilar caído por el que se puede subir (hay un arquero espectral).",
+    "Sube por el pilar y coge el portal de arriba: lleva al nivel del Dragonkin Soldier.",
+    "Allí busca un arco junto a otro pilar derrumbado y entra: la sala está llena de Claymen, alrededor de un escarabajo.",
     "Mata al escarabajo: suelta el hechizo."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "1073746126": {
    "n": "Greatblade Phalanx",
@@ -16449,35 +16499,35 @@
    "n": "Ash of War: Blood Blade",
    "en": [
     "Altus Plateau: start at the Erdtree-Gazing Hill grace.",
-    "Head east to a pond south of the Old Altus Tunnel entrance (not marked on the map).",
+    "Go northeast about 200 m, downhill (about 38 m), to a pond with trees, south of the entrance to Old Altus Tunnel.",
     "Kill a scarab there: it drops the Ash of War.",
     "Once you have it, Smithing Master Hewg (Roundtable Hold) can duplicate it for Lost Ashes of War."
    ],
    "es": [
     "Altus Plateau: empieza en la gracia Erdtree-Gazing Hill.",
-    "Ve al este a una charca al sur de la entrada de Old Altus Tunnel (no sale en el mapa).",
+    "Ve al noreste unos 200 m, cuesta abajo (unos 38 m), hasta una charca con árboles, al sur de la entrada de Old Altus Tunnel.",
     "Mata a un escarabajo: suelta la Ash of War.",
     "Cuando la tengas, Smithing Master Hewg (Roundtable Hold) la duplica a cambio de Lost Ashes of War."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "2147506048": {
    "n": "Ash of War: Blood Blade",
    "en": [
     "Altus Plateau: start at the Erdtree-Gazing Hill grace.",
-    "Head east to a pond south of the Old Altus Tunnel entrance (not marked on the map).",
+    "Go northeast about 200 m, downhill (about 38 m), to a pond with trees, south of the entrance to Old Altus Tunnel.",
     "Kill a scarab there: it drops the Ash of War.",
     "Once you have it, Smithing Master Hewg (Roundtable Hold) can duplicate it for Lost Ashes of War."
    ],
    "es": [
     "Altus Plateau: empieza en la gracia Erdtree-Gazing Hill.",
-    "Ve al este a una charca al sur de la entrada de Old Altus Tunnel (no sale en el mapa).",
+    "Ve al noreste unos 200 m, cuesta abajo (unos 38 m), hasta una charca con árboles, al sur de la entrada de Old Altus Tunnel.",
     "Mata a un escarabajo: suelta la Ash of War.",
     "Cuando la tengas, Smithing Master Hewg (Roundtable Hold) la duplica a cambio de Lost Ashes of War."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "2147483756": {
    "n": "Ash of War: Blood Tax",
@@ -18444,35 +18494,35 @@
    "n": "Ash of War: Prayerful Strike",
    "en": [
     "Capital Outskirts: start at the Outer Wall Phantom Tree grace.",
-    "Head east into the moat.",
-    "Kill an invisible scarab there: it drops the Ash of War.",
+    "Go down into the moat and head east, about 210 m: it is about 43 m below the grace. Look for a short rocky tunnel over the water.",
+    "Under the tunnel there is an invisible scarab: follow its glowing footprints and kill it. It drops the Ash of War.",
     "Once you have it, Smithing Master Hewg (Roundtable Hold) can duplicate it for Lost Ashes of War."
    ],
    "es": [
     "Capital Outskirts: empieza en la gracia Outer Wall Phantom Tree.",
-    "Ve al este al foso.",
-    "Mata a un escarabajo invisible: suelta la Ash of War.",
+    "Baja al foso y ve al este, unos 210 m: queda unos 43 m por debajo de la gracia. Busca un túnel corto de roca sobre el agua.",
+    "Bajo el túnel hay un escarabajo invisible: guíate por sus huellas brillantes y mátalo. Suelta la Ash of War.",
     "Cuando la tengas, Smithing Master Hewg (Roundtable Hold) la duplica a cambio de Lost Ashes of War."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "2147504448": {
    "n": "Ash of War: Prayerful Strike",
    "en": [
     "Capital Outskirts: start at the Outer Wall Phantom Tree grace.",
-    "Head east into the moat.",
-    "Kill an invisible scarab there: it drops the Ash of War.",
+    "Go down into the moat and head east, about 210 m: it is about 43 m below the grace. Look for a short rocky tunnel over the water.",
+    "Under the tunnel there is an invisible scarab: follow its glowing footprints and kill it. It drops the Ash of War.",
     "Once you have it, Smithing Master Hewg (Roundtable Hold) can duplicate it for Lost Ashes of War."
    ],
    "es": [
     "Capital Outskirts: empieza en la gracia Outer Wall Phantom Tree.",
-    "Ve al este al foso.",
-    "Mata a un escarabajo invisible: suelta la Ash of War.",
+    "Baja al foso y ve al este, unos 210 m: queda unos 43 m por debajo de la gracia. Busca un túnel corto de roca sobre el agua.",
+    "Bajo el túnel hay un escarabajo invisible: guíate por sus huellas brillantes y mátalo. Suelta la Ash of War.",
     "Cuando la tengas, Smithing Master Hewg (Roundtable Hold) la duplica a cambio de Lost Ashes of War."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "2147483761": {
    "n": "Ash of War: Prelate's Charge",
@@ -18793,17 +18843,17 @@
   "2147890648": {
    "n": "Ash of War: Savage Claws",
    "en": [
-    "Realm of Shadow (DLC), southern Gravesite Plain: start at the Gravesite Plain grace and head southeast.",
+    "Realm of Shadow (DLC), southern Gravesite Plain: start at the Gravesite Plain grace and head southeast: it is about 230 m away and about 48 m below.",
     "Defeat Logur, Beast Claw: he drops the Beast Claw with this Ash of War.",
     "Once you have it, Smithing Master Hewg (Roundtable Hold) can duplicate it for Lost Ashes of War."
    ],
    "es": [
-    "Reino de las Sombras (DLC), sur de Gravesite Plain: empieza en la gracia Gravesite Plain y ve al sureste.",
+    "Reino de las Sombras (DLC), sur de Gravesite Plain: empieza en la gracia Gravesite Plain y ve al sureste: está a unos 230 m y unos 48 m más abajo.",
     "Derrota a Logur, Beast Claw: suelta la Beast Claw con esta Ash of War.",
     "Cuando la tengas, Smithing Master Hewg (Roundtable Hold) la duplica a cambio de Lost Ashes of War."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "2147898648": {
    "n": "Ash of War: Savage Lion's Claw",
@@ -21367,126 +21417,142 @@
   "268685456": {
    "n": "Nomadic Merchant's Chapeau",
    "en": [
-    "Subterranean Shunning-Grounds: from the Cathedral of the Forsaken grace, go on toward the Frenzied Flame Proscription grace.",
-    "Near that grace some breakable decor hides the set. Only the frenzied flame attack of a Nomadic Merchant enemy breaks it: lure one so its attack hits the decor.",
-    "Behind it is the Nomadic Merchant set."
+    "Subterranean Shunning-Grounds: start at the Cathedral of the Forsaken grace (Mohg, the Omen's room). Do not go down to Frenzied Flame Proscription, which is about 100 m below.",
+    "Open the secret passage behind the altar and go down the stairs.",
+    "Cross the narrow fallen rafter: there is a tent directly on the left.",
+    "Only the frenzied flame attack of a Nomadic Merchant breaks the tent: lure one so its attack hits it.",
+    "The set is behind it, in the far corner."
    ],
    "es": [
-    "Subterranean Shunning-Grounds: desde la gracia Cathedral of the Forsaken, sigue hacia la gracia Frenzied Flame Proscription.",
-    "Cerca de esa gracia hay decoración rompible que esconde el set. Solo la rompe el ataque de llama frenética de un enemigo Nomadic Merchant: atrae a uno para que su ataque le dé.",
-    "Detrás está el set Nomadic Merchant."
+    "Subterranean Shunning-Grounds: empieza en la gracia Cathedral of the Forsaken (sala de Mohg, the Omen). No vayas hasta Frenzied Flame Proscription, que está unos 100 m más abajo.",
+    "Abre el pasadizo secreto de detrás del altar y baja las escaleras.",
+    "Cruza por la viga estrecha caída: justo a la izquierda hay una tienda de campaña.",
+    "La tienda solo la rompe el ataque de llama frenética de un Nomadic Merchant: atrae a uno para que su ataque le dé.",
+    "El set está detrás, en la esquina del fondo."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "268685556": {
    "n": "Nomadic Merchant's Finery",
    "en": [
-    "Subterranean Shunning-Grounds: from the Cathedral of the Forsaken grace, go on toward the Frenzied Flame Proscription grace.",
-    "Near that grace some breakable decor hides the set. Only the frenzied flame attack of a Nomadic Merchant enemy breaks it: lure one so its attack hits the decor.",
-    "Behind it is the Nomadic Merchant set."
+    "Subterranean Shunning-Grounds: start at the Cathedral of the Forsaken grace (Mohg, the Omen's room). Do not go down to Frenzied Flame Proscription, which is about 100 m below.",
+    "Open the secret passage behind the altar and go down the stairs.",
+    "Cross the narrow fallen rafter: there is a tent directly on the left.",
+    "Only the frenzied flame attack of a Nomadic Merchant breaks the tent: lure one so its attack hits it.",
+    "The set is behind it, in the far corner."
    ],
    "es": [
-    "Subterranean Shunning-Grounds: desde la gracia Cathedral of the Forsaken, sigue hacia la gracia Frenzied Flame Proscription.",
-    "Cerca de esa gracia hay decoración rompible que esconde el set. Solo la rompe el ataque de llama frenética de un enemigo Nomadic Merchant: atrae a uno para que su ataque le dé.",
-    "Detrás está el set Nomadic Merchant."
+    "Subterranean Shunning-Grounds: empieza en la gracia Cathedral of the Forsaken (sala de Mohg, the Omen). No vayas hasta Frenzied Flame Proscription, que está unos 100 m más abajo.",
+    "Abre el pasadizo secreto de detrás del altar y baja las escaleras.",
+    "Cruza por la viga estrecha caída: justo a la izquierda hay una tienda de campaña.",
+    "La tienda solo la rompe el ataque de llama frenética de un Nomadic Merchant: atrae a uno para que su ataque le dé.",
+    "El set está detrás, en la esquina del fondo."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "268685756": {
    "n": "Nomadic Merchant's Trousers",
    "en": [
-    "Subterranean Shunning-Grounds: from the Cathedral of the Forsaken grace, go on toward the Frenzied Flame Proscription grace.",
-    "Near that grace some breakable decor hides the set. Only the frenzied flame attack of a Nomadic Merchant enemy breaks it: lure one so its attack hits the decor.",
-    "Behind it is the Nomadic Merchant set."
+    "Subterranean Shunning-Grounds: start at the Cathedral of the Forsaken grace (Mohg, the Omen's room). Do not go down to Frenzied Flame Proscription, which is about 100 m below.",
+    "Open the secret passage behind the altar and go down the stairs.",
+    "Cross the narrow fallen rafter: there is a tent directly on the left.",
+    "Only the frenzied flame attack of a Nomadic Merchant breaks the tent: lure one so its attack hits it.",
+    "The set is behind it, in the far corner."
    ],
    "es": [
-    "Subterranean Shunning-Grounds: desde la gracia Cathedral of the Forsaken, sigue hacia la gracia Frenzied Flame Proscription.",
-    "Cerca de esa gracia hay decoración rompible que esconde el set. Solo la rompe el ataque de llama frenética de un enemigo Nomadic Merchant: atrae a uno para que su ataque le dé.",
-    "Detrás está el set Nomadic Merchant."
+    "Subterranean Shunning-Grounds: empieza en la gracia Cathedral of the Forsaken (sala de Mohg, the Omen). No vayas hasta Frenzied Flame Proscription, que está unos 100 m más abajo.",
+    "Abre el pasadizo secreto de detrás del altar y baja las escaleras.",
+    "Cruza por la viga estrecha caída: justo a la izquierda hay una tienda de campaña.",
+    "La tienda solo la rompe el ataque de llama frenética de un Nomadic Merchant: atrae a uno para que su ataque le dé.",
+    "El set está detrás, en la esquina del fondo."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "268686556": {
    "n": "Nomadic Merchant's Finery (Altered)",
    "en": [
     "This is the altered version of Nomadic Merchant's Finery. First get Nomadic Merchant's Finery:",
-    "Subterranean Shunning-Grounds: from the Cathedral of the Forsaken grace, go on toward the Frenzied Flame Proscription grace.",
-    "Near that grace some breakable decor hides the set. Only the frenzied flame attack of a Nomadic Merchant enemy breaks it: lure one so its attack hits the decor.",
-    "Behind it is the Nomadic Merchant set.",
+    "Subterranean Shunning-Grounds: start at the Cathedral of the Forsaken grace (Mohg, the Omen's room). Do not go down to Frenzied Flame Proscription, which is about 100 m below.",
+    "Open the secret passage behind the altar and go down the stairs.",
+    "Cross the narrow fallen rafter: there is a tent directly on the left.",
+    "Only the frenzied flame attack of a Nomadic Merchant breaks the tent: lure one so its attack hits it.",
+    "The set is behind it, in the far corner.",
     "Then alter it at any site of grace (Alter Garments) or with Boc the Seamster."
    ],
    "es": [
     "Es la versión alterada de Nomadic Merchant's Finery. Primero consigue Nomadic Merchant's Finery:",
-    "Subterranean Shunning-Grounds: desde la gracia Cathedral of the Forsaken, sigue hacia la gracia Frenzied Flame Proscription.",
-    "Cerca de esa gracia hay decoración rompible que esconde el set. Solo la rompe el ataque de llama frenética de un enemigo Nomadic Merchant: atrae a uno para que su ataque le dé.",
-    "Detrás está el set Nomadic Merchant.",
+    "Subterranean Shunning-Grounds: empieza en la gracia Cathedral of the Forsaken (sala de Mohg, the Omen). No vayas hasta Frenzied Flame Proscription, que está unos 100 m más abajo.",
+    "Abre el pasadizo secreto de detrás del altar y baja las escaleras.",
+    "Cruza por la viga estrecha caída: justo a la izquierda hay una tienda de campaña.",
+    "La tienda solo la rompe el ataque de llama frenética de un Nomadic Merchant: atrae a uno para que su ataque le dé.",
+    "El set está detrás, en la esquina del fondo.",
     "Después altera la pieza en cualquier gracia o con Boc the Seamster."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "268695456": {
    "n": "Malformed Dragon Helm",
    "en": [
     "Crumbling Farum Azula: travel to the Beside the Great Bridge grace.",
-    "Right after it, defeat the Draconic Tree Sentinel.",
+    "To the southeast, about 110 m away and about 41 m above the grace, is the Draconic Tree Sentinel: defeat it.",
     "It gives you the whole Malformed Dragon set."
    ],
    "es": [
     "Crumbling Farum Azula: viaja a la gracia Beside the Great Bridge.",
-    "Justo después, derrota al Draconic Tree Sentinel.",
+    "Hacia el sureste, a unos 110 m y unos 41 m más arriba que la gracia, está el Draconic Tree Sentinel: derrótalo.",
     "Te da el set Malformed Dragon completo."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "268695556": {
    "n": "Malformed Dragon Armor",
    "en": [
     "Crumbling Farum Azula: travel to the Beside the Great Bridge grace.",
-    "Right after it, defeat the Draconic Tree Sentinel.",
+    "To the southeast, about 110 m away and about 41 m above the grace, is the Draconic Tree Sentinel: defeat it.",
     "It gives you the whole Malformed Dragon set."
    ],
    "es": [
     "Crumbling Farum Azula: viaja a la gracia Beside the Great Bridge.",
-    "Justo después, derrota al Draconic Tree Sentinel.",
+    "Hacia el sureste, a unos 110 m y unos 41 m más arriba que la gracia, está el Draconic Tree Sentinel: derrótalo.",
     "Te da el set Malformed Dragon completo."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "268695656": {
    "n": "Malformed Dragon Gauntlets",
    "en": [
     "Crumbling Farum Azula: travel to the Beside the Great Bridge grace.",
-    "Right after it, defeat the Draconic Tree Sentinel.",
+    "To the southeast, about 110 m away and about 41 m above the grace, is the Draconic Tree Sentinel: defeat it.",
     "It gives you the whole Malformed Dragon set."
    ],
    "es": [
     "Crumbling Farum Azula: viaja a la gracia Beside the Great Bridge.",
-    "Justo después, derrota al Draconic Tree Sentinel.",
+    "Hacia el sureste, a unos 110 m y unos 41 m más arriba que la gracia, está el Draconic Tree Sentinel: derrótalo.",
     "Te da el set Malformed Dragon completo."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "268695756": {
    "n": "Malformed Dragon Greaves",
    "en": [
     "Crumbling Farum Azula: travel to the Beside the Great Bridge grace.",
-    "Right after it, defeat the Draconic Tree Sentinel.",
+    "To the southeast, about 110 m away and about 41 m above the grace, is the Draconic Tree Sentinel: defeat it.",
     "It gives you the whole Malformed Dragon set."
    ],
    "es": [
     "Crumbling Farum Azula: viaja a la gracia Beside the Great Bridge.",
-    "Justo después, derrota al Draconic Tree Sentinel.",
+    "Hacia el sureste, a unos 110 m y unos 41 m más arriba que la gracia, está el Draconic Tree Sentinel: derrótalo.",
     "Te da el set Malformed Dragon completo."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "268705456": {
    "n": "Tree Sentinel Helm",
@@ -25606,28 +25672,32 @@
   "269396456": {
    "n": "Ruler's Mask",
    "en": [
-    "Altus Plateau: travel to the Abandoned Coffin grace.",
-    "Nearby there is a broken caravan: a corpse on it holds the Ruler's set."
+    "Altus Plateau: start at the Abandoned Coffin grace.",
+    "Go northeast about 100 m, uphill (about 27 m), to a carriage.",
+    "On the carriage there is a corpse lying face down: it has the Ruler's set."
    ],
    "es": [
-    "Altus Plateau: viaja a la gracia Abandoned Coffin.",
-    "Cerca hay una caravana rota: un cadáver encima tiene el set Ruler's."
+    "Altus Plateau: empieza en la gracia Abandoned Coffin.",
+    "Ve al noreste unos 100 m, cuesta arriba (unos 27 m), hasta un carruaje.",
+    "Sobre el carruaje hay un cadáver boca abajo: tiene el set Ruler's."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "269396556": {
    "n": "Ruler's Robe",
    "en": [
-    "Altus Plateau: travel to the Abandoned Coffin grace.",
-    "Nearby there is a broken caravan: a corpse on it holds the Ruler's set."
+    "Altus Plateau: start at the Abandoned Coffin grace.",
+    "Go northeast about 100 m, uphill (about 27 m), to a carriage.",
+    "On the carriage there is a corpse lying face down: it has the Ruler's set."
    ],
    "es": [
-    "Altus Plateau: viaja a la gracia Abandoned Coffin.",
-    "Cerca hay una caravana rota: un cadáver encima tiene el set Ruler's."
+    "Altus Plateau: empieza en la gracia Abandoned Coffin.",
+    "Ve al noreste unos 100 m, cuesta arriba (unos 27 m), hasta un carruaje.",
+    "Sobre el carruaje hay un cadáver boca abajo: tiene el set Ruler's."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "269397556": {
    "n": "Upper-Class Robe",
@@ -25844,64 +25914,64 @@
   "269425556": {
    "n": "Errant Sorcerer Robe",
    "en": [
-    "Mt. Gelmir: travel to the Craftsman's Shack grace.",
-    "Go into the nearby village overrun by beastmen (Hermit Village).",
-    "A corpse there holds the Errant Sorcerer set.",
+    "Mt. Gelmir: start at the Craftsman's Shack grace.",
+    "Go up the hill to the east to Hermit Village, the village overrun by Demi-Humans.",
+    "The Errant Sorcerer set is on a corpse inside a house in the village, about 190 m northeast of the grace and about 25 m higher up.",
     "The robe comes altered: change it back at a site of grace or with Boc the Seamster."
    ],
    "es": [
-    "Mt. Gelmir: viaja a la gracia Craftsman's Shack.",
-    "Entra en la aldea cercana invadida por hombres bestia (Hermit Village).",
-    "Un cadáver allí tiene el set Errant Sorcerer.",
+    "Mt. Gelmir: empieza en la gracia Craftsman's Shack.",
+    "Sube la colina hacia el este hasta Hermit Village, la aldea invadida por hombres bestia (Demi-Humans).",
+    "El set Errant Sorcerer está en un cadáver dentro de una casa de la aldea, a unos 190 m al noreste de la gracia y unos 25 m más arriba.",
     "La túnica sale alterada: vuelve a la normal en una gracia o con Boc the Seamster."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "269425656": {
    "n": "Errant Sorcerer Manchettes",
    "en": [
-    "Mt. Gelmir: travel to the Craftsman's Shack grace.",
-    "Go into the nearby village overrun by beastmen (Hermit Village).",
-    "A corpse there holds the Errant Sorcerer set."
+    "Mt. Gelmir: start at the Craftsman's Shack grace.",
+    "Go up the hill to the east to Hermit Village, the village overrun by Demi-Humans.",
+    "The Errant Sorcerer set is on a corpse inside a house in the village, about 190 m northeast of the grace and about 25 m higher up."
    ],
    "es": [
-    "Mt. Gelmir: viaja a la gracia Craftsman's Shack.",
-    "Entra en la aldea cercana invadida por hombres bestia (Hermit Village).",
-    "Un cadáver allí tiene el set Errant Sorcerer."
+    "Mt. Gelmir: empieza en la gracia Craftsman's Shack.",
+    "Sube la colina hacia el este hasta Hermit Village, la aldea invadida por hombres bestia (Demi-Humans).",
+    "El set Errant Sorcerer está en un cadáver dentro de una casa de la aldea, a unos 190 m al noreste de la gracia y unos 25 m más arriba."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "269425756": {
    "n": "Errant Sorcerer Boots",
    "en": [
-    "Mt. Gelmir: travel to the Craftsman's Shack grace.",
-    "Go into the nearby village overrun by beastmen (Hermit Village).",
-    "A corpse there holds the Errant Sorcerer set."
+    "Mt. Gelmir: start at the Craftsman's Shack grace.",
+    "Go up the hill to the east to Hermit Village, the village overrun by Demi-Humans.",
+    "The Errant Sorcerer set is on a corpse inside a house in the village, about 190 m northeast of the grace and about 25 m higher up."
    ],
    "es": [
-    "Mt. Gelmir: viaja a la gracia Craftsman's Shack.",
-    "Entra en la aldea cercana invadida por hombres bestia (Hermit Village).",
-    "Un cadáver allí tiene el set Errant Sorcerer."
+    "Mt. Gelmir: empieza en la gracia Craftsman's Shack.",
+    "Sube la colina hacia el este hasta Hermit Village, la aldea invadida por hombres bestia (Demi-Humans).",
+    "El set Errant Sorcerer está en un cadáver dentro de una casa de la aldea, a unos 190 m al noreste de la gracia y unos 25 m más arriba."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "269426556": {
    "n": "Errant Sorcerer Robe (Altered)",
    "en": [
-    "Mt. Gelmir: travel to the Craftsman's Shack grace.",
-    "Go into the nearby village overrun by beastmen (Hermit Village).",
-    "A corpse there holds the Errant Sorcerer set."
+    "Mt. Gelmir: start at the Craftsman's Shack grace.",
+    "Go up the hill to the east to Hermit Village, the village overrun by Demi-Humans.",
+    "The Errant Sorcerer set is on a corpse inside a house in the village, about 190 m northeast of the grace and about 25 m higher up."
    ],
    "es": [
-    "Mt. Gelmir: viaja a la gracia Craftsman's Shack.",
-    "Entra en la aldea cercana invadida por hombres bestia (Hermit Village).",
-    "Un cadáver allí tiene el set Errant Sorcerer."
+    "Mt. Gelmir: empieza en la gracia Craftsman's Shack.",
+    "Sube la colina hacia el este hasta Hermit Village, la aldea invadida por hombres bestia (Demi-Humans).",
+    "El set Errant Sorcerer está en un cadáver dentro de una casa de la aldea, a unos 190 m al noreste de la gracia y unos 25 m más arriba."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "269435456": {
    "n": "Haima Glintstone Crown",
@@ -28375,60 +28445,68 @@
    "en": [
     "Realm of Shadow (DLC): Jagged Peak: do not kill Igon (near the Pillar Path Waypoint grace); follow his quest.",
     "Past the Foot of the Jagged Peak grace, defeat the Jagged Peak Drake (only the one with the boss health bar is needed).",
-    "When his quest ends, his armour is on Igon's body."
+    "Summon Igon for the fight against Bayle the Dread and defeat Bayle.",
+    "Go back to the Foot of the Jagged Peak grace: Igon's body is about 240 m to the southeast, about 43 m higher up. His armor is there."
    ],
    "es": [
     "Reino de las Sombras (DLC): Jagged Peak: no mates a Igon (cerca de la gracia Pillar Path Waypoint); sigue su misión.",
     "Pasada la gracia Foot of the Jagged Peak, derrota al Jagged Peak Drake (basta con el que tiene barra de jefe).",
-    "Al terminar su misión, su armadura está en el cuerpo de Igon."
+    "Invoca a Igon en el combate contra Bayle the Dread y derrota a Bayle.",
+    "Vuelve a la gracia Foot of the Jagged Peak: el cuerpo de Igon está a unos 240 m al sureste, unos 43 m más arriba. Su armadura está allí."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "273535556": {
    "n": "Igon's Armor",
    "en": [
     "Realm of Shadow (DLC): Jagged Peak: do not kill Igon (near the Pillar Path Waypoint grace); follow his quest.",
     "Past the Foot of the Jagged Peak grace, defeat the Jagged Peak Drake (only the one with the boss health bar is needed).",
-    "When his quest ends, his armour is on Igon's body."
+    "Summon Igon for the fight against Bayle the Dread and defeat Bayle.",
+    "Go back to the Foot of the Jagged Peak grace: Igon's body is about 240 m to the southeast, about 43 m higher up. His armor is there."
    ],
    "es": [
     "Reino de las Sombras (DLC): Jagged Peak: no mates a Igon (cerca de la gracia Pillar Path Waypoint); sigue su misión.",
     "Pasada la gracia Foot of the Jagged Peak, derrota al Jagged Peak Drake (basta con el que tiene barra de jefe).",
-    "Al terminar su misión, su armadura está en el cuerpo de Igon."
+    "Invoca a Igon en el combate contra Bayle the Dread y derrota a Bayle.",
+    "Vuelve a la gracia Foot of the Jagged Peak: el cuerpo de Igon está a unos 240 m al sureste, unos 43 m más arriba. Su armadura está allí."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "273535656": {
    "n": "Igon's Gauntlets",
    "en": [
     "Realm of Shadow (DLC): Jagged Peak: do not kill Igon (near the Pillar Path Waypoint grace); follow his quest.",
     "Past the Foot of the Jagged Peak grace, defeat the Jagged Peak Drake (only the one with the boss health bar is needed).",
-    "When his quest ends, his armour is on Igon's body."
+    "Summon Igon for the fight against Bayle the Dread and defeat Bayle.",
+    "Go back to the Foot of the Jagged Peak grace: Igon's body is about 240 m to the southeast, about 43 m higher up. His armor is there."
    ],
    "es": [
     "Reino de las Sombras (DLC): Jagged Peak: no mates a Igon (cerca de la gracia Pillar Path Waypoint); sigue su misión.",
     "Pasada la gracia Foot of the Jagged Peak, derrota al Jagged Peak Drake (basta con el que tiene barra de jefe).",
-    "Al terminar su misión, su armadura está en el cuerpo de Igon."
+    "Invoca a Igon en el combate contra Bayle the Dread y derrota a Bayle.",
+    "Vuelve a la gracia Foot of the Jagged Peak: el cuerpo de Igon está a unos 240 m al sureste, unos 43 m más arriba. Su armadura está allí."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "273535756": {
    "n": "Igon's Loincloth",
    "en": [
     "Realm of Shadow (DLC): Jagged Peak: do not kill Igon (near the Pillar Path Waypoint grace); follow his quest.",
     "Past the Foot of the Jagged Peak grace, defeat the Jagged Peak Drake (only the one with the boss health bar is needed).",
-    "When his quest ends, his armour is on Igon's body."
+    "Summon Igon for the fight against Bayle the Dread and defeat Bayle.",
+    "Go back to the Foot of the Jagged Peak grace: Igon's body is about 240 m to the southeast, about 43 m higher up. His armor is there."
    ],
    "es": [
     "Reino de las Sombras (DLC): Jagged Peak: no mates a Igon (cerca de la gracia Pillar Path Waypoint); sigue su misión.",
     "Pasada la gracia Foot of the Jagged Peak, derrota al Jagged Peak Drake (basta con el que tiene barra de jefe).",
-    "Al terminar su misión, su armadura está en el cuerpo de Igon."
+    "Invoca a Igon en el combate contra Bayle the Dread y derrota a Bayle.",
+    "Vuelve a la gracia Foot of the Jagged Peak: el cuerpo de Igon está a unos 240 m al sureste, unos 43 m más arriba. Su armadura está allí."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "273536456": {
    "n": "Igon's Helm (Altered)",
@@ -28436,18 +28514,20 @@
     "This is the altered version of Igon's Helm. First get Igon's Helm:",
     "Realm of Shadow (DLC): Jagged Peak: do not kill Igon (near the Pillar Path Waypoint grace); follow his quest.",
     "Past the Foot of the Jagged Peak grace, defeat the Jagged Peak Drake (only the one with the boss health bar is needed).",
-    "When his quest ends, his armour is on Igon's body.",
+    "Summon Igon for the fight against Bayle the Dread and defeat Bayle.",
+    "Go back to the Foot of the Jagged Peak grace: Igon's body is about 240 m to the southeast, about 43 m higher up. His armor is there.",
     "Then alter it at any site of grace (Alter Garments) or with Boc the Seamster."
    ],
    "es": [
     "Es la versión alterada de Igon's Helm. Primero consigue Igon's Helm:",
     "Reino de las Sombras (DLC): Jagged Peak: no mates a Igon (cerca de la gracia Pillar Path Waypoint); sigue su misión.",
     "Pasada la gracia Foot of the Jagged Peak, derrota al Jagged Peak Drake (basta con el que tiene barra de jefe).",
-    "Al terminar su misión, su armadura está en el cuerpo de Igon.",
+    "Invoca a Igon en el combate contra Bayle the Dread y derrota a Bayle.",
+    "Vuelve a la gracia Foot of the Jagged Peak: el cuerpo de Igon está a unos 240 m al sureste, unos 43 m más arriba. Su armadura está allí.",
     "Después altera la pieza en cualquier gracia o con Boc the Seamster."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "273536556": {
    "n": "Igon's Armor (Altered)",
@@ -28455,18 +28535,20 @@
     "This is the altered version of Igon's Armor. First get Igon's Armor:",
     "Realm of Shadow (DLC): Jagged Peak: do not kill Igon (near the Pillar Path Waypoint grace); follow his quest.",
     "Past the Foot of the Jagged Peak grace, defeat the Jagged Peak Drake (only the one with the boss health bar is needed).",
-    "When his quest ends, his armour is on Igon's body.",
+    "Summon Igon for the fight against Bayle the Dread and defeat Bayle.",
+    "Go back to the Foot of the Jagged Peak grace: Igon's body is about 240 m to the southeast, about 43 m higher up. His armor is there.",
     "Then alter it at any site of grace (Alter Garments) or with Boc the Seamster."
    ],
    "es": [
     "Es la versión alterada de Igon's Armor. Primero consigue Igon's Armor:",
     "Reino de las Sombras (DLC): Jagged Peak: no mates a Igon (cerca de la gracia Pillar Path Waypoint); sigue su misión.",
     "Pasada la gracia Foot of the Jagged Peak, derrota al Jagged Peak Drake (basta con el que tiene barra de jefe).",
-    "Al terminar su misión, su armadura está en el cuerpo de Igon.",
+    "Invoca a Igon en el combate contra Bayle the Dread y derrota a Bayle.",
+    "Vuelve a la gracia Foot of the Jagged Peak: el cuerpo de Igon está a unos 240 m al sureste, unos 43 m más arriba. Su armadura está allí.",
     "Después altera la pieza en cualquier gracia o con Boc the Seamster."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "273545456": {
    "n": "Wise Man's Mask",
@@ -30118,15 +30200,17 @@
   "1073749966": {
    "n": "Amber Starlight",
    "en": [
-    "Altus Plateau: travel to the Altus Highway Junction grace.",
-    "Go northeast to the statue of Malenia and Miquella: it lies at its foot."
+    "Altus Plateau: start at the Altus Highway Junction grace and follow the road east.",
+    "Where the road forks, go north into an open cave. Land Octopuses guard it.",
+    "Inside is the statue of Malenia and Miquella: the Amber Starlight is at its feet, about 260 m northeast of the grace and about 47 m higher up."
    ],
    "es": [
-    "Altus Plateau: viaja a la gracia Altus Highway Junction.",
-    "Ve al noreste hasta la estatua de Malenia y Miquella: está a sus pies."
+    "Altus Plateau: empieza en la gracia Altus Highway Junction y sigue el camino hacia el este.",
+    "Donde el camino se bifurca, ve al norte y entra en una cueva abierta. La vigilan Land Octopuses.",
+    "Dentro está la estatua de Malenia y Miquella: el Amber Starlight está a sus pies, a unos 260 m al noreste de la gracia y unos 47 m más arriba."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "1073749967": {
    "n": "Seluvis's Introduction",
@@ -31429,16 +31513,16 @@
     "Stormveil Castle: travel to the Rampart Tower grace and go to the room with the Grafted Scion.",
     "Leave it through the doorway in the northwest corner into a small courtyard.",
     "On your right is a room sealed by an imp statue: open it with a Stonesword Key.",
-    "Two large Exile Soldiers with axes guard it; the whetblade is inside."
+    "Two large Exile Soldiers with axes guard it; the whetblade is inside, about 33 m below the Rampart Tower grace."
    ],
    "es": [
     "Stormveil Castle: viaja a la gracia Rampart Tower y ve a la sala del Grafted Scion.",
     "Sal por la puerta de la esquina noroeste a un patio pequeño.",
     "A tu derecha hay una sala sellada por una estatua de diablillo: ábrela con una Stonesword Key.",
-    "La guardan dos Exile Soldiers grandes con hachas; la piedra de afilar está dentro."
+    "La guardan dos Exile Soldiers grandes con hachas; la piedra de afilar está dentro, unos 33 m por debajo de la gracia Rampart Tower."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073750795": {
    "n": "Red-Hot Whetblade",
@@ -31927,15 +32011,17 @@
   "1073751165": {
    "n": "Glintstone Craftsman's Cookbook [1]",
    "en": [
-    "Liurnia: travel to the Lake-Facing Cliffs grace.",
-    "Head northwest to a soldier camp: it is on a corpse there."
+    "Liurnia: travel to the Liurnia Lake Shore grace (not Lake-Facing Cliffs, which is about 78 m higher up).",
+    "Look for the enemy camp northwest of the Church of Irith: it is about 110 m south of the grace and about 22 m higher up.",
+    "The cookbook is inside a tent in the camp."
    ],
    "es": [
-    "Liurnia: viaja a la gracia Lake-Facing Cliffs.",
-    "Ve al noroeste hasta un campamento de soldados: está en un cadáver allí."
+    "Liurnia: viaja a la gracia Liurnia Lake Shore (no a Lake-Facing Cliffs, que está unos 78 m más arriba).",
+    "Busca el campamento enemigo al noroeste de Church of Irith: queda a unos 110 m al sur de la gracia y unos 22 m más arriba.",
+    "El libro está dentro de una tienda del campamento."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073751166": {
    "n": "Glintstone Craftsman's Cookbook [5]",
@@ -32332,17 +32418,19 @@
   "1073751226": {
    "n": "Ancient Dragon Apostle's Cookbook [4]",
    "en": [
-    "Crumbling Farum Azula: travel to the Dragon Temple Lift grace.",
-    "Cross the floating ruins nearby, where Alexander, Warrior Jar is.",
-    "It is in the collapsing round building reached that way."
+    "Crumbling Farum Azula: start at the Dragon Temple Lift grace, but do not take the lift.",
+    "Cross the undead courtyard keeping to the right.",
+    "Go over the collapsed archways and tower pieces to an enclosed area, about 45 m above the grace.",
+    "Two undead beastmen attack you there: the cookbook is in that area."
    ],
    "es": [
-    "Crumbling Farum Azula: viaja a la gracia Dragon Temple Lift.",
-    "Cruza las ruinas flotantes cercanas, donde está Alexander, Warrior Jar.",
-    "Está en el edificio redondo medio derrumbado al que se llega así."
+    "Crumbling Farum Azula: empieza en la gracia Dragon Temple Lift, pero no cojas el ascensor.",
+    "Cruza el patio de los no muertos pegado a la derecha.",
+    "Pasa por encima de los arcos caídos y los trozos de torre hasta una zona cerrada, unos 45 m más arriba que la gracia.",
+    "Allí te atacan dos hombres bestia no muertos: el libro está en esa zona."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073751227": {
    "n": "Ancient Dragon Apostle's Cookbook [3]",
@@ -32520,18 +32608,18 @@
    "n": "Cerulean Crystal Tear (Variant)",
    "en": [
     "There are two Cerulean Crystal Tears, each dropped by an Erdtree Avatar:",
-    "Liurnia: at the Minor Erdtree of southwestern Liurnia, north of the Converted Tower grace.",
+    "Liurnia: at the Minor Erdtree of southwestern Liurnia, about 180 m northwest (uphill) of the Converted Tower grace.",
     "Mountaintops of the Giants: at the Minor Erdtree of the eastern Mountaintops, southwest of the Snow Valley Ruins Overlook grace.",
     "Mix it into the Flask of Wondrous Physick at any site of grace."
    ],
    "es": [
     "Hay dos Cerulean Crystal Tear, cada una la suelta un Erdtree Avatar:",
-    "Liurnia: en el Minor Erdtree del suroeste de Liurnia, al norte de la gracia Converted Tower.",
+    "Liurnia: en el Minor Erdtree del suroeste de Liurnia, a unos 180 m al noroeste de la gracia Converted Tower, cuesta arriba.",
     "Mountaintops of the Giants: en el Minor Erdtree del este de las Mountaintops, al suroeste de la gracia Snow Valley Ruins Overlook.",
     "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073752829": {
    "n": "Cerulean Crystal Tear",
@@ -32706,35 +32794,35 @@
    "n": "Ruptured Crystal Tear",
    "en": [
     "There are two, each dropped at a Minor Erdtree:",
-    "Liurnia: the Erdtree Avatar at the Minor Erdtree of southwestern Liurnia, north of the Converted Tower grace (with a Cerulean Crystal Tear).",
+    "Liurnia: the Erdtree Avatar at the Minor Erdtree of southwestern Liurnia, about 180 m northwest (uphill) of the Converted Tower grace (with a Cerulean Crystal Tear).",
     "Consecrated Snowfield: the Putrid Avatar at the Minor Erdtree east of Ordina, Liturgical Town (with the Thorny Cracked Tear).",
     "Mix it into the Flask of Wondrous Physick at any site of grace."
    ],
    "es": [
     "Hay dos, cada una cae en un Minor Erdtree:",
-    "Liurnia: el Erdtree Avatar del Minor Erdtree del suroeste de Liurnia, al norte de la gracia Converted Tower (con una Cerulean Crystal Tear).",
+    "Liurnia: el Erdtree Avatar del Minor Erdtree del suroeste de Liurnia, a unos 180 m al noroeste de la gracia Converted Tower, cuesta arriba (con una Cerulean Crystal Tear).",
     "Consecrated Snowfield: el Putrid Avatar del Minor Erdtree al este de Ordina, Liturgical Town (con la Thorny Cracked Tear).",
     "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073752841": {
    "n": "Ruptured Crystal Tear",
    "en": [
     "There are two, each dropped at a Minor Erdtree:",
-    "Liurnia: the Erdtree Avatar at the Minor Erdtree of southwestern Liurnia, north of the Converted Tower grace (with a Cerulean Crystal Tear).",
+    "Liurnia: the Erdtree Avatar at the Minor Erdtree of southwestern Liurnia, about 180 m northwest (uphill) of the Converted Tower grace (with a Cerulean Crystal Tear).",
     "Consecrated Snowfield: the Putrid Avatar at the Minor Erdtree east of Ordina, Liturgical Town (with the Thorny Cracked Tear).",
     "Mix it into the Flask of Wondrous Physick at any site of grace."
    ],
    "es": [
     "Hay dos, cada una cae en un Minor Erdtree:",
-    "Liurnia: el Erdtree Avatar del Minor Erdtree del suroeste de Liurnia, al norte de la gracia Converted Tower (con una Cerulean Crystal Tear).",
+    "Liurnia: el Erdtree Avatar del Minor Erdtree del suroeste de Liurnia, a unos 180 m al noroeste de la gracia Converted Tower, cuesta arriba (con una Cerulean Crystal Tear).",
     "Consecrated Snowfield: el Putrid Avatar del Minor Erdtree al este de Ordina, Liturgical Town (con la Thorny Cracked Tear).",
     "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1073752843": {
    "n": "Twiggy Cracked Tear",
@@ -33780,16 +33868,16 @@
    "n": "Viridian Hidden Tear",
    "en": [
     "Gravesite Plain: travel to the Ellac River Downstream grace and head south on the path to the Cerulean Coast.",
-    "Defeat the Furnace Golem there: it drops this tear.",
+    "Defeat the Furnace Golem there: it drops this tear; it is about 130 m away, about 54 m below the grace.",
     "Mix it into the Flask of Wondrous Physick at any site of grace."
    ],
    "es": [
     "Gravesite Plain: viaja a la gracia Ellac River Downstream y ve al sur por el camino a Cerulean Coast.",
-    "Derrota al Furnace Golem de allí: suelta esta lágrima.",
+    "Derrota al Furnace Golem de allí: suelta esta lágrima; queda a unos 130 m, unos 54 m más abajo que la gracia.",
     "Mézclala en el Flask of Wondrous Physick en cualquier gracia."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1075752834": {
    "n": "Crimsonburst Dried Tear",
@@ -50802,15 +50890,19 @@
   "1075744824": {
    "n": "Bondstone",
    "en": [
-    "Ancient Ruins of Rauh: travel to the Rauh Ancient Ruins, East grace.",
-    "Close to the grace, hit the wall to reveal an illusory wall: it lies behind it."
+    "Realm of Shadow (DLC), Ancient Ruins of Rauh: start at the Viaduct Minor Tower grace (not Rauh Ancient Ruins, East: it is farther and at a different height).",
+    "Go into the tunnels, to the northwest, up to the first room with several Spider-Scorpions.",
+    "Look for a Shadow Commoner praying near a torch-lit wall.",
+    "Hit that wall: it is illusory. The item is behind it."
    ],
    "es": [
-    "Ancient Ruins of Rauh: viaja a la gracia Rauh Ancient Ruins, East.",
-    "Cerca de la gracia, golpea la pared para descubrir un muro ilusorio: está detrás."
+    "Reino de las Sombras (DLC), Ancient Ruins of Rauh: empieza en la gracia Viaduct Minor Tower (no en Rauh Ancient Ruins, East: está más lejos y a otra altura).",
+    "Entra en los túneles, hacia el noroeste, hasta la primera sala con varios Spider-Scorpions.",
+    "Busca un Shadow Commoner rezando cerca de una pared iluminada por una antorcha.",
+    "Golpea esa pared: es ilusoria. El objeto está detrás."
    ],
    "status": "draft",
-   "date": "2026-12-21"
+   "date": "2026-12-31"
   },
   "1075744825": {
    "n": "Spritestone",
