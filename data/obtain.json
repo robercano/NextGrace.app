@@ -26520,17 +26520,25 @@
   "270035456": {
    "n": "Greathood",
    "en": [
-    "Look at the \"Sorcerer\" painting.",
-    "Go to the place it shows: a bridge in the west of the Mountaintops of the Giants.",
-    "When you reach it, the Greathood appears on the ground."
+    "First, the \"Sorcerer\" painting: without it the painter does not appear. Travel to the Castle Sol Main Gate grace (Mountaintops of the Giants) and go in through the castle gate.",
+    "Turn left as soon as you are inside, pass between the spiked barricades, climb the stairs and go through the door with two torches.",
+    "Climb the ladder up to the ramparts and follow them to a wooden bridge on the left. Phantom soldiers shoot at you from mounted ballistas.",
+    "Cross the wooden bridge to the central tower, go up to the very top and climb down the ladder in the roof opening: the painting is in that room.",
+    "Travel to the Snow Valley Ruins Overlook grace and head west, slightly south, along the north bank of the frozen river, to the long bridge that crosses it next to the Shack of the Lofty.",
+    "Make sure it is that bridge: it joins the Shack of the Lofty bank (north) to the Stargazer's Ruins (south). It is not the one just south of the Snow Valley Ruins Overlook grace, nor the one at the Ancient Snow Valley Ruins grace, on the other side of the ruins.",
+    "Step onto the bridge from the north and look left (east side): the painter sits on a small platform just below the path. Walk up to it; when it fades away, it leaves the Greathood on the ground."
    ],
    "es": [
-    "Mira el cuadro \"Sorcerer\".",
-    "Ve al sitio que muestra: un puente en el oeste de Mountaintops of the Giants.",
-    "Al llegar, la Greathood aparece en el suelo."
+    "Primero, el cuadro «Sorcerer»: sin él, el pintor no aparece. Viaja a la gracia Castle Sol Main Gate (Mountaintops of the Giants) y entra por la puerta del castillo.",
+    "Nada más entrar gira a la izquierda, pasa entre las barricadas de pinchos, sube las escaleras y entra por la puerta que tiene dos antorchas.",
+    "Sube la escalera de mano hasta las murallas y síguelas hasta un puente de madera a la izquierda. Te disparan soldados fantasma con ballestas fijas.",
+    "Cruza el puente de madera a la torre central, sube a lo más alto y baja por la escalera de mano del hueco del tejado: el cuadro está en esa sala.",
+    "Viaja a la gracia Snow Valley Ruins Overlook y ve al oeste, algo hacia el sur, por la orilla norte del río helado, hasta el puente largo que lo cruza junto a la Shack of the Lofty.",
+    "Asegúrate de que es ese puente: une la orilla de la Shack of the Lofty (norte) con las Stargazer's Ruins (sur). No es el que hay justo al sur de la gracia Snow Valley Ruins Overlook, ni el de la gracia Ancient Snow Valley Ruins, al otro lado de las ruinas.",
+    "Entra en el puente desde el norte y mira a la izquierda (lado este): el pintor está sentado en una plataforma pequeña, justo por debajo del camino. Acércate; cuando se desvanece, deja la Greathood en el suelo."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31"
   },
   "270135456": {
    "n": "Godrick Soldier Helm",
