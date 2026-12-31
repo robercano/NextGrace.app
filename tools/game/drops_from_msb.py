@@ -5,10 +5,10 @@ lot (NpcParam → ItemLotParam_enemy / ItemLotParam_map) holds a catalogue item,
 event names (events hand out the rest: a scarab's Ash of War, a field boss's reward, an invader's weapon, an NPC's gift).
 Run on the PC with the game unpacked by UXM, after events_from_emevd.py, graces_from_param.py and calibrate_map.py.
 
-  py tools\\game\\params_from_regulation.py "C:\\...\\Game\\regulation.bin" C:\\ng-work NpcParam ItemLotParam_map ItemLotParam_enemy
+  py tools\\game\\params_from_regulation.py "C:\\...\\Game\\regulation.bin" C:\\ng-work NpcParam ItemLotParam_map ItemLotParam_enemy EquipParamCustomWeapon
   py tools\\game\\drops_from_msb.py "C:\\...\\ELDEN RING\\Game\\map\\mapstudio" C:\\ng-work
 
-Inputs: the mapstudio folder (m*.msb.dcx), the CSV folder (NpcParam.csv, ItemLotParam_enemy.csv, ItemLotParam_map.csv),
+Inputs: the mapstudio folder (m*.msb.dcx), the CSV folder (NpcParam.csv, ItemLotParam_enemy.csv, ItemLotParam_map.csv, EquipParamCustomWeapon.csv),
 <assets>/gamesrc/events/*.json (the entity ids events use), data/items.json (the catalogue), and for the map pixels
 <assets>/gamedata/map_calibration.json, legacy_conv_world.json, graces_world.json, graces_pos.json (as calibrate_map.py).
 
@@ -22,11 +22,13 @@ Outputs (game data: private assets repo only):
       "npc":      { "<NpcParam id>": [itemLotId_enemy, itemLotId_map] },
       "lots":     { "enemy": { "<lot>": [[item id, count, percent]...] }, "map": {...} } } the lot rows those NPCs use (chained
                                                                                            rows lot+1… included), site item ids
+      "custom":   { "<row id>": [baseWepId, gemId, reinforceLv] } }                      EquipParamCustomWeapon: a weapon with an Ash of War
+A lot slot of category 6 is one of those rows: in "lots" it becomes its base weapon and its Ash of War, each with the slot's chance.
 Positions outside every calibrated frame fall back to the entrance pin of their cave/catacomb (the name is in `entrance`), or
 are left out and counted. MSB layout: the minimal reader of pickups_from_msb.py/bosses_from_msb.py (SoulsFormats MSBE Part:
 entity data offset at +0x60, type data at +0x68; Region: position at +0x14, entity id in the third base block).
 """
-import glob, json, os, struct, sys, collections
+import glob, json, multiprocessing, os, struct, sys, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
@@ -96,13 +98,22 @@ def event_ints():
         except (OSError, ValueError) as e: print("skip", os.path.basename(path), e)
     return seen
 
-def lot_rows(path):
+def custom_weapons(path):
+    """{row id: [baseWepId, gemId, reinforceLv]} of EquipParamCustomWeapon."""
+    return {k: [num(r["baseWepId"]), num(r["gemId"]), num(r["reinforceLv"])] for k, r in read_param_csv(path).items()}
+
+def lot_rows(path, custom):
     """{lot: [[site item id, count, percent]]} with the chance of each slot (lotItemBasePoint / the row's total)."""
     out = {}
     for lid, r in read_param_csv(path).items():
         slots = [(num(r.get(f"lotItemCategory{i:02d}")), num(r.get(f"lotItemId{i:02d}")), num(r.get(f"lotItemNum{i:02d}"), 1) or 1, num(r.get(f"lotItemBasePoint{i:02d}"))) for i in range(1, 9)]
         total = sum(s[3] for s in slots) or 1
         items = [[CAT[c] + i, n, round(100 * pt / total, 1)] for c, i, n, pt in slots if i > 0 and c in CAT]
+        for c, i, n, pt in slots:
+            if c == 6 and i in custom:
+                wep, gem, _lv = custom[i]; pct = round(100 * pt / total, 1)
+                items.append([wep, n, pct])
+                if gem > 0: items.append([CAT[5] + gem, n, pct])
         if items: out[lid] = items
     return out
 
@@ -112,15 +123,24 @@ def chain(tbl, lot):
     while lot in tbl: out.append(lot); lot += 1
     return out
 
+def read_map(path):
+    """One map file → (map id, parts, regions or None, error or None). Runs in a worker process."""
+    from soulstruct.dcx import decompress
+    m = os.path.basename(path).split(".")[0]
+    try: raw, _ = decompress(path); lists = lists_of(raw); parts = read_parts(raw, lists)
+    except Exception as e: return m, [], None, f"{type(e).__name__}: {str(e)[:80]}"
+    try: return m, parts, read_regions(raw, lists), None
+    except Exception: return m, parts, None, None
+
 def main():
     if len(sys.argv) < 3: print(__doc__); sys.exit(1)
     msb_dir, csv_dir = sys.argv[1], sys.argv[2]
-    from soulstruct.dcx import decompress
     items = json.load(open(os.path.join(ROOT, "data", "items.json"), encoding="utf-8"))["items"]
     catalogue = {int(i) for i, e in items.items() if e.get("c") in CATS}
     npcs = read_param_csv(os.path.join(csv_dir, "NpcParam.csv"))
     if npcs and "itemLotId_enemy" not in next(iter(npcs.values())): sys.exit("NpcParam.csv has no itemLotId_enemy column: check the field names")
-    tbl = {"enemy": lot_rows(os.path.join(csv_dir, "ItemLotParam_enemy.csv")), "map": lot_rows(os.path.join(csv_dir, "ItemLotParam_map.csv"))}
+    custom = custom_weapons(os.path.join(csv_dir, "EquipParamCustomWeapon.csv"))
+    tbl = {"enemy": lot_rows(os.path.join(csv_dir, "ItemLotParam_enemy.csv"), custom), "map": lot_rows(os.path.join(csv_dir, "ItemLotParam_map.csv"), custom)}
     npc_lots, wanted = {}, {}
     for nid, r in npcs.items():
         le, lm = num(r.get("itemLotId_enemy"), -1), num(r.get("itemLotId_map"), -1)
@@ -128,24 +148,25 @@ def main():
         if any(it[0] in catalogue for k, l in rows for it in tbl[k][l]): npc_lots[nid] = [le, lm]; wanted[nid] = rows
     print(f"{len(npcs)} NpcParam rows, {len(npc_lots)} with a catalogue item in their lots")
     ints = event_ints(); print(f"{len(ints)} ids named by events")
-    world, maps, failed, regions_ok = [], 0, collections.Counter(), 0
-    for path in sorted(glob.glob(os.path.join(msb_dir, "m*.msb.dcx"))):
-        m = os.path.basename(path).split(".")[0]
-        try:
-            raw, _ = decompress(path); lists = lists_of(raw); parts = read_parts(raw, lists)
-        except Exception as e:
-            failed[f"{type(e).__name__}: {str(e)[:80]}"] += 1; continue
-        try: regs = read_regions(raw, lists); regions_ok += 1
-        except Exception: regs = []
+    world, maps, failed, regions_ok, origin = [], 0, collections.Counter(), 0, collections.Counter()
+    paths = sorted(glob.glob(os.path.join(msb_dir, "m*.msb.dcx")))
+    with multiprocessing.Pool(max(1, min(4, (os.cpu_count() or 2) // 2))) as pool: read = pool.map(read_map, paths, chunksize=16)
+    for m, parts, regs, err in read:
+        if err: failed[err] += 1; continue
+        if m.endswith("_99"): continue  # test map
         maps += 1
+        if regs is None: regs = []
+        else: regions_ok += 1
         for kind, name, eid, groups, x, y, z, npc in parts + regs:
             if kind == "m": continue
             keep_e = eid in ints or any(g in ints for g in groups)
             keep_n = kind == "e" and npc in npc_lots
+            if (keep_e or keep_n) and x == y == z == 0: origin[kind] += 1; continue  # at the map's origin: no spot of its own
             if keep_e or keep_n:
                 world.append({"map": m, "kind": kind, "name": name, "eid": eid, "groups": [g for g in groups if g in ints], "x": round(x, 2), "y": round(y, 2), "z": round(z, 2), "npc": npc if kind in "ed" else 0, "ev": keep_e})
     json.dump(world, open(os.path.join(OUT, "entities_world.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(f"{maps} maps ({regions_ok} with regions read), {len(world)} parts/regions kept → gamedata/entities_world.json (stays on this PC)")
+    print(f"{sum(origin.values())} left out at (0, 0, 0): {dict(origin)}")
     for reason, n in failed.most_common(): print(f"  {n:4d} maps skipped: {reason}")
 
     # ---- map pixels, as calibrate_map.py does for treasures -------------------------------------------------------------
@@ -166,7 +187,7 @@ def main():
     for w in world:
         r = to_px(w["map"], w["x"], w["z"])
         if not r: lost[w["map"]] += 1; continue
-        model = w["name"].split("_")[0]
+        model = w["name"].rsplit("-", 1)[-1].split("_")[0]  # large tiles prefix the small one: m60_33_40_00-c6091_9000
         if w["ev"]:
             if w["eid"]:
                 row = [r[0], r[1], r[2], w["map"], w["kind"], model, r[3]]
@@ -178,7 +199,7 @@ def main():
         for k, l in wanted[nid]: used[k][str(l)] = tbl[k][l]
     out = {"_source": "map files of the game (parts and regions with an entity id an event names; enemies with a catalogue item in their lot) + NpcParam + ItemLotParam, calibrated like the treasures (tools/game/drops_from_msb.py)",
            "entities": {str(k): v for k, v in sorted(ents.items())}, "groups": {str(k): v for k, v in sorted(groups.items())}, "enemies": enemies,
-           "npc": {str(k): v for k, v in sorted(npc_lots.items()) if k in {e[0] for e in enemies}}, "lots": used}
+           "npc": {str(k): v for k, v in sorted(npc_lots.items()) if k in {e[0] for e in enemies}}, "lots": used, "custom": {str(k): v for k, v in sorted(custom.items())}}
     dst = os.path.join(OUT, "drops_pos.json")
     with open(dst, "w", encoding="utf-8") as f: json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(ents)} entities, {len(groups)} groups, {len(enemies)} enemies with a catalogue drop → {dst} ({os.path.getsize(dst) // 1024} KB)")
