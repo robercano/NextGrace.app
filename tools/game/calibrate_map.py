@@ -36,6 +36,9 @@ CONV = {}
 # bosses whose arena is a map of its own outside the world: pinned at this grace (the Elden Beast fights in m19, which the game
 # draws as Fractured Marika at the Elden Throne, see SAME_AS)
 BOSS_AT_GRACE = {"Elden Beast": "Fractured Marika"}
+# arenas on a map of their own (m12_08, m12_09), entered by touching the deer carcass of a temple: projecting them lands on
+# unrelated ground (the Regal one on the Valiant Gargoyles' arena), so they are pinned at the temple (data/places.json name)
+BOSS_AT_PLACE = {"Ancestor Spirit": "Hallowhorn Grounds", "Regal Ancestor Spirit": "Hallowhorn Grounds (North)"}
 
 def load_conv(rows):
     """rows of legacy_conv_world.json → {src map: [(srcX, srcZ, dst map, dstX, dstZ), …]}, base-point rows first, in param order.
@@ -288,8 +291,9 @@ def main():
     if bosses:
         bout, bmiss = [], []
         gpos = {g["name"]: g for g in gout}
+        ppos = {p["name"]: p for p in load("data/places.json")["places"]}
         for b in bosses:
-            g = gpos.get(BOSS_AT_GRACE.get(b["name"]))
+            g = gpos.get(BOSS_AT_GRACE.get(b["name"])) or ppos.get(BOSS_AT_PLACE.get(b["name"]))
             if g:  # an arena outside the world (the Elden Beast's void): drawn where the game's map shows it
                 bout.append({"flag": b["flag"], "name": b["name"], "x": g["x"], "y": g["y"], "layer": g["layer"]}); continue
             r = to_px(b["map"], b["x"], b["z"])

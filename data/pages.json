@@ -2178,23 +2178,20 @@
   },
   "9162": {
    "status": "draft",
-   "gen": "auto",
    "steps": {
     "es": [
-     "Viaja a la gracia Hinterland.",
-     "Scadutree Avatar está cerca, hacia el norte de la gracia."
+     "Viaja a la gracia Church District Entrance (Shadow Keep).",
+     "La primera vez hay que vaciar el agua del barrio: rodea los edificios en sentido contrario a las agujas del reloj hasta la palanca. Luego vuelve a la gracia.",
+     "Salta al tejado cercano, déjate caer al suelo y ve a la iglesia grande (hay un Fire Knight y cadáveres en llamas).",
+     "Dentro, toma el camino de la derecha hasta una puerta y baja en el ascensor largo que hay detrás.",
+     "Sigue el camino hasta la gracia Tree-Worship Sanctum: el Scadutree Avatar está justo después."
     ],
     "en": [
-     "Travel to the Hinterland grace.",
-     "Scadutree Avatar is close by, to the north of the grace."
-    ]
-   },
-   "tips": {
-    "es": [
-     "Tras vencerlo se enciende la gracia Tree-Worship Sanctum."
-    ],
-    "en": [
-     "After the fight the Tree-Worship Sanctum grace lights up."
+     "Travel to the Church District Entrance grace (Shadow Keep).",
+     "The first time you have to drain the district: follow the buildings counterclockwise to the lever. Then return to the grace.",
+     "Jump onto the nearby roof, drop to the ground and go to the big church (a Fire Knight and burning corpses are there).",
+     "Inside, take the right-hand path to a door and ride the long lift behind it to the bottom.",
+     "Follow the path to the Tree-Worship Sanctum grace: the Scadutree Avatar is just past it."
     ]
    }
   },
