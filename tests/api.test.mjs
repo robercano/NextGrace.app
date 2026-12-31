@@ -305,6 +305,11 @@ test("data: own 'where to get it' texts (obtain.json) name real items and have b
   assert.ok(Object.keys(O).length >= 155);
 });
 
+test("validated by Rob: the texts and map pins he approved in the game are as he left them", async () => {
+  const { bad } = (await import("../tools/validated.mjs")).check(); // pins only when nextgrace-assets is checked out next to this repo
+  assert.deepEqual(bad, [], "do not re-record to get green: undo the change, or ask Rob first (tools/validated.mjs)");
+});
+
 test("data: own guide pages (pages.json) point at real bosses and places and have both languages", () => {
   const P = JSON.parse(readFileSync("data/pages.json", "utf8")), F = JSON.parse(readFileSync("data/flags.json", "utf8")), PL = JSON.parse(readFileSync("data/places.json", "utf8")).places;
   const bosses = new Set(F.bosses.map(b => String(b.id))), places = new Set(PL.map(p => p.name));

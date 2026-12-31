@@ -46,6 +46,9 @@ HUSKS = "Twin Maiden Husks"
 MERCHANT = re.compile(r"\bMerchant$")  # generic merchants: one page per talk script (each sells its own stock)
 NPC_CODE_FREE = range(600, 900)        # talk ids t6xx…–t8xx…: merchants, husks, altars; elsewhere t<NNN>… is one character
 SOLO = {131000}  # name ids never merged through a shared talk script (Irina of Morne shares t310006000 with Hyetta)
+# talk scripts whose character is not the one their code names: Pidia shares Seluvis's t307… but is another NPC, with his own stock,
+# in tile m60_35_50 (the flags his script sets, 10355092xx), while Seluvis stands in m60_34_50. {talk id: (name id, map tile)}
+SPLIT = {307106000: (121700, (35, 50))}
 TITLES = {"the", "sir", "knight", "sorceress", "sorcerer", "fire", "needle", "redmane", "white", "mask", "bloody", "finger", "hunter",
           "count", "castellan", "iron", "fist", "brother", "ancient", "dragon", "preceptor", "gatekeeper", "blackguard", "big", "noble"}
 
@@ -257,7 +260,7 @@ def placed_npcs(J, names, graces):
         if MERCHANT.search(e["name"]): union(t, t); continue  # generic merchants: keyed by their talk script only
         if e["name_id"] in SOLO: union(nid, nid); continue
         union(nid, t)
-        if e["talk"] // 1000000 not in NPC_CODE_FREE: union(nid, ("c", e["talk"] // 1000000))
+        if e["talk"] not in SPLIT and e["talk"] // 1000000 not in NPC_CODE_FREE: union(nid, ("c", e["talk"] // 1000000))
     groups = collections.defaultdict(list)
     for e in world: groups[find(("t", e["talk"]) if MERCHANT.search(e["name"]) else ("n", e["name_id"]))].append(e)
 
@@ -283,6 +286,25 @@ def placed_npcs(J, names, graces):
 
 
 
+def split_npcs(npcs, names):
+    """--patch: give the SPLIT talk scripts of an npcguide.json made before the split their own page, with the spots in their tile."""
+    f = cm.load("gamedata/map_calibration.json", {})["m60"]
+    def tile(p):  # inverse of the m60 projection; a tile is centred on its index * 256
+        (a, b, c), (d, e, g) = f["ax"], f["ay"]
+        det = a * e - b * d; u, v = p[0] - c, p[1] - g
+        return round((u * e - b * v) / det / 256), round((a * v - d * u) / det / 256)
+    for t, (nid, where) in SPLIT.items():
+        for n in list(npcs.values()):
+            if t not in n["talk"] or len(n["talk"]) == 1: continue
+            own = {l: names[l].get(str(nid)) or names["en"][str(nid)] for l in ("en", "es")}
+            spots = [p for p in n["spots"] if tile(p) == where]
+            assert spots, f"no spot of {own['en']} in {where}"
+            n["talk"] = [x for x in n["talk"] if x != t]; n["spots"] = [p for p in n["spots"] if p not in spots]
+            n["aka"] = [x for x in n.get("aka", []) if x != own["en"]]
+            if not n["aka"]: del n["aka"]
+            npcs[slugify(own["en"])] = {"n": own, "talk": [t], "spots": spots}
+
+
 def main():
     J = lambda *p: json.load(open(os.path.join(*p), encoding="utf-8"))
     patch = "--patch" in sys.argv[1:]
@@ -306,6 +328,7 @@ def main():
         unnamed = collections.defaultdict(list)  # keep the spots the last full run gave the extra pages
         for v in old.values():
             if v.get("extra") and v["talk"]: unnamed[v["talk"][0]] += v["spots"]
+        split_npcs(npcs, names)
     else:
         npcs, unnamed = placed_npcs(J, names, graces)
     npcs.update(extras(J, names, npcs, unnamed))
@@ -343,8 +366,8 @@ def main():
     tc, setters = talk_conditions()
     def after(release):
         if not release: return 0
+        if release in MANUAL_AFTER: return MANUAL_AFTER[release]  # first: it tells apart bosses that share a name (Magma Wyrm)
         if release in boss_flag: return boss_flag[release]
-        if release in MANUAL_AFTER: return MANUAL_AFTER[release]
         if release in tc and release not in hc: return tc[release]
         if release not in hc and release in setters: return "quest"
         c = hc.get(release)
