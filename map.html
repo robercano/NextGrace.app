@@ -416,8 +416,9 @@ body #legendBox .legend{grid-template-columns:1fr}
   let missKinds = null, placeKinds = null; // null = all
   // item pins by origin (the "Origen" row): drop = an enemy or boss drops it, read from its wiki "where to get it" text (Drop: /
   // Guaranteed Drop: / dropped by / upon defeating…); an item that is also sold or looted elsewhere still counts as a drop
-  const DROP_RE = /\b(guaranteed |rare )?drop\s*:|\bdropped by\b|\bupon defeating\b|\bdrops? (from|by)\b|\bdrop chance\b|^(received|obtained) (after|upon|by) (defeating|killing)\b/i;
-  const isDrop = it => DROP_RE.test(it.loc || "");
+  const DROP_RE = /\b(guaranteed |rare )?drop\s*:|\bdropped by\b|\bupon defeating\b|\bdrops? (from|by)\b|\bdrop (chance|rate)\b|\bchance (to|of) drop|^(received|obtained) (after|upon|by) (defeating|killing)\b/i;
+  // …or, whatever the text says, the game itself: a boss, an enemy or an invader hands it out (gamedata/item_spots.json)
+  const isDrop = it => DROP_RE.test(it.loc || "") || (SPOT.get(it.id) || []).some(x => !SOFT[x[3]]);
   let missOrig = null; // null = all, "drop" | "nodrop"
   // availability (the "Disponibilidad" row, over what is still missing): "now" = no quest holds it back, "wait" = an NPC quest must
   // move on first, "gone" = no longer obtainable in this playthrough; null = all. Quests.avail + CUR.gone decide
