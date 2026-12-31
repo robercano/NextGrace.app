@@ -199,6 +199,7 @@ It writes `gamedata/entities_world.json` (stays on the PC) and `gamedata/drops_p
 `gamesrc/drops_pos.json` in the assets repo (2 MB; `gamesrc/` is not synced to the bucket). Then, anywhere:
 
     python tools/game/item_spots.py           # → gamedata/item_spots.json (what the map uses)
+                                              #   and gamedata/enemy_drops_pos.json (random drops: enemies, chance, positions; Beta list)
     python tools/game/item_spots.py --check   # the published file still matches the game data
 
 Only what is certain goes in (see the script's header for the rules). Not covered yet: NPC gifts, sellers that move,

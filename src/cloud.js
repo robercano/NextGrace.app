@@ -17,6 +17,10 @@
     user() { return me; },
     available() { return available !== false; },
     isAdmin() { return !!(me && me.role === "admin"); },
+    // Beta: features still on trial, shown only to the administrator. The header's Beta / Producción button (src/shell.js)
+    // switches them off on this device (tl.beta = "0") to compare with what everyone else sees.
+    beta() { try { return this.isAdmin() && localStorage.getItem("tl.beta") !== "0"; } catch (e) { return false; } },
+    setBeta(on) { try { localStorage.setItem("tl.beta", on ? "1" : "0"); } catch (e) {} },
     login() { location.href = "/api/auth/steam"; },
     async logout() { await api("/auth/logout", { method: "POST" }); me = null; },
     // Deletes the account server-side (see privacy.html) and forgets the session locally.

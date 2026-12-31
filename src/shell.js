@@ -86,6 +86,12 @@
     const b = $("#acct"); if (!b) return; b.hidden = available === false;
     if (u) { b.className = "btn acct"; b.innerHTML = `${u.avatar ? `<img src="${esc(u.avatar)}" alt="">` : ""}<span>${esc(u.name || "Steam")}</span>`; }
     else { b.className = "btn acct out"; b.textContent = root.T("Entrar"); }
+    // administrator only: Beta (features on trial, only they see them) ↔ Producción (what everyone sees); reloads the page
+    let bb = $("#betaBtn"); const adm = !!(root.Cloud && root.Cloud.isAdmin());
+    if (!adm) { if (bb) bb.remove(); return; }
+    if (!bb) { bb = document.createElement("button"); bb.id = "betaBtn"; b.before(bb); bb.onclick = () => { root.Cloud.setBeta(!root.Cloud.beta()); location.reload(); }; }
+    const on = root.Cloud.beta(); bb.className = "btn" + (on ? " primary" : ""); bb.textContent = on ? "Beta" : root.T("Producción");
+    bb.title = on ? root.T("Estás viendo las funciones en pruebas (solo tú). Toca para ver la versión de producción.") : root.T("Estás viendo la versión de producción. Toca para volver a la Beta.");
   }
 
   function showSaveItems(on) { for (const id of ["barOpen", "barSteam"]) { const el = document.getElementById(id); if (el) el.hidden = !on; } }

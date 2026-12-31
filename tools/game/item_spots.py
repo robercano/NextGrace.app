@@ -33,6 +33,12 @@ Output: gamedata/item_spots.json
                                                                who: boss or NPC name, enemy model, or the chance in
                                                                percent for a drop
 Items that also lie in the world as a treasure (gamedata/pickups_pos.json) are left out: the map already pins them there.
+
+Second output, gamedata/enemy_drops_pos.json: the random drops, which have no spot (the map's "Sin punto fijo" list and its
+"Ver dónde hay" view). Every catalogue item an enemy (not a human NPC) has in its lot and that got no spot above:
+  { "groups": [{ "who": "<enemy name(s)>", "pts": [[x, y, layer]...] }],      the enemies that share the same lots
+    "items": { "<item id>": [group, lowest chance %, highest chance %] } }
+The enemy names come from MODEL_NAMES below (written by hand per character model; a model not listed gets no name).
 """
 import collections, json, math, os, sys
 
@@ -42,6 +48,61 @@ OFF = {1: 0x40000000, 2: 0, 3: 0x10000000, 4: 0x20000000, 5: 0x80000000}
 BOSS_FN = {"common/1100", "common/1200", "common_func/90005860", "common_func/90005861", "common_func/90005880"}
 ENEMY_FN = {"common_func/90005300", "common_func/90005301"}
 MAX_PLACES, MERGE = 4, 40  # an enemy type in more places is a random drop, not a spot; spots closer than 40 px are one
+
+
+# character model → the enemy's English name (by hand: the game has no name for common enemies)
+MODEL_NAMES = {
+    "c2140": "Omen", "c3000": "Exile Soldier", "c3010": "Banished Knight", "c3020": "Large Exile Soldier", "c3060": "Skeleton", "c3070": "Dominula Celebrant",
+    "c3080": "Imp", "c3170": "Albinauric Archer", "c3300": "Nox Monk / Swordstress", "c3360": "Ancestral Follower", "c3370": "Ancestral Follower Shaman",
+    "c3450": "Misbegotten", "c3451": "Scaly Misbegotten", "c3470": "Second-Generation Albinauric", "c3471": "Large Second-Generation Albinauric",
+    "c3500": "Skeleton", "c3510": "Skeleton", "c3610": "Oracle Envoy", "c3620": "Large Oracle Envoy", "c3650": "Erdtree Guardian", "c3660": "Commoner",
+    "c3670": "First-Generation Albinauric", "c3700": "Depraved Perfumer", "c3701": "Perfumer", "c3702": "Glintstone Sorcerer", "c3703": "Page",
+    "c3704": "Battlemage", "c3750": "Clayman", "c3800": "Cleanrot Knight", "c3810": "Kindred of Rot", "c3850": "Marionette Soldier", "c3860": "Avionette Soldier",
+    "c3900": "Fire Monk", "c3950": "Man-Serpent", "c3970": "Azula Beastman", "c4050": "Kaiden Sellsword", "c4100": "Demi-Human", "c4101": "Large Demi-Human",
+    "c4110": "Small Demi-Human", "c4120": "Demi-Human Chief", "c4210": "Warhawk", "c4230": "Land Octopus", "c4260": "Erdtree Burial Watchdog",
+    "c4300": "Wandering Noble", "c4311": "Godrick Soldier", "c4312": "Raya Lucaria Soldier", "c4313": "Leyndell Soldier", "c4314": "Radahn Soldier",
+    "c4315": "Mausoleum Soldier", "c4316": "Haligtree Soldier", "c4321": "Vulgar Militia", "c4340": "Mad Pumpkin Head", "c4351": "Godrick Knight",
+    "c4352": "Cuckoo Knight", "c4353": "Leyndell Knight", "c4354": "Redmane Knight", "c4355": "Mausoleum Knight", "c4356": "Haligtree Knight",
+    "c4371": "Godrick Foot Soldier", "c4372": "Raya Lucaria Foot Soldier", "c4373": "Leyndell Foot Soldier", "c4374": "Radahn Foot Soldier",
+    "c4376": "Haligtree Foot Soldier", "c4377": "Highwayman", "c4381": "Thorn Sorcerer", "c4382": "Miner", "c4383": "Glintstone Miner", "c4384": "Glintstone Miner",
+    "c4660": "Guardian Golem", "c5040": "Curseblade", "c5080": "Bloodfiend", "c5160": "Fire Knight", "c5250": "Horned Warrior", "c5651": "Common Soldier (Realm of Shadow)",
+    "c5661": "Shadow Militiaman", "c5830": "Messmer Soldier", "c5840": "Black Knight", "c5870": "Imp (Realm of Shadow)", "c7000": "Fallen Hawk Soldier",
+}
+LAYER = {"Layer_TLB": "tlb", "Layer_GUGR": "gugr", "Layer_SOTE": "sote"}
+
+
+def build_drops(spotted):
+    """The random drops: items an enemy has in its lot that got no spot (`spotted` = the ids item_spots.json places)."""
+    dp = J(ASSETS, "gamesrc", "drops_pos.json")
+    picked = {x["id"] for p in J(ASSETS, "gamedata", "pickups_pos.json")["pickups"] for x in p["items"]}
+    known = {int(i) for i in J(ROOT, "data", "items.json")["items"]}
+    where = collections.defaultdict(dict); models = collections.defaultdict(set)
+    for npc, x, y, layer, _m, _eid, model, _entr in dp["enemies"]:
+        if model != "c0000": where[npc][(round(x / 3), round(y / 3), layer)] = [round(x), round(y), LAYER[layer]]; models[npc].add(model)
+    drops = collections.defaultdict(dict)
+    for npc, (le, lm) in dp["npc"].items():
+        if int(npc) not in where: continue
+        for tbl, l0 in (("enemy", le), ("map", lm)):
+            l = l0
+            while str(l) in dp["lots"][tbl]:
+                for iid, _n, pct in dp["lots"][tbl][str(l)]:
+                    b = base_id(iid); drops[b][int(npc)] = max(pct, drops[b].get(int(npc), 0))
+                l += 1
+    groups, gidx, items = [], {}, {}
+    for iid in sorted(drops):
+        by = drops[iid]
+        if iid in picked or iid not in known or iid in spotted or min(by.values()) >= 100: continue  # always dropped: not random
+        key = tuple(sorted(by))
+        if key not in gidx:
+            pts = {}; names = []
+            for npc in key:
+                pts.update(where[npc])
+                for m in sorted(models[npc]):
+                    n = MODEL_NAMES.get(m)
+                    if n and n not in names: names.append(n)
+            gidx[key] = len(groups); groups.append({"who": " / ".join(names[:3]), "pts": [pts[k] for k in sorted(pts)]})
+        items[str(iid)] = [gidx[key], min(by.values()), max(by.values())]
+    return {"_source": "enemy lots and enemy positions of the game (tools/game/item_spots.py): random drops with no fixed spot", "groups": groups, "items": items}
 
 
 def J(*p):
@@ -213,7 +274,9 @@ def main():
     for iid, spots in items.items():
         for x, y, layer, how, who in spots:
             assert layer in ("Layer_TLB", "Layer_GUGR", "Layer_SOTE") and how in ("boss", "enemy", "invader", "drop", "gift", "npc", "event"), (iid, spots)
+    drops = build_drops({int(k) for k in items}); ddst = os.path.join(ASSETS, "gamedata", "enemy_drops_pos.json")
     if "--check" in sys.argv:
+        if J(ddst) != drops: sys.exit("gamedata/enemy_drops_pos.json differs from the game data")
         old = J(dst)["items"]
         diff = [k for k in set(old) | set(items) if old.get(k) != items.get(k)]
         if diff: sys.exit(f"gamedata/item_spots.json differs from the game data for {len(diff)} items: {sorted(diff)[:10]}")
@@ -221,6 +284,8 @@ def main():
     with open(dst, "w", encoding="utf-8") as f:
         json.dump({"_source": "events and enemy lots of the game (tools/game/item_spots.py): boss rewards, enemies an event watches, invaders, enemies in at most 4 places; then gifts, NPCs and map events with one place", "items": items}, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(items)} items, {n} spots {dict(kinds)} → {dst}")
+    with open(ddst, "w", encoding="utf-8") as f: json.dump(drops, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"{len(drops['items'])} random drops, {len(drops['groups'])} enemy groups → {ddst}")
 
 
 if __name__ == "__main__":

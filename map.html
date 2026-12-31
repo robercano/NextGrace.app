@@ -81,6 +81,11 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 .popup .how{margin-top:8px;color:var(--fg);font-weight:600}.popup ol.steps{margin:2px 0 4px;padding-left:18px}.popup ol.steps li{margin:1px 0}.popup .got{color:var(--ok);font-weight:600}.popup .chip[data-mark^="item|"][aria-pressed=true]{background:#7fb06914;color:var(--ok);border-color:var(--ok)} /* obtained items: green tick */
 .sheet{position:fixed;inset:auto 0 0 0;background:#121110;border-top:1px solid var(--accent);padding:12px max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:1100;display:flex;flex-direction:column;gap:8px;box-shadow:0 -6px 24px #000a;max-height:70vh;overflow:auto}
 .sheet h3{margin:0;font-family:var(--display);font-size:1rem}
+#dropList{overflow:auto;max-height:52vh}
+.drow{border-top:1px solid var(--line);padding:8px 0;display:flex;gap:10px;align-items:center}
+.drow .g{flex:1;min-width:0}.drow .m{color:var(--fg-2);font-size:.88rem}
+.dropban{position:absolute;top:8px;left:8px;right:8px;z-index:1001;background:#121110;border:1px solid var(--accent);padding:8px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 4px 14px #000a}
+.dropban[hidden]{display:none}.dropban .g{flex:1;min-width:0}.dropban .m{color:var(--fg-2);font-size:.85rem}
 .sheet .row{display:flex;gap:8px;flex-wrap:wrap}
 .sheet input,.sheet select{flex:1;min-width:0}
 .muted{color:var(--muted)}.small{font-size:.85rem}
@@ -200,6 +205,7 @@ body #legendBox .legend{grid-template-columns:1fr}
 <div class="wrap">
   <div id="map"></div>
   <div class="hint" id="hint" hidden data-i18n="Toca el mapa donde está el objeto.">Toca el mapa donde está el objeto</div>
+  <div class="dropban" id="dropBan" hidden><div class="g"><b id="dropBanT"></b><div class="m" id="dropBanM"></div></div><button class="btn" id="dropBanX" data-i18n="Cerrar">Cerrar</button></div>
   <div class="legend" id="legend"></div>
   <div class="route" id="route" hidden></div>
   <button class="fab" id="addFab" aria-pressed="false" title="Añadir marcador" data-i18n-title="Añadir marcador"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
@@ -236,6 +242,13 @@ body #legendBox .legend{grid-template-columns:1fr}
   <label class="row small" id="mPendRow" hidden style="align-items:center;gap:6px"><input type="checkbox" id="mPend" style="flex:0 0 auto"> <span data-i18n="Enviar como propuesta pendiente (para probar la moderación)">Enviar como propuesta pendiente (para probar la moderación)</span></label>
   <div class="row"><button class="btn primary" id="mSave" data-i18n="Guardar">Guardar</button><button class="btn" id="mCancel" data-i18n="Cancelar">Cancelar</button></div>
   <p class="muted small" style="margin:0" id="sheetNote" data-i18n="Se guarda en este navegador. Desde <b>Añadidos → Exportar</b> puedes copiar el JSON y enviarlo al repo para compartirlo.">Se guarda en este navegador. Desde <b>Añadidos → Exportar</b> puedes copiar el JSON y enviarlo al repo para compartirlo.</p>
+</div>
+
+<div class="sheet" id="dropSheet" hidden>
+  <h3 data-i18n="Sin punto fijo">Sin punto fijo</h3>
+  <p class="muted small" style="margin:0" id="dropSub"></p>
+  <div id="dropList"></div>
+  <div class="row"><button class="btn" id="dropClose" data-i18n="Cerrar">Cerrar</button></div>
 </div>
 
 <div class="sheet" id="userSheet" hidden>
@@ -330,6 +343,13 @@ body #legendBox .legend{grid-template-columns:1fr}
     return out; };
   let community = []; try { community = await fetch("data/user_markers.json").then(r => r.ok ? r.json() : []); } catch (e) {}
   const ME = await Cloud.init();
+  // Beta (administrator only, src/cloud.js): random drops have no spot of their own. Instead of the pin their wiki text gives, they
+  // go to the "Sin punto fijo" list with the enemy that drops them and its chance, and "Ver dónde hay" shows where those enemies
+  // stand (tools/game/item_spots.py → gamedata/enemy_drops_pos.json: groups [{ who, pts }], items { id: [group, min %, max %] }).
+  const BETA = Cloud.beta();
+  const DROPS = BETA ? await fetch("gamedata/enemy_drops_pos.json").then(r => r.ok ? r.json() : null).catch(() => null) : null;
+  const DROPI = new Map(DROPS && DROPS.items ? Object.entries(DROPS.items).filter(([id]) => !SPOT.has(+id) && !(PICK_IDS && PICK_IDS.has(+id)) && !(P.items[id] || []).some(pi => P.places[pi].group === "Merchant")).map(([id, v]) => [+id, v]) : []);
+  let dropView = null, noSpot = [];
   // own "where to get it" steps (data/obtain.json, as in guide.html): reviewed ones for everyone, drafts for admins in draft mode (tl.draft)
   const DRAFT = !!(ME && ME.role === "admin") && localStorage.getItem("tl.draft") === "1";
   const ownSteps = id => { const o = ((OBT && OBT.items) || {})[id]; if (!o || (o.status !== "ok" && !DRAFT)) return null; const t = o[I18N.lang === "en" ? "en" : "es"] || o.en; return t ? (Array.isArray(t) ? t : [t]) : null; };
@@ -402,6 +422,7 @@ body #legendBox .legend{grid-template-columns:1fr}
     setBg($("#layerSel").value);
   }).catch(() => {});
   $("#layerSel").onchange = e => { setBg(e.target.value); render(); drawRoute(); saveFilters(); };
+  const dropLayer = L.layerGroup().addTo(map);
   const layers = { grace: L.layerGroup().addTo(map), boss: L.layerGroup().addTo(map), place: L.layerGroup(), miss: L.layerGroup().addTo(map), bless: L.layerGroup().addTo(map), user: L.layerGroup().addTo(map), quest: L.layerGroup().addTo(map) };
   const routeLayer = L.layerGroup().addTo(map), hereLayer = L.layerGroup().addTo(map);
   const herePopup = (g, p) => `<div class="popup"><h4>${wl(g.name)}</h4><div class="m">${T("Tu última gracia (donde descansaste por última vez)")} · ${esc(g.region)}${p.name.toLowerCase() !== g.name.toLowerCase() ? " · " + T("sin posición exacta: se muestra {0}", esc(p.name)) : ""}</div></div>`;
@@ -418,7 +439,7 @@ body #legendBox .legend{grid-template-columns:1fr}
   // Guaranteed Drop: / dropped by / upon defeating…); an item that is also sold or looted elsewhere still counts as a drop
   const DROP_RE = /\b(guaranteed |rare )?drop\s*:|\bdropped by\b|\bupon defeating\b|\bdrops? (from|by)\b|\bdrop (chance|rate)\b|\bchance (to|of) drop|^(received|obtained) (after|upon|by) (defeating|killing)\b/i;
   // …or, whatever the text says, the game itself: a boss, an enemy or an invader hands it out (gamedata/item_spots.json)
-  const isDrop = it => DROP_RE.test(it.loc || "") || (SPOT.get(it.id) || []).some(x => !SOFT[x[3]]);
+  const isDrop = it => DROP_RE.test(it.loc || "") || (SPOT.get(it.id) || []).some(x => !SOFT[x[3]]) || DROPI.has(it.id);
   let missOrig = null; // null = all, "drop" | "nodrop"
   // availability (the "Disponibilidad" row, over what is still missing): "now" = no quest holds it back, "wait" = an NPC quest must
   // move on first, "gone" = no longer obtainable in this playthrough; null = all. Quests.avail + CUR.gone decide
@@ -679,7 +700,9 @@ body #legendBox .legend{grid-template-columns:1fr}
     if (have && vis.miss) {
       // the rest (shops, gifts, treasures with no extracted spot): at the place their wiki location text names (data/places.json)
       const byPlace = new Map();
+      noSpot = [];
       for (const it of CATALOG) { if (PICK_IDS && PICK_IDS.has(it.id) || SPOT.has(it.id) && !atHusks.has(it.id)) continue; const d = itemDone(it); if (!stateOk(d.done)) continue;
+        if (DROPI.has(it.id) && !atHusks.has(it.id)) { if (!d.done && !d.gone && (match(it.name) || !q) && (!missKinds || missKinds.has(MISS_OF[it.cat])) && missOrig !== "nodrop") noSpot.push(it); continue; }
         const pls = atHusks.has(it.id) ? [HUSKS_PLACE] : P.items[it.id]; if (!pls) continue;
         for (const pi of pls) { const p = P.places[pi]; if (p.region || layerOf(p) !== layer) continue; if (!match(it.name, p.name)) continue; if (!missOk(it, d.done)) continue; (byPlace.get(pi) || byPlace.set(pi, []).get(pi)).push({ it, done: d.done, man: d.man, gone: d.gone, wait: d.wait }); } }
       for (const [pi, list] of byPlace) { const p = P.places[pi]; if (list.every(x => x.done) ? dark(p) : hid(p)) continue; itemMarker(at(p), list, wl(p.article || p.name, esc(p.name)), ""); }
@@ -692,6 +715,12 @@ body #legendBox .legend{grid-template-columns:1fr}
         const k = Math.round(p.x) + "," + Math.round(p.y), g = bySpot.get(k) || bySpot.set(k, { p, q, list: [] }).get(k); g.list.push({ it, done: d.done, man: d.man, gone: d.gone, wait: d.wait }); }
       for (const { p, q, list } of bySpot.values()) { if (list.every(x => x.done) ? dark(p) : hid(p)) continue; itemMarker([p.y, p.x], list, T("Misión de {0}", esc(q.npc)), ""); }
     }
+    { const b = $("#dropListBtn"); if (b) { b.hidden = !have || !vis.miss || state === "done" || !noSpot.length; b.querySelector("span").textContent = noSpot.length; } }
+    // "Ver dónde hay": the enemies that drop the chosen item, on this region (not in the part of the map spoiler-free mode hides)
+    dropLayer.clearLayers(); $("#dropBan").hidden = !dropView;
+    if (dropView) { const g = DROPS.groups[dropView.g], here = g.pts.filter(p => p[2] === layer && !(fog && !fog.seen(p[0], p[1], "Layer_" + p[2].toUpperCase())));
+      for (const p of here) L.circleMarker([p[1], p[0]], { radius: 7, color: "#fff", weight: 2, fillColor: "#2fb3c6", fillOpacity: 1, interactive: false }).addTo(dropLayer);
+      $("#dropBanT").textContent = dropView.names.join(", "); $("#dropBanM").textContent = [g.who, dropView.pct, T("{0} en esta región, {1} en total", here.length, g.pts.length)].filter(Boolean).join(" · "); }
     if (reopen) layers.miss.eachLayer(m => { if (m.getLatLng().equals(reopen)) m.openPopup(); });
     { const box = $("#missTypes"); box.hidden = !have; // counts follow the layer, state, search and spoiler fog
       for (const c of box.querySelectorAll("[data-mk]")) { const k = c.dataset.mk, n = k === "*" ? missSeen.size : missCnt[k] || 0, sp = c.querySelector("span"); if (sp) sp.textContent = vis.miss ? n : ""; c.hidden = k !== "*" && k !== "-" && vis.miss && !n && !(missKinds && missKinds.has(k)); } }
@@ -810,7 +839,7 @@ body #legendBox .legend{grid-template-columns:1fr}
   })();
   (function buildMissOrig() {
     const box = $("#missOrig"), pressed = () => { for (const c of box.querySelectorAll("[data-mo]")) c.setAttribute("aria-pressed", c.dataset.mo === (missOrig || "*")); };
-    box.innerHTML = `<span class="muted small" style="align-self:center">${T("Origen")}:</span>` + [["*", "Todos"], ["drop", "Drops"], ["nodrop", "Sin drops"]].map(([k, t]) => `<button class="chip" data-mo="${k}" title="${k === "drop" ? T("Los suelta un enemigo o un jefe") : k === "nodrop" ? T("Cofres, suelo, tiendas, NPC y misiones") : ""}">${T(t)} <span style="opacity:.6"></span></button>`).join("");
+    box.innerHTML = `<span class="muted small" style="align-self:center">${T("Origen")}:</span>` + [["*", "Todos"], ["drop", "Drops"], ["nodrop", "Sin drops"]].map(([k, t]) => `<button class="chip" data-mo="${k}" title="${k === "drop" ? T("Los suelta un enemigo o un jefe") : k === "nodrop" ? T("Cofres, suelo, tiendas, NPC y misiones") : ""}">${T(t)} <span style="opacity:.6"></span></button>`).join("") + (BETA && DROPI.size ? `<button class="chip" id="dropListBtn" hidden title="${T("Botín aleatorio de enemigos: no tiene un sitio único")}">${T("Sin punto fijo")} <span style="opacity:.6"></span></button>` : "");
     box.onclick = e => { const b = e.target.closest("[data-mo]"); if (!b) return; missOrig = b.dataset.mo === "*" ? null : b.dataset.mo; pressed(); render(); saveFilters(); };
     pressed();
   })();
@@ -887,6 +916,22 @@ body #legendBox .legend{grid-template-columns:1fr}
     community = community.filter(m => !(m.remote && m.id === +b.dataset.mdel)); userMarkers = userMarkers.filter(m => m.remoteId !== +b.dataset.mdel); saveUser(); map.closePopup(); render(); });
   $("#userList").onclick = e => { const b = e.target.closest("[data-del]"); if (!b) return; userMarkers.splice(+b.dataset.del, 1); saveUser(); openUser(); render(); };
   $("#userClose").onclick = () => { $("#userSheet").hidden = true; };
+  // "Sin punto fijo" (Beta): the pending random drops, grouped by the enemies that drop them
+  const pctTxt = (a, b) => (a === b ? [a] : [a, b]).map(v => v.toLocaleString(I18N.locale())).join("–") + " %";
+  function openDrops() { const by = new Map(); for (const it of noSpot) { const g = DROPI.get(it.id)[0]; (by.get(g) || by.set(g, []).get(g)).push(it); }
+    $("#dropSub").textContent = T("Botín aleatorio de enemigos: no tienen un sitio único. {0} pendientes.", noSpot.length);
+    $("#dropList").innerHTML = [...by].sort((a, b) => a[1][0].name.localeCompare(b[1][0].name)).map(([g, list]) => { const G = DROPS.groups[g], lo = Math.min(...list.map(it => DROPI.get(it.id)[1])), hi = Math.max(...list.map(it => DROPI.get(it.id)[2]));
+      return `<div class="drow"><div class="g"><b>${list.map(it => esc(it.name)).join(", ")}</b><div class="m">${[G.who ? T("Lo sueltan: {0}", esc(G.who)) : T("Lo suelta un enemigo"), pctTxt(lo, hi), T("{0} en el mundo", G.pts.length)].join(" · ")}</div></div><button class="chip" data-dv="${g}">${T("Ver dónde hay")}</button></div>`; }).join("");
+    openFilters(false); $("#dropSheet").hidden = false; }
+  document.addEventListener("click", e => { if (e.target.closest("#dropListBtn")) openDrops(); });
+  $("#dropClose").onclick = () => { $("#dropSheet").hidden = true; };
+  $("#dropBanX").onclick = () => { dropView = null; render(); };
+  $("#dropList").onclick = e => { const b = e.target.closest("[data-dv]"); if (!b) return; const g = +b.dataset.dv, G = DROPS.groups[g], list = noSpot.filter(it => DROPI.get(it.id)[0] === g);
+    dropView = { g, names: list.map(it => it.name), pct: pctTxt(Math.min(...list.map(it => DROPI.get(it.id)[1])), Math.max(...list.map(it => DROPI.get(it.id)[2]))) }; $("#dropSheet").hidden = true;
+    // centre on where most of them stand together (within 400 px), switching region when that is elsewhere
+    let best = null, bn = -1; for (const p of G.pts) { const near = G.pts.filter(o => o[2] === p[2] && Math.hypot(o[0] - p[0], o[1] - p[1]) < 400); if (near.length > bn) { bn = near.length; best = near; } }
+    const sel = $("#layerSel"); if (best && sel.value !== best[0][2]) { sel.value = best[0][2]; sel.dispatchEvent(new Event("change")); } else render();
+    if (best) map.fitBounds(L.latLngBounds(best.map(p => [p[1], p[0]])).pad(0.5), { maxZoom: 0 }); };
   $("#exportBtn").onclick = async () => { const txt = JSON.stringify(userMarkers, null, 1); try { await navigator.clipboard.writeText(txt); $("#exportMsg").textContent = T("Copiado. Pégalo en data/user_markers.json del repo (o en un issue)."); } catch (e) { $("#exportMsg").textContent = txt; } };
   $("#importFile").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const arr = JSON.parse(await f.text()); if (Array.isArray(arr)) { userMarkers = userMarkers.concat(arr.filter(m => typeof m.x === "number" && typeof m.y === "number")); saveUser(); openUser(); render(); } } catch (err) { $("#exportMsg").textContent = T("JSON no válido."); } };
 
@@ -906,7 +951,7 @@ body #legendBox .legend{grid-template-columns:1fr}
   // Waits while a popup or a panel is open, a field has the focus or a marker is being placed.
   let popupOpen = false; map.on("popupopen", () => { popupOpen = true; }); map.on("popupclose", () => { popupOpen = false; });
   const mapBusy = () => { const a = document.activeElement;
-    return popupOpen || adding || (a && a !== document.body && a.matches("input:not([type=checkbox]):not([type=radio]), textarea")) || ["#sheet", "#acctSheet", "#userSheet"].some(id => { const el = $(id); return !!(el && !el.hidden); }); };
+    return popupOpen || adding || (a && a !== document.body && a.matches("input:not([type=checkbox]):not([type=radio]), textarea")) || ["#sheet", "#acctSheet", "#userSheet", "#dropSheet"].some(id => { const el = $(id); return !!(el && !el.hidden); }); };
   Cloud.watchSheets({ busy: mapBusy, onFresh: (nl, names) => {
     const fresh = (nl.chars || []).filter(c => !c.error); if (!fresh.length) return;
     if (QD && self.Quests) for (const c of fresh) if (c.quests) c.quests = Quests.reconcile(QD, c.quests);
