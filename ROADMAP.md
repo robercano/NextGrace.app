@@ -104,6 +104,8 @@ o escribe debajo qué falló (eso abre el arreglo).
     de la sala o del monumento, de guías web). Rogier's Rapier y el set Spellblade explican qué hacer si Rogier está dormido o ha
     muerto; según los eventos del juego, lo que deja no se pierde al quemar el Erdtree. **Mira**: los tres atuendos y, con Arcano, el
     balcón de Roundtable Hold.
+    - **Misión de Rogier** (datos, 2026-12-31): salía «completada» con su botín sin recoger, porque el juego activa solo la marca de la
+      carta. Ahora sigue abierta hasta recoger el set y la rapier. **Mira**: guarda la partida con Arcano y abre Progreso → Misiones.
   - **Guía y mapa: resto de Sellia Hideaway** (`tl-v310`, 2026-12-31, borrador). Crystalian Ashes (y sus mejoras), Crystal Torrent,
     Stars of Ruin y la página del jefe Putrid Crystalian Trio, que mandaba desde Fort Faroth: ahora entran por Church of the Plague
     con los pasos ya confirmados de la Crystal Spear. **Mira** lo que es solo de la wiki: la bajada por la izquierda del tercer cristal
