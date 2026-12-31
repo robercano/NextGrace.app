@@ -131,12 +131,12 @@ def is_zero(p):
 def clean_pickups(pickups):
     """Drops repeated treasures (26 Dec 2026, Rob saw items twice on the map): the same treasure is in every variant of a map
     (m61_xx_yy_00 / _10, Leyndell m11_00 / Ashen m11_05), so it was pinned once per variant at the same spot. Same lot, flag and
-    position = one treasure. Returns the list without the repeats."""
-    seen, out = set(), []
+    position (a variant can move it a few metres) = one treasure. Returns the list without the repeats."""
+    seen, out = {}, []
     for p in pickups:
-        k = (p["lot"], p["flag"], p.get("map", "")[:3], round(p["x"], 1), round(p.get("z", p["y"]), 1), p.get("layer"))
-        if k in seen: continue
-        seen.add(k); out.append(p)
+        k, x, y = (p["lot"], p["flag"], p.get("map", "")[:3], p.get("layer")), p["x"], p.get("z", p["y"])
+        if any(abs(x - a) < 5 and abs(y - b) < 5 for a, b in seen.get(k, [])): continue
+        seen.setdefault(k, []).append((x, y)); out.append(p)
     return out
 
 def chain_lots(pickups, lots):

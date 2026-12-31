@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """build_places.py — cruza el texto de ubicación de cada objeto con los lugares del mapa de la wiki.
-Salida: data/places.json  {places:[{id,name,x,y,layer,group,article}], items:{itemId:[placeId,...]}}
+Salida: data/places.json  {places:[{id,name,x,y,layer,group,article}], items:{itemId:[placeId,...]}, graces:{itemId:[nombre de gracia,...]}}
 """
 import json, os, re, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -91,14 +91,23 @@ def place_id(name):
     if t:
         return trees[next(j for j, (_, words) in enumerate(TREES) if t.group(1) in words)]
     return byname[name.lower()]
-over = {k: [place_id(n) for n in v] for k, v in W.load_json("data/overrides/item_places.json").items() if not k.startswith("_")}
-used = set()
+over = {k: v for k, v in W.load_json("data/overrides/item_places.json").items() if not k.startswith("_")}
+# a site of grace that is no wiki place has its position only in the private game data: map.html adds it from "graces"
+gnames = {g["name"] for g in W.load_json("data/flags.json")["graces"]}
+def is_place(n):
+    return n.startswith("Minor Erdtree (") or n.lower() in byname
+bad = [n for v in over.values() for n in v if not is_place(n) and n not in gnames]
+if bad:
+    sys.exit("item_places.json names unknown places: " + ", ".join(bad))
+used, graces = set(), {}
 for sid, e in DB.items():
     k = e["n"] if e["n"] in over else W.base_name(e["n"], e.get("k"), sid)
     if k in over:
-        items[sid] = over[k]
+        items[sid] = [place_id(n) for n in over[k] if is_place(n)]
+        if any(not is_place(n) for n in over[k]):
+            graces[sid] = [n for n in over[k] if not is_place(n)]
         used.add(k)
 if set(over) - used:
     sys.exit("item_places.json names unknown items: " + ", ".join(sorted(set(over) - used)))
-json.dump({"places": places, "items": items}, open(os.path.join(ROOT, "data", "places.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+json.dump({"places": places, "items": items, "graces": graces}, open(os.path.join(ROOT, "data", "places.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(f"{len(places)} lugares; objetos con texto de ubicación {stats['with_loc']}, con lugar {stats['matched']}, con lugar concreto (no solo región) {stats['specific']}")

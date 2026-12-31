@@ -53,6 +53,7 @@ def lots_from_csv(path):
 # List header: int32 version (not checked: 73/74/65 seen), int32 count (entries + 1), int64 name offset, int64 entry offsets
 # [count - 1], int64 next list offset (0 after PARTS). All offsets are absolute, except those inside an entry (relative to it).
 EVENT_TREASURE = 4
+PART_DUMMY_ASSET = 9  # an asset the map keeps but never loads: a treasure moved in development can leave its old spot on one
 
 def _utf16(b, off):
     end = off
@@ -60,7 +61,7 @@ def _utf16(b, off):
     return b[off:end].decode("utf-16-le")
 
 def read_msb(b):
-    """→ (treasures, parts). treasures: [{name, part, treasure_part, lot, chest}]; parts: [{name, x, y, z}] in file order
+    """→ (treasures, parts). treasures: [{name, part, treasure_part, lot, chest}]; parts: [{name, type, x, y, z}] in file order
     (the order event part indices refer to)."""
     if b[:4] != b"MSB " or struct.unpack_from("<ii", b, 4) != (1, 0x10): raise ValueError("not an MSB file")
     lists, pos = {}, 0x10
@@ -81,9 +82,9 @@ def read_msb(b):
         treasures.append({"name": _utf16(b, e + name_off), "part": part_idx, "treasure_part": tpart, "lot": lot, "chest": bool(chest)})
     parts = []
     for p in lists.get("PARTS_PARAM_ST", ()):
-        name_off = struct.unpack_from("<q", b, p)[0]
+        name_off, _iid, ptype = struct.unpack_from("<qiI", b, p)
         x, y, z = struct.unpack_from("<fff", b, p + 0x20)  # after name, instance id, type, id, model index, sib offset
-        parts.append({"name": _utf16(b, p + name_off), "x": x, "y": y, "z": z})
+        parts.append({"name": _utf16(b, p + name_off), "type": ptype, "x": x, "y": y, "z": z})
     return treasures, parts
 
 def main():
@@ -108,7 +109,12 @@ def main():
             if t["lot"] <= 0: empty_lot += 1; continue
             p, lot = parts[idx], lots.get(t["lot"])
             out.append({"map": map_id, "lot": t["lot"], "flag": lot["flag"] if lot else 0, "chest": t["chest"],
-                        "x": round(p["x"], 3), "y": round(p["y"], 3), "z": round(p["z"], 3), "items": lot["items"] if lot else []})
+                        "x": round(p["x"], 3), "y": round(p["y"], 3), "z": round(p["z"], 3), "items": lot["items"] if lot else [], "dummy": parts[idx]["type"] == PART_DUMMY_ASSET})
+    # a lot placed on a working asset and on a disabled one is a treasure that was moved: only the first is there (the Dexterity-knot
+    # Crystal Tear was pinned at its old corpse too). Lots only on disabled assets stay: events hand some of them out.
+    real = {t["lot"] for t in out if not t["dummy"]}; n = len(out)
+    out = [{k: v for k, v in t.items() if k != "dummy"} for t in out if not (t["dummy"] and t["lot"] in real)]
+    print(f"{n - len(out)} old spots of moved treasures left out")
     os.makedirs(OUT, exist_ok=True); dst = os.path.join(OUT, "pickups_world.json")
     json.dump(out, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     if failed:

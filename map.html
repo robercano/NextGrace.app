@@ -292,7 +292,9 @@ body #legendBox .legend{grid-template-columns:1fr}
     for (const g of GPOS.graces) { const k = g.name.toLowerCase(); let p = P.places.find(p => p.name.toLowerCase() === k && !p.region);
       // of the places with that name, or that name and a region in brackets (tools/build_places.py), the grace is at the nearest one
       if (p) { const d2 = q => (q.x - g.x) ** 2 + (q.y - g.y) ** 2; for (const q of P.places) if (!q.region && q.layer === g.layer && q.name.toLowerCase().startsWith(k + " (") && d2(q) < d2(p)) p = q; }
-      if (p) { p.x = g.x; p.y = g.y; p.layer = g.layer; GRACE_AT.set(g.flag, p); } else if (!have.has(k)) { P.places.push({ id: 100000 + g.flag, name: g.name, x: g.x, y: g.y, layer: g.layer, group: "SiteofGrace", article: g.name, region: false, asRegion: regions.has(k) }); have.add(k); GRACE_AT.set(g.flag, P.places[P.places.length - 1]); } } }
+      if (p) { p.x = g.x; p.y = g.y; p.layer = g.layer; GRACE_AT.set(g.flag, p); } else if (!have.has(k)) { P.places.push({ id: 100000 + g.flag, name: g.name, x: g.x, y: g.y, layer: g.layer, group: "SiteofGrace", article: g.name, region: false, asRegion: regions.has(k) }); have.add(k); GRACE_AT.set(g.flag, P.places[P.places.length - 1]); } }
+    // items reviewed to be at a site of grace the wiki map lacks (data/overrides/item_places.json)
+    for (const [id, names] of Object.entries(P.graces || {})) for (const n of names) { const g = GPOS.graces.find(g => g.name === n), p = g && GRACE_AT.get(g.flag); if (p) (P.items[id] = P.items[id] || []).push(P.places.indexOf(p)); } }
   // an altered garment is the same one as its original (you have one or the other): no pin of its own, either counts (src/rules.js)
   const garment = n => String(n || "").replace(/ \(Altered\)$/i, "");
   // where only the altered version's text names a place (Errant Sorcerer Robe, found already altered), the original is pinned there
