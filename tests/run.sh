@@ -20,6 +20,7 @@ fi
 $WR r2 object put nextgrace-assets/gamedata/graces_pos.json --file tests/fixtures/graces_pos.json --local --persist-to "$STATE" >/dev/null
 $WR r2 object put nextgrace-assets/gamedata/bosses_pos.json --file tests/fixtures/bosses_pos.json --local --persist-to "$STATE" >/dev/null # boss positions (made-up; tools/game/bosses_from_msb.py makes the real one)
 $WR r2 object put nextgrace-assets/gamedata/graces_world.json --file tests/fixtures/graces_pos.json --local --persist-to "$STATE" >/dev/null # stands in for a dump that reached the bucket by mistake: must stay a 404
+$WR r2 object put nextgrace-assets/gamedata/grace_near_pos.json --file tests/fixtures/grace_near_pos.json --local --persist-to "$STATE" >/dev/null # nearest grace with height (made-up; tools/game/grace_near.py makes the real one)
 $WR r2 object put nextgrace-assets/icons/map/tiles/manifest.json --file tests/fixtures/tiles_manifest.json --local --persist-to "$STATE" >/dev/null # map tile pyramid manifest (tools/game/tile_map.py)
 $WR r2 object put nextgrace-assets/gamedata/ar.json --file tests/fixtures/ar.json --local --persist-to "$STATE" >/dev/null # built from tests/fixtures/params with tools/game/equip_from_params.py
 $WR r2 object put nextgrace-assets/gamedata/armor.json --file tests/fixtures/armor.json --local --persist-to "$STATE" >/dev/null # made-up armor rows (tools/game/equip_from_params.py makes the real one)

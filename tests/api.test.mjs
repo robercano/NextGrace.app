@@ -369,6 +369,23 @@ test("data: unobtainable rules name real items and bosses", () => {
   for (const r of rules) { for (const n of r.items) assert.ok(names.has(n), "item " + n); if (r.when.boss) assert.ok(bosses.has(r.when.boss), "boss " + r.when.boss); if (r.when.owns) assert.ok(names.has(r.when.owns), "owns " + r.when.owns); }
 });
 
+test("unobtainable: what only Royal Leyndell had is lost once it burns, unless its lot was already picked up", () => {
+  const sb = { console, TextDecoder }; sb.self = sb; vm.createContext(sb);
+  for (const f of ["src/ersave.js", "src/rules.js", "src/quests.js", "src/pipeline.js"]) vm.runInContext(readFileSync(f, "utf8"), sb, { filename: f });
+  const get = f => JSON.parse(readFileSync(f, "utf8")), DB = get("data/items.json"), FLAGS = get("data/flags.json"), UNOBT = get("data/unobtainable.json"), rule = UNOBT.rules.find(r => r.auto === "leyndell");
+  const N = "Raging Wolf Armor", id = +Object.keys(DB.items).find(k => DB.items[k].n === N), burnt = FLAGS.bosses.find(b => b.name === "Maliketh, the Black Blade").id;
+  sb.ERSave.enrich = () => ({ inventory: [], keyItems: [], storage: [], storageKeys: [], equipped: {} });
+  const gone = set => { sb.ERSave.makeFlagReader = () => f => set.includes(f); const P = sb.Pipeline.create({ DB, FLAGS, REQS: get("data/reqs.json"), UNOBT, PICKUPS: null, QUESTS: null, lang: "es" }), c = { slot: 0, eventFlags: new Uint8Array(4) }; P.prep({ steamId: "1", chars: [c] }); return c.gone.has(id); };
+  assert.equal(gone([]), false); assert.equal(gone([burnt]), true); assert.equal(gone([burnt, rule.flags[N]]), false);
+});
+
+test("equip load follows the game's curve (CalcCorrectGraph 220); nearest grace in words", () => {
+  const sb = { console, TextDecoder }; sb.self = sb; vm.createContext(sb); vm.runInContext(readFileSync("src/rules.js", "utf8"), sb); vm.runInContext(readFileSync("src/i18n.js", "utf8"), sb);
+  for (const [e, v] of [[8, 45], [25, 72], [37, 86.8], [40, 90.9], [60, 120], [99, 160]]) assert.ok(Math.abs(sb.Rules.maxEquipLoad(e) - v) < .06, "endurance " + e);
+  const s = sb.I18N.nearGrace([[1, 74, 31, 0], [2, 300, 2, -1]], f => ({ 1: "A", 2: "B" })[f]); assert.ok(/74/.test(s) && /31/.test(s) && /300/.test(s));
+  assert.equal(sb.I18N.nearGrace([[9, 74, 31, 0]], () => null), "");
+});
+
 test("data: spent rules (key items used or handed over) name real catalogue key items, bosses and owned items", () => {
   const items = JSON.parse(readFileSync("data/items.json", "utf8")).items, flags = JSON.parse(readFileSync("data/flags.json", "utf8")), spent = JSON.parse(readFileSync("data/unobtainable.json", "utf8")).spent;
   const keyNames = new Set(Object.values(items).filter(e => !e.f && e.c === "key_items").map(e => e.n)), names = new Set(Object.values(items).map(e => e.n)), bosses = new Set(flags.bosses.map(b => b.name));

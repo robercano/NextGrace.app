@@ -104,7 +104,7 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const lang = I18N.lang === "en" ? "en" : "es";
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  const [DB, REQS, TXT, GUIDE, LORE, NG, QD, OBT, ME, PAGES, FL, PLACES, GPOS, BPOS, BST] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json"), get("/gamedata/npcguide.json"), get("/gamedata/quests.json"), get("data/obtain.json"), Cloud.init().then(u => u ? { user: u } : null), get("data/pages.json"), get("data/flags.json"), get("data/places.json"), get("/gamedata/graces_pos.json"), get("/gamedata/bosses_pos.json"), get("/gamedata/bossstats.json"), I18N.loadLoc()]);
+  const [DB, REQS, TXT, GUIDE, LORE, NG, QD, OBT, ME, PAGES, FL, PLACES, GPOS, BPOS, BST, NEAR] = await Promise.all([get("data/items.json"), get("data/reqs.json"), get(`/gamedata/itemtext_${lang}.json`), get("/gamedata/itemguide.json"), get("data/lore.json"), get("/gamedata/npcguide.json"), get("/gamedata/quests.json"), get("data/obtain.json"), Cloud.init().then(u => u ? { user: u } : null), get("data/pages.json"), get("data/flags.json"), get("data/places.json"), get("/gamedata/graces_pos.json"), get("/gamedata/bosses_pos.json"), get("/gamedata/bossstats.json"), get("/gamedata/grace_near_pos.json"), I18N.loadLoc()]);
   if (!DB) { $("#count").textContent = T("Los datos del juego no están disponibles ahora mismo."); return; }
   const txt = TXT || {}, guide = GUIDE || {};
   // draft mode (own texts and lore summaries not yet reviewed): admins only, switched with the header button (localStorage tl.draft)
@@ -185,6 +185,8 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
     if (givers.length) facts.push(T("Te lo da: {0}.", givers.map(([k]) => npcLink(k)).join(", ")));
     else if (gd.npc) facts.push(T("Te lo entrega un personaje al hablar con él (o como recompensa de su misión)."));
     if (gd.event) facts.push(T("Lo da un evento del juego: un jefe, un cofre o una misión."));
+    // Beta: where the exact spot is from the nearest grace, height included (gamedata/grace_near_pos.json)
+    if (Cloud.beta()) for (const spot of ((NEAR && NEAR.items) || {})[it.id] || []) { const s = I18N.nearGrace(spot, f => (FG.find(g => g.id === f) || {}).name); if (s) facts.push(esc(s)); }
     // own "where to get it" text (data/obtain.json, CC BY-SA 4.0): reviewed ones replace the wiki's; drafts only in draft mode
     let own = ((OBT && OBT.items) || {})[it.id];
     // a text is a string, or an array of numbered steps (start at a grace, one action per step)
@@ -378,7 +380,8 @@ details.bell{margin:6px 0}details.bell summary{cursor:pointer;color:var(--gold-2
     document.title = b.name + " · Next Grace";
     if (gate("boss:" + b.id, b.name, bossSeen(b), box, () => showBoss(k, box))) return true;
     const p = BPOS_BY.get(b.id), place = PLACE_BY.get(b.region.toLowerCase()), drops = bossItems(b);
-    const ng = p ? nearGraces(p, 2).filter(g => dist(g, p) < 250) : []; // farther away it is another area (the Chapel of Anticipation sits off the map)
+    const gn = NEAR && NEAR.bosses && NEAR.bosses[b.id]; // same dungeon file, height counted (tools/game/grace_near.py); without it, the map's distance
+    const ng = p ? (gn ? gn.map(r => GP.find(g => g.flag === r[0])).filter(Boolean) : nearGraces(p, 2)).filter(g => dist(g, p) < 250) : []; // farther away it is another area (the Chapel of Anticipation sits off the map)
     box.innerHTML = `<section class="item"><h2 class="name">${esc(b.name)}${BDONE.has(b.id) ? ` <span class="have" title="${esc(T("vencido"))}">✓</span>` : ""}</h2>`
       + `<div class="sub">${esc(T(TYPE[b.type] || "Jefe"))}${b.rem ? " · " + esc(T("suelta un recuerdo")) : ""} · ${place ? `<a href="#place=${encodeURIComponent(place.name)}">${esc(place.name)}</a>` : esc(b.region)}</div>`
       + `<ul class="facts" style="margin-top:8px">`

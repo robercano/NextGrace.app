@@ -52,6 +52,9 @@
     "Debilidades y resistencias": "Weaknesses and resistances", "Lleva armadura: cuánto daño le quita depende de lo que tenga puesto, así que no hay cifras fiables.": "Wears armour: how much damage it shrugs off depends on what it has on, so there are no reliable numbers.", "Estándar": "Standard", "Corte": "Slash", "Golpe": "Strike", "Sagrado": "Holy", "Mejor:": "Best:", "Peor:": "Worst:", "Con la coraza de cristal recibe solo un 10 % de ese daño, salvo el de golpe: rómpela con armas contundentes.": "With its crystal shell it takes only 10 % of that damage, except strike: break it with blunt weapons.", "Sangrado": "Bleed", "Muerte súbita": "Death blight", "Inmune a:": "Immune to:", "Resistencia a estados (base, más alto = aguanta más):": "Status resistance (base, higher = holds out longer):", "Datos del juego (NpcParam). Reducción de daño en %; valores base, sin el aumento por zona ni NG+.": "Game data (NpcParam). Damage negation in %; base values, without area or NG+ scaling.",
     "Tiendas y personajes": "Shops & characters", "Buscar personaje o tienda…": "Search a character or shop…", "Nada con ese nombre.": "Nothing by that name.",
     "Lo vende: {0}.": "Sold by: {0}.", "Te lo da: {0}.": "Given by: {0}.", "a cambio de {0}": "in exchange for {0}", "{0} runas": "{0} runes",
+    "al norte": "north", "al noreste": "northeast", "al este": "east", "al sureste": "southeast", "al sur": "south", "al suroeste": "southwest", "al oeste": "west", "al noroeste": "northwest",
+    "a {0} m{1} de la gracia {2}": "{0} m{1} from the {2} grace", ", {0} m más arriba que ella": ", {0} m above it", ", {0} m más abajo que ella": ", {0} m below it",
+    "En línea recta está {0}.": "In a straight line it is {0}.", "La más cercana a su misma altura: está {0}.": "Nearest one at its own height: it is {0}.",
     "corazón(es) de dragón": "Dragon Heart(s)", "fragmento(s) de luz estelar": "Starlight Shard(s)", "ceniza(s) de guerra perdida(s)": "Lost Ashes of War", "corazón de Bayle": "Heart of Bayle",
     "{0} unidades": "{0} in stock", "sin límite": "unlimited", "tras una condición": "after a condition", "cuando ya tengas el tuyo": "once you have your own", "si no lo conseguiste en su sitio": "if you missed it where it is found", "al darles la {0}": "once given {0}", "añadido con la Tarnished Edition": "added with the Tarnished Edition", " o ": " or ", "según avance su historia": "as their story moves on", "tras entregarle {0}": "after giving them {0}", "si llevas {0}": "while you carry {0}", "tras vencer a {0}": "after beating {0}",
     "Sitio {0}": "Spot {0}", "También aparece como": "Also appears as", "Aparece en {0} sitios a lo largo del juego:": "Appears in {0} places over the game:", "Dónde está:": "Where:",
@@ -282,6 +285,13 @@
     loadLoc(base) {
       if (lang !== "es" || typeof fetch !== "function") return Promise.resolve();
       return LOCP || (LOCP = fetch((base || "") + "data/locations_es.json").then(r => r.ok ? r.json() : null).then(d => { if (d) LOC = new Map(d.h.map((h, i) => [h, d.s[i]])); }).catch(() => {}));
+    },
+    // one spot of gamedata/grace_near_pos.json (tools/game/grace_near.py) in words; nameOf(grace flag) → its name. Plain text.
+    nearGrace(spot, nameOf) {
+      const DIR = ["al norte", "al noreste", "al este", "al sureste", "al sur", "al suroeste", "al oeste", "al noroeste"];
+      const one = ([f, m, h, d]) => { const n = nameOf(f); return n ? T("a {0} m{1} de la gracia {2}", m, d >= 0 ? " " + T(DIR[d]) : "", n) + (Math.abs(h) < 5 ? "" : h > 0 ? T(", {0} m más arriba que ella", h) : T(", {0} m más abajo que ella", -h)) : null; };
+      const a = one(spot[0]), b = spot[1] && one(spot[1]); if (!a) return "";
+      return T("En línea recta está {0}.", a) + (b ? " " + T("La más cercana a su misma altura: está {0}.", b) : "");
     },
     loc(s) { if (!s || !LOC) return s; return LOC.get(fnv(s)) || s; },
     apply(root) {

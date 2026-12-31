@@ -34,11 +34,12 @@
 
     // repeated names (four Deathbirds, two Dancing Lions…): the first in flags.json wins, the extra field bosses go last
     const bossesByName = () => { const m = new Map(); for (const b of FLAGS.bosses) if (!m.has(b.name)) m.set(b.name, b); return m; };
+    // a rule's `flags` {item: lot flag}: the flag set = it was picked up in time (and sold since), so it is not gone
     function computeGone(c, flag) { // called while the save's event flags are still in memory (they are dropped after the progress is computed)
       const gone = new Map(); if (!UNOBT || !UNOBT.rules) return gone;
       const bossByName = bossesByName(), haveNames = ownedNames(c);
       const holds = w => w.boss ? bossDone(bossByName.get(w.boss), flag) : w.owns ? haveNames.has(w.owns) : w.flag ? !!flag(w.flag) : false;
-      for (const r of UNOBT.rules) if (holds(r.when || {})) for (const n of r.items) { const id = BY_NAME.get(garment(n)); if (id && !haveNames.has(n)) gone.set(id, r.why && (r.why[lang()] || r.why.es) || ""); }
+      for (const r of UNOBT.rules) if (holds(r.when || {})) for (const n of r.items) { const id = BY_NAME.get(garment(n)), lot = r.flags && r.flags[n]; if (id && !haveNames.has(n) && !(lot && flag(lot) === true)) gone.set(id, r.why && (r.why[lang()] || r.why.es) || ""); }
       return gone;
     }
     // Key items that leave the inventory once used or handed over (Alexander's Innards to Jar-Bairn, the Dark Moon Ring to Ranni…):

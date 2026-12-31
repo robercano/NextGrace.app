@@ -205,3 +205,12 @@ It writes `gamedata/entities_world.json` (stays on the PC) and `gamedata/drops_p
 Only what is certain goes in (see the script's header for the rules). Not covered yet: NPC gifts, sellers that move,
 random drops of common enemies, and lots of category 6 (a weapon with its Ash of War mounted) that are treasures:
 `pickups_from_msb.py` still skips them.
+
+## 9. Heights, items lost with Leyndell, wiki numbers (cloud, with the PC's world files)
+
+- `python tools/game/grace_near.py [--world DIR]` → `gamedata/grace_near_pos.json`: nearest grace to each item spot and boss, height
+  included. DIR = a folder with the `*_world.json` staged from the PC. Rerun it after sections 1, 2 or 8.
+- `python tools/game/gone_from_gamesrc.py [--world DIR] [--check]` → the `auto: "leyndell"` rule of `data/unobtainable.json`: items whose
+  every source is in the Royal copy of the capital (`m11_00`) and none in the Ashen one (`m11_05`).
+- `python tools/game/reqs_from_equip.py [--check]` (anywhere, after section 3), then `python tools/fetch_reqs.py --apply-only`: FP, memory
+  slots, requirements and weights where the wiki and the game differ → `data/overrides/reqs.json`. Rerun it after a game patch.

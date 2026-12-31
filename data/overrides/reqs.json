@@ -1,5 +1,102 @@
 {
-  "_doc": "Correcciones manuales de requisitos/escalado. Misma forma que data/reqs.json: {\"weapons\": {\"<nombre base>\": {\"req\": {...}, \"scale\": {...}, \"weight\": 1.5}}, \"spells\": {\"<nombre>\": {\"req\": {...}, \"fp\": 10, \"slots\": 1, \"kind\": \"sorcery\"}}}. Se mezclan campo a campo sobre lo descargado de la wiki y ganan siempre. Aplicar con: python tools/fetch_reqs.py --apply-only",
-  "weapons": {},
-  "spells": {}
+ "_doc": "Correcciones manuales de requisitos/escalado. Misma forma que data/reqs.json: {\"weapons\": {\"<nombre base>\": {\"req\": {...}, \"scale\": {...}, \"weight\": 1.5}}, \"spells\": {\"<nombre>\": {\"req\": {...}, \"fp\": 10, \"slots\": 1, \"kind\": \"sorcery\"}}}. Se mezclan campo a campo sobre lo descargado de la wiki y ganan siempre. Aplicar con: python tools/fetch_reqs.py --apply-only",
+ "weapons": {
+  "Black Bow": {
+   "req": {
+    "str": 9,
+    "dex": 20,
+    "int": 0,
+    "fai": 0,
+    "arc": 0
+   }
+  },
+  "Iron Ball": {
+   "weight": 2.5
+  },
+  "Madding Hand": {
+   "req": {
+    "str": 8,
+    "dex": 8,
+    "int": 13,
+    "fai": 20,
+    "arc": 0
+   }
+  },
+  "Ripple Crescent Halberd": {
+   "req": {
+    "str": 12,
+    "dex": 12,
+    "int": 0,
+    "fai": 0,
+    "arc": 20
+   }
+  },
+  "Staff of the Great Beyond": {
+   "weight": 2.5
+  },
+  "Stone-Sheathed Sword": {
+   "weight": 5
+  },
+  "Visage Shield": {
+   "req": {
+    "str": 44,
+    "dex": 0,
+    "int": 0,
+    "fai": 0,
+    "arc": 0
+   }
+  }
+ },
+ "spells": {
+  "Ancient Dragons' Lightning Strike": {
+   "fp": 36
+  },
+  "Bestial Sling": {
+   "req": {
+    "int": 0,
+    "fai": 10,
+    "arc": 0
+   },
+   "fp": 7
+  },
+  "Crystal Torrent": {
+   "fp": 20
+  },
+  "Electrify Armament": {
+   "fp": 27
+  },
+  "Explosive Ghostflame": {
+   "fp": 29
+  },
+  "Fortissax's Lightning Spear": {
+   "fp": 35
+  },
+  "Founding Rain of Stars": {
+   "slots": 2
+  },
+  "Gelmir's Fury": {
+   "fp": 16
+  },
+  "Lord's Aid": {
+   "fp": 12
+  },
+  "Placidusax's Ruin": {
+   "fp": 62
+  },
+  "Radagon's Rings of Light": {
+   "fp": 21
+  },
+  "Scarlet Aeonia": {
+   "fp": 48
+  },
+  "Shattering Crystal": {
+   "fp": 21
+  },
+  "Unseen Blade": {
+   "fp": 13
+  },
+  "Vyke's Dragonbolt": {
+   "fp": 35
+  }
+ }
 }

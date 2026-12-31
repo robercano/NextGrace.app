@@ -70,11 +70,11 @@
   const effStats = c => { const B = statBonuses(c), S = Object.assign({}, c.stats); for (const k in B) S[k] = (S[k] | 0) + B[k].reduce((a, x) => a + x.v, 0); return S; };
 
   // ---- equip load ----------------------------------------------------------------------------------------
-  /** Max equip load by (effective) endurance: 45 at ≤8, 72 at 25, 120 at 60, 160 at 99 (wiki anchors; linear in between — the
-   *  real curve is close but not exactly linear). */
+  /** Max equip load by (effective) endurance: the game's own curve (CalcCorrectGraph row 220): 45 at ≤8, 72 at 25, 120 at 60, 160
+   *  at 99; straight lines, except 25–60, which follows an exponent of 1.1. */
   function maxEquipLoad(endurance) {
-    const lerp = (x, x0, y0, x1, y1) => y0 + (y1 - y0) * (x - x0) / (x1 - x0);
-    return endurance <= 8 ? 45 : endurance <= 25 ? lerp(endurance, 8, 45, 25, 72) : endurance <= 60 ? lerp(endurance, 25, 72, 60, 120) : lerp(Math.min(endurance, 99), 60, 120, 99, 160);
+    const seg = (x, x0, y0, x1, y1, exp) => y0 + (y1 - y0) * Math.pow((x - x0) / (x1 - x0), exp || 1);
+    return endurance <= 8 ? 45 : endurance <= 25 ? seg(endurance, 8, 45, 25, 72) : endurance <= 60 ? seg(endurance, 25, 72, 60, 120, 1.1) : seg(Math.min(endurance, 99), 60, 120, 99, 160);
   }
   /** "light" (< 30 %), "medium" (< 70 %), "heavy" (≤ 100 %), "over". */
   const rollClass = ratio => ratio < .3 ? "light" : ratio < .7 ? "medium" : ratio <= 1 ? "heavy" : "over";
