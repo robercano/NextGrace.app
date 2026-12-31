@@ -99,10 +99,6 @@ o escribe debajo qué falló (eso abre el arreglo).
 - [ ] **Mapa: la ficha de «Me faltan» muestra los pasos propios de la Guía** (`tl-v282`, 2026-12-25). Si un objeto tiene pasos en data/obtain.json, la ficha los enseña en lista numerada en vez del texto de la wiki. Los borradores solo se ven con «✎ Borradores» activado en la Guía (admin); los revisados (ok), para todos. Abre el mapa con Borradores activado y pulsa un pin de objeto que te falte.
 - [ ] **Guía y mapa: ruta del cofre de Godskin Prayerbook y Godslayer's Seal** (`tl-v281`, 2026-12-25, borrador). Rob no encontraba el cofre. Ruta nueva en pasos desde la gracia Liftside Chamber: patio, pegado a la pared derecha, escalera que baja, cuatro ratas, muro de niebla (Stonesword Key) y dos cofres (el Prayerbook en el de la derecha). Comprueba en el juego que la escalera y el lado del cofre cuadran.
 - [ ] **Guía: rutas paso a paso de todos los objetos (borradores)** (`tl-v208`, `tl-v210`, `tl-v223`, `tl-v233`, `tl-v236`, `tl-v238`, `tl-v239`, `tl-v240`, `tl-v252`, `tl-v253`, `tl-v254`, `tl-v255`, `tl-v256`, `tl-v257`, `tl-v259`, `tl-v260`, `tl-v261`, `tl-v262`, `tl-v264`, `tl-v304`, `tl-v307`, `tl-v308`) Una sola prueba para los 17 lotes: con «✎ Borradores» activado, cuando busques algo en el juego mira su ruta en la Guía (o en el popup del mapa) y dime las que no cuadren. Las que confirmes pasan a definitivas. Detalle de cada lote:
-  - **Guía y mapa: ruta de la Crystal Spear** (`tl-v308`, 2026-12-31, borrador). Rob no la encontraba con los pasos antiguos. Ruta
-    completa desde la gracia Sellia Hideaway (o desde Church of the Plague) hasta el muro ilusorio junto al cadáver con Preserving
-    Boluses. El cofre, el cadáver y el orden de los objetos están comprobados con los datos del juego; los giros, los cristales, los
-    muros y la Stake of Marika salen solo de la wiki. **Mira**: que esos giros y el tercer cristal cuadren; si es así, pasa a revisada.
   - **Guía y mapa: ruta de Ash of War: Rain of Arrows** (`tl-v307`, 2026-12-31, borrador). Rob se mataba bajando el acantilado. La bajada
     es la suya (31 Dic): por las raíces, montado en Torrent, pegado a la base de la raíz grande que se ve primero. El pintor está al
     sur del Minor Erdtree de Dragonbarrow (posición del objeto en los datos del juego). **Mira**: que cuadre lo que Rob no ha confirmado,
@@ -397,6 +393,9 @@ o escribe debajo qué falló (eso abre el arreglo).
 
 Lo que ya probaste (con la fecha y lo que dijiste), para no perderlo de vista.
 
+- [x] **Ruta de la Crystal Spear** ✓ 2026-12-31 («me cuadra») (`tl-v308`, `tl-v309`, 2026-12-31, lo pediste). Pasos desde la gracia
+  Sellia Hideaway (o desde Church of the Plague) hasta el muro ilusorio junto al cadáver con Preserving Boluses. Marcada ok en
+  `data/obtain.json`: ya la ven todos, sin «✎ Borradores».
 - [x] **Ruta al Minor Erdtree de Mt. Gelmir** ✓ 2026-12-27 («sí he llegado») (`tl-v299`, 2026-12-27, lo pediste). Pasos desde la gracia
   Road of Iniquity (en Torrent, al este, ladera abajo; no se entra por Seethewater Cave) en Leaden Hardtear y Cerulean Hidden Tear
   (`data/obtain.json`, marcados ok, y texto del mapa) y en la página de Guía del Ulcerated Tree Spirit (Mt. Gelmir). Las dos

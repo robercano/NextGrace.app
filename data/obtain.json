@@ -3991,9 +3991,9 @@
     "Golpea la pared lisa a la izquierda del cadáver: es el tercer muro ilusorio dentro de la cueva. El cofre con la Crystal Spear está en la sala de detrás.",
     "Si llegas a una sala con varios hechiceros y un cofre con las Crystalian Ashes, te has pasado: la lanza está unos 50 m al norte de ese cofre."
    ],
-   "status": "draft",
+   "status": "ok",
    "date": "2026-12-31",
-   "note": "Chest, bolus body and item order checked against pickups_pos.json (lots 311100xx/31110200); turns, crystals, walls and the Stake of Marika only from the Fextralife walkthrough."
+   "note": "Route confirmed by Rob in game, 2026-12-31. Chest, bolus body and item order checked against pickups_pos.json (lots 311100xx/31110200); turns, crystals, walls and the Stake of Marika only from the Fextralife walkthrough."
   },
   "2150000": {
    "n": "Crystal Sword",
