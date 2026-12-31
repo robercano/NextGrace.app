@@ -424,6 +424,12 @@ test("data: boss_places.json names real bosses, regions and places", () => {
   for (const [k, v] of Object.entries(BP._regions || {})) { if (k.startsWith("_")) continue; assert.ok(regions.has(k), "region " + k); assert.ok(targets.has(v.at.toLowerCase()), k + " → " + v.at); }
 });
 
+test("data: Knight Leontiel's drops are pinned at one place, the Wailing Dunes", () => {
+  const items = JSON.parse(readFileSync("data/items.json", "utf8")).items, P = JSON.parse(readFileSync("data/places.json", "utf8"));
+  const ids = Object.keys(items).filter(id => items[id].n.startsWith("Leontiel's ")); assert.equal(ids.length, 5);
+  for (const id of ids) assert.deepEqual((P.items[id] || []).map(i => P.places[i].name), ["Wailing Dunes"], items[id].n);
+});
+
 test("spoilers: the fog of war reveals what is near a grace touched or a boss beaten, on the same layer, and the switch persists", async () => {
   const store = {}, sb = { localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } } }; sb.self = sb; vm.createContext(sb);
   const r = await fetch(BASE + "/src/spoilers.js"); assert.equal(r.status, 200, "served"); vm.runInContext(await r.text(), sb, { filename: "src/spoilers.js" });
