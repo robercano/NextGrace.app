@@ -302,8 +302,9 @@ body #legendBox .legend{grid-template-columns:1fr}
     for (const [n, id] of base) { const b = garment(n) !== n && base.get(garment(n)); if (b && P.items[id] && !(P.items[b] || []).some(pi => !P.places[pi].region)) P.items[b] = P.items[id]; } }
   // shop items: pin them at the merchant who sells them (gamedata/npcguide.json spot) instead of the place their wiki text names
   // ("north-west of Fort Haight" used to pin the fort). Only when exactly one NPC named in the text sells it and stands at one spot.
+  // Copies paid with Lost Ashes of War ("la": Hewg duplicates an Ash of War you already found) are not where the item is found.
   if (NPCG && NPCG.npcs) { const byName = new Map(), extra = new Map();
-    for (const [k, n] of Object.entries(NPCG.npcs)) if (n.shop && n.spots && n.spots.length === 1 && n.n && n.n.en) for (const r of n.shop) { const id = String(r[0]); (byName.get(id) || byName.set(id, []).get(id)).push([k, n]); }
+    for (const [k, n] of Object.entries(NPCG.npcs)) if (n.shop && n.spots && n.spots.length === 1 && n.n && n.n.en) for (const r of n.shop) { if (r[2] === "la") continue; const id = String(r[0]); (byName.get(id) || byName.set(id, []).get(id)).push([k, n]); }
     for (const it of DB.items ? Object.entries(DB.items) : []) { const [id, v] = it, sellers = (byName.get(id) || []).filter(([, n]) => (v.loc || "").includes(n.n.en)); if (sellers.length !== 1) continue;
       const [k, n] = sellers[0], [x, y, layer] = n.spots[0];
       if (!extra.has(k)) { extra.set(k, P.places.length); P.places.push({ id: 200000 + P.places.length, name: n.n.en + (n.near ? " (" + n.near + ")" : ""), x, y, layer, group: "Merchant", article: n.n.en, region: false }); }
