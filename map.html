@@ -280,11 +280,17 @@ body #legendBox .legend{grid-template-columns:1fr}
   { const setPos0 = L.Marker.prototype._setPos;
     L.Marker.include({ _setPos(pos) { setPos0.call(this, pos); this._zIndex = Math.round((H - this._latlng.lat) / 20) + this.options.zIndexOffset; this._resetZIndex(); } }); }
 
-  const [DB, P, F, MAPMETA, GPOS, PK, BPL, QD0, QLOCKS, BPOS, BLS, NPCG, OBT, PAGES] = await Promise.all(["data/items.json", "data/places.json", "data/flags.json", "data/map.json", "gamedata/graces_pos.json", "gamedata/pickups_pos.json", "data/overrides/boss_places.json", "gamedata/quests.json", "gamedata/quest_locks.json", "gamedata/bosses_pos.json", "gamedata/blessings_pos.json", "gamedata/npcguide.json", "data/obtain.json", "data/pages.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)).concat(I18N.loadLoc()));
+  const [DB, P, F, MAPMETA, GPOS, PK, BPL, QD0, QLOCKS, BPOS, BLS, NPCG, OBT, PAGES, SPOTS] = await Promise.all(["data/items.json", "data/places.json", "data/flags.json", "data/map.json", "gamedata/graces_pos.json", "gamedata/pickups_pos.json", "data/overrides/boss_places.json", "gamedata/quests.json", "gamedata/quest_locks.json", "gamedata/bosses_pos.json", "gamedata/blessings_pos.json", "gamedata/npcguide.json", "data/obtain.json", "data/pages.json", "gamedata/item_spots.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)).concat(I18N.loadLoc()));
   const PICKUPS = PK && PK.pickups ? PK.pickups : null; // exact item spots extracted from the game (private assets repo → R2); null until the owner extracts them
   // items that have a game-extracted spot: the place-based markers (wiki location text) cover only the rest (boss drops, shops,
   // treasures in maps without calibration), so nothing disappears from the map once pickups_pos.json is published
   const PICK_IDS = PICKUPS ? new Set(PICKUPS.flatMap(p => p.items.map(x => x.id))) : null;
+  // items the game ties to one source with a position (tools/game/item_spots.py → gamedata/item_spots.json): a boss's reward at the
+  // boss, a scarab's Ash of War at the scarab, an invader's or a rare enemy's drop where it stands. They take the place of the
+  // marker their wiki text would give (the dungeon's entrance, or a place the text only mentions). id → [[x, y, layer, how, who]]
+  const SPOT = new Map(SPOTS && SPOTS.items ? Object.entries(SPOTS.items).filter(([id]) => !(PICK_IDS && PICK_IDS.has(+id))).map(([id, v]) => [+id, v]) : []);
+  const spotTitle = s => s[3] === "boss" ? T("Lo suelta {0}", wl(s[4])) : s[3] === "invader" ? T("Lo suelta un invasor") : s[3] === "drop" ? T("Lo suelta un enemigo de aquí") : /^c419/.test(s[4]) ? T("Lo suelta un escarabajo") : T("Lo suelta un enemigo de aquí");
+  const spotNote = s => s[3] === "drop" && s[4] < 100 ? " · " + T("{0} % de probabilidad", String(s[4]).replace(".", I18N.lang === "en" ? "." : ",")) : "";
   // graces placed from the game's own data (tools/game/calibrate_map.py) take precedence over the wiki's handful: add them as places
   const GRACE_AT = new Map(); // grace flag → its place: two graces can share a name (Artist's Shack in Limgrave and in Liurnia), so the name alone is not enough
   if (GPOS && GPOS.graces) { // a grace named like a region label (Deeproot Depths, Altus Plateau, Consecrated Snowfield) gets its own pin; the region label stays a label
@@ -655,16 +661,23 @@ body #legendBox .legend{grid-template-columns:1fr}
       }
       for (const [name, { pk, list }] of entr) itemMarker([pk.y, pk.x], list, wl(name), " · " + T("dentro"));
     }
+    if (have && vis.miss && SPOT.size) {
+      // exact spots of items handed out by a boss, a scarab, an invader or a rare enemy: one marker per spot
+      const byS = new Map();
+      for (const it of CATALOG) { const sp = SPOT.get(it.id); if (!sp || atHusks.has(it.id) || !(match(it.name) || !q)) continue; const d = itemDone(it); if (!stateOk(d.done) || !missOk(it, d.done)) continue;
+        for (const s of sp) { if (layerFromName(s[2]) !== layer) continue; const k = s[0] + "," + s[1]; (byS.get(k) || byS.set(k, { s, list: [] }).get(k)).list.push({ it, done: d.done, man: d.man, gone: d.gone, wait: d.wait }); } }
+      for (const { s, list } of byS.values()) { const p = { x: s[0], y: s[1], layer: s[2] }; if (list.every(x => x.done) ? dark(p) : hid(p)) continue; itemMarker([s[1], s[0]], list, spotTitle(s), spotNote(s)); }
+    }
     if (have && vis.miss) {
-      // the rest (boss drops, shops, treasures with no extracted spot): at the place their wiki location text names (data/places.json)
+      // the rest (shops, gifts, treasures with no extracted spot): at the place their wiki location text names (data/places.json)
       const byPlace = new Map();
-      for (const it of CATALOG) { if (PICK_IDS && PICK_IDS.has(it.id)) continue; const d = itemDone(it); if (!stateOk(d.done)) continue;
+      for (const it of CATALOG) { if (PICK_IDS && PICK_IDS.has(it.id) || SPOT.has(it.id) && !atHusks.has(it.id)) continue; const d = itemDone(it); if (!stateOk(d.done)) continue;
         const pls = atHusks.has(it.id) ? [HUSKS_PLACE] : P.items[it.id]; if (!pls) continue;
         for (const pi of pls) { const p = P.places[pi]; if (p.region || layerOf(p) !== layer) continue; if (!match(it.name, p.name)) continue; if (!missOk(it, d.done)) continue; (byPlace.get(pi) || byPlace.set(pi, []).get(pi)).push({ it, done: d.done, man: d.man, gone: d.gone, wait: d.wait }); } }
       for (const [pi, list] of byPlace) { const p = P.places[pi]; if (list.every(x => x.done) ? dark(p) : hid(p)) continue; itemMarker(at(p), list, wl(p.article || p.name, esc(p.name)), ""); }
       // quest rewards no treasure and no text places: where the quest hands them over (the reward's own `at`, else its step's place)
       const bySpot = new Map(), idOf = new Map(CATALOG.map(it => [it.name, it]));
-      for (const { q, w } of questItems) { const it = w.id ? CATALOG.find(x => x.id === w.id) : idOf.get(garment(w.item)); if (!it || (PICK_IDS && PICK_IDS.has(it.id)) || (P.items[it.id] || []).some(pi => !P.places[pi].region)) continue;
+      for (const { q, w } of questItems) { const it = w.id ? CATALOG.find(x => x.id === w.id) : idOf.get(garment(w.item)); if (!it || (PICK_IDS && PICK_IDS.has(it.id)) || SPOT.has(it.id) || (P.items[it.id] || []).some(pi => !P.places[pi].region)) continue;
         const [qq, sid] = w.after ? [QD.quests.find(x => x.id === w.after[0]), w.after[1]] : [q, w.step], st = qq && qq.steps.find(s => s.id === sid), pl = !w.at && st && st.at ? resolveStop({ name: st.at }) : null;
         const p = w.at ? { x: w.at[0], y: w.at[1], layer: w.at[2] } : pl; if (!p || layerFromName(p.layer) !== layer || !match(it.name, q.npc, pl ? pl.name : "")) continue;
         const d = itemDone(it); if (!stateOk(d.done) || !missOk(it, d.done)) continue;
@@ -921,6 +934,7 @@ body #legendBox .legend{grid-template-columns:1fr}
     }
     // #item=<id>: a unique world item from Progreso → its game-extracted spot (pickups_pos.json); the title links to the wiki
     const iid = +h.get("item"), ie = iid && DB ? DB.items[iid] : null, ispots = ie && PICKUPS ? PICKUPS.filter(pk => pk.items.some(x => x.id === iid)) : [];
+    if (ie && !ispots.length) for (const s of SPOT.get(iid) || SPOT.get(iid - (iid % 10000)) || []) ispots.push({ x: s[0], y: s[1], layer: s[2], items: [] }); // no treasure: its boss, scarab or enemy
     if (ispots.length) { const pk = ispots[0], lay = layerFromName(pk.layer);
       // the item pins with the filters that show this one: its type alone, pending and collected, spoiler fog lifted; then its own pin's popup
       const cit = CATALOG.find(it => it.id === iid) || CATALOG.find(it => it.id === iid - (iid % 10000) && it.kind === "weapon");

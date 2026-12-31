@@ -186,3 +186,21 @@ writes `gamedata/blessings_pos.json` (every source with its spot, nearest grace 
 `data/flags.json`. It prints the totals (must be 50 and 25) and the spots it had to approximate (enemy drops and treasures the
 MSB reader did not place: m61 tile fit or the legacy dungeon's centroid). Rerun it after `pickups_from_msb.py` or
 `bosses_from_msb.py`; enemy positions from the MSB would turn the approximate spots into exact ones.
+
+## 8. Items handed out by enemies and events (PC 5 minutes, then cloud)
+
+Treasures cover what lies in the world. The rest comes from a boss, a scarab, an invader, an enemy's own lot or an NPC, and
+its wiki text is not a safe guide (it names Gaius for a greave an archer drops). On the PC, after sections 1, 2 and 5:
+
+    python tools/game/params_from_regulation.py "…/Game/regulation.bin" C:\ng-work NpcParam ItemLotParam_map ItemLotParam_enemy EquipParamCustomWeapon
+    python tools/game/drops_from_msb.py "…/Game/map/mapstudio" C:\ng-work
+
+It writes `gamedata/entities_world.json` (stays on the PC) and `gamedata/drops_pos.json`: move the latter to
+`gamesrc/drops_pos.json` in the assets repo (2 MB; `gamesrc/` is not synced to the bucket). Then, anywhere:
+
+    python tools/game/item_spots.py           # → gamedata/item_spots.json (what the map uses)
+    python tools/game/item_spots.py --check   # the published file still matches the game data
+
+Only what is certain goes in (see the script's header for the rules). Not covered yet: NPC gifts, sellers that move,
+random drops of common enemies, and lots of category 6 (a weapon with its Ash of War mounted) that are treasures:
+`pickups_from_msb.py` still skips them.

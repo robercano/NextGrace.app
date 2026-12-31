@@ -27689,17 +27689,23 @@
   "270345456": {
    "n": "Crimson Tear Scarab",
    "en": [
-    "Volcano Manor (Mt. Gelmir): travel to the Temple of Eiglay grace and go on.",
-    "On the bridge where you first meet a Man-Serpent, jump off.",
-    "A corpse on a ledge below holds it."
+    "Volcano Manor (Mt. Gelmir): travel to the Temple of Eiglay grace.",
+    "Ride the stone lift south of the grace up and step out onto the balcony.",
+    "Jump down to the rocky ledge to the east and climb past the burning slugs.",
+    "Head north-west to the nearest tower, where an Abductor Virgin appears, and jump in through its open window.",
+    "Leave through the door on the right. Just before the Man-Serpent with the burning sword, look over the south railing: the ledge with the corpse is below. Drop onto it.",
+    "The corpse holds the talisman."
    ],
    "es": [
-    "Volcano Manor (Mt. Gelmir): viaja a la gracia Temple of Eiglay y sigue.",
-    "En el puente donde ves el primer Man-Serpent, salta abajo.",
-    "Un cadáver en una cornisa de abajo lo tiene."
+    "Volcano Manor (Mt. Gelmir): viaja a la gracia Temple of Eiglay.",
+    "Sube en el elevador de piedra que hay al sur de la gracia y sal al balcón.",
+    "Salta a la cornisa de roca del este y sube dejando atrás las babosas ardientes.",
+    "Ve al noroeste hasta la torre más cercana, donde aparece una Abductor Virgin, y entra saltando por su ventana abierta.",
+    "Sal por la puerta de la derecha. Justo antes del Man-Serpent de la espada ardiente, asómate a la barandilla sur: abajo se ve la cornisa con el cadáver. Salta a ella.",
+    "El cadáver tiene el talismán."
    ],
-   "status": "draft",
-   "date": "2026-12-20"
+   "status": "ok",
+   "date": "2026-12-31"
   },
   "270355456": {
    "n": "Cerulean Tear Scarab",
