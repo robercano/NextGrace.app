@@ -1254,6 +1254,7 @@ from R2 under `/gamedata/`, like the icons):
     marks them `ok`. `tl-v210`: draft mode is admin-only (header button "✎ Borradores", `/api/me` role admin, localStorage
     `tl.draft`; `?draft=1` switches it on for an admin) for these texts and the lore drafts. Data test in `tests/api.test.mjs`. Waiting for Rob's review of the format.
   - [x] Remaining item categories (batches 1–17, `tl-v223`–`tl-v264`, 20–21 Dec; see the "Own step-by-step" item above). Drafts awaiting Rob's in-game checks.
+    `tl-v317` (31 Dec): Crimson Tear Scarab rewritten (elevator up, which bridge, which side) from the game positions; Rob found it useful.
   - [~] Own NPC, boss and place pages (21 Dec 2026, `tl-v267`, Rob approved the proposal: own text on top, game facts below).
     `data/pages.json` (CC BY-SA 4.0, es/en, `status` draft|ok; keys: npcguide slug / flags.json boss id / places.json name;
     fields who, steps, tips, warn). `guide.html` adds Bosses (`#boss=<id>`) and Places (`#place=<name>`) lists and pages built
