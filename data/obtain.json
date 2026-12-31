@@ -8215,17 +8215,22 @@
   "5030000": {
    "n": "Rogier's Rapier",
    "en": [
-    "Talk to Sorcerer Rogier (Stormveil Castle, later Roundtable Hold).",
-    "Defeat Godrick the Grafted and talk to Rogier at Roundtable Hold.",
-    "He gives it to you at +8, with Glintblade Phalanx equipped."
+    "Defeat Godrick the Grafted (Stormveil Castle) and travel to Roundtable Hold.",
+    "Sorcerer Rogier is on the balcony that overlooks the large hall. Talk to him until he repeats himself: he gives you the rapier at +8, with Glintblade Phalanx equipped.",
+    "If he is asleep and doesn't answer, talk to him anyway, travel to a grace outside Roundtable Hold and come back. If he is still asleep, make the trip once more: he dies after that.",
+    "If he has died, go to the same spot on the balcony: first you pick up his Spellblade set and his Bell Bearing. Interact there again to get the rapier, if he never gave it to you.",
+    "This also works after the Erdtree has burned."
    ],
    "es": [
-    "Habla con Sorcerer Rogier (Stormveil Castle, luego Roundtable Hold).",
-    "Derrota a Godrick the Grafted y habla con Rogier en Roundtable Hold.",
-    "Te la da a +8, con Glintblade Phalanx puesta."
+    "Derrota a Godrick the Grafted (Stormveil Castle) y viaja a Roundtable Hold.",
+    "Sorcerer Rogier está en el balcón que da a la sala grande. Habla con él hasta que se repita: te da la rapier a +8, con Glintblade Phalanx puesta.",
+    "Si está dormido y no contesta, háblale igualmente, viaja a una gracia fuera de Roundtable Hold y vuelve. Si sigue dormido, repite el viaje: después de eso muere.",
+    "Si ha muerto, ve al mismo sitio del balcón: primero recoges su set Spellblade y su Bell Bearing. Vuelve a interactuar ahí para coger la rapier, si no te la había dado.",
+    "Esto también vale después de quemar el Erdtree."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31",
+   "note": "Game events: common/3919 (3908 asleep, 3909 dead; flag 110, Erdtree burned, only puts him to sleep), m11_10 90005750 pickups 103590 (set + bell bearing, flag 400359) then 103580 (rapier, flag 400358) with no Erdtree condition. Balcony from Fextralife / Game8. After-burning case not checked in game."
   },
   "840000": {
    "n": "Roped Fire Pot",
@@ -20496,67 +20501,92 @@
   "268565456": {
    "n": "Spellblade's Pointed Hat",
    "en": [
-    "Follow Sorcerer Rogier's quest (Stormveil Castle, then Roundtable Hold) to the end.",
-    "When his quest ends he dies at Roundtable Hold: pick up his Spellblade gear there."
+    "Follow Sorcerer Rogier's quest (Stormveil Castle, then the balcony of Roundtable Hold that overlooks the large hall) until he falls asleep.",
+    "If he is asleep and doesn't answer, talk to him anyway, travel to a grace outside Roundtable Hold and come back. If he is still asleep, make the trip once more: he dies after that.",
+    "Once he has died, pick up the whole Spellblade set and his Bell Bearing at the same spot on the balcony.",
+    "This also works after the Erdtree has burned."
    ],
    "es": [
-    "Sigue la misión de Sorcerer Rogier (Stormveil Castle y luego Roundtable Hold) hasta el final.",
-    "Al terminar muere en Roundtable Hold: recoge allí su equipo Spellblade."
+    "Sigue la misión de Sorcerer Rogier (Stormveil Castle y luego el balcón de Roundtable Hold que da a la sala grande) hasta que se quede dormido.",
+    "Si está dormido y no contesta, háblale igualmente, viaja a una gracia fuera de Roundtable Hold y vuelve. Si sigue dormido, repite el viaje: después de eso muere.",
+    "Cuando haya muerto, recoge el set Spellblade completo y su Bell Bearing en el mismo sitio del balcón.",
+    "Esto también vale después de quemar el Erdtree."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31",
+   "note": "Game events: common/3919 (3908 asleep, 3909 dead; flag 110, Erdtree burned, only puts him to sleep), m11_10 90005750 pickups 103590 (set + bell bearing, flag 400359) then 103580 (rapier, flag 400358) with no Erdtree condition. Balcony from Fextralife / Game8. After-burning case not checked in game."
   },
   "268565556": {
    "n": "Spellblade's Traveling Attire",
    "en": [
-    "Follow Sorcerer Rogier's quest (Stormveil Castle, then Roundtable Hold) to the end.",
-    "When his quest ends he dies at Roundtable Hold: pick up his Spellblade gear there."
+    "Follow Sorcerer Rogier's quest (Stormveil Castle, then the balcony of Roundtable Hold that overlooks the large hall) until he falls asleep.",
+    "If he is asleep and doesn't answer, talk to him anyway, travel to a grace outside Roundtable Hold and come back. If he is still asleep, make the trip once more: he dies after that.",
+    "Once he has died, pick up the whole Spellblade set and his Bell Bearing at the same spot on the balcony.",
+    "This also works after the Erdtree has burned."
    ],
    "es": [
-    "Sigue la misión de Sorcerer Rogier (Stormveil Castle y luego Roundtable Hold) hasta el final.",
-    "Al terminar muere en Roundtable Hold: recoge allí su equipo Spellblade."
+    "Sigue la misión de Sorcerer Rogier (Stormveil Castle y luego el balcón de Roundtable Hold que da a la sala grande) hasta que se quede dormido.",
+    "Si está dormido y no contesta, háblale igualmente, viaja a una gracia fuera de Roundtable Hold y vuelve. Si sigue dormido, repite el viaje: después de eso muere.",
+    "Cuando haya muerto, recoge el set Spellblade completo y su Bell Bearing en el mismo sitio del balcón.",
+    "Esto también vale después de quemar el Erdtree."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31",
+   "note": "Game events: common/3919 (3908 asleep, 3909 dead; flag 110, Erdtree burned, only puts him to sleep), m11_10 90005750 pickups 103590 (set + bell bearing, flag 400359) then 103580 (rapier, flag 400358) with no Erdtree condition. Balcony from Fextralife / Game8. After-burning case not checked in game."
   },
   "268566556": {
    "n": "Spellblade's Traveling Attire (Altered)",
    "en": [
-    "Follow Sorcerer Rogier's quest (Stormveil Castle, then Roundtable Hold) to the end.",
-    "When his quest ends he dies at Roundtable Hold: pick up his Spellblade gear there."
+    "Follow Sorcerer Rogier's quest (Stormveil Castle, then the balcony of Roundtable Hold that overlooks the large hall) until he falls asleep.",
+    "If he is asleep and doesn't answer, talk to him anyway, travel to a grace outside Roundtable Hold and come back. If he is still asleep, make the trip once more: he dies after that.",
+    "Once he has died, pick up the whole Spellblade set and his Bell Bearing at the same spot on the balcony.",
+    "This also works after the Erdtree has burned."
    ],
    "es": [
-    "Sigue la misión de Sorcerer Rogier (Stormveil Castle y luego Roundtable Hold) hasta el final.",
-    "Al terminar muere en Roundtable Hold: recoge allí su equipo Spellblade."
+    "Sigue la misión de Sorcerer Rogier (Stormveil Castle y luego el balcón de Roundtable Hold que da a la sala grande) hasta que se quede dormido.",
+    "Si está dormido y no contesta, háblale igualmente, viaja a una gracia fuera de Roundtable Hold y vuelve. Si sigue dormido, repite el viaje: después de eso muere.",
+    "Cuando haya muerto, recoge el set Spellblade completo y su Bell Bearing en el mismo sitio del balcón.",
+    "Esto también vale después de quemar el Erdtree."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31",
+   "note": "Game events: common/3919 (3908 asleep, 3909 dead; flag 110, Erdtree burned, only puts him to sleep), m11_10 90005750 pickups 103590 (set + bell bearing, flag 400359) then 103580 (rapier, flag 400358) with no Erdtree condition. Balcony from Fextralife / Game8. After-burning case not checked in game."
   },
   "268565656": {
    "n": "Spellblade's Gloves",
    "en": [
-    "Follow Sorcerer Rogier's quest (Stormveil Castle, then Roundtable Hold) to the end.",
-    "When his quest ends he dies at Roundtable Hold: pick up his Spellblade gear there."
+    "Follow Sorcerer Rogier's quest (Stormveil Castle, then the balcony of Roundtable Hold that overlooks the large hall) until he falls asleep.",
+    "If he is asleep and doesn't answer, talk to him anyway, travel to a grace outside Roundtable Hold and come back. If he is still asleep, make the trip once more: he dies after that.",
+    "Once he has died, pick up the whole Spellblade set and his Bell Bearing at the same spot on the balcony.",
+    "This also works after the Erdtree has burned."
    ],
    "es": [
-    "Sigue la misión de Sorcerer Rogier (Stormveil Castle y luego Roundtable Hold) hasta el final.",
-    "Al terminar muere en Roundtable Hold: recoge allí su equipo Spellblade."
+    "Sigue la misión de Sorcerer Rogier (Stormveil Castle y luego el balcón de Roundtable Hold que da a la sala grande) hasta que se quede dormido.",
+    "Si está dormido y no contesta, háblale igualmente, viaja a una gracia fuera de Roundtable Hold y vuelve. Si sigue dormido, repite el viaje: después de eso muere.",
+    "Cuando haya muerto, recoge el set Spellblade completo y su Bell Bearing en el mismo sitio del balcón.",
+    "Esto también vale después de quemar el Erdtree."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31",
+   "note": "Game events: common/3919 (3908 asleep, 3909 dead; flag 110, Erdtree burned, only puts him to sleep), m11_10 90005750 pickups 103590 (set + bell bearing, flag 400359) then 103580 (rapier, flag 400358) with no Erdtree condition. Balcony from Fextralife / Game8. After-burning case not checked in game."
   },
   "268565756": {
    "n": "Spellblade's Trousers",
    "en": [
-    "Follow Sorcerer Rogier's quest (Stormveil Castle, then Roundtable Hold) to the end.",
-    "When his quest ends he dies at Roundtable Hold: pick up his Spellblade gear there."
+    "Follow Sorcerer Rogier's quest (Stormveil Castle, then the balcony of Roundtable Hold that overlooks the large hall) until he falls asleep.",
+    "If he is asleep and doesn't answer, talk to him anyway, travel to a grace outside Roundtable Hold and come back. If he is still asleep, make the trip once more: he dies after that.",
+    "Once he has died, pick up the whole Spellblade set and his Bell Bearing at the same spot on the balcony.",
+    "This also works after the Erdtree has burned."
    ],
    "es": [
-    "Sigue la misión de Sorcerer Rogier (Stormveil Castle y luego Roundtable Hold) hasta el final.",
-    "Al terminar muere en Roundtable Hold: recoge allí su equipo Spellblade."
+    "Sigue la misión de Sorcerer Rogier (Stormveil Castle y luego el balcón de Roundtable Hold que da a la sala grande) hasta que se quede dormido.",
+    "Si está dormido y no contesta, háblale igualmente, viaja a una gracia fuera de Roundtable Hold y vuelve. Si sigue dormido, repite el viaje: después de eso muere.",
+    "Cuando haya muerto, recoge el set Spellblade completo y su Bell Bearing en el mismo sitio del balcón.",
+    "Esto también vale después de quemar el Erdtree."
    ],
    "status": "draft",
-   "date": "2026-12-20"
+   "date": "2026-12-31",
+   "note": "Game events: common/3919 (3908 asleep, 3909 dead; flag 110, Erdtree burned, only puts him to sleep), m11_10 90005750 pickups 103590 (set + bell bearing, flag 400359) then 103580 (rapier, flag 400358) with no Erdtree condition. Balcony from Fextralife / Game8. After-burning case not checked in game."
   },
   "268575456": {
    "n": "Bull-Goat Helm",
@@ -52996,6 +53026,70 @@
    "status": "draft",
    "date": "2026-12-26",
    "note": "From game events m60_52_39 (invader 1052390180, lot 1052390500; needs flags 6953 + 9415, region 1052392181 in tile m60_52_39, exact spot only in the MSB)."
+  },
+  "1075751424": {
+   "n": "Tree Sentinel Spectral Steed Attire",
+   "en": [
+    "Requirement: you need the Tarnished Pack (included in the Tarnished Edition).",
+    "Defeat Godrick the Grafted (Stormveil Castle) and travel to the Godrick the Grafted grace.",
+    "From the grace, walk straight into the throne room.",
+    "Go behind the throne and take the doorway on the right: it leads to a small room.",
+    "Open the chest in that room.",
+    "To put it on Torrent, rest at any grace and choose \"Change spectral steed appearance\". In the game it is called \"Spectral Steed Regalia: Tree Sentinel\"."
+   ],
+   "es": [
+    "Requisito: necesitas el Tarnished Pack (incluido en la Tarnished Edition).",
+    "Derrota a Godrick the Grafted (Stormveil Castle) y viaja a la gracia Godrick the Grafted.",
+    "Desde la gracia, entra de frente en el salón del trono.",
+    "Pasa por detrás del trono y cruza la puerta de la derecha: da a una sala pequeña.",
+    "Abre el cofre de esa sala.",
+    "Para ponérselo a Torrent, descansa en cualquier gracia y elige «Cambiar el aspecto del corcel espectral». En el juego se llama «Atuendo de corcel espectral: Centinela agreste»."
+   ],
+   "status": "draft",
+   "date": "2026-12-31",
+   "note": "Game data: chest lot 10000995 (flag 60101), m10_00, gated by flag 6953. Route from PC Gamer, KeenGamer, allthings.how; not checked in game."
+  },
+  "1075751434": {
+   "n": "Silver of Caria Spectral Steed Attire",
+   "en": [
+    "Requirement: you need the Tarnished Pack (included in the Tarnished Edition).",
+    "Clear Caria Manor (northern Liurnia) and defeat Royal Knight Loretta: the exit behind her leads to the Three Sisters.",
+    "Go to Ranni's Rise, one of the towers there, and touch the grace on its ground floor. You don't need to climb the tower or do Ranni's quest.",
+    "The chest is in that same room, next to the grace, behind the table.",
+    "To put it on Torrent, rest at any grace and choose \"Change spectral steed appearance\". In the game it is called \"Spectral Steed Regalia: Carian Silver\"."
+   ],
+   "es": [
+    "Requisito: necesitas el Tarnished Pack (incluido en la Tarnished Edition).",
+    "Recorre Caria Manor (norte de Liurnia) y derrota a Royal Knight Loretta: la salida que hay tras ella lleva a las Three Sisters.",
+    "Ve a Ranni's Rise, una de las torres de esa zona, y toca la gracia de la planta baja. No hace falta subir a la torre ni hacer la misión de Ranni.",
+    "El cofre está en esa misma sala, al lado de la gracia, detrás de la mesa.",
+    "Para ponérselo a Torrent, descansa en cualquier gracia y elige «Cambiar el aspecto del corcel espectral». En el juego se llama «Atuendo de corcel espectral: Plata cariana»."
+   ],
+   "status": "draft",
+   "date": "2026-12-31",
+   "note": "Game data: chest lot 1034500300 (flag 60102), 8 map px from the Ranni's Rise grace, gated by flag 6953. Room details from PC Gamer, KeenGamer, allthings.how; not checked in game."
+  },
+  "1075751444": {
+   "n": "Funereal Night Spectral Steed Attire",
+   "en": [
+    "Requirement: you need the Tarnished Pack (included in the Tarnished Edition).",
+    "Travel to the Hermit Merchant's Shack grace (Altus Plateau, outside the walls of Leyndell).",
+    "Ride southeast along the road to the sword monument at the edge of the cliff: a group of giant stone swords stuck in the ground.",
+    "Get off Torrent and look beside the monument, by the trees, for a much smaller sword stuck upright in the ground, apart from the others.",
+    "The item is on the ground at the foot of that small sword; it is not in a chest.",
+    "To put it on Torrent, rest at any grace and choose \"Change spectral steed appearance\". In the game it is called \"Spectral Steed Regalia: Funereal Night\"."
+   ],
+   "es": [
+    "Requisito: necesitas el Tarnished Pack (incluido en la Tarnished Edition).",
+    "Viaja a la gracia Hermit Merchant's Shack (Altus Plateau, fuera de las murallas de Leyndell).",
+    "Cabalga hacia el sureste por el camino hasta el monumento de las espadas, al borde del acantilado: un grupo de espadas de piedra gigantes clavadas en el suelo.",
+    "Baja de Torrent y busca junto al monumento, al lado de los árboles, una espada mucho más pequeña clavada en el suelo, separada de las demás.",
+    "El objeto está en el suelo, al pie de esa espada pequeña; no está en un cofre.",
+    "Para ponérselo a Torrent, descansa en cualquier gracia y elige «Cambiar el aspecto del corcel espectral». En el juego se llama «Atuendo de corcel espectral: Noche fúnebre»."
+   ],
+   "status": "draft",
+   "date": "2026-12-31",
+   "note": "Game data: ground treasure lot 1044520300 (flag 60103), 224 map px southeast of the Hermit Merchant's Shack grace, gated by flag 6953. Landmarks from PC Gamer, KeenGamer, allthings.how, nerdschalk; not checked in game."
   }
  }
 }
