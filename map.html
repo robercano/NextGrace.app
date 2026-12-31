@@ -286,9 +286,13 @@ body #legendBox .legend{grid-template-columns:1fr}
   // treasures in maps without calibration), so nothing disappears from the map once pickups_pos.json is published
   const PICK_IDS = PICKUPS ? new Set(PICKUPS.flatMap(p => p.items.map(x => x.id))) : null;
   // graces placed from the game's own data (tools/game/calibrate_map.py) take precedence over the wiki's handful: add them as places
+  const GRACE_AT = new Map(); // grace flag → its place: two graces can share a name (Artist's Shack in Limgrave and in Liurnia), so the name alone is not enough
   if (GPOS && GPOS.graces) { // a grace named like a region label (Deeproot Depths, Altus Plateau, Consecrated Snowfield) gets its own pin; the region label stays a label
     const have = new Set(P.places.filter(p => !p.region).map(p => p.name.toLowerCase())), regions = new Set(P.places.filter(p => p.region).map(p => p.name.toLowerCase()));
-    for (const g of GPOS.graces) { const k = g.name.toLowerCase(); const p = P.places.find(p => p.name.toLowerCase() === k && !p.region); if (p) { p.x = g.x; p.y = g.y; p.layer = g.layer; } else if (!have.has(k)) { P.places.push({ id: 100000 + g.flag, name: g.name, x: g.x, y: g.y, layer: g.layer, group: "SiteofGrace", article: g.name, region: false, asRegion: regions.has(k) }); have.add(k); } } }
+    for (const g of GPOS.graces) { const k = g.name.toLowerCase(); let p = P.places.find(p => p.name.toLowerCase() === k && !p.region);
+      // of the places with that name, or that name and a region in brackets (tools/build_places.py), the grace is at the nearest one
+      if (p) { const d2 = q => (q.x - g.x) ** 2 + (q.y - g.y) ** 2; for (const q of P.places) if (!q.region && q.layer === g.layer && q.name.toLowerCase().startsWith(k + " (") && d2(q) < d2(p)) p = q; }
+      if (p) { p.x = g.x; p.y = g.y; p.layer = g.layer; GRACE_AT.set(g.flag, p); } else if (!have.has(k)) { P.places.push({ id: 100000 + g.flag, name: g.name, x: g.x, y: g.y, layer: g.layer, group: "SiteofGrace", article: g.name, region: false, asRegion: regions.has(k) }); have.add(k); GRACE_AT.set(g.flag, P.places[P.places.length - 1]); } } }
   // an altered garment is the same one as its original (you have one or the other): no pin of its own, either counts (src/rules.js)
   const garment = n => String(n || "").replace(/ \(Altered\)$/i, "");
   // where only the altered version's text names a place (Errant Sorcerer Robe, found already altered), the original is pinned there
@@ -478,6 +482,7 @@ body #legendBox .legend{grid-template-columns:1fr}
   const placeByName = new Map(P.places.map(p => [p.name.toLowerCase(), p]));
   const norm = s => s.toLowerCase().replace(/\s*\(.*\)\s*$/, "");
   const findPlace = name => placeByName.get(name.toLowerCase()) || placeByName.get(norm(name)) || null;
+  const gracePlace = g => GRACE_AT.get(g.id) || findPlace(g.name);
   // bosses without a wiki pin (mostly the DLC): pinned at the grace of their area (data/overrides/boss_places.json)
   const BOSS_AT = BPL || {};
   const REGION_AT = BOSS_AT._regions || {};
@@ -497,7 +502,7 @@ body #legendBox .legend{grid-template-columns:1fr}
   // "¿Dónde estoy?": the last grace rested at. The save stores its BonfireWarpParam entity id + 1000 (ersave.js lastGrace);
   // flags.json graces[].ent holds the entity id (tools/game/graces_from_param.py --flags). Its pin, or its region's when it has none.
   const lastGraceOf = c => { const v = c && c.lastGrace; return v ? F.graces.find(g => g.ent && g.ent + 1000 === v) || F.graces.find(g => g.ent === v) || null : null; };
-  const herePlace = g => g ? findPlace(g.name) || findPlace(g.region) : null;
+  const herePlace = g => g ? gracePlace(g) || findPlace(g.region) : null;
   const layerFromName = l => (l || "").includes("GUGR") ? "gugr" : (l || "").includes("SOTE") ? "sote" : "tlb";
   const layerOf = p => layerFromName(p.layer);
   const layerName = k => { const o = $("#layerSel").querySelector(`option[value="${k}"]`); return o ? o.textContent : k; };
@@ -567,7 +572,7 @@ body #legendBox .legend{grid-template-columns:1fr}
     // "visited" evidence per place name: any grace touched or boss beaten whose place is this one
     const seen = new Set(), known = new Set();
     const CK = CUR ? Marks.charKey(CUR) : null, manual = CK ? Marks.load(CK) : new Set();
-    for (const g of F.graces) { const p = findPlace(g.name); if (!p) continue; known.add(p.name.toLowerCase()); if (gv.has(g.id)) seen.add(p.name.toLowerCase()); }
+    for (const g of F.graces) { const p = gracePlace(g); if (!p) continue; known.add(p.name.toLowerCase()); if (gv.has(g.id)) seen.add(p.name.toLowerCase()); }
     for (const b of F.bosses) { const p = bossPlace(b); if (!p) continue; known.add(p.name.toLowerCase()); if (bd.has(b.id)) seen.add(p.name.toLowerCase()); }
     const match = I18N.matcher(q); // every word, any order (src/i18n.js)
     // spoiler-free mode (src/spoilers.js): a pending pin shows only inside the fog of war (near a grace touched or a boss beaten);
@@ -577,7 +582,7 @@ body #legendBox .legend{grid-template-columns:1fr}
 
     // graces: from flags DB, placed by wiki place of same name
     const graceNames = new Set();
-    for (const g of F.graces) { const p = findPlace(g.name); if (!p || layerOf(p) !== layer) continue; graceNames.add(p.name.toLowerCase()); if (!match(g.name)) continue;
+    for (const g of F.graces) { const p = gracePlace(g); if (!p || layerOf(p) !== layer) continue; graceNames.add(p.name.toLowerCase()); if (!match(g.name)) continue;
       const done = gv.has(g.id) || manual.has("grace:" + g.id); if (state !== "all" && (state === "done") !== done) continue; if (!done && hid(p)) continue;
       L.marker(at(p), { icon: pin("grace" + (done ? "" : " todo"), "grace") }).bindPopup(`<div class="popup"><h4>${wl(g.name)}</h4><div class="m">${T("Gracia")} · ${esc(g.region)} · ${done ? T("visitada") : T("pendiente")}</div></div>`).addTo(layers.grace); }
     // the last grace rested at: a pulsing pin on top of everything (not filtered: it is where the character is); the button centres on it

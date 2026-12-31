@@ -2,8 +2,10 @@
 """build_places.py — cruza el texto de ubicación de cada objeto con los lugares del mapa de la wiki.
 Salida: data/places.json  {places:[{id,name,x,y,layer,group,article}], items:{itemId:[placeId,...]}}
 """
-import json, os, re
+import json, os, re, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import wikilib as W  # noqa: E402
 DB = json.load(open(os.path.join(ROOT, "data", "items.json"), encoding="utf-8"))["items"]
 M = json.load(open(os.path.join(ROOT, "data", "map.json"), encoding="utf-8"))
 
@@ -38,6 +40,19 @@ for m in M["markers"]:
     places.append({"id": len(places), "name": m["name"].strip(), "x": m["x"], "y": m["y"],
                    "layer": m["layer"] or ("Layer_GUGR" if m["page"] == "Item Location - Maps" and m["layer"] == "caves" else "Layer_TLB"),
                    "group": m["group"], "article": m["article"], "region": k in REGIONS})
+# Two different places can share a name (Artist's Shack in Limgrave and in Liurnia): merged by name, only the first was kept. The
+# far ones go in at the end (ids stay put) under the wiki article's name, "Artist's Shack (Liurnia)"; a text finds them only
+# when it writes that full name, the rest go in data/overrides/item_places.json.
+for m in M["markers"]:
+    n, art = (m["name"] or "").strip(), (m["article"] or "").strip()
+    first = byname.get(n.lower())
+    if m["page"] != "ELDEN RING" or first is None or not art.startswith(n + " (") or art.lower() in byname:
+        continue
+    if (places[first]["x"] - m["x"]) ** 2 + (places[first]["y"] - m["y"]) ** 2 < 250 ** 2:
+        continue
+    byname[art.lower()] = len(places)
+    places.append({"id": len(places), "name": art, "x": m["x"], "y": m["y"], "layer": m["layer"] or "Layer_TLB", "group": m["group"],
+                   "article": art, "region": False})
 # longest names first so "Church of Elleh" wins over "Elleh"
 names = sorted(byname.items(), key=lambda kv: -len(kv[0]))
 pat = [(re.compile(r"(?<![a-z])" + re.escape(n) + r"(?![a-z])"), i) for n, i in names if len(n) >= 4]
@@ -70,5 +85,20 @@ for sid, e in DB.items():
         if spec:
             stats["specific"] += 1
         items[sid] = (spec or hits)[:4]
+# reviewed pins (data/overrides/item_places.json) replace the ones found in the text
+def place_id(name):
+    t = re.fullmatch(r"Minor Erdtree \((.+)\)", name)
+    if t:
+        return trees[next(j for j, (_, words) in enumerate(TREES) if t.group(1) in words)]
+    return byname[name.lower()]
+over = {k: [place_id(n) for n in v] for k, v in W.load_json("data/overrides/item_places.json").items() if not k.startswith("_")}
+used = set()
+for sid, e in DB.items():
+    k = e["n"] if e["n"] in over else W.base_name(e["n"], e.get("k"), sid)
+    if k in over:
+        items[sid] = over[k]
+        used.add(k)
+if set(over) - used:
+    sys.exit("item_places.json names unknown items: " + ", ".join(sorted(set(over) - used)))
 json.dump({"places": places, "items": items}, open(os.path.join(ROOT, "data", "places.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print(f"{len(places)} lugares; objetos con texto de ubicación {stats['with_loc']}, con lugar {stats['matched']}, con lugar concreto (no solo región) {stats['specific']}")

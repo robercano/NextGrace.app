@@ -430,6 +430,14 @@ test("data: Knight Leontiel's drops are pinned at one place, the Wailing Dunes",
   for (const id of ids) assert.deepEqual((P.items[id] || []).map(i => P.places[i].name), ["Wailing Dunes"], items[id].n);
 });
 
+test("data: item_places.json (reviewed pins) is applied in places.json, and same-named places far apart are both there", () => {
+  const items = JSON.parse(readFileSync("data/items.json", "utf8")).items, P = JSON.parse(readFileSync("data/places.json", "utf8"));
+  const O = JSON.parse(readFileSync("data/overrides/item_places.json", "utf8")), ids = new Map(Object.entries(items).map(([id, e]) => [e.n, id]));
+  for (const [n, want] of Object.entries(O)) { if (n.startsWith("_")) continue; assert.ok(ids.has(n), "unknown item " + n);
+    assert.deepEqual((P.items[ids.get(n)] || []).map(i => P.places[i].name), want.map(w => w.replace(/^(Minor Erdtree) \(.+$/, "$1")), n); }
+  for (const n of ["Artist's Shack", "Artist's Shack (Liurnia)", "Isolated Merchant's Shack", "Isolated Merchant's Shack (Dragonbarrow)"]) assert.equal(P.places.filter(p => p.name === n).length, 1, n);
+});
+
 test("spoilers: the fog of war reveals what is near a grace touched or a boss beaten, on the same layer, and the switch persists", async () => {
   const store = {}, sb = { localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } } }; sb.self = sb; vm.createContext(sb);
   const r = await fetch(BASE + "/src/spoilers.js"); assert.equal(r.status, 200, "served"); vm.runInContext(await r.text(), sb, { filename: "src/spoilers.js" });
