@@ -1,101 +1,90 @@
-2886 nombres (Counter({'goods': 1236, 'armor': 739, 'weapon': 572, 'talisman': 155, 'aow': 116, 'ammo': 68}))
-  50/2886
-  100/2886
-  150/2886
-  200/2886
-  250/2886
-  300/2886
-  350/2886
-  400/2886
-  450/2886
-  500/2886
-  550/2886
-  600/2886
+2862 nombres (Counter({'goods': 1218, 'armor': 734, 'weapon': 572, 'talisman': 154, 'aow': 116, 'ammo': 68}))
+  50/2862
+  100/2862
+  150/2862
+  200/2862
+  250/2862
+  300/2862
+  350/2862
+  400/2862
+  450/2862
+  500/2862
+  550/2862
+  600/2862
   429: espero 60s
-  650/2886
-  700/2886
-  750/2886
-  800/2886
-  850/2886
-  900/2886
+  650/2862
+  700/2862
+  750/2862
+  800/2862
+  850/2862
+  900/2862
+  950/2862
+  1000/2862
+  1050/2862
+  1100/2862
+  1150/2862
+  1200/2862
+  1250/2862
   429: espero 60s
-  950/2886
-  1000/2886
-  1050/2886
-  1100/2886
-  1150/2886
-  1200/2886
-  1250/2886
-  1300/2886
-  1350/2886
-  1400/2886
-  1450/2886
+  1300/2862
+  1350/2862
+  1400/2862
+  1450/2862
+  1500/2862
   429: espero 60s
-  1500/2886
-  1550/2886
-  1600/2886
-  1650/2886
-  1700/2886
-  1750/2886
-  1800/2886
-  1850/2886
-  1900/2886
-  1950/2886
-  2000/2886
-  2050/2886
-  2100/2886
+  1550/2862
+  1600/2862
+  1650/2862
+  1700/2862
+  1750/2862
+  1800/2862
+  1850/2862
+  1900/2862
+  1950/2862
+  2000/2862
+  2050/2862
   429: espero 60s
-  2150/2886
-  2200/2886
-  2250/2886
-  2300/2886
-  2350/2886
-  2400/2886
-  2450/2886
-  2500/2886
-  2550/2886
-  2600/2886
-  2650/2886
+  2100/2862
+  2150/2862
+  2200/2862
+  2250/2862
+  2300/2862
+  2350/2862
+  2400/2862
+  2450/2862
+  2500/2862
+  2550/2862
+  2600/2862
+  2650/2862
   429: espero 60s
-  2700/2886
-  2750/2886
-  2800/2886
-  2850/2886
-  2886/2886
-  variantes para 336 sin página: 485 títulos
-  50/485
-  100/485
+  2700/2862
+  2750/2862
+  2800/2862
+  2850/2862
+  2862/2862
+  variantes para 314 sin página: 480 títulos
+  50/480
+  100/480
+  150/480
+  200/480
+  250/480
+  300/480
+  350/480
   429: espero 60s
-  150/485
-  200/485
-  250/485
-  300/485
-  350/485
-  400/485
-  450/485
-  485/485
+  400/480
+  450/480
+  480/480
 
-resultado: {'igual': 2552, 'actualizado': 61, 'sin página': 38, 'página sin texto de ubicación': 62, 'nuevo': 173}; conservados de ejecuciones anteriores: 0; origen del texto: {'section': 2683, 'param': 103}
-con texto: 2786/2886; sin texto: 100 → data/locations.json
-sin texto por tipo: {'goods': 84, 'weapon': 2, 'armor': 10, 'talisman': 1, 'ammo': 3}
+resultado: {'igual': 2681, 'actualizado': 101, 'sin página': 20, 'página sin texto de ubicación': 59, 'nuevo': 1}; conservados de ejecuciones anteriores: 0; origen del texto: {'section': 2680, 'param': 103}
+con texto: 2783/2862; sin texto: 79 → data/locations.json
+sin texto por tipo: {'goods': 70, 'weapon': 2, 'armor': 4, 'ammo': 3}
 
-encabezados más frecuentes (para ajustar LOC_SECTION): [('acquisition', 1670), ('description', 1641), ('see also', 779), ('notes', 740), ('[[file:er custom icon acquisition.png|40px|acquisition]] acquisition', 677), ('[[file:er main menu icon messages.png|40px|notes]] notes', 564), ('[[file: er custom icon description.png|40px|item description]] description', 534), ('trivia', 402), ('[[file:er custom icon description.png|50px|description]] description', 356), ('[[file:er custom icon acquisition.png|50px|acquisition]] acquisition', 355), ('effect', 349), ('[[file:er custom icon effect.png|50px|effect]] effect', 293), ('[[file:er main menu icon messages.png|50px|notes]] notes', 274), ('[[file: er custom icon game version.png|40px|link=patch notes]] patch notes', 217), ('[[file:er main menu icon item crafting.png|50px|crafting]] crafting', 178), ('gallery', 150), ('[[file:er custom icon description.png|40px|description]] description', 148), ('strategies', 135), ('effects', 132), ('[[file:er main menu icon blacksmith.png|40px|upgrading]] upgrading', 104), ('required for', 78), ('[[file:er custom icon effect.png|40px|effect]] effect', 73), ('boosting', 52), ('animation', 50), ('[[file:er main menu icon blacksmith.png|40px|upgrading]] upgrade information', 39), ('use', 39), ('references', 36), ('upgrading', 36), ('[[file:er main menu icon item crafting.png|40px|crafting]] crafting', 34), ('frame data', 34), ('[[file:er custom icon effect.png|50px|effect]] effects', 32), ('[[file:er main menu icon blacksmith.png|40px|link=upgrading]] upgrading', 31), ('[[file:er custom icon description.png|40px]]description', 23), ('[[file:er custom icon acquisition.png|40px]]acquisition', 23), ('[[file:er custom icon effect.png|40px|effect]] effects', 21), ('[[file:er custom icon gallery.png|40px|gallery]] gallery', 17), ('overview', 16), ('sites of grace', 14), ('landmarks', 13), ('[[file: er main menu icon skill instruction.png|40px|link=ashes of war]] ashes of war', 12)]
+encabezados más frecuentes (para ajustar LOC_SECTION): [('[[file:er custom icon acquisition.png|40px|link=]] acquisition', 2712), ('[[file:er custom icon description.png|40px|link=]] description', 2696), ('[[file:er main menu icon messages.png|40px|link=]] notes', 1598), ('see also', 784), ('[[file:er custom icon effect.png|40px|link=]] effect', 731), ('[[file:er custom sub-menu icon info.png|40px|link=]] trivia', 443), ('[[file:er custom icon game version.png|40px|link=patch notes]] patch notes', 227), ('[[file:er main menu icon item crafting.png|40px|link=crafting]] crafting', 211), ('[[file:er custom icon effect.png|40px|link=]] effects', 185), ('[[file:er custom sub-menu icon gallery.png|40px|link=]] gallery', 169), ('[[file:er main menu icon blacksmith.png|40px|link=upgrading]] upgrading', 140), ('required for', 78), ('strategies', 68), ('[[file:er custom icon blind swordsman.png|40px|link=]] strategies', 67), ('animation', 50), ('boosting', 46), ('[[file:er main menu icon blacksmith.png|40px|link=upgrading]] upgrade information', 44), ('use', 39), ('references', 35), ('frame data', 34), ('upgrading', 26), ('[[file:er custom sub-menu icon prayerbooks.png|40px|link=]] overview', 15), ('sites of grace', 14), ('landmarks', 13), ('acquisition', 13), ('[[file:er main menu icon skill instruction.png|40px|link=ashes of war]] ashes of war', 12), ('required items', 12), ('notes', 11), ('dungeons', 8), ('crafting materials', 7), ('[[file:er custom sub-menu icon erdtree incantation.png|40px|link=buffs]] boosting', 6), ('[[file:er custom sub-menu icon erdtree incantation.png|boosting|40px]] boosting', 6), ('original', 6), ('restored', 6), ('description', 6), ('[[file:er main menu icon map.png|40px|link=locations]] locations', 6), ('enemies', 6), ('sub-regions', 6), ('gallery', 5), ('usage', 5)]
 
-SIN PÁGINA (38):
+SIN PÁGINA (20):
 Carian Knight's Bloody Shield
-Ragged Hat (Altered)
-Ragged Armor (Altered)
 Brave's Battlewear (Altered)
-Grass Hair Ornament
-Millicent's Tunic
-Entwining Umbilical Cord
-Deathsbane White Jerky
-Drawstring Freezing Grease
-Holy Water Grease
-Letter from Volcano Manor
 Asimi, Silver Tear
-Burial Crow's Letter
-Iji's Confession
 Asimi's Husk
 Asimi, Silver Chrysalid
 Map: Limgrave, West
@@ -105,14 +94,7 @@ Map: Liurnia, North
 Map: Liurnia, West
 Map: Mountaintops of the Giants, West
 Map: Mountaintops of the Giants, East
-Erdtree Prayerbook
-Erdtree Codex
-Golden Order Principles
-Nomadic Merchant's Bell Bearing [11]
 Grovel For Mercy
-The Carian Oath
-Fetal Position
-Fugitive Warrior's Recipe [5]
 Perfumer's Cookbook (13)
 Cerulean Crystal Tear (Variant)
 Map: Southern Shore
@@ -121,15 +103,13 @@ Tree Sentinel Spectral Steed Attire
 Silver of Caria Spectral Steed Attire
 Funereal Night Spectral Steed Attire
 
-PÁGINA SIN TEXTO DE UBICACIÓN (62):
+PÁGINA SIN TEXTO DE UBICACIÓN (59):
 Fire Arrow (Fire Arrow)
 St. Trina's Arrow (St. Trina's Arrow)
 Sleepbone Arrow (Sleepbone Arrow)
 Beast Claw (Beast Claw (disambiguation))
 Nox Greaves (Nox Greaves)
-Ragged Armor (Ragged Armor)
 Veteran's Helm (Veteran's Helm)
-Gold Waistwrap (Gold Waistwrap)
 Crucible Hammer-Helm (Crucible Hammer-Helm)
 Duelist's Furled Finger (Duelist's Furled Finger)
 White Cipher Ring (White Cipher Ring)
@@ -137,7 +117,7 @@ Blue Cipher Ring (Blue Cipher Ring)
 Small Red Effigy (Small Red Effigy)
 Memory of Grace (Memory of Grace)
 Vision of Grace (Vision of Grace)
-Roped Freezing Pot (Roped Freezing Pot)
+Letter from Volcano Manor (Letter from Volcano Manor)
 Meeting Place Map (Meeting Place Map)
 Map: Weeping Peninsula (Weeping Peninsula)
 Map: Altus Plateau (Altus Plateau)
@@ -173,7 +153,6 @@ Great Ghost Glovewort (Great Ghost Glovewort)
 Golden Horn Tender (Golden Horn Tender)
 Eternal Sleep Grease (Eternal Sleep Grease)
 Minor Erdtree (Minor Erdtree)
-Land of Shadow (Realm of Shadow)
 Storehouse Cross Message (Storehouse Cross Message)
 Map: Gravesite Plain (Gravesite Plain)
 Map: Scadu Altus (Scadu Altus)
@@ -184,6 +163,6 @@ Black Knight Captain Huw (Black Knight Captain Huw)
 Horned Warrior Ashes (Horned Warrior Ashes)
 Ancient Dragon Florissax (Ancient Dragon Florissax)
 Jolán and Anna (Jolán and Anna)
-objetos: 4184; con texto manual 0, de la wiki 3952, borrador IA 5, sin texto 227; cambian 237
-289 lugares; objetos con texto de ubicación 3957, con lugar 2353, con lugar concreto (no solo región) 1954
+objetos: 4184; con texto manual 200, de la wiki 3909, borrador IA 5, sin texto 70; cambian 104
+304 lugares; objetos con texto de ubicación 4114, con lugar 2414, con lugar concreto (no solo región) 1999
 data/items.json y data/places.json regenerados
